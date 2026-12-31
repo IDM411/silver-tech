@@ -24,9 +24,18 @@ describe('the shorter books', () => {
       expect(j.goal && j.done && j.title, j.id).toBeTruthy(); expect([j.parts, j.steps, j.tasks].filter((x) => x.length), j.id).toHaveLength(1);
       for (const p of j.parts) { expect(p.options.some((o) => o.ok) && p.options.some((o) => !o.ok), `${j.id} ${p.name}`).toBe(true); for (const o of p.options) expect(o.note, `${j.id} ${o.text}`).toBeTruthy(); }
       if (j.parts.length) expect(j.parts.length, j.id).toBeGreaterThan(2);
-      for (const s of j.steps) expect(s.then && s.early, `${j.id} ${s.text}`).toBeTruthy();
-      for (const t of j.tasks) { expect(reply(j, t, t.show).ok, t.show).toBe(true); expect(reply(j, t, 'hello').note).toMatch(/does not know/); }
+      for (const [i, s] of j.steps.entries()) { expect(s.then && (s.early || !s.needs.length), `${j.id} ${s.text}`).toBeTruthy(); s.needs.forEach((k) => expect(k, `${j.id} ${s.text}`).toBeLessThan(i)); }
+      for (const t of j.tasks) { expect(reply(j, t, t.show).ok, t.show).toBe(true); expect(reply(j, t, 'hello').note).toMatch(/does not know/); expect(t.answer.join('')).toBeTruthy(); t.also.forEach((x) => expect(x.answer.join('')).toBeTruthy()); }
     }
+  });
+  it('offer real choices, and cannot be solved by the length or the place of the answer', () => {
+    const lists = [...jobs.flatMap((j) => j.parts.map((x) => ({ at: `${j.id} ${x.name}`, options: x.options }))), ...scenes.map((s) => ({ at: s.where, options: s.options }))];
+    for (const x of lists) { expect(x.options.length, x.at).toBeGreaterThan(2); expect(new Set(x.options.map((o) => o.text)).size, x.at).toBe(x.options.length); }
+    const wins = (pick: (o: { text: string; ok: boolean }[]) => { ok: boolean }, of = lists) => of.filter((x) => pick(x.options).ok).length / of.length;
+    const by = (d: number) => (o: { text: string; ok: boolean }[]) => [...o].sort((a, b) => d * (a.text.length - b.text.length))[0];
+    for (const [name, pick] of [['longest', by(-1)], ['shortest', by(1)]] as const) { for (const of of [lists.slice(0, -scenes.length), lists.slice(-scenes.length)]) expect(wins(pick, of), name).toBeLessThan(0.45); for (const j of jobs.filter((x) => x.parts.length)) expect(j.parts.every((x) => pick(x.options).ok), `${j.id} ${name}`).toBe(false); }
+    const proofs = [0, 1, 2].map((k) => books.flatMap((b) => b.scenes.map((s) => shuffle([0, 1, 2], `${s.title}${b.id}`).indexOf(s.proof))).filter((x) => x === k).length / scenes.length);
+    for (const k of proofs) { expect(k).toBeGreaterThan(0.2); expect(k).toBeLessThan(0.47); }
   });
   it('accept other right ways to type, and explain a real command that does not fit', () => {
     const win = jobOf('1202-1.5')!, tux = jobOf('1202-1.9')!;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lessons, loadProfile, newProfile } from '../src/curriculum/curriculum';
+import { lessons, loadProfile, newProfile, openProfile } from '../src/curriculum/curriculum';
 import { drills, due, help, mark, pairs, practise, round, strength, TOP } from '../src/curriculum/practice';
 import { SIM_OBS } from '../src/engine/validate';
 import { cases } from '../src/cases';
@@ -37,6 +37,11 @@ describe('practice', () => {
   });
   it('gives four skills at a time, and none that the case has not reached', () => {
     expect(round(newProfile(), [], 1)).toEqual([]); expect(round(newProfile(), ['smart.health'], 1).map((x) => x.id)).toEqual(['smart']); expect(round(newProfile(), all, 1)).toHaveLength(4);
+  });
+  it('never throws away a damaged record in silence', () => {
+    const good = JSON.stringify({ ...newProfile(), solo: ['smart'] });
+    expect(openProfile(good, null)).toMatchObject({ damaged: null, restored: false, profile: { solo: ['smart'] } }); expect(openProfile(null, good).damaged).toBeNull();
+    for (const bad of ['{', '{"v":1}', '{"v":1,"proofs":{},"read":[],"met":5}', '{"v":1,"proofs":[],"read":[]}', '{"v":1,"proofs":{},"read":[],"solo":[3]}', 'null']) { expect(openProfile(bad, good), bad).toMatchObject({ damaged: bad, restored: true, profile: { solo: ['smart'] } }); expect(openProfile(bad, 'x'), bad).toMatchObject({ damaged: bad, restored: false, profile: newProfile() }); }
   });
   it('reads a record from before practice existed', () => { const old = loadProfile('{"v":1,"proofs":{"uefi":{"apply":5}},"read":[]}'); expect(strength(old, 'smart')).toBe(0); expect(practise(old, d('smart'), true, 1).proofs).toEqual(old.proofs); });
   it('explains look-alikes at the step where they meet', () => { for (const t of steps.filter((x) => x.pair)) expect(pairs.map((x) => x.id)).toContain(t.pair); expect(steps.filter((x) => x.pair)).toHaveLength(pairs.length); });

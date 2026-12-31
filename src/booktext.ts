@@ -2,17 +2,19 @@
 export interface Choice { text: string; ok: boolean; note: string }
 export interface Scene { id: string; title: string; story: string; clues: { name: string; text: string }[]; ask: string; options: Choice[]; proof: number; found: string }
 export interface Book { id: string; number: string; title: string; teaser: string; scenes: Scene[] }
-export interface Task { goal: string; accept: string; show: string; answer: string[] }
+export interface Task { goal: string; accept: string; show: string; answer: string[]; /** Other lines that do as well, with what they show. */ also: { accept: string; answer: string[] }[] }
 export interface Job {
   id: string; title: string; goal: string; done: string;
   parts: { name: string; options: Choice[] }[];
-  steps: { text: string; then: string; early: string }[];
+  /** `needs` holds the places of the steps that must be done before. */
+  steps: { text: string; then: string; early: string; needs: number[] }[];
   tasks: Task[]; note: { line: string; does: string }[];
 }
 export interface Topic { id: string; groups: { name: string; points: { name: string; plain: string }[] }[] }
 
 const lines = (...files: string[]) => files.join('\n').split('\n').map((l) => l.trim()).filter((l) => l && !/^#( |$)/.test(l));
 const cut = (l: string) => l.split(' | ').map((x) => x.trim());
+const said = (l: string) => l.split('\\n').map((x) => x.trim());
 const choice = (l: string): Choice => { const [text, note] = cut(l.slice(2)); return { text, note, ok: l[0] === '+' }; };
 
 export function readStories(...files: string[]): Book[] {
@@ -42,9 +44,14 @@ export function readJobs(...files: string[]): Job[] {
     else if (l[0] === '=') j!.done = rest;
     else if (l[0] === '@') j!.parts.push({ name: rest, options: [] });
     else if (l[0] === '+' || l[0] === '-') j!.parts[j!.parts.length - 1].options.push(choice(l));
-    else if (l[0] === '$') { const [goal, accept, show, answer] = cut(rest); j!.tasks.push({ goal, accept, show, answer: answer.split('\\n').map((x) => x.trim()) }); }
+    else if (l[0] === '$') { const [goal, accept, show, answer] = cut(rest); j!.tasks.push({ goal, accept, show, answer: said(answer), also: [] }); }
+    else if (l[0] === '&') { const [accept, answer] = cut(rest); j!.tasks[j!.tasks.length - 1].also.push({ accept, answer: said(answer) }); }
     else if (l.startsWith('h ')) { const [line, does] = cut(rest); j!.note.push({ line, does }); }
-    else if (/^\d+ /.test(l)) { const [text, then, early] = cut(l.replace(/^\d+ /, '')); j!.steps.push({ text, then, early: early.replace(/^x /, '') }); }
+    else if (/^\d+ /.test(l)) {
+      const [text, then, ...more] = cut(l.replace(/^\d+ /, '')), after = more.find((x) => /^after [\d ]+$/.test(x));
+      const needs = more.includes('any time') ? [] : after ? after.split(' ').slice(1).map((n) => Number(n) - 1) : j!.steps.map((_, i) => i);
+      j!.steps.push({ text, then, needs, early: more.find((x) => x.startsWith('x '))?.slice(2) ?? '' });
+    }
     else throw new Error(`Unreadable line in a job: ${l}`);
   }
   return out;

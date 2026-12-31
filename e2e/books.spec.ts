@@ -24,7 +24,7 @@ async function work(p: Page, id: string, slip = false) {
     for (const [i, x] of j.parts.entries()) await box.nth(i).getByRole('button', { name: x.options.find((o) => o.ok)!.text, exact: true }).click();
     await button(p, 'Try it').click();
   } else if (j.steps.length) {
-    if (slip) { await bench.getByRole('button', { name: j.steps.at(-1)!.text, exact: true }).click(); await expect(bench.getByText(j.steps.at(-1)!.early)).toBeVisible(); await accessible(p, `${id} early`); await shot(p, `b-${id}-early`); }
+    if (slip) { const late = j.steps.findLast((x) => x.needs.length)!; await bench.getByRole('button', { name: late.text, exact: true }).click(); await expect(bench.getByText(late.early)).toBeVisible(); await accessible(p, `${id} early`); await shot(p, `b-${id}-early`); }
     for (const s of j.steps) await bench.getByRole('button', { name: s.text, exact: true }).click();
   } else for (const [i, t] of j.tasks.entries()) {
     const line = p.locator('#bench');
@@ -48,8 +48,8 @@ for (const [k, b] of books.entries()) test(`Book ${b.number} can be read from th
     if (s.id !== 'end') { await work(p, s.id, (!k && !i) || ['1201-2.8', '1202-1.5'].includes(s.id)); if (!k && !i) { await accessible(p, 'job done'); await narrow(p, 'b-job'); } await button(p, 'Back to the case').click(); }
     await p.getByRole('button', { name: s.options.find((o) => !o.ok)!.text, exact: true }).click(); await expect(p.getByRole('region', { name: 'Question' }).getByText(s.options.find((o) => !o.ok)!.note)).toBeVisible(); await expect(button(p, 'Prove it')).toHaveCount(0);
     await p.getByRole('button', { name: s.options.find((o) => o.ok)!.text, exact: true }).click(); if (!k && !i) { await accessible(p, 'question'); await shot(p, 'b-question'); } await button(p, 'Prove it').click();
-    const proofs = p.getByRole('region', { name: 'Proof' }).locator('.qpicks button'); await proofs.nth((s.proof + 1) % 3).click(); await expect(p.getByText('That is true, but')).toBeVisible(); if (!k && !i) { await accessible(p, 'proof'); await shot(p, 'b-proof'); }
-    await proofs.nth(s.proof).click(); await expect(p.getByText(s.found)).toBeVisible();
+    const proofs = p.getByRole('region', { name: 'Proof' }).locator('.qpicks button'); await proofs.filter({ hasText: s.clues[(s.proof + 1) % 3].text }).click(); await expect(p.getByText('That is true, but')).toBeVisible(); if (!k && !i) { await accessible(p, 'proof'); await shot(p, 'b-proof'); }
+    await proofs.filter({ hasText: s.clues[s.proof].text }).click(); await expect(p.getByText(s.found)).toBeVisible();
     if (!k && !i) { await p.reload(); await expect(p.locator('#teaser')).toContainText(b.title); await button(p, 'Continue the case').click(); await expect(p.getByText(s.found)).toBeVisible(); }
     if (i < b.scenes.length - 1) await p.getByRole('button', { name: /Next chapter|Turn to the last page/ }).click();
   }

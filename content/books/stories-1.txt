@@ -10,9 +10,9 @@
 * The screen | It lights up. The picture is clear and nothing is cracked.
 * A sticker | “Property of W. Abara. Serviced 2021.”
 ? The laptop must be made safe before you look any further. What do you do?
-+ Take out the swollen battery and do not charge it | Right. A swollen battery can catch fire. It never gets better.
++ Take out the swollen battery | Right. A swollen battery can catch fire. It never gets better.
 - Press the cover flat and plug the charger in | Never. Pressing or charging a swollen battery can set it on fire.
-- Replace the screen | The screen is fine. Look at what is out of shape.
+- Replace the cracked screen | It is not cracked. Look at what is out of shape.
 ! 1
 = The laptop is safe to examine. It is old, and somebody has been working it hard.
 
@@ -23,8 +23,8 @@
 * A pen | It has a soft tip and no ink.
 ? What is the thing that Abara clicked the laptop into each day?
 + A docking station | Yes. One connection gives the laptop screens, network and power. Many fit only certain models.
-- A stylus | A stylus is a pen for a screen.
-- A Lightning cable | That charges an older iPhone. It cannot drive two screens.
+- A stylus pen | A stylus is a pen for a screen.
+- A Lightning charging cable | That charges an older iPhone. It cannot drive two screens.
 ! 1
 = There should be a second screen somewhere. Abara had a desk that we have not seen.
 
@@ -34,9 +34,9 @@
 * The Courier's phone rules | “Every phone must have a screen lock. Phones without one lose access to mail.”
 * The other phone | An old one of Abara's own. There is no work on it.
 ? Why did the mail vanish from the work phone?
-+ The company's phone system removed it, because the screen lock had been turned off | Yes. That is policy enforcement, and MDM is what carries it out.
-- The phone company cut the line | Then calls would fail as well. The message on the screen gives another reason.
-- The calendar did not sync | That would affect appointments and not mail.
++ The company's phone system removed it | Yes. The screen lock had been turned off, and the rules want one. That is policy enforcement, and MDM is what carries it out.
+- The telephone company cut the line on Tuesday | Then calls would fail as well. The message on the screen gives another reason.
+- The calendar no longer syncs | Then the message would talk about sync. It talks about a rule.
 ! 1
 = Somebody turned off the lock on Tuesday. Abara would have had no reason to.
 
@@ -46,9 +46,9 @@
 * The cable | It charges Pell's phone at once.
 * The glass | Scratched but whole. Touch works everywhere.
 ? What do you try first?
-+ Clean the charging socket gently | Yes. The cable is good, so look at where it goes in. Sand and fluff stop the plug from making contact.
-- Replace the glass | Touch works everywhere. The trouble is with power.
-- Buy a new cable | The cable has just charged another phone.
++ Clean the charging socket | Yes. The cable is good, so look at where it goes in. Sand and fluff stop the plug from making contact.
+- Replace the scratched glass | Touch works everywhere. The trouble is with power.
+- Buy a new charger | The cable has just charged another phone.
 ! 1
 = The phone wakes up. The sand is black. There is only one black beach, and it is below the old lighthouse.
 
@@ -58,9 +58,9 @@
 * The map program's page | “Update waiting. Not enough space.”
 * The Wi-Fi page | Connected. The signal is strong.
 ? How do you get the map to open?
-+ Free some space, and then let it update | Yes. A full phone cannot update, and an old program may crash. One cause, two symptoms.
-- Join the Wi-Fi again | The connection is strong. Look at what the update is waiting for.
-- Turn off the rotation lock | That only matters when the picture will not turn.
++ Free some space, then update it | Yes. A full phone cannot update, and an old program may crash. One cause, two symptoms.
+- Join the Wi-Fi network again | The connection is strong. Look at what the update is waiting for.
+- Turn off the rotation lock, then restart it | That only matters when the picture will not turn.
 ! 2
 = The saved place is the lighthouse. The note beside it says: “T. is safe. Do not telephone.”
 
@@ -70,9 +70,9 @@
 * The saved note | “T. is safe. Do not telephone.” It was written on Monday.
 * The work phone | Its lock was turned off on Tuesday, after the note was written.
 ? What can you say about Tamsin Orrell?
-+ On Monday, Abara believed that she was safe, and the lighthouse is the place to look | Yes. It says what the note shows, and it does not promise more.
-- She is certainly at the lighthouse now | The note is days old. People move.
-- She has been kidnapped | Nothing here says so.
++ On Monday, Abara believed that she was safe | Yes. It says what the note shows, and it promises no more. And the lighthouse is the place to look.
+- She is in the lighthouse at this moment | The note is days old. People move.
+- She was taken away on Tuesday, after the note was written | Something changed on Tuesday. Nothing here says what happened to her.
 ! 2
 = Abara rang at midnight from a borrowed telephone, unhurt and cross about the satchel. “Bring a torch,” they said. “The light has been acting strangely.”
 
@@ -96,9 +96,9 @@
 * A bill | “Greywater Wireless. Monthly service. Antenna rental.”
 * The telephone socket | Painted over many years ago.
 ? What kind of connection is this?
-+ A wireless internet service provider (WISP) | Yes. A local company beams it from a tower to an antenna on the roof.
-- Satellite | A satellite dish points at the sky, and there would be a long delay.
-- DSL | That needs a telephone line, and the socket is painted over.
++ Wireless from a local tower (WISP) | Yes. A local company beams it from a tower to an antenna on the roof.
+- Satellite, from a dish on the roof | A satellite dish points at the sky, and there would be a long delay.
+- DSL, over the old telephone line | That needs a telephone line, and the socket is painted over.
 ! 1
 = Whoever stands on the church tower can see the lighthouse. Who has the key to the tower?
 
@@ -121,7 +121,7 @@
 * The telephone | New, and it works perfectly at the keeper's house.
 ? What is ruining the calls on Tuesdays?
 + Jitter: the delay keeps changing | Yes. Voices need a steady flow. Something is using the line in bursts on Tuesdays.
-- Port flapping | Then the connection would go up and down completely.
+- Port flapping: the line goes up and down | Then the connection would drop completely, and come back.
 - A bad telephone | It works perfectly somewhere else.
 ! 1
 = Every Tuesday something in the lighthouse sends a great deal of data to somebody.
@@ -132,9 +132,9 @@
 * The date on the box | Made in 2019.
 * The museum's own network | “Protection: WPA2, AES.”
 ? Why does Achterberg laugh?
-+ TKIP was broken years ago, so the secret network is hardly protected | Yes. AES is the strong one. The museum's own network is safer than the spies' network.
-- WPA2 is the weakest kind there is | With AES and a long password it is still acceptable.
-- The box is too new for Wi-Fi | It has a network with a name, so it has Wi-Fi.
++ It is hardly protected: TKIP was broken years ago | Yes. AES is the strong one. The museum's own network is safer than the spies' network.
+- It should use WPA2, which is the weakest kind there is | With AES and a long password, WPA2 is still acceptable. The box uses something older.
+- It is too new to have any protection at all | It does have some. Look at which.
 ! 1
 = Pell writes: “Careful about secrets, careless about locks.” It may be the most useful thing we know about them.
 
@@ -144,9 +144,9 @@
 * A list of open doors | “Opened automatically by UPnP: 5. Newest: Tuesday.”
 * The place | A locked office on the first floor.
 ? A box opened doors in the router by itself, every Tuesday. What stops that from happening again?
-+ Turn off UPnP, and change the default password | Yes. UPnP let the box open doors without asking. The default password let anybody change the rest.
-- Hide the network's name | It only hides from casual visitors. The box was already inside.
-- Move the router upstairs | It is already behind a locked door.
++ Turn off UPnP, and change the password | Yes. UPnP let the box open doors without asking. The default password let anybody change the rest.
+- Hide the network's name | The box was already inside, and it did not need a password to open doors.
+- Move the router to a locked room upstairs | It is already behind a locked door.
 ! 2
 = Five doors closed. The box is in an evidence bag, still warm.
 
@@ -156,9 +156,9 @@
 * The timing | Meridian's engineers visit the wall every Tuesday.
 * A postcard | In Orrell's handwriting: “P. They are measuring it. Why do they not say so? T.”
 ? What was the box doing?
-+ It was secretly measuring how the crack grows | Yes. The pictures show the same crack again and again.
-- It was taking pictures of visitors | The lens pointed at the wall.
-- It was helping ships to find the harbour | Nobody on a ship would have known about it.
++ It was measuring how the crack grows | Yes. The pictures show the same crack again and again.
+- It was counting the visitors | The lens pointed at the wall.
+- It was guiding ships into the harbour at night | Nobody on a ship would have known about it.
 ! 1
 = They know that the wall is failing. An adviser to Meridian, a very polite Mr Quoin, rang to thank Pell for “finding our lost weather camera”. Nobody had told him that it was found.
 
@@ -182,8 +182,8 @@
 * The message desk | Its diary begins at 04:00 today. Everything before that is gone.
 * The clock on the wall | It agrees with the time server.
 ? Where do you look for the missing pages?
-+ On the syslog server, in rack 2 | Yes. It collects the diaries of many machines, so wiping one machine is not enough.
-- On the web server, in rack 3 | It hands out web pages.
++ On the syslog server | Yes. It collects the diaries of many machines, so wiping one machine is not enough.
+- On the web server | It hands out web pages.
 - On the print server, in rack 4 | It looks after printing.
 ! 1
 = The copy survived: “02:14, user NIGHT, signed in from Meridian Harbour, second floor.”
@@ -194,9 +194,9 @@
 * The signature | A very good copy of the mayor's name.
 * The time | 09:00, just when the office opens.
 ? What shows that the message is forged?
-+ It was sent by a server that may not send mail for the city | Yes. SPF is the list of servers that may. This one is not on it.
-- The mayor's name is spelled correctly | A forger can spell.
-- It arrived in the morning | So does most honest mail.
++ Its server may not send mail for the city | Yes. SPF is the list of servers that may. This one is not on it.
+- The mayor's name is not spelled the usual way | It is a very good copy. A forger can spell.
+- It arrived too early | Mail can be written the evening before. Look at who carried it.
 ! 1
 = Lintel wrote it. For the first time we have their name on a lie.
 
@@ -206,9 +206,9 @@
 * The cupboard inside | The cable ends at a switch marked “PoE, 802.3at”.
 * The pole | No electricity meter and no solar panel.
 ? How does the camera get its power?
-+ Through the network cable, from the PoE switch | Yes. One cable carries both data and electricity.
-- From a patch panel | That is only a board of sockets. It gives no power.
-- From Wi-Fi | A radio signal cannot run a camera, and there is a cable.
++ Through the network cable | Yes. One cable carries both data and electricity.
+- From a battery inside | There is no sign of one. And why would it need that special switch?
+- From the Wi-Fi signal of the exchange | A radio signal cannot run a camera, and there is a cable.
 ! 2
 = The camera belongs to the exchange. It saw a grey coat at 02:10.
 
@@ -218,9 +218,9 @@
 * The other desks | They all have addresses that begin with 10.4.
 * The network cable | It lies on the floor beside the desk.
 ? What does the address tell you?
-+ The computer got no answer when it asked for an address, so it made one up | Yes. That is an APIPA address. The cable on the floor explains why.
-- It has a public address on the internet | 169.254 is never used on the internet.
-- Somebody set it by hand to hide it | Nobody has to choose that number. Windows does it by itself.
++ It got no answer when it asked for an address | Yes. So it made one up. That is an APIPA address. The cable on the floor explains why.
+- It has a public address out on the internet | 169.254 is never used on the internet.
+- Somebody set it by hand, to hide the computer | Nobody has to choose that number. Windows does it by itself.
 ! 1
 = The cable was pulled out in a hurry. There is a grey thread on the plug.
 
@@ -242,9 +242,9 @@
 * Your own memory | The same phrase, “do be so kind”, from the man who rang about the lost weather camera.
 * The visitors' list | Nobody signed in after midnight.
 ? How sure can you be about who it was?
-+ It sounds like Mr Quoin, but a voice and a phrase are not proof | Yes. It is a reason to look closer. It is not enough to accuse him.
-- It was certainly Mr Quoin | Many people are polite. You need more than a phrase.
-- It was the mayor | The mayor's office knows nothing about it.
++ It may be Mr Quoin. This does not prove it | Yes. It is a reason to look closer. It is not enough to accuse him.
+- It was certainly Mr Quoin, because of the phrase | Many people are polite. You need more than a phrase.
+- It was somebody in the mayor's office | The mayor's office knows nothing about it.
 ! 2
 = Tew has put the harbour warnings back. Somebody will notice that. Pell hopes they do.
 
@@ -280,9 +280,9 @@
 * The lamp | New, with 40 hours on it.
 * The picture | Sharp and bright until the moment it stops.
 ? What is wrong?
-+ The projector is overheating, because its filter is blocked | Yes. It works when it is cool and stops when it is hot. Clean the filter.
-- The lamp has burnt out | Then there would be no picture at all.
-- The input is wrong | Then there would be no picture from the start.
++ It is overheating behind a blocked filter | Yes. It works when it is cool and stops when it is hot. Clean the filter.
+- The lamp is worn out | It is new, and the picture is bright until the end.
+- The computer sends it to sleep after a while | Then it would come back at once when you touch a key. It needs a rest.
 ! 1
 = Clean filter, cool projector. Now the whole film can be seen, and so can minute twenty-one.
 
@@ -292,9 +292,9 @@
 * The film-maker | “I only cut together what they sent me. I told them there was something odd near the end.”
 * Meridian's leaflet | “Independent tests show no damage of any kind.”
 ? What do you show the city?
-+ The frame, beside the leaflet that says there is no damage | Yes. Two things from the same company that cannot both be true.
++ The frame, with the leaflet beside it | Yes. Two things from the same company that cannot both be true.
 - The leaflet alone | That is their side of it.
-- Nothing, because the film-maker must be guilty | She warned them. Nothing points to her.
+- Nothing yet, because the film-maker may have forged it | She only joined together what they sent, and she warned them. You have both things in your hand.
 ! 1
 = The audience was very quiet. In the private box a man in a grey coat stood up and left before the lights came on.
 
@@ -318,9 +318,9 @@
 * The other drive | It is healthy, and all its files can be read.
 * A label in Thorne's writing | “Two is one, and one is none.”
 ? Is the work lost?
-+ No. RAID 1 keeps the same data on both drives | Yes. Put in a new drive, and it will copy itself back.
-- Yes. RAID 1 splits the data across both | That is RAID 0, where one failure loses everything.
-- Half of it is lost | Each drive holds all of it.
++ No. Both drives hold the same data | Yes. Put in a new drive, and it will copy itself back.
+- Yes. RAID 1 splits the data | That is RAID 0, where one failure loses everything.
+- Half of it. Each drive held one part | Each drive holds all of it.
 ! 1
 = Eleven years of numbers are safe. They measure the height of the harbour wall, to the hair.
 
@@ -330,9 +330,9 @@
 * The spare processor | “AMD, socket AM5.”
 * The main board | “microATX. Socket AM4.”
 ? Why does it not fit?
-+ The sockets are different, although the company is the same | Yes. Always match the socket on the board, and not only the maker.
-- The board is too small for any AMD processor | The old one was an AMD, and it fitted.
-- It needs thermal paste first | Paste goes on after the processor is in place.
++ The sockets are different | Yes. Always match the socket on the board, and not only the maker.
+- The board is too small for this processor | The old one was an AMD, and it fitted.
+- It needs paste first | Paste goes on after the processor is in place.
 ! 3
 = Pell found an AM4 in a market. The new paste went on, and the engine is cooler than it has been for years.
 
@@ -342,9 +342,9 @@
 * What the parts need | “Processor 105. Two cards, 200 each. The rest, 60.”
 * The wall socket | The lamp on the same socket does not flicker.
 ? What has to change?
-+ Fit a power supply with a higher wattage | Yes. The parts need 565 watts, and this one gives 450. Choose one with room to spare.
++ Fit a stronger power supply | Yes. The parts need 565 watts, and this one gives 450. Choose one with room to spare.
 - Switch the input from 230 to 115 volts | Never do that unless the mains really is 115 volts. The supply may be destroyed.
-- Use a modular power supply of 450 watts | Tidier cables do not give more power.
+- Fit a modular supply | Tidier cables do not give more power.
 ! 2
 = The chart begins to draw itself. The line slopes down.
 
@@ -354,9 +354,9 @@
 * The memory | One stick sits a little higher than the other.
 * The screen | It works with another computer.
 ? What do you do?
-+ Switch it off, pull the plug, and press the memory in until it clicks | Yes. The beeps named the part, and one stick was loose.
-- Replace the screen | It works with another computer.
-- Replace the coin battery | A flat one gives a wrong clock and not this pattern.
++ Switch it off, unplug it, press the memory in | Yes. The beeps named the part, and one stick was loose.
+- Try another screen and another cable | The screen works with another computer, and the beeps speak of something else.
+- Switch it off, unplug it, replace the coin battery | A flat one gives a wrong clock and not this pattern.
 ! 1
 = It starts. The niece promises never to dust anything again.
 
@@ -366,9 +366,9 @@
 * The new drive | The copy to it is 80 per cent done.
 * The room | Cool, dry and quiet.
 ? What matters most now?
-+ Finish copying the data, and then replace the drive | Yes. The drive says itself that it will fail. The data comes first.
-- Divide the drive into sections again | That would write to a dying drive and could lose everything.
-- Wait and see whether it stops | Clicking does not get better.
++ Finish the copy, then replace it | Yes. The drive says itself that it will fail. The data comes first.
+- Stop the copy, and format the drive again | That would write to a dying drive, and could lose everything.
+- Stop the copy, and let the drive rest until tomorrow | It may not start again tomorrow.
 ! 1
 = 100 per cent. The old drive clicked once more and stopped for good.
 
@@ -378,9 +378,9 @@
 * Thorne's last letter | To Meridian: “I have told you twice. I shall now tell the newspaper.” It has a date in March.
 * The death certificate | “Natural causes. He was 91.”
 ? What does Thorne's engine prove?
-+ The wall began to sink when the building work began, and Meridian was told | Yes. The chart gives the date, and the letter shows that they knew.
-- Meridian killed Thorne | He was 91, and the doctor found nothing strange. Do not reach further than the evidence.
-- The wall has always been sinking | It stood still for eight years.
++ The wall began to sink when the building began | Yes. The chart gives the date, and the letter shows that Meridian had been told.
+- Meridian had Thorne killed | He was 91, and the doctor found nothing strange. Do not reach further than the evidence.
+- The wall has been sinking ever since it was built | It stood still for eight years.
 ! 1
 = Thorne never reached the newspaper. But somebody has the habit of finishing other people's stories, and her name is Tamsin Orrell.
 
@@ -416,9 +416,9 @@
 * A test page from today | The same line in the same place.
 * A page from the printer next door | No line.
 ? What causes such a line, and why does it help you?
-+ A scratched drum, and the same scratch marks the deed | Yes. It works like a fingerprint. The deed came from this printer.
-- The wrong driver, and it proves nothing | That prints nonsense letters.
-- Low toner, and every printer does it | That makes pages pale. And the printer next door has no line.
++ A scratched drum, and the deed has the same scratch | Yes. It works like a fingerprint. The deed came from this printer.
+- The wrong driver, which would print the same line anywhere | A wrong driver prints nonsense letters.
+- Low toner, and most printers do it sooner or later | That makes pages pale. And the printer next door has no line.
 ! 1
 = The repair is cancelled. That drum is evidence now.
 
@@ -428,9 +428,9 @@
 * The badge desk | Badge 3 was handed back at 19:05, with a grey thread caught in the clip.
 * Meridian's lawyer | He asked for a copy of “the 1911 deed” on Wednesday. It did not exist until Thursday.
 ? Which of these does the most harm to Meridian's story?
-+ Their lawyer asked for the deed before it had been printed | Yes. Somebody at Meridian knew that it was coming.
-- A visitor came to study family history | Many people do.
-- The badge was handed back | That is what one does with a badge.
++ Their lawyer asked for it a day too early | Yes. Somebody at Meridian knew that it was coming.
+- A visitor studied family history | Many people do.
+- The badge came back with a grey thread caught in it | It points to somebody in a grey coat. It says nothing yet about Meridian.
 ! 3
 = A jamb is the side of a doorway. Lintel, Sill, Ambrose. Maud says that whoever chooses these names is much too pleased with himself.
 
@@ -442,9 +442,9 @@
 * The desk | No keyboard and no dust. Nobody works here.
 * The plant | It is made of plastic.
 ? Where are the twelve computers?
-+ They are virtual machines, all inside this one server | Yes. Each is a whole computer made of software.
-- They have been stolen | They are running now.
-- They are in the fishmonger's cellar | The list says that they are guests of this server.
++ They are software, inside this one server | Yes. Each is a whole computer made of software: a virtual machine.
+- They were taken away before the police came | They are running now.
+- They are in the next room | The list says that they are guests of this server.
 ! 1
 = Twelve computers, one box, no people. The company is a stage set.
 
@@ -454,9 +454,9 @@
 * The contract | “Public cloud. You share the hardware with other customers.”
 * The address on the envelope | Meridian Harbour, second floor.
 ? What happened last month?
-+ Lintel took a huge amount of data out of the cloud | Yes. Data going out is called egress, and it is what costs money.
-- Lintel stored more data than ever before | Hardly anything went in.
-- Lintel bought its own servers | The bill is for a public cloud that is shared.
++ Lintel took a great deal of data out | Yes. Data going out is called egress, and it is what costs money.
+- Lintel stored far more data | Hardly anything went in.
+- Lintel rented a cloud of its own, shared with nobody | The contract says that it is a public cloud, and shared.
 ! 1
 = They are packing. Somebody is getting ready to disappear.
 
@@ -466,9 +466,9 @@
 * The shared folder | “Harbour, final. Last opened today.”
 * The chat | Empty. Nobody ever wrote to anybody.
 ? What does the list tell you?
-+ One person, h.quoin, gave the three accounts their right to use the service | Yes. Licensing assignment is done by an administrator, and the list says who that was.
-- The three people are close friends | Friends would have written to each other.
-- The documents are not synchronised | That has nothing to do with who runs the accounts.
++ One person set up all three accounts | Yes. h.quoin gave them their right to use the service. An administrator assigns licences, and the list says who that was.
+- Three people shared one computer | It speaks of accounts and not of computers.
+- The three have left the company | Then their licences would have been taken back. And the folder was opened today.
 ! 1
 = There is no Mr Lintel, no Mr Sill and no Mr Ambrose. There is only Mr Quoin.
 
@@ -478,9 +478,10 @@
 * The keyboard | You hold it in your hand. Nobody is touching it.
 * The network cable | Blue, and within reach.
 ? What is happening, and what do you do?
-+ Somebody controls the server through Remote Desktop. Pull out the network cable | Yes. It cuts off the visitor and leaves the machine running, so nothing in memory is lost.
-- It is a loose mouse. Clean it | Look at the connection list. This visitor has an address.
-- It is VPN software updating itself | An update does not pick out your files one by one.
++ Someone controls it from afar. Pull the network cable | Yes. It is Remote Desktop. Pulling the network cable cuts off the visitor and leaves the machine running, so nothing in memory is lost.
+- The mouse is faulty. Unplug it, and use another one | Look at the connection list. This visitor has an address.
+- It is an update. Wait until it has finished its work | An update does not pick out your files one by one.
+- Someone controls it from afar. Pull out the power plug | You are right about who it is. But without power, everything in its memory is gone, and so is the trace.
 ! 1
 = The pointer stops in the middle of the screen. Nine of the twelve computers are saved.
 
@@ -490,8 +491,8 @@
 * The server | Twelve virtual computers that send letters automatically.
 * The shared folder | “Harbour, final” holds one report, written by one person.
 ? How many engineers really approved the wall?
-+ None that we can find. The names were copied from gravestones | Yes. The list matches the churchyard, name for name.
-- Four hundred | They have been dead for a century.
-- Twelve | Those are computers.
++ None that we can find | Yes. The list matches the churchyard, name for name.
+- About four hundred | Every name on it is on a gravestone too, in the same order.
+- Twelve, one at each of the computers | Those are computers.
 ! 1
 = Falk ran the story on page one, with a photograph of the churchyard. Meridian said that it was “shocked” and that Lintel had deceived it too. Mr Quoin could not be reached.
