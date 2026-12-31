@@ -51,6 +51,7 @@ This project is not affiliated with or endorsed by CompTIA. CompTIA, A+, Network
 
 - [Architecture](docs/architecture.md)
 - [Curriculum structure](docs/curriculum.md)
+- [Curriculum matrix](docs/curriculum-matrix.md), [audit](docs/audit.md) and [roadmap](docs/roadmap.md)
 - [Gameplay specification](docs/gameplay.md)
 - [Testing strategy](docs/testing.md)
 - [Simulation notes](docs/simulation-notes.md), which contain mild spoilers
