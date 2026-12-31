@@ -123,7 +123,7 @@ async function playRain() {
   } catch { rainOn = false; }
 }
 /** A book sliding on its shelf: three recordings, never the same one twice in a row. */
-export const SLIDES = ['book-1', 'book-2', 'book-3'];
+export const SLIDES = ['slide-1', 'slide-2', 'slide-3'];
 let slides: AudioBuffer[] = [], lastSlide = 0, sliding: { s: AudioBufferSourceNode; g: GainNode } | null = null;
 const fetchSlides = async () => { try { slides = await Promise.all(SLIDES.map(async (f) => ctx!.decodeAudioData(await (await recording(f, 'wav')).arrayBuffer()))); } catch { /* the books are silent */ } };
 export function slide() {
@@ -132,7 +132,7 @@ export function slide() {
   // Quick moves along the shelf let go of one book before the next.
   if (sliding) { sliding.g.gain.setTargetAtTime(0, t, 0.02); sliding.s.stop(t + 0.12); }
   lastSlide = (lastSlide + 1 + Math.floor(Math.random() * (slides.length - 1))) % slides.length;
-  const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = slides[lastSlide]; s.playbackRate.value = 0.92 + Math.random() * 0.16; g.gain.value = 1.3;
+  const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = slides[lastSlide]; s.playbackRate.value = 0.94 + Math.random() * 0.12; g.gain.value = 1.1;
   s.connect(g).connect(kit.effects); s.start(t); sliding = { s, g }; s.onended = () => { if (sliding?.s === s) sliding = null; };
 }
 function apply() {
