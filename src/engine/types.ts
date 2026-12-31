@@ -91,8 +91,10 @@ export interface ReportSection {
   id: string;
   title: string;
   prompt: string;
+  /** The same question in everyday words. */
+  ask: string;
   multi?: boolean;
-  options: { id: string; text: string }[];
+  options: { id: string; text: string; plain?: string }[];
   answer: string[];
   /** For multi sections: extra options that are acceptable but not required. */
   allowed?: string[];
@@ -108,8 +110,10 @@ export interface ReportSection {
 export interface Challenge {
   id: string;
   ask: string;
+  /** The same question in everyday words. */
+  plain: string;
   when?: 'intact' | 'altered';
-  options: { id: string; text: string; reply: string }[];
+  options: { id: string; text: string; plain: string; reply: string }[];
   answer: string;
 }
 

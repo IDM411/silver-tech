@@ -83,7 +83,7 @@ export function nextHint(c: CaseDef, s: GameState): Hint | undefined {
 export function assess(c: CaseDef, s: GameState): SectionResult[] {
   return c.report.map((sec) => ({ id: sec.id, verdict: assessSection(s, sec) }));
 }
-function assessSection(s: GameState, sec: ReportSection): SectionResult['verdict'] {
+export function assessSection(s: GameState, sec: ReportSection): SectionResult['verdict'] {
   const chosen = s.report.choices[sec.id] ?? [];
   if (!chosen.length) return 'blank';
   const right = sec.answer.every((a) => chosen.includes(a))

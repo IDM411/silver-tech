@@ -1,6 +1,6 @@
 /** The guided walkthrough: which step the player is on, and whether it has been done. Never changes the game. */
 import data from '../content/cases/silent-workstation/guide.yaml';
-import { theoryStatus } from './engine/engine';
+import { assessSection, theoryStatus } from './engine/engine';
 import type { CaseDef, GameState, Groups, Relation } from './engine/types';
 
 export interface Step {
@@ -23,6 +23,8 @@ export interface Step {
   track?: [string, string][];
   /** One question on the evidence board: which evidence, and whether it points to yes or no. */
   link?: { from: string; to: string; rel: Relation; q: string; options: { id: string; ok?: boolean; note: string }[] };
+  /** One part of the report: what to choose, and the evidence laid out to prove it with. */
+  part?: { id: string; choose: string; proof: string; offer: string[]; wrong: string; answer: string };
   ask?: { q: string; options: { text: string; ok?: boolean; note: string }[] };
   lesson?: string;
 }
@@ -34,16 +36,17 @@ export const newGuide = (s: GameState): GuideState => ({ on: s.difficulty === 'a
 /** Steps that were split up. A save from before then keeps its place. */
 const WAS: Record<string, string[]> = {
   tiefaults: ['legacy1', 'legacy2', 'bcd1', 'bcd2'], tieinnocent: ['clearbattery', 'clearupdate', 'clearplug'], tieclock: ['clock1', 'clock2'], tiewho: ['who1', 'who2', 'hand1', 'hand2'],
+  reportintro: ['repstart', 'reportintro'],
   reportrest: ['repnature', 'repwhen', 'repwho', 'repsaid', 'reporrell', 'repremedy', 'submitreport'],
 };
 export function readGuide(x: unknown, s: GameState): GuideState {
   const g = x as GuideState | undefined;
-  return g && typeof g.on === 'boolean' && Array.isArray(g.seen) ? { on: g.on, seen: g.seen.flatMap((i) => WAS[i as string] ?? [i]).filter((i) => steps.some((t) => t.id === i)) } : newGuide(s);
+  return g && typeof g.on === 'boolean' && Array.isArray(g.seen) ? { on: g.on, seen: [...new Set(g.seen.flatMap((i) => WAS[i as string] ?? [i]))].filter((i) => steps.some((t) => t.id === i)) } : newGuide(s);
 }
 
 /**
  * A key is an observation, an item of evidence, a settled theory, or a fact about the bench:
- * plugged, open, strap, usb, loop, diskpart, screen:x, bay:x, dock:x, mount:x, letter:x, ran:x, saved:uefi, chosen:x, cited:x:n, tie:x>y, phase:x.
+ * plugged, open, strap, usb, loop, diskpart, screen:x, bay:x, dock:x, mount:x, letter:x, ran:x, saved:uefi, proven:x, tie:x>y, phase:x.
  * An exclamation mark in front turns it round.
  */
 export function reached(c: CaseDef, s: GameState, key: string): boolean {
@@ -64,8 +67,7 @@ export function reached(c: CaseDef, s: GameState, key: string): boolean {
     case 'letter': return Object.values(s.winre.letters).includes(v);
     case 'ran': return [...s.linux.history, ...s.winre.history].some((l) => l.trim().toLowerCase().replace(/\s+/g, ' ').startsWith(v));
     case 'saved': return m.fw.mode === v;
-    case 'chosen': return !!s.report.choices[v]?.length;
-    case 'cited': { const [id, n] = v.split(':'); return (s.report.cites[id]?.length ?? 0) >= +n; }
+    case 'proven': return assessSection(s, c.report.find((r) => r.id === v)!) === 'proven';
     case 'tie': { const [from, to] = v.split('>'); return s.ties.some((x) => x.from === from && x.to === to && x.verdict === 'holds'); }
     case 'phase': return s.phase === v;
   }

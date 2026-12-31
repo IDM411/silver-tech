@@ -2,14 +2,15 @@ report:
   - id: faults
     title: Why it would not start
     prompt: Which faults had to be put right before the workstation could start?
+    ask: "What stopped the computer from starting?"
     multi: true
     options:
-      - { id: ssd, text: The solid-state drive had failed }
-      - { id: legacy, text: The firmware was set to legacy boot on a GPT disk }
-      - { id: battery, text: The CMOS battery was flat }
-      - { id: secure, text: Secure Boot was disabled }
-      - { id: bcd, text: The boot configuration store was missing }
-      - { id: ntfs, text: The Windows file system was corrupt }
+      - { id: ssd, text: The solid-state drive had failed, plain: "The drive had broken" }
+      - { id: legacy, text: The firmware was set to legacy boot on a GPT disk, plain: "The computer was set to the old way of starting" }
+      - { id: battery, text: The CMOS battery was flat, plain: "The small battery inside was flat" }
+      - { id: secure, text: Secure Boot was disabled, plain: "A safety check at start-up was switched off" }
+      - { id: bcd, text: The boot configuration store was missing, plain: "The file that tells the computer where Windows is was missing" }
+      - { id: ntfs, text: The Windows file system was corrupt, plain: "Windows' own files were damaged" }
     answer: [legacy, bcd]
     cite: [[e-restored], [e-fwboot, e-gpt], [e-esp, e-deleted, e-bcderror]]
     returned: What you cite does not carry this statement. For each fault you name, show the finding. Then show what happened when it was put right.
@@ -18,12 +19,13 @@ report:
   - id: nature
     title: Accident or design
     prompt: How did the workstation come to be in that state?
+    ask: "Did it break by itself, or did somebody do it?"
     options:
-      - { id: wear, text: A component wore out }
-      - { id: update, text: The firmware update had an unintended effect }
-      - { id: power, text: It lost power at a bad moment }
-      - { id: hand, text: Somebody changed it on purpose }
-      - { id: unknown, text: The evidence does not say }
+      - { id: wear, text: A component wore out, plain: "A part wore out" }
+      - { id: update, text: The firmware update had an unintended effect, plain: "Wednesday's update broke it by mistake" }
+      - { id: power, text: It lost power at a bad moment, plain: "It lost power at a bad moment" }
+      - { id: hand, text: Somebody changed it on purpose, plain: "Somebody did it on purpose" }
+      - { id: unknown, text: The evidence does not say, plain: "There is no way to tell" }
     answer: [hand]
     cite: [[e-fwlog], [e-cmos, e-syslog, e-smart]]
     citeHard: [[e-deleted, e-cycles]]
@@ -33,6 +35,7 @@ report:
   - id: when
     title: When it happened
     prompt: When was the workstation put out of action, by a clock you trust?
+    ask: "When was it really done?"
     options:
       - { id: t1802, text: "Thursday, about 18:02" }
       - { id: t2100, text: "Thursday, about 21:00" }
@@ -47,13 +50,14 @@ report:
   - id: who
     title: Who had the opportunity
     prompt: Whom does the evidence place in the building when it was done?
+    ask: "Who was in the building when it was done?"
     options:
-      - { id: orrell, text: Tamsin Orrell }
-      - { id: falk, text: Desmond Falk }
-      - { id: achterberg, text: Ruben Achterberg }
-      - { id: okonjo, text: Beatriz Okonjo }
-      - { id: vance, text: Corin Vance }
-      - { id: nobody, text: It cannot be narrowed to one person }
+      - { id: orrell, text: Tamsin Orrell, plain: "Tamsin Orrell, the missing reporter" }
+      - { id: falk, text: Desmond Falk, plain: "Desmond Falk, the editor" }
+      - { id: achterberg, text: Ruben Achterberg, plain: "Ruben Achterberg, the technician" }
+      - { id: okonjo, text: Beatriz Okonjo, plain: "Beatriz Okonjo, the night cleaner" }
+      - { id: vance, text: Corin Vance, plain: "Corin Vance, the business director" }
+      - { id: nobody, text: It cannot be narrowed to one person, plain: "There is no way to tell" }
     answer: [vance]
     cite: [[e-badge], [e-fwlog]]
     citeHard: [[e-clock, c-falk-attempt], [c-vance-admission, e-switch]]
@@ -62,6 +66,7 @@ report:
   - id: statements
     title: What the witnesses said
     prompt: Which of these statements does the evidence show to be untrue?
+    ask: "Two of these statements are not true. Which ones?"
     multi: true
     options:
       - { id: working, text: "Falk: it was working perfectly when she left" }
@@ -76,10 +81,11 @@ report:
   - id: orrell
     title: Where Orrell is
     prompt: What does the recovered evidence say about her absence?
+    ask: "What do you know about where Orrell is?"
     options:
       - { id: taken, text: She was taken against her will }
-      - { id: fled, text: She destroyed her work and fled }
-      - { id: planned, text: "She left on a planned journey, and her safe arrival is not yet confirmed" }
+      - { id: fled, text: She destroyed her work and fled, plain: "She destroyed her work and ran away" }
+      - { id: planned, text: "She left on a planned journey, and her safe arrival is not yet confirmed", plain: "She went on a trip that she had planned. We do not know yet whether she arrived safely" }
       - { id: safe, text: She is safe and with her source }
     answer: [planned]
     cite: [[e-plan], [e-badge, e-syslog]]
@@ -89,16 +95,17 @@ report:
   - id: remedy
     title: What the Courier should do
     prompt: Which actions do you recommend?
+    ask: "What should the newspaper do now?"
     multi: true
     options:
-      - { id: password, text: "Set a firmware administrator password, and stop the machine starting from USB" }
-      - { id: secure, text: "Restore UEFI mode and turn Secure Boot back on" }
-      - { id: reinstall, text: Reinstall Windows on the original drive so that it can go back into use }
-      - { id: preserve, text: "Keep the original drive sealed, and return the machine to service on a clone" }
-      - { id: replace, text: Replace the drive because it has shown that it is unreliable }
-      - { id: encrypt, text: "Encrypt the drive, with the recovery key stored safely elsewhere" }
-      - { id: backup, text: Keep a backup of reporters' work somewhere other than the desk }
-      - { id: update, text: Stop installing firmware updates }
+      - { id: password, text: "Set a firmware administrator password, and stop the machine starting from USB", plain: "Put a password on the computer's settings, and stop it from starting from USB sticks" }
+      - { id: secure, text: "Restore UEFI mode and turn Secure Boot back on", plain: "Set the computer back to the modern way of starting, with its safety check on" }
+      - { id: reinstall, text: Reinstall Windows on the original drive so that it can go back into use, plain: "Put Windows back on the original drive and use it again" }
+      - { id: preserve, text: "Keep the original drive sealed, and return the machine to service on a clone", plain: "Keep the original drive locked away as evidence, and use the repaired copy" }
+      - { id: replace, text: Replace the drive because it has shown that it is unreliable, plain: "Buy a new drive, because this one is unreliable" }
+      - { id: encrypt, text: "Encrypt the drive, with the recovery key stored safely elsewhere", plain: "Scramble the drive so that only somebody with a key can read it, and keep the key somewhere safe" }
+      - { id: backup, text: Keep a backup of reporters' work somewhere other than the desk, plain: "Keep a copy of the reporters' work somewhere else" }
+      - { id: update, text: Stop installing firmware updates, plain: "Stop installing updates" }
     answer: [password, secure, preserve]
     allowed: [encrypt, backup]
     cite: [[e-fwnopw, e-fwboot]]
@@ -109,33 +116,37 @@ report:
 challenges:
   - id: clock
     ask: "Ottoline Marsh, counsel for the Courier, opens her file. “Your firmware log says 23:37 and then, further down, 22:55. A log that runs backwards is a broken log. Why should anyone rely on it?”"
+    plain: "Ottoline Marsh, the newspaper's lawyer, opens her file. “The computer's diary says 23:37, and then the next line says 22:55. A diary that runs backwards must be broken. Why should anyone believe it?”"
     options:
-      - { id: battery, text: "The CMOS battery is old, so small errors are to be expected.", reply: "“Then you have a defective clock,” she says, “and I have a defective log.” You have also contradicted your own test of the battery." }
-      - { id: ignore, text: "The times do not matter. The entries show what was done.", reply: "“They matter to Mr Vance,” she says. “He was not in the building at 22:55.”" }
-      - { id: shift, text: "The entries are numbered in order. After entry 413 the clock was put back exactly one hour, and it is still an hour slow today.", reply: "She writes for some time. “So the order is sound, and the error can be measured. Thank you.”" }
+      - { id: battery, text: "The CMOS battery is old, so small errors are to be expected.", plain: "The battery inside is old, so the clock makes small mistakes.", reply: "“Then you have a defective clock,” she says, “and I have a defective log.” You have also contradicted your own test of the battery." }
+      - { id: ignore, text: "The times do not matter. The entries show what was done.", plain: "The times do not matter. The diary still shows what was done.", reply: "“They matter to Mr Vance,” she says. “He was not in the building at 22:55.”" }
+      - { id: shift, text: "The entries are numbered in order. After entry 413 the clock was put back exactly one hour, and it is still an hour slow today.", plain: "Every line has a number, and the numbers are in order. After line 413 the clock was put back exactly one hour, and it is still one hour slow today.", reply: "She writes for some time. “So the order is sound, and the error can be measured. Thank you.”" }
     answer: shift
   - id: badge
     ask: "“You place Mr Vance in the building,” she says. “A door register records a badge. Does it record a man?”"
+    plain: "“You say that Mr Vance was in the building,” she says. “But a door only records a badge. Does it record a man?”"
     options:
-      - { id: proof, text: "The badge is his, so it was him.", reply: "“People lend badges,” she says. “They lose them, too. You are asking me to assume the thing you were hired to show.”" }
-      - { id: limits, text: "It records a badge. It shows opportunity, and it shows that no other badge was in the building at that hour. It does not show whose hands were on the keyboard.", reply: "“That is the first careful sentence I have heard today,” she says. “I can work with that.”" }
-      - { id: motive, text: "He had a motive. He wanted the story stopped.", reply: "“So did half the city,” she says. “I asked you about a door.”" }
+      - { id: proof, text: "The badge is his, so it was him.", plain: "It is his badge, so it was him.", reply: "“People lend badges,” she says. “They lose them, too. You are asking me to assume the thing you were hired to show.”" }
+      - { id: limits, text: "It records a badge. It shows opportunity, and it shows that no other badge was in the building at that hour. It does not show whose hands were on the keyboard.", plain: "It records a badge. It shows that he could have done it, and that nobody else's badge was inside then. It does not show whose hands were on the keyboard.", reply: "“That is the first careful sentence I have heard today,” she says. “I can work with that.”" }
+      - { id: motive, text: "He had a motive. He wanted the story stopped.", plain: "He had a reason. He wanted the story stopped.", reply: "“So did half the city,” she says. “I asked you about a door.”" }
     answer: limits
   - id: integrity
     when: intact
     ask: "“One last thing. This file was missing when you found it. How do I know that it was not your bench that deleted it?”"
+    plain: "“One last thing. A file was missing when you looked. How do I know that you did not delete it yourselves?”"
     options:
-      - { id: trust, text: "We are professionals and we would not have done that.", reply: "“I am sure you would not,” she says. “How do I know that you did not?”" }
-      - { id: hash, text: "The original was connected only through a write blocker, and the image we worked on carries the same SHA-256 fingerprint as the drive.", reply: "She closes the file. “Good. Then we both know what we are talking about.”" }
-      - { id: repaired, text: "We put the file back, so it no longer matters.", reply: "“You put it back?” Her pen stops. “On which drive?”" }
+      - { id: trust, text: "We are professionals and we would not have done that.", plain: "We are professionals. We would not do that.", reply: "“I am sure you would not,” she says. “How do I know that you did not?”" }
+      - { id: hash, text: "The original was connected only through a write blocker, and the image we worked on carries the same SHA-256 fingerprint as the drive.", plain: "We connected the original drive through a device that stops any changes. We worked on a copy, and we checked that the copy matches the drive exactly.", reply: "She closes the file. “Good. Then we both know what we are talking about.”" }
+      - { id: repaired, text: "We put the file back, so it no longer matters.", plain: "We put the file back, so it no longer matters.", reply: "“You put it back?” Her pen stops. “On which drive?”" }
     answer: hash
   - id: altered
     when: altered
     ask: "“One last thing. Your own custody record says that the original drive was written to on your bench. Why did you not mention it?”"
+    plain: "“One last thing. Your own records say that the original drive was changed while you had it. Why did you not mention it?”"
     options:
-      - { id: hide, text: "It made no difference to the findings, so I left it out.", reply: "“You left it out,” she repeats, and writes that down in full." }
-      - { id: deny, text: "The change was made before the machine reached us.", reply: "She turns your own custody record round so that you can read it." }
-      - { id: own, text: "I am telling you now. We changed it, and the record says when and how. The firmware log and the door register are separate records, and they do not depend on that drive.", reply: "She looks at you for a moment. “That will cost you some of the drive's weight as evidence. It has not cost you mine.”" }
+      - { id: hide, text: "It made no difference to the findings, so I left it out.", plain: "It made no difference to what we found, so I left it out.", reply: "“You left it out,” she repeats, and writes that down in full." }
+      - { id: deny, text: "The change was made before the machine reached us.", plain: "It was changed before the computer reached us.", reply: "She turns your own custody record round so that you can read it." }
+      - { id: own, text: "I am telling you now. We changed it, and the record says when and how. The firmware log and the door register are separate records, and they do not depend on that drive.", plain: "I am telling you now. We changed it, and our records say when and how. The computer's diary and the door's record are kept somewhere else, so they are not affected.", reply: "She looks at you for a moment. “That will cost you some of the drive's weight as evidence. It has not cost you mine.”" }
     answer: own
 epilogue:
   letter:

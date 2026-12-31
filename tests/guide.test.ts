@@ -35,13 +35,14 @@ describe('the guide', () => {
   it('has an everyday question and answer for every theory, and plain words for every finding', () => {
     for (const t of c.theories) { expect(t.ask, t.id).toMatch(/\?$/); expect(t.answer.startsWith(t.truth ? 'Yes.' : 'No.'), t.id).toBe(true); }
     for (const e of c.evidence.filter((x) => x.kind !== 'claim')) expect(e.plain, e.id).toBeTruthy();
-    const jargon = /firmware|partition|GPT|EFI|legacy|boot|CMOS|SHA/i; for (const x of [...c.theories.flatMap((t) => [t.ask, t.answer]), ...c.evidence.map((e) => e.plain ?? '')]) expect(x).not.toMatch(jargon);
+    const jargon = /firmware|partition|GPT|EFI|legacy|boot|CMOS|SHA/i; for (const x of [...c.theories.flatMap((t) => [t.ask, t.answer]), ...c.evidence.map((e) => e.plain ?? ''), ...c.report.flatMap((r) => [r.ask, ...r.options.map((o) => o.plain ?? o.text)]), ...c.challenges.flatMap((x) => [x.plain, ...x.options.map((o) => o.plain)]), ...steps.flatMap((t) => (t.part ? [t.part.choose, t.part.proof, t.part.wrong, t.see!] : []))]) expect(x).not.toMatch(jargon);
   });
   it('leads from the first question to a closed case, each step finished by its own action and not before', () => {
     const p = new Player('apprentice');
     for (const t of steps) {
       if (t.done) expect(isDone(c, p.s, t), `${t.id} before`).toBe(false);
-      for (const o of t.link?.options ?? []) expect(p.s.evidence, `${t.id} offers evidence that has been found`).toContain(o.id);
+      for (const id of [...(t.link?.options ?? []).map((o) => o.id), ...(t.part?.offer ?? [])]) expect(p.s.evidence, `${t.id} offers evidence that has been found`).toContain(id);
+      if (t.part) { const r = c.report.find((x) => x.id === t.part!.id)!; for (const g of r.cite) expect(g.some((x) => t.part!.offer.includes(x)), t.id).toBe(true); }
       play(p, t);
       if (t.done) expect(isDone(c, p.s, t), `${t.id} after`).toBe(true);
     }
@@ -50,7 +51,7 @@ describe('the guide', () => {
   it('points at real tools and lessons, explains every result and has one right answer per question', () => {
     expect(new Set(steps.map((t) => t.id)).size).toBe(steps.length);
     for (const t of steps) {
-      expect(t.do ?? t.link, t.id).toBeTruthy(); if (t.tool) expect(TOOLS.map((x) => x.id as string)).toContain(t.tool);
+      expect(t.do ?? t.link ?? t.part, t.id).toBeTruthy(); if (t.tool) expect(TOOLS.map((x) => x.id as string)).toContain(t.tool);
       if (t.lesson) expect(lessons.map((l) => l.id)).toContain(t.lesson);
       expect(!!t.done, t.id).toBe(!t.button); if (t.done) expect(t.see, t.id).toBeTruthy();
       if (t.cmd) { expect(t.parts?.length, t.id).toBeGreaterThan(0); for (const x of t.parts!) expect(x, `${t.id}: a comma split this in two`).toHaveLength(2); }
@@ -75,13 +76,16 @@ describe('the guide', () => {
   it('asks for one link at a time on the board, and quotes the report and the evidence in their own words', () => {
     const board = steps.filter((t) => t.tool === 'board' && t.done); expect(board).toHaveLength(14);
     for (const t of board) { expect(t.link, t.id).toBeTruthy(); if (t.link!.options) expect(t.link!.options.filter((o) => o.ok).map((o) => o.id), t.id).toEqual([t.link!.from]); }
-    const words = new Set([...c.evidence.map((e) => e.title), ...c.report.flatMap((r) => [r.title, ...r.options.map((o) => o.text)])]);
-    for (const t of steps.filter((x) => x.id.startsWith('rep'))) for (const m of t.stuck!.at(-1)!.matchAll(/“([^”]+)”/g)) expect(words.has(m[1]), `${t.id}: ${m[1]}`).toBe(true);
+    const words = new Set([...c.evidence.map((e) => e.title), ...c.report.flatMap((r) => r.options.map((o) => o.plain ?? o.text)), 'Case notes']);
+    const parts = steps.filter((x) => x.part); expect(parts.map((t) => t.part!.id)).toEqual(c.report.map((r) => r.id));
+    for (const t of parts) for (const m of t.part!.answer.matchAll(/“([^”]+)”/g)) expect(words.has(m[1]), `${t.id}: ${m[1]}`).toBe(true);
   });
   it('keeps the place of a player who was part of the way through the old board steps', () => {
     const p = new Player('apprentice'); const upTo = (id: string) => steps.slice(0, steps.findIndex((t) => t.id === id)).map((t) => t.id);
     expect(current(readGuide({ on: true, seen: upTo('legacy1') }, p.s))!.id).toBe('legacy1');
     expect(current(readGuide({ on: true, seen: [...upTo('legacy1'), 'tiefaults'] }, p.s))!.id).toBe('clearbattery');
+    // Part of the way through the old report, and saved twice.
+    const once = readGuide({ on: true, seen: [...upTo('repstart'), 'reportintro', 'repnature'] }, p.s); expect(current(once)!.id).toBe('repwhen'); expect(readGuide(once, p.s)).toEqual(once);
   });
 });
 describe('plain words', () => {

@@ -814,103 +814,116 @@
 
 - title: Write it up
   steps:
-    - id: reportintro
+    - id: repstart
       title: How the report works
       tool: report
-      target: "sect:faults"
-      do: "The report has seven short sections. In each one you do two things: tick your answer, then add your proof from the “Cite an item” menu. To cite means to point at your proof. Start with “Why it would not start”. Tick the two faults that you repaired."
-      why: An answer without proof is sent back, because nobody can act on a guess.
-      track: [["Answer ticked", "chosen:faults"], ["Three pieces of proof added", "cited:faults:3"]]
-      stuck:
-        - "For proof, choose what showed you each fault, and what happened after you repaired them."
-        - "Tick “The firmware was set to legacy boot on a GPT disk” and “The boot configuration store was missing”. Cite “Boot mode is Legacy only”, “The boot store is missing” and “The clone starts”."
-      done: [["chosen:faults"], ["cited:faults:3"]]
-      see: That is one section written. The other six work in the same way.
+      do: "Now you write down what you worked out. The report has seven short parts, and you will do them one at a time. In each part you choose your answer, and then you choose the proof for it."
+      why: "An answer without proof is only a guess, and nobody can act on a guess. If something is not right yet, I will tell you, and you can change it."
+      button: Show me the first part
+    - id: reportintro
+      title: "Part 1: what broke"
+      tool: report
+      part:
+        id: faults
+        choose: "Choose the two faults that you repaired."
+        proof: "Choose three: one for the first fault, one for the second fault, and one that shows that your repair worked."
+        offer: [e-fwboot, e-smart, e-esp, e-restored, e-cmos]
+        wrong: "Think of the repairs that you made. You changed a setting, and then you put back a missing file. The safety check really was switched off, but that did not stop the computer from starting."
+        answer: "Choose “The computer was set to the old way of starting” and “The file that tells the computer where Windows is was missing”. For proof, choose “Boot mode is Legacy only”, “The boot store is missing” and “The clone starts”."
+      why: "You found two faults, and the second one was hidden behind the first."
+      done: [["proven:faults"]]
+      see: "That is the first part written. The other six work in the same way."
     - id: repnature
-      title: "Section 2: accident or not?"
+      title: "Part 2: accident or not"
       tool: report
-      target: "sect:nature"
-      do: "Go to “Accident or design”. Did it break by itself, or did somebody do it?"
-      why: You already worked this out on the board.
-      track: [["Answer chosen", "chosen:nature"], ["Two pieces of proof added", "cited:nature:2"]]
-      stuck:
-        - "Cite the diary of what was done that night, and the record that shows the computer working before it."
-        - "Choose “Somebody changed it on purpose”. Cite “Firmware event log” and “Windows log for Thursday”."
-      done: [["chosen:nature"], ["cited:nature:2"]]
-      see: Section two is written.
+      part:
+        id: nature
+        choose: "Choose one."
+        proof: "Choose two: the diary that shows what was done that night, and a record that shows the computer working before it."
+        offer: [e-gpt, e-fwlog, e-plan, e-syslog]
+        wrong: "On the board you ruled out the battery, the update and the pulled plug. What does that leave?"
+        answer: "Choose “Somebody did it on purpose”. For proof, choose “Firmware event log” and “Windows log for Thursday”."
+      why: "You already worked this out on the board."
+      done: [["proven:nature"]]
+      see: "You showed what was done, and that the computer was working before it."
     - id: repwhen
-      title: "Section 3: when?"
+      title: "Part 3: when"
       tool: report
-      target: "sect:when"
-      do: "Go to “When it happened”. Choose the real time, not the time that the slow clock wrote."
-      why: "The question says “by a clock you trust”. That is the hint."
-      track: [["Answer chosen", "chosen:when"], ["Two pieces of proof added", "cited:when:2"]]
-      stuck:
-        - "The slow clock wrote 22:55 to 22:57 for the end of the visit. Add one hour. Cite the diary, and what showed you that the clock was wrong."
-        - "Choose “Thursday, 23:36 to 23:57”. Cite “Firmware event log” and “Firmware clock is one hour slow”."
-      done: [["chosen:when"], ["cited:when:2"]]
-      see: Section three is written.
+      part:
+        id: when
+        choose: "Choose the real time, not the time that the slow clock wrote."
+        proof: "Choose two: the diary that lists what was done, and the thing that shows that its clock was wrong."
+        offer: [e-clock, e-image, e-fwlog, e-draft]
+        wrong: "The slow clock wrote 22:55 to 22:57 for the end of the visit. Add one hour to that."
+        answer: "Choose “Thursday, 23:36 to 23:57”. For proof, choose “Firmware event log” and “Firmware clock is one hour slow”."
+      why: "The computer's own clock was one hour slow, so be careful with the times that it wrote."
+      done: [["proven:when"]]
+      see: "You gave the real time, and you showed why the clock was wrong."
     - id: repwho
-      title: "Section 4: who?"
+      title: "Part 4: who"
       tool: report
-      target: "sect:who"
-      do: "Go to “Who had the opportunity”. Opportunity means being in the right place at the right time. Who was in the building?"
-      why: You need one record for the door and one for the computer.
-      track: [["Answer chosen", "chosen:who"], ["Two pieces of proof added", "cited:who:2"]]
-      stuck:
-        - "Whose badge was inside at 23:56? Cite the door, and the diary that gives the time."
-        - "Choose “Corin Vance”. Cite “Courier door register” and “Firmware event log”."
-      done: [["chosen:who"], ["cited:who:2"]]
-      see: Section four is written.
+      part:
+        id: who
+        choose: "Choose one."
+        proof: "Choose two: the record of the door, and the diary that shows when it was done."
+        offer: [e-cmos, e-badge, e-plan, e-fwlog]
+        wrong: "It was done just before midnight. Whose badge was inside then? You can look at the door times under “Case notes”."
+        answer: "Choose “Corin Vance, the business director”. For proof, choose “Courier door register” and “Firmware event log”."
+      why: "You are only saying who was there. That is not the same as saying who did it."
+      done: [["proven:who"]]
+      see: "The door shows who was inside, and the diary shows when it happened."
     - id: repsaid
-      title: "Section 5: who said something untrue?"
+      title: "Part 5: what people said"
       tool: report
-      target: "sect:statements"
-      do: "Go to “What the witnesses said”. Tick the two statements that your records show to be untrue."
-      why: Somebody can say an untrue thing without lying. You are only showing that it does not match the records.
-      track: [["Answer ticked", "chosen:statements"], ["Two pieces of proof added", "cited:statements:2"]]
-      stuck:
-        - "One person said that nobody had touched the computer. Another said that he went home for the night. Cite the door, and the computer's diary."
-        - "Tick “Falk: nobody has touched it since” and “Vance: I left at seven and went to dinner, and came in on Friday”. Cite “Courier door register” and “Firmware event log”."
-      done: [["chosen:statements"], ["cited:statements:2"]]
-      see: Section five is written.
+      part:
+        id: statements
+        choose: "Choose the two that do not match your records."
+        proof: "Choose two: the record of the door, and the diary that shows the computer being used that night."
+        offer: [e-fwlog, e-gpt, e-badge, e-image]
+        wrong: "One person said that nobody had touched the computer. Another said that he went home for the night. Leave out the ones that you have no reason to doubt."
+        answer: "Choose “Falk: nobody has touched it since” and “Vance: I left at seven and went to dinner, and came in on Friday”. For proof, choose “Courier door register” and “Firmware event log”."
+      why: "Somebody can say an untrue thing without lying. You are only showing that it does not match the records."
+      done: [["proven:statements"]]
+      see: "You showed which statements do not match the records."
     - id: reporrell
-      title: "Section 6: where is she?"
+      title: "Part 6: where she is"
       tool: report
-      target: "sect:orrell"
-      do: "Go to “Where Orrell is”. Say what her own note tells you, and nothing more."
-      why: You know what she planned. You do not know that she arrived safely.
-      track: [["Answer chosen", "chosen:orrell"], ["Two pieces of proof added", "cited:orrell:2"]]
-      stuck:
-        - "Cite something she wrote, and a record that shows her leaving."
-        - "Choose “She left on a planned journey, and her safe arrival is not yet confirmed”. Cite “Orrell planned to go” and “Courier door register”."
-      done: [["chosen:orrell"], ["cited:orrell:2"]]
-      see: Section six is written. One to go.
+      part:
+        id: orrell
+        choose: "Choose the one that says what you know, and nothing more."
+        proof: "Choose two: something that she wrote, and a record that shows her leaving."
+        offer: [e-deleted, e-plan, e-smart, e-badge]
+        wrong: "Her own note says what she meant to do. It cannot tell you whether she got there."
+        answer: "Choose “She went on a trip that she had planned. We do not know yet whether she arrived safely”. For proof, choose “Orrell planned to go” and “Courier door register”."
+      why: "You know what she planned. You do not know what happened after that."
+      done: [["proven:orrell"]]
+      see: "You said what is known, and you said where it ends."
     - id: repremedy
-      title: "Section 7: how to stop it happening again"
+      title: "Part 7: what to do now"
       tool: report
-      target: "sect:remedy"
-      do: "Go to “What the Courier should do”. Tick the three actions that fix what went wrong or protect the evidence."
-      why: Good advice closes the door that was actually used.
-      track: [["Answer ticked", "chosen:remedy"], ["One piece of proof added", "cited:remedy:1"]]
-      stuck:
-        - "Anybody could change the settings, because there was no password. The start-up mode was wrong. And the original drive is evidence."
-        - "Tick “Set a firmware administrator password, and stop the machine starting from USB”, “Restore UEFI mode and turn Secure Boot back on” and “Keep the original drive sealed, and return the machine to service on a clone”. Cite “No firmware password”."
-      done: [["chosen:remedy"], ["cited:remedy:1"]]
-      see: Every section is written. Now hand it in.
+      part:
+        id: remedy
+        choose: "Choose the three that fix what went wrong or protect the evidence."
+        proof: "Choose one: what made it so easy for somebody to change the settings?"
+        offer: [e-draft, e-fwnopw, e-clock]
+        wrong: "Anybody could change the settings. The computer was set to the wrong way of starting. And the original drive is evidence, so nobody should use it or change it."
+        answer: "Choose “Put a password on the computer's settings, and stop it from starting from USB sticks”, “Set the computer back to the modern way of starting, with its safety check on” and “Keep the original drive locked away as evidence, and use the repaired copy”. For proof, choose “No firmware password”."
+      why: "Good advice fixes the thing that actually went wrong."
+      done: [["proven:remedy"]]
+      see: "Every part is written. Now you can hand it in."
     - id: submitreport
       title: Hand it in
       tool: report
       target: submit
-      do: "Click “Submit the report” at the bottom of the page. If a section comes back, it will be listed here with what it needs."
+      do: "Look over your seven answers. If you are happy with them, click “Hand in the report”."
       why: You can hand it in as many times as you like. Being sent back is normal.
       done: [["phase:defence", "phase:closed"]]
       see: Your report was accepted. Now a lawyer is going to test it.
     - id: defend
       title: Defend your findings
       tool: report
-      do: Read each question and choose the answer that claims exactly what your evidence shows.
+      do: A lawyer asks you three questions. For each one, choose the answer that says exactly what you know, and no more.
       why: A finding that cannot survive a question is not finished.
       stuck: ["Avoid answers that go further than the evidence, and answers that wave the question away. The careful one usually gives a fact and its limit."]
       done: [["phase:closed"]]
-      see: "Case closed. You read a fault, tested the innocent explanations, protected the evidence, repaired a copy and showed who had the opportunity. The library has two short questions on each subject. Try them while it is fresh."
+      see: "Case closed. You found two faults, ruled out an accident, protected the evidence, repaired a copy and showed who was there. The library has two short questions on each subject. Try them while it is fresh."

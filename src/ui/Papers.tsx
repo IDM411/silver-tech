@@ -4,6 +4,7 @@ import { clockAt } from '../sim/time';
 import { lessons } from '../curriculum/curriculum';
 import { standing, useGame } from './ctx';
 import { EvidenceOptions, grouped, nameOf } from './evidence';
+import { PlainReport } from './PlainReport';
 import { Words } from './Words';
 
 const times = (n: number) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
@@ -69,14 +70,16 @@ export function Notebook() {
 }
 
 export function Report() {
-  const { c, s, act, go } = useGame();
+  const { c, s, act, go, full, setFull } = useGame();
   if (s.phase === 'defence') return <Defence />;
   if (s.phase === 'closed') return <Closed />;
+  if (!full) return <PlainReport />;
   const missing = c.report.filter((r) => !(s.report.choices[r.id] ?? []).length).length;
   return (
     <div className="report">
       <h1>Report on the workstation of T. Orrell</h1>
       <p className="intro">State a conclusion in each section and cite up to {MAX_CITES} items that prove it. {hard(s.difficulty) && 'At this level some sections need more than the obvious two. '}A right answer with the wrong evidence will come back.</p>
+      {!hard(s.difficulty) && <div className="row"><button onClick={() => setFull(false)}>Show one part at a time</button></div>}
       {c.report.map((r) => {
         const ch = s.report.choices[r.id] ?? [];
         const ci = s.report.cites[r.id] ?? [];
@@ -101,14 +104,14 @@ export function Report() {
 }
 
 function Defence() {
-  const { c, s, act } = useGame();
+  const { c, s, act, full } = useGame();
   const list = challenges(c, s);
   const q = list.find((x) => !s.defended[x.id])!;
   return (
     <div className="defence paper"><h1>The report is challenged</h1>
       <p className="when">Question {list.indexOf(q) + 1} of {list.length}</p>
-      <p className="counsel">{q.ask}</p>
-      {q.options.map((o) => { const tried = s.tried.includes(`${q.id}.${o.id}`); return <div key={o.id} className="answer"><button disabled={tried} onClick={() => act({ type: 'defend', challenge: q.id, option: o.id })}>{o.text}</button>{tried && <p>{o.reply}</p>}</div>; })}
+      <p className="counsel">{full ? q.ask : q.plain}</p>
+      {q.options.map((o) => { const tried = s.tried.includes(`${q.id}.${o.id}`); return <div key={o.id} className="answer"><button disabled={tried} onClick={() => act({ type: 'defend', challenge: q.id, option: o.id })}>{full ? o.text : o.plain}</button>{tried && <p>{o.reply}</p>}</div>; })}
     </div>
   );
 }

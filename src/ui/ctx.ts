@@ -33,9 +33,9 @@ export interface Ctx {
   clock: string;
   guide: GuideState;
   setGuide: (g: GuideState) => void;
-  /** Whether the board is shown as cork and threads, or as one question at a time. */
-  cork: boolean;
-  setCork: (on: boolean) => void;
+  /** Whether the board and the report are shown whole, or as one question at a time. */
+  full: boolean;
+  setFull: (on: boolean) => void;
 }
 export const Game = createContext<Ctx>(null!);
 export const useGame = () => useContext(Game);

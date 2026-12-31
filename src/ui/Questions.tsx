@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { offered, theoryStatus } from '../engine/engine';
 import type { TheoryDef } from '../engine/types';
 import { current, isDone, steps, type Step } from '../guide';
@@ -11,17 +11,17 @@ import { Words } from './Words';
 
 const asked = [...new Set(steps.flatMap((t) => (t.link ? [t.link.to] : [])))];
 
-/** Brings each new card, and each answer, to the player. */
-function useArrive(on: unknown) {
+/** Brings each new card, and each answer, into view if it is not there already. */
+export function useArrive(on: string) {
   const h = useRef<HTMLHeadingElement>(null);
-  const first = useRef(true);
   useEffect(() => {
-    if (first.current) { first.current = false; return; }
-    h.current?.focus({ preventScroll: true }); h.current?.closest('.qcard')?.scrollIntoView({ block: 'start' });
+    const y = h.current!.getBoundingClientRect().top;
+    if (y > 60 && y < innerHeight * 0.45) return;
+    h.current!.focus({ preventScroll: true }); h.current!.closest('.qcard')!.scrollIntoView({ block: 'start' });
   }, [on]);
   return h;
 }
-function Answer({ t, open, onNext, children }: { t: TheoryDef; open: boolean; onNext?: () => void; children?: React.ReactNode }) {
+function Answer({ t, open, onNext, children }: { t: TheoryDef; open: boolean; onNext?: () => void; children?: ReactNode }) {
   return (
     <div className="qanswer" role="status">
       <p className="qlabel">{open ? 'One proof found, one to go' : 'The answer'}</p>
@@ -50,7 +50,7 @@ function Guided({ t }: { t: Step }) {
   const done = isDone(c, s, t);
   const chosen = l.options.find((o) => o.id === pick);
   const ready = !!chosen?.ok;
-  const h = useArrive(t.id);
+  const h = useArrive(`${t.id} ${done}`);
   const ev = (id: string) => c.evidence.find((e) => e.id === id)!;
   const say = (yes: boolean) => {
     const rel = yes ? 'supports' : 'contradicts';
@@ -83,7 +83,7 @@ function Free({ t, close }: { t: TheoryDef; close: () => void }) {
   const [from, setFrom] = useState('');
   const [said, setSaid] = useState('');
   const open = theoryStatus(c, s, t.id) === 'open';
-  const h = useArrive(t.id);
+  const h = useArrive(`${t.id} ${open}`);
   const e = c.evidence.find((x) => x.id === from);
   const say = (rel: 'supports' | 'contradicts') => {
     const o = act({ type: 'tie', from, to: t.id, rel }, true);
@@ -104,7 +104,7 @@ function Free({ t, close }: { t: TheoryDef; close: () => void }) {
 
 /** The evidence board as plain questions, one at a time, with the answers collected underneath. */
 export function Questions() {
-  const { c, s, guide, setCork, places, setPlaces } = useGame();
+  const { c, s, guide, setFull, places, setPlaces } = useGame();
   const [mine, setMine] = useState<string | null>(null);
   const t = guide.on ? current(guide) : undefined;
   const step = t?.link ? t : undefined;
@@ -114,7 +114,7 @@ export function Questions() {
   const showCork = () => {
     const ids = s.ties.flatMap((x) => [x.from, x.to]);
     if (ids.some((i) => !places[i])) setPlaces(tidy(c, s, { ...Object.fromEntries(ids.map((i) => [i, { x: 0, y: 0 }])), ...places }));
-    setCork(true);
+    setFull(true);
   };
   const own = c.theories.find((x) => x.id === mine);
   return (

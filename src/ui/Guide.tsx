@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ahead, chapters, current, isDone, reached, steps, type Step } from '../guide';
+import { ahead, chapters, current, isDone, reached, type Step } from '../guide';
 import { lessons } from '../curriculum/curriculum';
 import { TOOLS, useGame, type Tool } from './ctx';
 import { sfx } from './sound';
@@ -28,21 +28,12 @@ export function Ask({ t, onRight }: { t: Step; onRight: () => void }) {
     </div>
   );
 }
-/** The question itself is on the board, so the panel only points there. */
-function OnBoard({ done }: { done: boolean }) {
-  const { cork, setCork } = useGame();
-  if (cork) return <><p className="gdo">This step is a question. The cork board is open instead.</p><button className="primary" onClick={() => setCork(false)}>Show me the question</button></>;
+/** The question itself is on the board or in the report, so the panel only points there. */
+function Onscreen({ t, done }: { t: Step; done: boolean }) {
+  const { full, setFull } = useGame();
+  if (full) return <><p className="gdo">This step is a question. The full {t.part ? 'report' : 'cork board'} is open instead.</p><button className="primary" onClick={() => setFull(false)}>Show me the question</button></>;
+  if (t.part) return <p className="gdo">First choose your answer. Then choose your proof, and press “Check this part”.</p>;
   return <p className="gdo">{done ? 'Well done. Read what it means, then press “Next” under it.' : 'First choose the proof. Then say yes or no.'}</p>;
-}
-/** Sections that Pell sent back, each with what it needs. */
-function Returned() {
-  const { c, s } = useGame();
-  const [open, setOpen] = useState('');
-  const back = (s.lastResult ?? []).filter((r) => r.verdict !== 'proven').map((r) => c.report.find((x) => x.id === r.id)!);
-  if (!back.length) return null;
-  return <div role="status"><p><b>Sent back. Look at {back.length === 1 ? 'this section' : 'these sections'} again:</b></p>
-    {back.map((r) => <div key={r.id} className="gback"><button aria-expanded={open === r.id} onClick={() => { setOpen(open === r.id ? '' : r.id); document.querySelector(`[data-g="sect:${r.id}"]`)?.scrollIntoView({ block: 'start' }); }}>{r.title}</button>{open === r.id && <p className="gnote">{steps.find((x) => x.target === `sect:${r.id}`)!.stuck!.at(-1)}</p>}</div>)}
-    <p>Change them, then submit again.</p></div>;
 }
 function Body({ t }: { t: Step }) {
   const { c, s, tool, go, guide, setGuide } = useGame();
@@ -68,12 +59,11 @@ function Body({ t }: { t: Step }) {
       {!done && <style>{here ? (targets.length ? `${glow(targets)}{outline:3px solid #ffcf7a!important;outline-offset:3px;animation:beckon 1.6s ease-in-out infinite}${targets.map((n) => `[data-g="${n}"] rect`).join(',')}{stroke:#ffcf7a;stroke-width:4;stroke-dasharray:none}` : '') : `[data-g="tool:${t.tool}"]{outline:3px solid #ffcf7a;outline-offset:-3px}`}</style>}
       <h2>{t.link ? 'Answer the question on the board' : t.title}</h2>
       {!here && !done ? <><p>The next step is in the {place!.name.toLowerCase()}.</p><button className="primary" onClick={() => go(t.tool as Tool)}>Go to the {place!.name.toLowerCase()}</button></>
-        : t.link ? <><OnBoard done={done} />{!done && <p className="gwhy"><b>Why?</b> <Words>{t.why}</Words></p>}</>
+        : t.link || t.part ? <><Onscreen t={t} done={done} />{(!done || t.part) && <p className="gwhy"><b>{t.part ? 'Remember:' : 'Why?'}</b> <Words>{t.why}</Words></p>}</>
         : !done ? <>
           {t.do && <p className="gdo"><Words>{t.do}</Words></p>}
           {t.cmd && <Command t={t} />}
           {t.track && <ul className="gtrack">{t.track.map(([n, k]) => { const ok = reached(c, s, k); return <li key={k} className={ok ? 'ok' : ''}><span aria-hidden="true">{ok ? '✓' : '○'}</span> {n}<span className="sr">{ok ? ', done' : ', still to do'}</span></li>; })}</ul>}
-          {t.id === 'submitreport' && <Returned />}
           <div className="row">
             {t.button && <button className="primary" onClick={() => seen([t.id])}>{t.button}</button>}
             {targets.length > 0 && <button onClick={point}>Show me where</button>}

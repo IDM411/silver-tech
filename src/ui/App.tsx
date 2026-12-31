@@ -46,7 +46,7 @@ export function App() {
   const [notesOpen, setNotesOpen] = useState(false);
   const notesButton = useRef<HTMLButtonElement>(null);
   const closeNotes = useCallback(() => { setNotesOpen(false); notesButton.current?.focus({ preventScroll: true }); }, []);
-  const [cork, setCork] = useState<boolean | null>(null);
+  const [full, setFull] = useState<boolean | null>(null);
   const [profile, setProfile] = useState<Profile>(() => loadProfile(read('profile')));
   const [tool, setTool] = useState<Tool>(toolFromHash);
   const [focus, setFocus] = useState<string | null>(null);
@@ -96,7 +96,7 @@ export function App() {
   if (s.phase === 'briefing') return <Title intro onBegin={() => { act({ type: 'accept' }); go('desk'); }} levels={levels} setLevels={setLevels} />;
 
   const t = clockAt(c, s.minutes);
-  const ctx: Ctx = { c, s, act, tool, go, focus, profile, prove: (l, k) => setProfile((p) => prove(p, l, k, Date.now())), places, setPlaces, guide, setGuide, cork: cork ?? !guide.on, setCork, clock: `${t.day} ${t.time}` };
+  const ctx: Ctx = { c, s, act, tool, go, focus, profile, prove: (l, k) => setProfile((p) => prove(p, l, k, Date.now())), places, setPlaces, guide, setGuide, full: full ?? !guide.on, setFull, clock: `${t.day} ${t.time}` };
   const View = { desk: Desk, case: CaseFile, people: People, bench: Bench, terminal: BenchTerminal, files: Files, board: Board, notebook: Notebook, library: Library, report: Report }[tool];
   return (
     <Game.Provider value={ctx}>

@@ -18,7 +18,7 @@ const COL = { holds: { supports: '#7fb08d', contradicts: '#d8596a' }, fits: { su
 /** Leaves a strip on the right for the zoom buttons, so that they never cover a card. */
 const FIT = { maxZoom: 1, padding: { top: '24px', left: '24px', bottom: '24px', right: '70px' } } as const;
 function Canvas() {
-  const { c, s, act, places, setPlaces, focus, setCork } = useGame();
+  const { c, s, act, places, setPlaces, focus, setFull } = useGame();
   const flow = useReactFlow();
   const [nodes, setNodes, onNodesChange] = useNodesState<Card>([]);
   const [pending, setPending] = useState<{ from: string; to: string } | null>(null);
@@ -70,7 +70,7 @@ function Canvas() {
     <div className="boardview">
       <h1>Evidence board</h1>
       <p className="intro">Put cards on the cork, then pull a thread from a piece of evidence to a theory, or to something a witness said. Say whether it supports or contradicts. The form below the board does the same job.</p>
-      <div className="row"><button onClick={() => setCork(false)}>Show one question at a time</button>{Object.keys(places).length > 1 && <button onClick={() => arrange(s, places)}>Tidy the board</button>}</div>
+      <div className="row"><button onClick={() => setFull(false)}>Show one question at a time</button>{Object.keys(places).length > 1 && <button onClick={() => arrange(s, places)}>Tidy the board</button>}</div>
       <div className="boardgrid">
         <aside className="tray">
           <h2>Theories</h2>
@@ -100,4 +100,4 @@ function Canvas() {
     </div>
   );
 }
-export const Board = () => (useGame().cork ? <ReactFlowProvider><Canvas /></ReactFlowProvider> : <Questions />);
+export const Board = () => (useGame().full ? <ReactFlowProvider><Canvas /></ReactFlowProvider> : <Questions />);
