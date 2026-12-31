@@ -1,0 +1,227 @@
+# Case 007. Eight chapters. The computer itself is in src/sim/pc.ts, and the rules of the case are in src/clockmaker.ts.
+# help: full (one step at a time), some (the method stays in view), asked (hints on request), none.
+chapters:
+  - id: 1201-3.5
+    help: full
+    story:
+      - Ansel Thorne made clocks. Eleven years ago he also made a computer, to look after the harbour’s tide clock. He died in the spring, at 91.
+      - His niece Bryony has taken it to pieces to clean it, and now she cannot put it together again. She has carried everything to your office in a box, with some new parts that a shop sold her.
+      - "“It was counting something,” she says. “It never stopped, not for one night. I should like to know what.”"
+    goal: Put the engine together, and start it.
+    found: You built a computer. The processor thinks, the memory holds what it is working on, the small drive keeps Windows, the card draws, the cooler carries the heat away and the power supply feeds them all.
+    pro: A technician works in the same order for the same reasons. The power goes off first. The strap goes on before a part is touched. Nothing is ever forced, because a part that needs force is the wrong part.
+  - id: 1201-5.1
+    help: some
+    story:
+      - The engine ran all night. In the morning the screen is black.
+      - "“I only dusted it,” says Bryony. “Inside as well. I was very careful.”"
+    goal: Find out what is wrong, mend it, and see it start.
+    method:
+      - See it for yourself. Press the button before you change anything, and look and listen.
+      - Ask the machine. Read in the manual what the lamps and beeps mean.
+      - Think of more than one cause. Then do the one test that tells them apart.
+      - Change one thing at a time, and try again after each.
+      - When it runs, write down what it was.
+    hints:
+      - Press the power button. Then open the board’s manual on this page, and read about the lamps and the beeps.
+      - The lamp marked DRAM means memory. Pull the plug, take the side off, and look at each stick.
+      - One stick stands higher at one end. Put on the strap and press it in. Then plug the computer in and start it.
+    found: Two beeps and the DRAM lamp both pointed at the memory. Then you looked, and saw which stick.
+    pro: “What changed?” is the first question for a reason. Somebody had worked inside, and after that, loose parts are the most common fault. A professional still looks before touching anything, because a repair can wipe away the trace that explains it.
+  - id: 1201-3.3
+    help: asked
+    story:
+      - Three days later it is dark again, with the same lamp and the same two beeps.
+      - "“I have not touched it,” says Bryony, with her hands behind her back. “I have not even looked at it.”"
+    goal: The sign is the same. Find out whether the cause is.
+    hints:
+      - The lamp says that something about the memory is wrong. It does not say what. Press each stick in, and see whether one of them moves.
+      - Nothing was loose. Then a stick is dead, or a slot is. Take one stick out and start the computer with the other one alone.
+      - Now try the same stick in the other slot. If a stick fails everywhere, the stick is dead. If everything fails in one slot, the slot is dead.
+      - Leave out whatever is dead. One good stick in a good slot is enough for now.
+    found: The same lamp had a different cause this time. One part in one place at a time, and the fault had nowhere left to hide.
+    pro: Swapping one part at a time is slow, and it is still what professionals do, because a lamp names a place and not a reason. The computer runs well enough on 16 GB. A new stick must match the board, so it has to be DDR5 and the long kind, DIMM. For a bank or a hospital you would look for ECC memory too, which finds and mends small mistakes by itself, on a board that supports it.
+  - id: 1201-3.6
+    help: asked
+    story:
+      - Thorne’s program can draw everything the engine has counted, as one long chart. It takes the whole strength of the computer.
+      - The chart begins, and the computer goes off. It starts again without a word of complaint. The chart begins again, and it goes off again.
+      - Pell has brought a second power supply from a market stall, “in case it is that”. There is another socket on the far side of the room.
+    goal: Find out why it goes off, and let it draw the chart to the end.
+    hints:
+      - Three things turn off a computer that works hard. It gets too hot, it gets too little power, or the socket in the wall is bad. Start the chart, and read exactly how it went off.
+      - Heat takes minutes, and the temperature climbs first. This went off in an instant, at 58 degrees.
+      - "Add up what the parts take: processor 120 watts, card 320, everything else 60. Then read the label on the power supply."
+      - The parts take 500 watts and this supply gives 450. Pull the plug, take the supply out, put the stronger one in, and plug in every cable again.
+    found: The chart needs all the parts at once, and all at once they need 500 watts. The supply gave what it had, and then it switched itself off to protect them.
+    pro: Taking the graphics card out would have worked too. The processor can draw the chart alone, and the parts then need only 180 watts. A stronger supply does not make a computer faster, and the parts take only what they need from it. Choose one with room to spare, and one that wastes little of what it draws. The efficiency label (80 PLUS) tells you about that.
+  - id: 1201-3.4
+    help: asked
+    story:
+      - Now that it runs, you can read the small line at the start. “RAID 1, DEGRADED. 1 of 2 discs.”
+      - "Two big discs sit at the bottom of the case, under a strip of paper with Thorne’s writing. Bryony peels it off for you. On the back it says: “Two is one, and one is none.”"
+      - The cable of the second disc is not plugged in.
+    goal: Find out what the two discs are, and what happened to the second one. Change nothing that could be evidence.
+    hints:
+      - Some things can be looked at without changing them. Read the engine’s own log while it runs, and the health record of each disc.
+      - Look closely at the second bay. The cable did not fall out by itself.
+      - Do not plug the second disc in. The engine copies the first disc over any second disc that it finds. Read disc 2 with the small adapter instead, which cannot write.
+    asks:
+      - ask: One disc has been silent for months. Is Thorne’s work lost?
+        options:
+          - { text: "No. Each disc held all of it", ok: true, note: "Yes. RAID 1 writes everything to both discs. The first one carried on alone." }
+          - { text: "Half of it is, because the work was split between the discs", note: "That would be RAID 0, where one lost disc means that everything is lost. This says RAID 1." }
+          - { text: "No, because RAID is a backup", note: "The work is safe for now, but not for this reason. If somebody deletes a file, both discs delete it. A backup is a second copy somewhere else." }
+          - { text: "Yes. A RAID needs all its discs to work", note: "This one is running in front of you with one disc." }
+    found: The second disc is in good health. Its clock of running hours stopped 246 days ago, on 12 March.
+    foundSpoiled: The second disc is in good health. But the engine has written over it, and the last thing that stood on it is gone. You will have to do without that.
+    pro: An investigator would not even start a computer that may be evidence. They would copy its discs first, through a device that cannot write to them. You read disc 2 without changing it, and that is the same thought.
+  - id: 1201-5.2
+    help: asked
+    story:
+      - In the evening the first disc begins to click.
+      - It is the only disc that has everything up to today. Nobody can say how many hours it has left, and every minute that it runs costs some of them.
+      - Pell puts two new discs of 4 TB on the mat, an older spare of 1 TB, and a rescue stick. Disc 2 lies beside them in its evidence bag.
+    goal: Save the counting. At the end the engine needs two healthy discs that hold the same, and a real backup besides.
+    hints:
+      - The data first, and the repair second. What is the quickest way to get a second copy of everything?
+      - The rescue stick takes a quarter of an hour. A copy to a new disc takes two hours, and the disc has to live that long.
+      - Put a new disc in bay 2, plug in its cable, start the engine and let it copy. The spare of 1 TB is too small to be the mirror of a 2 TB disc.
+      - Then take the clicking disc out, put the second new disc in its place, and let the engine copy once more.
+    asks:
+      - ask: Two healthy discs hold the same again. Why is the stick still needed?
+        options:
+          - { text: "A mirror copies mistakes as well", ok: true, note: "Yes. Delete a file, and it is gone from both discs at once. The same goes for a virus, a fire or a thief. The stick can lie in another house." }
+          - { text: "The discs are new, and new discs are often slower than a stick", note: "Speed is not the point. And these discs are much faster than the stick." }
+          - { text: "RAID 1 forgets everything when the power is off", note: "Memory does that. Discs keep what they hold." }
+          - { text: "It is not needed", note: "It is. Two discs in one case can be lost together." }
+    found: Eleven years of counting are in three places now, and the clicking disc may rest.
+    foundMarch: You saved what the second disc knew, from the first day up to 12 March. The months after that are lost with the first disc. It is still more than ten years of counting.
+    pro: With a dying disc the order is everything. Copy the most important files first, and do nothing else with it. A disc’s health record can warn you, but many discs die without any warning at all. That is why the backup has to exist before the clicking begins.
+  - id: deed
+    help: none
+    story:
+      - The chart is finished. It is three metres long, and you know what the engine was counting. It measured the height of the harbour wall, to the width of a hair.
+      - Somebody unplugged a disc that was in perfect health, four days before Thorne died. Three people were near the engine this year, and their stories do not agree.
+    goal: Hear all three. Read the papers. Then write a report that would stand up in front of people who do not want to believe it.
+    found: The disc was healthy, and a hand unplugged it. The wall stood still until the building began.
+    pro: The report does not say who wanted the engine silenced. It says what you can show, and no more. That is why nobody will be able to throw it out.
+  - id: end
+    help: none
+    story:
+      - A week later the harbour office rings. One of their own computers has a fault, and they have heard about you.
+      - You go alone. There are no hints here, and you have not seen this fault before.
+    goal: Find the fault, mend it, let the chart run as a test, and write down what it was and how you know.
+    found: You came to a strange computer with a fault that nobody had shown you, and you left it running.
+    pro: See it, ask what changed, think of several causes, test one thing at a time, mend it, test everything, write it down. That is the whole trade. The parts will be different in twenty years, and this will not.
+    last:
+      - Thorne never reached the newspaper. The engine has written its own story now, and the first copy is in Pell’s safe.
+      - But somebody has the habit of finishing other people’s stories, and her name is Tamsin Orrell.
+
+manual:
+  - [Processor, "Socket AM5. Put a drop of thermal paste on top, and then the cooler. The cooler’s fan plugs into CPU_FAN."]
+  - [Memory, "DDR5, long sticks (DIMM). With two sticks, use slots A2 and B2. Then the board uses both at once (dual channel)."]
+  - [Power, "The wide plug with 24 pins feeds the board. The plug with 8 pins in the corner feeds the processor. A strong graphics card has a third one."]
+  - [Screen, "With a graphics card fitted, plug the screen into the card. The board’s own socket is off then."]
+  - [The four small lamps, "They light up one after the other when it starts. If one stays lit, the start got stuck there. CPU is the processor or its power. DRAM is the memory. VGA is the graphics card. BOOT is the drive."]
+  - [Beeps, "One short beep: all is well. Two short beeps, again and again: memory."]
+  - [Watts, "When they work hard, the processor takes 120 watts, the graphics card 320, and everything else 60."]
+
+# What can be found out, and where. `from` is the chapter.
+evidence:
+  - { id: log, from: 4, title: The engine’s own log, text: "“12 March 2026, 19:42. Case opened. 19:46. Disc 2 removed while running. 20:01. Case closed. 14 March, 03:10. Power lost. 03:50. Power back.”" }
+  - { id: healthA, from: 4, title: The health record of disc 1, text: "Running time 26,304 hours. That is three years without a break, since Thorne put new parts into the engine. It is wearing out." }
+  - { id: healthB, from: 4, title: The health record of disc 2, text: "No bad places, and good health. Running time 20,400 hours. That is 5,904 hours less than disc 1, or 246 days. So it stopped on 12 March." }
+  - { id: tie, from: 4, title: The cable of disc 2, text: "It is folded back and fastened with a new white cable tie. All of Thorne’s own cables are tied with waxed thread." }
+  - { id: lastline, from: 4, title: The last line on disc 2, text: "“12 March 2026, 19:46. Wall: 2.6 millimetres down.” It stops in the middle of an evening." }
+  - { id: chart, from: 5, title: The chart, text: "The wall stands still for eight years. In November 2023 the line begins to fall. It has not stopped." }
+  - { id: building, from: 6, title: A notice from the city, text: "“Meridian Harbour. Building work begins on 6 November 2023.”" }
+  - { id: letter, from: 6, title: A copy of Thorne’s last letter, text: "To Meridian Harbour, 9 March 2026: “I have told you twice that the wall is sinking. I shall now tell the newspaper.”" }
+  - { id: bill, from: 6, title: Dole’s bill, text: "“To Meridian Harbour. One visit to the tide computer of A. Thorne, 12 March 2026, evening. Paid.”" }
+  - { id: death, from: 6, title: The death certificate, text: "“Ansel Thorne, 16 March 2026. Natural causes. Aged 91.”" }
+  - { id: receipt, from: 6, title: A receipt from a computer shop, text: "“B. Thorne, 6 November 2026: one memory stick for laptops, one processor.”" }
+  - { id: words, from: 6, title: What Dole says in the end, text: "“I unplugged it. A man on the telephone wanted the thing to stop counting. I did not know that there was a second disc.”" }
+
+people:
+  - id: bryony
+    name: Bryony Thorne
+    role: The niece
+    asks:
+      - { ask: Did anybody open the engine?, say: "“Nobody. Only me, this month, with my duster.”" }
+      - { ask: How was your uncle in March?, say: "“Cross. He said that the engine had gone half blind, and that he would mend it when his hands were better.”" }
+      - { ask: What did he think it was for?, say: "“For telling the truth, he said. I thought he meant the time.”" }
+    show:
+      log: "“The twelfth of March? I was in the north until the funeral. I did not know that anybody had been here.”"
+      receipt: "“Yes, I bought those. The man in the shop said that memory is memory.”"
+    else: "“I am sorry. That means nothing to me.”"
+  - id: marsh
+    name: Nils Marsh
+    role: Keeper of the tide clock
+    asks:
+      - { ask: What happened to the engine?, say: "“The storm did it. The fourteenth of March, the whole harbour went dark. It was never the same after that.”" }
+      - { ask: Did you see a visitor?, say: "“A man with a tool case, one evening. It was before the storm. Mr Thorne let him in himself.”" }
+      - { ask: Did you touch it?, say: "“I wind the clock. I do not touch things with a plug.”" }
+    show:
+      log: "“The disc went on the twelfth, it says, and the storm came on the fourteenth. Then I was wrong. It was broken before the lights went out.”"
+      healthB: "“So the storm never hurt it. Well. I was sure.”"
+      bill: "“The twelfth. Yes, that could be the evening with the tool case.”"
+    else: "“I could not say, detective.”"
+  - id: dole
+    name: Caspar Dole
+    role: Repairs computers
+    asks:
+      - { ask: Were you ever at Thorne’s?, say: "“Once, in the spring. A quick look. I never even opened the case.”" }
+      - { ask: What did you find?, say: "“One of his discs was dead. Old age. I told him so, and I went home.”" }
+      - { ask: Who sent you?, say: "“A customer. I do not talk about my customers.”" }
+    show:
+      log: "He reads the line about the case twice. “All right. I unplugged it. A man rang me, very polite, and wanted the thing to stop counting. I thought it kept everything on one disc.”"
+      healthB: "“Good health? Then you know already.” He puts his cap on the table. “I unplugged it. A man rang me, very polite. He wanted the thing to stop counting. How should I know that there were two?”"
+      tie: "He looks at the white cable tie for a long time. There is a bag of them in his jacket. “I unplugged it. A man rang me, very polite, and wanted the thing to stop counting.”"
+      bill: "“That is my bill. A visit is a visit. It does not say that I touched anything.”"
+      lastline: "“Discs stop. They do it at any time of the day.”"
+    turns: [log, healthB, tie]
+    else: "“I do not see what that has to do with me.”"
+
+report:
+  - id: disc
+    ask: What happened to the second disc?
+    options:
+      - { text: "A person unplugged it, and it was healthy", ok: true, note: "" }
+      - { text: "It wore out after years of work, as discs do, and somebody then unplugged it", note: "Disc 1 is wearing out. Look at the health record of disc 2 again." }
+      - { text: "The storm killed it", note: "The storm came two days later." }
+      - { text: "Bryony knocked its cable out when she cleaned the engine this month", note: "Then it would have run until this month. It has 246 days fewer than its twin." }
+      - { text: "Thorne took it out of use himself, to spare it", note: "He called the engine “half blind” and wanted to mend it. And the log puts it in the minutes of the visit on 12 March." }
+    need:
+      - { any: [healthB], why: "What shows that the disc was not simply worn out?" }
+      - { any: [log, tie, words], why: "What shows that a hand did it, and that the cable did not just fall out?" }
+    fits: [healthB, healthA, log, tie, words, lastline, bill]
+  - id: wall
+    ask: What does the engine say about the harbour wall?
+    options:
+      - { text: "It stood still until Meridian began to build, and it has been sinking since", ok: true, note: "" }
+      - { text: "It has been sinking slowly ever since the engine began to count, eleven years ago", note: "The line is flat for eight years." }
+      - { text: "It went down suddenly in the storm", note: "The line began to fall more than two years before the storm." }
+      - { text: "Nothing certain, because half of the engine was unplugged for eight months", note: "Each disc held everything. The first one carried on alone." }
+    need:
+      - { any: [chart], why: "What shows the wall itself?" }
+      - { any: [building], why: "What shows when the building began?" }
+    fits: [chart, building, letter, lastline]
+  - id: far
+    ask: One of these sentences goes further than your evidence. Which one do you strike out?
+    options:
+      - { text: "Meridian had Thorne killed so that he could not talk", ok: true, note: "" }
+      - { text: "Meridian paid for the visit on 12 March", note: "Dole’s bill says exactly that. It may stay." }
+      - { text: "Meridian had been told that the wall was sinking", note: "Thorne’s letter says so, and he kept a copy. It may stay." }
+      - { text: "Caspar Dole unplugged the disc", note: "The log gives the minute, his bill the evening, and in the end he says so himself. It may stay." }
+    need:
+      - { any: [death], why: "What do you know about how Thorne died?" }
+    fits: [death]
+
+# Lines of the official objectives that a player works with on the bench. Something that is only mentioned is not listed. tools/matrix.ts reads this.
+practises:
+  1201-3.3: [Form factors, SODIMM, DIMM, DDR iterations, Channel configurations]
+  1201-3.4: [Hard drive 3.5-inch, NVMe, SATA, M.2, "RAID (1 only)", Flash drives]
+  1201-3.5: [PCIe, Power connectors, SATA, Headers, M.2, CPU socket AMD, CPU socket Intel, Video card, Fans, Heat sink, Thermal paste, Temperature monitoring]
+  1201-3.6: [20+4 pin connector, Wattage rating]
+  1201-5.1: [POST beeps, Blank screen, No power, Overheating, Random shutdown]
+  1201-5.2: [Clicking sounds, RAID failure, S.M.A.R.T. failure, Data loss]

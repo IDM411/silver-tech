@@ -35,7 +35,8 @@ async function work(p: Page, id: string, slip = false) {
   await expect(bench.getByText('It works.', { exact: true })).toBeVisible();
 }
 
-for (const [k, b] of books.entries()) test(`Book ${b.number} can be read from the first page to the last`, async ({ page: p }) => {
+// Case 007 has a test of its own, in clockmaker.spec.ts.
+for (const [k, b] of books.filter((x) => x.number !== '007').entries()) test(`Book ${b.number} can be read from the first page to the last`, async ({ page: p }) => {
   test.setTimeout(90000);
   const errors: string[] = []; p.on('pageerror', (e) => errors.push(e.message));
   await p.goto('/'); await p.getByRole('button', { name: new RegExp(b.title) }).click();

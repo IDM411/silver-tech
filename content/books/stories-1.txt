@@ -300,89 +300,15 @@
 
 #= 007 | The Clockmaker's Engine | A dead clockmaker's computer has been counting something for eleven years.
 
-## 1201-3.3 | The wrong memory
-> Ansel Thorne made clocks, and then he made a computer to look after the harbour's tide clock. He died in the spring. His niece bought new memory for the machine, and it does not fit.
-* The slot | It is made for a long stick. The notch is a little left of the middle.
-* The new stick | Short. The label says “SODIMM DDR4”.
-* The old stick | Long. The label says “DIMM DDR4”.
-? What went wrong?
-+ She bought memory for a laptop | Yes. SODIMM is the short kind for laptops. This machine takes DIMM.
-- She bought the wrong generation | Both say DDR4.
-- It must be ECC memory | That is about finding errors. It does not make a stick shorter.
-! 2
-= With the right memory the machine hums. It has not been switched off since 2015.
-
-## 1201-3.4 | One drive has died
-> Thorne kept his measurements on two drives. One of them clicks, and it is dead. The niece is in tears. “Eleven years of work,” she says.
-* The settings page | “RAID 1. 2 members. 1 failed.”
-* The other drive | It is healthy, and all its files can be read.
-* A label in Thorne's writing | “Two is one, and one is none.”
-? Is the work lost?
-+ No. Both drives hold the same data | Yes. Put in a new drive, and it will copy itself back.
-- Yes. RAID 1 splits the data | That is RAID 0, where one failure loses everything.
-- Half of it. Each drive held one part | Each drive holds all of it.
-! 1
-= Eleven years of numbers are safe. They measure the height of the harbour wall, to the hair.
-
-## 1201-3.5 | A new heart
-> The processor is failing too. You have a good spare one from the same company. It will not go in.
-* The old processor | “AMD, socket AM4.”
-* The spare processor | “AMD, socket AM5.”
-* The main board | “microATX. Socket AM4.”
-? Why does it not fit?
-+ The sockets are different | Yes. Always match the socket on the board, and not only the maker.
-- The board is too small for this processor | The old one was an AMD, and it fitted.
-- It needs paste first | Paste goes on after the processor is in place.
-! 3
-= Pell found an AM4 in a market. The new paste went on, and the engine is cooler than it has been for years.
-
-## 1201-3.6 | Enough for all of them
-> You add a second graphics card to draw the long chart. As soon as both cards work hard, the machine turns itself off.
-* The power supply | “450 watts.”
-* What the parts need | “Processor 105. Two cards, 200 each. The rest, 60.”
-* The wall socket | The lamp on the same socket does not flicker.
-? What has to change?
-+ Fit a stronger power supply | Yes. The parts need 565 watts, and this one gives 450. Choose one with room to spare.
-- Switch the input from 230 to 115 volts | Never do that unless the mains really is 115 volts. The supply may be destroyed.
-- Fit a modular supply | Tidier cables do not give more power.
-! 2
-= The chart begins to draw itself. The line slopes down.
-
+# This case has rules of its own. Its text is in content/cases/clockmakers-engine, and only the chapters are named here.
+## 1201-3.5 | An engine in a box
 ## 1201-5.1 | Two short beeps
-> The next morning there is no picture, only two short beeps, again and again. The niece says that she dusted inside last night.
-* The board's manual | “Two short beeps: memory not found.”
-* The memory | One stick sits a little higher than the other.
-* The screen | It works with another computer.
-? What do you do?
-+ Switch it off, unplug it, press the memory in | Yes. The beeps named the part, and one stick was loose.
-- Try another screen and another cable | The screen works with another computer, and the beeps speak of something else.
-- Switch it off, unplug it, replace the coin battery | A flat one gives a wrong clock and not this pattern.
-! 1
-= It starts. The niece promises never to dust anything again.
-
-## 1201-5.2 | A drive that is about to die
-> While the chart is drawing you hear a new sound. The good drive is clicking too, and files that opened at once now take a minute.
-* The drive's own record | “SMART: failure predicted.”
-* The new drive | The copy to it is 80 per cent done.
-* The room | Cool, dry and quiet.
-? What matters most now?
-+ Finish the copy, then replace it | Yes. The drive says itself that it will fail. The data comes first.
-- Stop the copy, and format the drive again | That would write to a dying drive, and could lose everything.
-- Stop the copy, and let the drive rest until tomorrow | It may not start again tomorrow.
-! 1
-= 100 per cent. The old drive clicked once more and stopped for good.
-
-## end | What the clockmaker counted
-> The chart is finished. It is three metres long. For eight years the wall stood still, and then it began to sink.
-* The chart | The line falls from the week when Meridian's building work began.
-* Thorne's last letter | To Meridian: “I have told you twice. I shall now tell the newspaper.” It has a date in March.
-* The death certificate | “Natural causes. He was 91.”
-? What does Thorne's engine prove?
-+ The wall began to sink when the building began | Yes. The chart gives the date, and the letter shows that Meridian had been told.
-- Meridian had Thorne killed | He was 91, and the doctor found nothing strange. Do not reach further than the evidence.
-- The wall has been sinking ever since it was built | It stood still for eight years.
-! 1
-= Thorne never reached the newspaper. But somebody has the habit of finishing other people's stories, and her name is Tamsin Orrell.
+## 1201-3.3 | The same darkness
+## 1201-3.6 | Enough for all of them
+## 1201-3.4 | Two is one
+## 1201-5.2 | The clicking
+## deed | Who stopped the counting
+## end | A week later
 
 #= 008 | The Forged Deed | A deed from 1911 gives away the harbour. It was printed last Thursday.
 

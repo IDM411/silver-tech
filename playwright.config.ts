@@ -1,4 +1,11 @@
+import { readFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from '@playwright/test';
+import { parse } from 'yaml';
+
+// Tests may import a case that is written in YAML, as the game does.
+registerHooks({ load: (url, context, next) => (url.endsWith('.yaml') ? { format: 'module', shortCircuit: true, source: `export default ${JSON.stringify(parse(readFileSync(fileURLToPath(url), 'utf8')))}` } : next(url, context)) });
 export default defineConfig({
   testDir: 'e2e',
   timeout: 60000,
