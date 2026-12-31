@@ -100,28 +100,28 @@
   concepts: "DIMM and SODIMM, DDR generations, ECC, channels"
   needs: [1201-3.5, 1202-4.4]
   misconception: "Any memory stick fits any slot of the same length."
-  target: "Seat memory in a board that reacts to every mistake"
+  target: "Add a workstation that needs ECC memory"
 - id: 1201-3.4
   points: 20
   book: ["1:2:94-119"]
   concepts: "disks and SSDs, SATA, NVMe, PCIe, SAS, M.2 and mSATA, RAID 0, 1, 5, 6, 10"
   needs: []
   misconception: "RAID is a backup."
-  target: "Build an array, pull a drive, watch it survive or not"
+  target: "Build RAID 0, 5, 6 and 10 and pull a drive from each"
 - id: 1201-3.5
   points: 44
   book: ["1:1:6-50", "1:1:61-71", "1:2:81-93"]
   concepts: "board sizes and sockets, power and data headers, firmware settings, CPU, cooling, cards"
   needs: [1202-4.4]
   misconception: "Any processor fits any board."
-  target: "Assemble a computer in 3D and configure its firmware"
+  target: "Set the firmware of the 3D computer, and add other cards and board sizes"
 - id: 1201-3.6
   points: 7
   book: ["1:2:119-132"]
   concepts: "input and output voltage, 20+4 and CPU plugs, wattage, modular and redundant supplies"
   needs: [1202-4.4]
   misconception: "A bigger power supply makes a computer faster."
-  target: "Cable, load and measure a power supply"
+  target: "Measure the voltages, and swap a redundant supply while it runs"
 - id: 1201-3.7
   points: 26
   book: ["1:5:257-310"]
@@ -156,14 +156,14 @@
   concepts: "beeps, black screens, no power, shutdowns, smells, swollen capacitors, wrong clock"
   needs: [1201-3.3, 1201-3.5, 1201-3.6]
   misconception: "A dead computer means a dead board."
-  target: "Diagnose faults on the 3D computer by testing one thing at a time"
+  target: "Add swollen capacitors, smells, crash screens and a wrong clock to the 3D computer"
 - id: 1201-5.2
   points: 13
   book: ["1:12:722-735"]
   concepts: "lights, noises, missing drives, slow reads, SMART warnings, failed arrays"
   needs: [1201-3.4]
   misconception: "A drive that still opens files is healthy."
-  target: "Rescue data before a drive dies, against its real decline"
+  target: "Add slow drives, status lights and a boot drive that vanishes"
 - id: 1201-5.3
   points: 14
   book: ["1:13:774-783"]

@@ -3,11 +3,11 @@ import { bookOf, books, chapterOf, handbook, jobOf, jobs, opened, readReading, r
 import { objectives, newProfile } from '../src/curriculum/curriculum';
 import { due, firstJob, help, known, allDrills, practise, strength } from '../src/curriculum/practice';
 
-const ids = objectives.map((o) => o.id).sort(), scenes = books.flatMap((b) => b.scenes.map((s) => ({ ...s, where: `${b.number} ${s.id}` })));
+const ids = objectives.map((o) => o.id).sort(), /* Case 007 has rules of its own and is tested in clockmaker.test.ts. */ plain = books.filter((b) => b.number !== '007'), scenes = plain.flatMap((b) => b.scenes.map((s) => ({ ...s, where: `${b.number} ${s.id}` })));
 describe('the shorter books', () => {
   it('give every A+ topic one chapter, one job and a page in the handbook', () => {
     expect(ids).toHaveLength(63);
-    expect(scenes.filter((s) => s.id !== 'end').map((s) => s.id).sort()).toEqual(ids);
+    expect(books.flatMap((b) => b.scenes).filter((s) => !['end', 'deed'].includes(s.id)).map((s) => s.id).sort()).toEqual(ids);
     expect(jobs.map((j) => j.id).sort()).toEqual(ids); expect(handbook.map((t) => t.id).sort()).toEqual(ids);
     expect(books.map((b) => b.number)).toEqual(Array.from({ length: 14 }, (_, i) => String(i + 3).padStart(3, '0')));
     for (const b of books) { expect(b.scenes.at(-1)!.id, b.number).toBe('end'); expect(b.scenes.filter((s) => s.id === 'end')).toHaveLength(1); }
@@ -34,7 +34,7 @@ describe('the shorter books', () => {
     const wins = (pick: (o: { text: string; ok: boolean }[]) => { ok: boolean }, of = lists) => of.filter((x) => pick(x.options).ok).length / of.length;
     const by = (d: number) => (o: { text: string; ok: boolean }[]) => [...o].sort((a, b) => d * (a.text.length - b.text.length))[0];
     for (const [name, pick] of [['longest', by(-1)], ['shortest', by(1)]] as const) { for (const of of [lists.slice(0, -scenes.length), lists.slice(-scenes.length)]) expect(wins(pick, of), name).toBeLessThan(0.45); for (const j of jobs.filter((x) => x.parts.length)) expect(j.parts.every((x) => pick(x.options).ok), `${j.id} ${name}`).toBe(false); }
-    const proofs = [0, 1, 2].map((k) => books.flatMap((b) => b.scenes.map((s) => shuffle([0, 1, 2], `${s.title}${b.id}`).indexOf(s.proof))).filter((x) => x === k).length / scenes.length);
+    const proofs = [0, 1, 2].map((k) => plain.flatMap((b) => b.scenes.map((s) => shuffle([0, 1, 2], `${s.title}${b.id}`).indexOf(s.proof))).filter((x) => x === k).length / scenes.length);
     for (const k of proofs) { expect(k).toBeGreaterThan(0.2); expect(k).toBeLessThan(0.47); }
   });
   it('accept other right ways to type, and explain a real command that does not fit', () => {
@@ -49,7 +49,7 @@ describe('the shorter books', () => {
   });
   it('do not move the answers about, and do not leave the right one first', () => {
     expect(shuffle([1, 2, 3, 4], 'a')).toEqual(shuffle([1, 2, 3, 4], 'a')); expect(shuffle([3, 1, 2], 'x').sort()).toEqual([1, 2, 3]);
-    const firsts = books.flatMap((b) => b.scenes.map((s) => shuffle(s.options, `${b.id}${s.id}`)[0].ok)).filter(Boolean).length;
+    const firsts = plain.flatMap((b) => b.scenes.map((s) => shuffle(s.options, `${b.id}${s.id}`)[0].ok)).filter(Boolean).length;
     expect(firsts / scenes.length).toBeGreaterThan(0.15); expect(firsts / scenes.length).toBeLessThan(0.55);
   });
   it('keep the place, and survive a damaged save', () => {

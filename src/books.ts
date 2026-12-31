@@ -18,13 +18,13 @@ export const topicOf = (objective: string) => handbook.find((t) => t.id === obje
 export const chapterOf = (objective: string) => { const b = books.find((x) => x.scenes.some((s) => s.id === objective)); return b && { book: b, scene: b.scenes.find((s) => s.id === objective)! }; };
 
 /** Where the reader is in a book. A chapter goes: look around, workbench, question, proof, found. */
-export interface Reading { at: number; stage: number; seen: number[]; closed: boolean }
+export interface Reading { at: number; stage: number; seen: number[]; closed: boolean; /** What a case with rules of its own keeps here. */ more?: unknown }
 export const opened = (): Reading => ({ at: 0, stage: 0, seen: [], closed: false });
 export function readReading(id: string, text: string | null): Reading | null {
   try {
     const b = bookOf(id), r = JSON.parse(text ?? '');
     if (!b || !Number.isInteger(r.at) || !b.scenes[r.at] || !(r.stage >= 0 && r.stage <= 4)) return null;
-    return { at: r.at, stage: r.stage, seen: Array.isArray(r.seen) ? r.seen.filter((n: unknown) => Number.isInteger(n)) : [], closed: !!r.closed };
+    return { at: r.at, stage: r.stage, seen: Array.isArray(r.seen) ? r.seen.filter((n: unknown) => Number.isInteger(n)) : [], closed: !!r.closed, ...(r.more && typeof r.more === 'object' ? { more: r.more } : {}) };
   } catch { return null; }
 }
 

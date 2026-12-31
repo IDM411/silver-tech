@@ -21,11 +21,13 @@
 
 ## What is weak
 
+This is the state before the rebuild of Case 007, except where a line says otherwise.
+
 1. **Most of the game is choosing, not doing.** Of the 63 jobs, 51 are choices with written results, 9 put steps in order and 3 ask for typed lines with fixed replies. No job in Cases 003 to 016 runs on a simulation.
 2. **The breadth is thin.** Every objective is introduced. At most 79 of the 1,240 lines in the official list are carried out in a system that reacts. No objective is assessed without help in a new setting, and none has been validated.
 3. **Choices can be guessed.** 205 of 229 choosing parts have only two options. The right one is the longest in 73 per cent, and 17 of the 51 choosing jobs fall to “always take the longest”. In the stories the right answer is the longest in 64 of 77 questions.
 4. **One pattern repeats 63 times:** three clues, a job, a question, a proof. The clues are nearly all relevant, there is seldom a second believable explanation, and nothing goes wrong if the player is careless.
-5. **Ten technical mistakes** were found in an earlier review, such as steps that need no fixed order being given one. Corrections wait on the branch `trial/computer-bench`.
+5. **Ten technical mistakes** were found in an earlier review, such as steps that need no fixed order being given one. They were corrected on 31 December 2026.
 6. **The two kinds of progress are mixed.** Detective rank is counted from practice skills. Knowledge has no record of misconceptions or of how much help was used, only of whether a job was done alone.
 7. **Weights differ from the exam.** Software troubleshooting is 23 per cent of Core 2 but 4 of the 36 chapters.
 8. **Reliability.** A damaged saved profile is replaced without a backup. There is no setting for text size.
@@ -43,9 +45,12 @@
 | --- | --- | --- | --- |
 | Vol. 1, p. 132 | Supplies give 2.3 V among others | 3.3 V, as on its p. 133 and in the objectives | A misprint |
 | Vol. 1, pp. 724-725 | `bootrec` repairs start-up on any current Windows | `/fixmbr` is for MBR disks. On UEFI machines the boot files are rebuilt with [`bcdboot`](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcdboot-command-line-options-techref-di) | Case 001 follows this |
+| Vol. 1, p. 52 | Dual channel by filling neighbouring slots, right after advising same-coloured slots | The board's manual decides. Common boards with four slots name A2 and B2 | Case 007 has the player read the manual |
+| Vol. 1, p. 123 | 80 PLUS Titanium: 90, 92 and 94 per cent at 20, 50 and 100 per cent load | The last two rows look misplaced. No other level is best at full load | To confirm with 80 PLUS. The game gives no figures |
 | Vol. 1, p. 555 | WPA3 uses AES-GCM | Too simple. WPA3-Personal normally uses AES-CCMP with a new sign-in (SAE), and the 192-bit enterprise mode uses GCMP-256 | To confirm in the Wi-Fi Alliance documents |
 | Vol. 1, p. 764 | The pinwheel is the crash screen of macOS | The pinwheel means that an app is not answering. A system crash restarts the Mac [with a message](https://support.apple.com/guide/mac-help/if-your-mac-restarts-and-a-message-appears-mchlp2890/mac) | An exam question may still use the book's sense |
 | Vol. 2, p. 676 | RMM is a Microsoft protocol | RMM is a kind of product for looking after many machines. WinRM is the Microsoft protocol | A slip in the summary |
+| Vol. 2, p. 691 | A wrist strap works only while the computer is plugged in and switched off | The objectives ask to disconnect the power before a repair. Joined to the bare metal of the case, person and parts share one charge even when the plug is out | Case 007 pulls the plug first |
 | Vol. 2, p. 446 | Shoulder surfing, tailgating and dumpster diving are kinds of phishing | They are kinds of social engineering | A slip in the summary |
 | Vol. 2, p. 737 | Monitors can hold a deadly charge | True of old tube monitors | Say which kind |
 

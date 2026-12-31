@@ -10,7 +10,7 @@ Replace 63 small choosing jobs with a few systems that really react, and let eve
 
 | System | State today | Objectives it can serve |
 | --- | --- | --- |
-| Workbench in 3D: a computer, later a laptop and a phone, with parts, cables and faults | A first computer is on the branch `trial/computer-bench`, untested | 1201: 1.1, 3.2-3.6, 5.1, 5.2; 1202: 4.4 |
+| Workbench in 3D: a computer, later a laptop and a phone, with parts, cables and faults | A computer runs in Case 007: parts, cables, power, memory, two mirrored discs and 16 faults | 1201: 1.1, 3.2-3.6, 5.1, 5.2; 1202: 4.4 |
 | Network: addresses, services, router, Wi-Fi plan, faults | A small one runs in Case 002 | 1201: 2.1-2.8, 5.5; 1202: 1.7, 2.3, 2.10 |
 | Windows desktop: tools, settings, users, logs, browser, malware | Only the command prompts exist | 1202: 1.2-1.7, 1.10, 2.2, 2.4, 2.6, 2.7, 2.11, 3.1, 3.4 |
 | Linux and Mac | A Linux bench runs in Case 001 | 1202: 1.1, 1.8, 1.9, 4.8 |
@@ -23,8 +23,8 @@ Replace 63 small choosing jobs with a few systems that really react, and let eve
 
 Each step is one branch and one pull request that can be reviewed alone.
 
-1. **Corrections.** The ten technical mistakes, the guessable choices and a backup for damaged saves.
-2. **The benchmark case.** Rebuild Case 007 as described below. Play it, measure it and change it until it is good.
+1. **Corrections.** *Done.* The ten technical mistakes, the guessable choices and a backup for damaged saves.
+2. **The benchmark case.** *Built, and waiting for people to play it.* Case 007, as described below. Change it until it is good.
 3. **Standards.** Write down what the benchmark taught: a template, a checklist and tests for later cases.
 4. **Two records.** Detective progress and knowledge, apart. See below.
 5. **Networks,** Cases 004 and 005.
@@ -38,7 +38,7 @@ Network+ and Security+ wait until step 10 is done.
 
 ## The benchmark: Case 007, The Clockmaker's Engine
 
-**Why this one.** Hardware is 25 per cent of Core 1, and hardware and network troubleshooting another 28. The case serves six objectives (1201-3.3 to 3.6, 5.1 and 5.2), all by choosing or ordering today. The parts of a computer come before almost everything else in the matrix. The 3D bench has been started. Case 001 is already the strongest case, so a rebuild there would teach us less.
+**Why this one.** Hardware is 25 per cent of Core 1, and hardware and network troubleshooting another 28. The case serves six objectives (1201-3.3 to 3.6, 5.1 and 5.2), all by choosing or ordering today. The parts of a computer come before almost everything else in the matrix. Case 001 is already the strongest case, so a rebuild there would teach us less.
 
 **What the player does**
 
@@ -62,6 +62,19 @@ Network+ and Security+ wait until step 10 is done.
 - The pages of the reference book for its objectives have been read in full, and each technical claim has a source.
 - A beginner has finished it and can say in their own words how they found the fault.
 
+**Where it stands**
+
+| Goal | State |
+| --- | --- |
+| The right symptom for every fault | Tested for each fault, and for two at once where they stop the start. Three at once are not tested |
+| Guessing fails | Tested in `tests/clockmaker.test.ts`, with random play too |
+| Mouse, keyboard, touch, less movement | A browser test plays all chapters with the buttons. The picture itself is tested with clicks and dragging only, and nobody has tried it with a screen reader |
+| Old saves | Tested. An open one keeps its chapter number, and a closed one stays closed |
+| Pages read, claims with a source | The pages are read. A qualified person has not checked the case |
+| A beginner has finished it | Not yet |
+
+Tests on the bench cost time only where time matters, with the dying disc. Smells and swollen parts are not in it yet.
+
 ## Two separate records
 
 | | Detective progress | Knowledge |
@@ -84,4 +97,4 @@ Technical accuracy, learning, fit with the exam, enjoyment, story, quality of in
 | 31 Dec 2026 | The reference book is the foundation, and the official objectives settle any difference | Project owner, with our reading of “cross-reference” |
 | 31 Dec 2026 | The book's text stays out of the repository and the game. Page references only | Our caution, for copyright |
 | 31 Dec 2026 | States are worked out from content, never typed in | Existing rule of the project |
-| Open | Which case becomes the benchmark | Project owner |
+| 31 Dec 2026 | Case 007 becomes the benchmark, around the 3D computer | Project owner |

@@ -2,7 +2,7 @@
 
 A detective game for the browser that teaches IT support, networking and security through investigations. You examine a machine, question witnesses, tie evidence to theories and defend a written report. A right answer without evidence is sent back.
 
-**Status:** sixteen cases stand on a bookshelf, and a click on a book starts its case. Two are long cases with a whole office to search: Case 001, *The Silent Workstation*, about a computer that will not start, and Case 002, *The Second Doorman*, about a computer that is sent to the wrong place on the network. Cases 003 to 016 are shorter books, and share all 63 A+ topics between them.
+**Status:** sixteen cases stand on a bookshelf, and a click on a book starts its case. Two are long cases with a whole office to search: Case 001, *The Silent Workstation*, about a computer that will not start, and Case 002, *The Second Doorman*, about a computer that is sent to the wrong place on the network. Cases 003 to 016 are shorter books, and share all 63 A+ topics between them. One of these, Case 007, *The Clockmaker's Engine*, has been rebuilt around a computer in 3D that the player builds, tests and repairs. It is meant as the example for the others, and nobody outside has tested it yet.
 
 ## Run it
 
@@ -24,7 +24,8 @@ Set `CHROMIUM` to a browser's path to use one you already have. Set `SHOTS` to a
 - A step-by-step guide for people with no computer knowledge. It gives one action at a time, says why, explains the result and helps less as the case goes on.
 - Plain meanings for unfamiliar words, one click away.
 - Recorded noir music and rain, and sound effects made in the browser, each with its own volume. The recordings and their licences are listed in [`public/audio/CREDITS.md`](public/audio/CREDITS.md). Music: “Night on the Docks - Sax” Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/, and “Satin Danger” Kevin MacLeod, CC0. Rain: Kresiek The Furry, CC0. Sliding books: Kenney, CC0.
-- In the shorter books every chapter has a story, three clues, a job at the workbench, a question and a proof. The 63 jobs are done by trying: fit parts, open and shut ports, put steps in order or type commands from a note, and see what happens.
+- In Case 007, a computer in 3D with 16 possible faults. Its lamps, beeps and screen follow from what is in it, and a report is accepted only if what the player saw rules out the other causes. The last fault changes each time.
+- In the other shorter books every chapter has a story, three clues, a job at the workbench, a question and a proof. The 63 jobs are done by trying: fit parts, open and shut ports, put steps in order or type commands from a note, and see what happens.
 - A handbook with every point of the A+ topics in plain words, to look things up in.
 - Four difficulty levels in the two long cases.
 - Practice that brings back commands with less help each time, and workbench jobs in a new order.
@@ -38,7 +39,7 @@ Set `CHROMIUM` to a browser's path to use one you already have. Set `SHOTS` to a
 ## What is not built
 
 - The Network+ and Security+ campaigns.
-- A full simulation behind Cases 003 to 016. Their workbench answers each choice with a written result.
+- A full simulation behind Cases 003 to 016, except Case 007. Their workbench answers each choice with a written result.
 - A network laboratory where you build your own network, packet analyser and security operations centre.
 - Skill trees, experience points, procedural variation and imported case packs.
 - Optional AI features, accounts and any server.

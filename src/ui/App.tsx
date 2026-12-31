@@ -14,6 +14,8 @@ import { Casebook } from './Casebook';
 import { Game, TOOLS, toolsOf, type Ctx, type Places, type Tool } from './ctx';
 import { Desk } from './Desk';
 import { findDiscord, playing } from './discord';
+import { begin, ID as ENGINE } from '../clockmaker';
+import { Engine } from './Engine';
 import { Files } from './Files';
 import { Guide } from './Guide';
 import { CaseNotes } from './Notes';
@@ -151,6 +153,9 @@ export function App() {
   function screen() {
   if (!s && reading) {
     const b = bookOf(reading)!;
+    if (b.id === ENGINE) return <Engine book={b} r={readings[reading]} set={(r) => turn(b.id, r)} levels={levels} setLevels={setLevels}
+      onJob={(o, alone) => setProfile((p) => firstJob(p, o, Date.now(), alone))} onClose={() => setProfile((p) => remember(p, [], b.id))}
+      leave={() => { setPicked(b.id); setReading(null); scrollTo(0, 0); }} />;
     return <Casebook book={b} r={readings[reading]} set={(r) => turn(b.id, r)} levels={levels} setLevels={setLevels}
       onJob={(o, alone) => setProfile((p) => firstJob(p, o, Date.now(), alone))}
       onClose={() => { turn(b.id, { ...readings[b.id], stage: 4, closed: true }); setProfile((p) => remember(p, [], b.id)); }}
@@ -164,7 +169,7 @@ export function App() {
   }
   if (!s) {
     return <Title profile={profile} saves={saves} picked={picked} readings={readings}
-      onRead={(id, again) => { const r = readings[id]; if (!r || again) turn(id, { ...opened(), closed: !!r?.closed }); write('last', id); sfx('page'); setPicked(id); setReading(id); }} onStudy={(f) => { sfx('page'); setStudy(f); scrollTo(0, 0); }} levels={levels} setLevels={setLevels}
+      onRead={(id, again) => { const r = readings[id]; if (!r || again) turn(id, { ...opened(), closed: !!r?.closed, ...(id === ENGINE ? { more: begin(0) } : {}) }); write('last', id); sfx('page'); setPicked(id); setReading(id); }} onStudy={(f) => { sfx('page'); setStudy(f); scrollTo(0, 0); }} levels={levels} setLevels={setLevels}
       onContinue={(id) => start(saves[id])}
       onNew={(id, d: Difficulty) => { const g = newGame(caseOf(id)!, d); start({ game: g, places: {}, guide: newGuide(g) }); go('desk'); }}
       everything={everything}
