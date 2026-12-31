@@ -21,8 +21,8 @@ export interface Step {
   stuck?: string[];
   /** What a longer step is made of, as [name, key]. */
   track?: [string, string][];
-  /** One link on the evidence board. */
-  link?: { from: string; to: string; rel: Relation; idea: string; q?: string; options?: { id: string; ok?: boolean; note: string }[] };
+  /** One question on the evidence board: which evidence, and whether it points to yes or no. */
+  link?: { from: string; to: string; rel: Relation; q: string; options: { id: string; ok?: boolean; note: string }[] };
   ask?: { q: string; options: { text: string; ok?: boolean; note: string }[] };
   lesson?: string;
 }

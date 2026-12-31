@@ -20,7 +20,7 @@ function Command({ t }: { t: Step }) {
     </div>
   );
 }
-function Ask({ t, onRight }: { t: Step; onRight: () => void }) {
+export function Ask({ t, onRight }: { t: Step; onRight: () => void }) {
   const [pick, setPick] = useState<number | null>(null);
   return (
     <div className="gask"><p><b>{t.ask!.q}</b></p>
@@ -28,38 +28,11 @@ function Ask({ t, onRight }: { t: Step; onRight: () => void }) {
     </div>
   );
 }
-/** One link on the board: pick the evidence, then say what it does to the theory. */
-function Link({ t }: { t: Step }) {
-  const { c, s, setFill } = useGame();
-  const l = t.link!;
-  const [pick, setPick] = useState<number | null>(null);
-  const [ready, setReady] = useState(false);
-  const [help, setHelp] = useState(false);
-  const start = useRef(s.misties);
-  const name = (id: string) => c.evidence.find((e) => e.id === id)!.title;
-  const theory = c.theories.find((x) => x.id === l.to)!.statement;
-  const put = () => {
-    setFill({ from: l.from, to: l.to }); setReady(true);
-    // To the top of the form: its list of links can be taller than the screen.
-    const el = document.querySelector<HTMLElement>('[data-g=tieform]');
-    setTimeout(() => el?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 60);
-  };
-  useEffect(() => () => setFill(null), [setFill]);
-  return (
-    <div className="gask">
-      <p className="gdo">The theory: <b>{l.idea}</b></p>
-      {l.options && <><p><b>{l.q}</b></p>
-        {l.options.map((o, i) => <div key={o.id}><button aria-pressed={pick === i} className={pick === i ? (o.ok ? 'right' : 'wrong') : ''} onClick={() => { setPick(i); sfx(o.ok ? 'right' : 'wrong'); if (o.ok) put(); }}>{name(o.id)}</button>{pick === i && <p className="gnote" role="status">{o.note}</p>}</div>)}</>}
-      {!l.options && !ready && <><p>You found: <b>{name(l.from)}</b>.</p><button onClick={put}>Put both in the menus for me</button></>}
-      {ready && <div role="status">
-        <p className="gdo">Both menus under the board are filled in for you. Now press one of the two lit buttons beside them:</p>
-        <ul className="grel"><li><b>It supports</b> if “{name(l.from)}” helps to show that the theory is <b>true</b>.</li><li><b>It contradicts</b> if it shows that the theory is <b>false</b>.</li></ul>
-        <div className="row"><button onClick={put}>Show me where</button>{!help && <button onClick={() => setHelp(true)}>Which one?</button>}</div>
-        {help && <p className="gnote" role="status">Press <b>{l.rel === 'supports' ? 'It supports' : 'It contradicts'}</b>. “{name(l.from)}” shows that this is {l.rel === 'supports' ? 'true' : 'false'}: {theory}</p>}
-        {s.misties > start.current && <p className="gnote" role="status">Not that one. Nothing is lost, so try the other button. If the menus have changed, press “Show me where” and I will fill them in again.</p>}
-      </div>}
-    </div>
-  );
+/** The question itself is on the board, so the panel only points there. */
+function OnBoard({ done }: { done: boolean }) {
+  const { cork, setCork } = useGame();
+  if (cork) return <><p className="gdo">This step is a question. The cork board is open instead.</p><button className="primary" onClick={() => setCork(false)}>Show me the question</button></>;
+  return <p className="gdo">{done ? 'Well done. Read what it means, then press “Next” under it.' : 'First choose the proof. Then say yes or no.'}</p>;
 }
 /** Sections that Pell sent back, each with what it needs. */
 function Returned() {
@@ -93,17 +66,17 @@ function Body({ t }: { t: Step }) {
   return (
     <div ref={top}>
       {!done && <style>{here ? (targets.length ? `${glow(targets)}{outline:3px solid #ffcf7a!important;outline-offset:3px;animation:beckon 1.6s ease-in-out infinite}${targets.map((n) => `[data-g="${n}"] rect`).join(',')}{stroke:#ffcf7a;stroke-width:4;stroke-dasharray:none}` : '') : `[data-g="tool:${t.tool}"]{outline:3px solid #ffcf7a;outline-offset:-3px}`}</style>}
-      <h2>{t.title}</h2>
+      <h2>{t.link ? 'Answer the question on the board' : t.title}</h2>
       {!here && !done ? <><p>The next step is in the {place!.name.toLowerCase()}.</p><button className="primary" onClick={() => go(t.tool as Tool)}>Go to the {place!.name.toLowerCase()}</button></>
+        : t.link ? <><OnBoard done={done} />{!done && <p className="gwhy"><b>Why?</b> <Words>{t.why}</Words></p>}</>
         : !done ? <>
           {t.do && <p className="gdo"><Words>{t.do}</Words></p>}
           {t.cmd && <Command t={t} />}
-          {t.link && <Link t={t} />}
           {t.track && <ul className="gtrack">{t.track.map(([n, k]) => { const ok = reached(c, s, k); return <li key={k} className={ok ? 'ok' : ''}><span aria-hidden="true">{ok ? '✓' : '○'}</span> {n}<span className="sr">{ok ? ', done' : ', still to do'}</span></li>; })}</ul>}
           {t.id === 'submitreport' && <Returned />}
           <div className="row">
             {t.button && <button className="primary" onClick={() => seen([t.id])}>{t.button}</button>}
-            {targets.length > 0 && !t.link && <button onClick={point}>Show me where</button>}
+            {targets.length > 0 && <button onClick={point}>Show me where</button>}
             {t.stuck && help < t.stuck.length && <button onClick={() => setHelp(help + 1)}>{help ? 'Tell me exactly' : 'I’m stuck'}</button>}
           </div>
           {lost && <p className="gnote" role="status">That control is not on the screen yet. {t.shell === 'winre' ? 'Start the computer from the recovery stick first.' : 'Do the earlier part of this step first.'}</p>}

@@ -37,7 +37,7 @@ export function CaseNotes({ close }: { close: () => void }) {
           })}
           <h3 className="cngroup">Others in the story</h3>
           {c.others.filter((o) => (o.needs ?? []).every((n) => s.obs.includes(n))).map((o) => <article key={o.name} className="who plainwho"><div><h3>{o.name}</h3><p className="role">{o.role}</p><p>{o.who}</p>{moves(o.name)}</div></article>)}
-        </> : groups.length ? groups.map((g) => <div key={g.id}><h3 className="cngroup">{g.title}</h3>{g.items.map((e) => <details key={e.id} className="cnitem"><summary>{nameOf(e)}</summary><p><Words>{e.text}</Words></p><p className="fine">Found: {e.source}</p></details>)}</div>)
+        </> : groups.length ? groups.map((g) => <div key={g.id}><h3 className="cngroup">{g.title}</h3>{g.items.map((e) => <details key={e.id} className="cnitem"><summary>{nameOf(e)}</summary>{e.plain && <p>{e.plain}</p>}<p className={e.plain ? 'fine' : ''}>{e.plain && <b>In more detail: </b>}<Words>{e.text}</Words></p><p className="fine">Found: {e.source}</p></details>)}</div>)
           : <p>Nothing yet. Everything you find will be listed here.</p>}
       </div>
     </section>

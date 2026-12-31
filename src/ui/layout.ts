@@ -1,30 +1,24 @@
 import type { CaseDef, GameState } from '../engine/types';
 import type { Places } from './ctx';
 
-const WIDE = 265, TALL = 112, ACROSS = 4;
-/** Lays the board out in columns: each theory with its own evidence above it, then anything not joined to a theory. */
+const CARD = 215, THEORY = 265, TALL = 130, ACROSS = 1080;
+/** Lays the board out in rows: each theory with its own evidence side by side above it, then anything not joined to a theory. */
 export function tidy(c: CaseDef, s: GameState, on: Places): Places {
   const ids = Object.keys(on);
   const theories = c.theories.filter((t) => ids.includes(t.id));
   const placed = new Set<string>();
-  const columns: { foot?: string; cards: string[] }[] = theories.map((t) => {
-    const cards = s.ties.filter((x) => x.to === t.id && ids.includes(x.from) && !placed.has(x.from)).map((x) => x.from);
-    cards.forEach((i) => placed.add(i));
-    return { foot: t.id, cards };
-  });
-  const loose = ids.filter((i) => !placed.has(i) && !theories.some((t) => t.id === i));
-  for (let i = 0; i < loose.length; i += 3) columns.push({ cards: loose.slice(i, i + 3) });
   const out: Places = {};
-  let top = 20;
-  for (let i = 0; i < columns.length; i += ACROSS) {
-    const row = columns.slice(i, i + ACROSS);
-    const high = Math.max(1, ...row.map((x) => x.cards.length));
-    row.forEach((x, n) => {
-      // Cards sit just above their theory.
-      x.cards.forEach((id, k) => { out[id] = { x: 20 + n * WIDE, y: top + (high - x.cards.length + k) * TALL }; });
-      if (x.foot) out[x.foot] = { x: 20 + n * WIDE, y: top + high * TALL + 40 };
-    });
-    top += high * TALL + 40 + 170;
+  let x = 20, y = 20;
+  for (const t of theories) {
+    const cards = s.ties.filter((k) => k.to === t.id && ids.includes(k.from) && !placed.has(k.from)).map((k) => k.from);
+    cards.forEach((i) => placed.add(i));
+    const wide = Math.max(THEORY, cards.length * CARD);
+    if (x > 20 && x + wide > ACROSS) { x = 20; y += TALL + 220; }
+    cards.forEach((id, k) => { out[id] = { x: x + (wide - cards.length * CARD) / 2 + k * CARD, y }; });
+    out[t.id] = { x: x + (wide - THEORY) / 2, y: y + TALL + 30 };
+    x += wide + 20;
   }
+  if (theories.length) y += TALL + 220;
+  ids.filter((i) => !placed.has(i) && !out[i]).forEach((id, k) => { out[id] = { x: 20 + (k % 5) * CARD, y: y + Math.floor(k / 5) * TALL }; });
   return out;
 }

@@ -27,7 +27,7 @@ it('ties every statement to a person whose notes can show it', () => { for (cons
 it('lays out a full board with no card on top of another', () => {
   const p = investigate(new Player('apprentice')); const on = Object.fromEntries([...c.theories.map((t) => t.id), ...p.s.evidence].map((i) => [i, { x: 0, y: 0 }]));
   const at = Object.values(tidy(c, p.s, on)); expect(at).toHaveLength(Object.keys(on).length);
-  at.forEach((a, i) => at.slice(i + 1).forEach((b) => expect(Math.abs(a.x - b.x) >= 240 || Math.abs(a.y - b.y) >= 100).toBe(true)));
+  at.forEach((a, i) => at.slice(i + 1).forEach((b) => expect(Math.abs(a.x - b.x) >= 205 || Math.abs(a.y - b.y) >= 100).toBe(true)));
 });
 it('sends every hint to a tool that exists', () => c.hints.forEach((h) => expect(TOOLS.map((t) => t.id as string)).toContain(h.tool)));
 

@@ -21,7 +21,8 @@ export type Places = Record<string, { x: number; y: number }>;
 export interface Ctx {
   c: CaseDef;
   s: GameState;
-  act: (a: Action) => Outcome;
+  /** A quiet action says nothing in the corner, because the screen itself answers. */
+  act: (a: Action, quiet?: boolean) => Outcome;
   tool: Tool;
   go: (t: Tool, focus?: string) => void;
   focus: string | null;
@@ -32,9 +33,9 @@ export interface Ctx {
   clock: string;
   guide: GuideState;
   setGuide: (g: GuideState) => void;
-  /** What the guide has put in the board's two menus. */
-  fill: { from: string; to: string } | null;
-  setFill: (f: { from: string; to: string } | null) => void;
+  /** Whether the board is shown as cork and threads, or as one question at a time. */
+  cork: boolean;
+  setCork: (on: boolean) => void;
 }
 export const Game = createContext<Ctx>(null!);
 export const useGame = () => useContext(Game);

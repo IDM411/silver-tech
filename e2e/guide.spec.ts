@@ -44,20 +44,26 @@ test('a beginner can finish the case by following the guide and nothing else', a
   await p.goto('/'); await p.getByRole('button', { name: 'Begin the investigation' }).click(); await p.getByRole('button', { name: 'Take the case' }).click();
   const g = p.getByRole('complementary', { name: 'Your guide' });
   for (const t of steps) {
-    await expect(g.getByRole('heading', { name: t.title, exact: true })).toBeVisible();
+    await expect(g.getByRole('heading', { name: t.link ? 'Answer the question on the board' : t.title, exact: true })).toBeVisible();
     const move = g.getByRole('button', { name: /^Go to the/ }); if (await move.count()) await move.click();
-    if (t.id === 'boardintro') expect(await p.locator('.react-flow').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+    if (t.id === 'boardintro') { await p.getByRole('button', { name: 'Show the full cork board' }).click(); expect(await p.locator('.react-flow').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgba(0, 0, 0, 0)'); await p.getByRole('button', { name: 'Show one question at a time' }).click(); }
+    if (t.id === 'reportintro') { await shot(p, 'g-done'); }
     if (SCAN.includes(t.id)) { await p.waitForTimeout(350); await accessible(p, t.id); await shot(p, `g-${t.id}`); }
     if (t.button) { await g.getByRole('button', { name: t.button.replace("'", "'") }).click(); continue; }
     if (t.cmd) await g.getByRole('button', { name: 'Run it for me' }).click();
     else if (t.link) {
-      const good = t.link.options?.find((o) => o.ok);
-      if (good) { const bad = t.link.options!.find((o) => !o.ok)!; await g.getByRole('button', { name: titles[bad.id], exact: true }).click(); await expect(g).toContainText(bad.note); await g.getByRole('button', { name: titles[good.id], exact: true }).click(); }
-      else await g.getByRole('button', { name: 'Put both in the menus for me' }).click();
-      const [yes, no] = t.link.rel === 'supports' ? ['It supports', 'It contradicts'] : ['It contradicts', 'It supports'];
-      const form = p.locator('.tieform'); await expect(form.getByRole('button', { name: yes })).toBeInViewport();
-      if (t.id === 'legacy1') { await form.getByRole('button', { name: no }).click(); await expect(g).toContainText('try the other button'); await p.waitForTimeout(500); await accessible(p, 'link'); await shot(p, 'g-link'); await g.getByRole('button', { name: 'Which one?' }).click(); await expect(g).toContainText('Press It supports'); }
-      await form.getByRole('button', { name: yes }).click();
+      const q = p.getByRole('region', { name: 'The question' }), good = t.link.options!.find((o) => o.ok)!, bad = t.link.options!.find((o) => !o.ok)!;
+      const pick = (id: string) => q.locator('.qpicks button').filter({ has: p.locator('b', { hasText: titles[id] }) }).click();
+      if (t.id === 'bcd2') { await p.setViewportSize({ width: 375, height: 760 }); await p.waitForTimeout(300); await shot(p, 'g-phone'); expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375); await p.setViewportSize({ width: 1280, height: 800 }); }
+      if (t.id === 'hand2') { await p.getByRole('button', { name: 'Show the full cork board' }).click(); await expect(g).toContainText('The cork board is open instead'); await p.getByRole('button', { name: 'Tidy the board' }).click(); await p.waitForTimeout(600); await accessible(p, 'cork'); await shot(p, 'g-cork'); await g.getByRole('button', { name: 'Show me the question' }).click(); await p.locator('.qlist summary').first().click(); await p.locator('.qlist').scrollIntoViewIfNeeded(); await shot(p, 'g-worked'); }
+      await expect(q.locator('h2')).toBeVisible(); await expect(p.locator('.react-flow')).toHaveCount(0);
+      await pick(bad.id); await expect(q).toContainText(bad.note); await expect(q.getByRole('button', { name: 'Yes', exact: true })).toHaveCount(0); await pick(good.id);
+      const [yes, no] = t.link.rel === 'supports' ? ['Yes', 'No'] : ['No', 'Yes'];
+      if (t.id === 'legacy1') { await q.getByRole('button', { name: no, exact: true }).click(); await expect(q).toContainText('That points to yes'); await accessible(p, 'question'); await shot(p, 'g-question'); }
+      await q.getByRole('button', { name: yes, exact: true }).click(); await expect(p.locator('.slip')).toHaveCount(0);
+      if (['legacy1', 'legacy2', 'clock2'].includes(t.id)) { await accessible(p, 'answer'); await shot(p, `g-answer-${t.id}`); }
+      if (t.ask) for (const ok of [false, true]) await q.locator('.gask').getByRole('button', { name: t.ask.options.find((o) => !!o.ok === ok)!.text, exact: true }).click();
+      await q.getByRole('button', { name: 'Next', exact: true }).click(); continue;
     } else if (BY_HAND[t.id]) await BY_HAND[t.id](p);
     else for (const n of t.target!.split(' ')) { const el = p.locator(`[data-g="${n}"]`).first(); if (n === 'setup' && t.target !== 'setup') continue; await el.click(); }
     if (t.ask) {

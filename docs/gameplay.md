@@ -26,7 +26,7 @@ Steps 2 to 6 can happen in any order.
 | Recovery console | Repair the boot files with Windows commands |
 | File explorer | Read recovered documents, messages and event logs |
 | Interview room | Question witnesses and confront them with evidence |
-| Evidence board | Pin theories and tie evidence as supporting or contradicting |
+| Evidence board | With the guide on: answer one plain question at a time. Without it, or by choice: pin theories on cork and tie evidence as supporting or contradicting |
 | Notebook | Review automatic discoveries and write private notes |
 | Case notes | Open from any screen as a small pop-up: who each person is, what they said, when they came and went, and all the evidence |
 | Library | Read lessons and take checks |
@@ -71,7 +71,7 @@ The guide is a panel beside every tool. It exists because the first player, a be
 - Each step has one action, the reason for it, and an explanation of the result.
 - The control to use is lit up. Commands are explained word by word, and can be typed or run from the panel.
 - Short questions check that the player can say what a result means before moving on.
-- One step never asks for more than one idea. On the evidence board each step is a single link: the player picks the evidence from three, the guide fills in the menus, and the player decides whether it supports or contradicts the theory. An earlier version asked for four links at once, and the first player got lost there.
+- One step never asks for more than one idea. On the evidence board each step is one everyday yes or no question: the player picks the proof from three, answers, and reads the answer with its proof. A wrong answer in this view is explained and not counted. Two earlier versions used the cork board here, with menus and threads, and the first player got lost in both.
 - Longer steps show a list of what is done and what is left. The report is written one section at a time, and sections that come back are listed with what they need.
 - The guide only reads the state of the game, so a player can wander off, turn it off or come back at any time.
 

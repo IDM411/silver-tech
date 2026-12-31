@@ -15,6 +15,8 @@ export interface EvidenceDef {
   group: string;
   source: string;
   text: string;
+  /** What it means, for somebody who knows nothing about computers. */
+  plain?: string;
   /** Observations that must all have been made before the item is entered in the notebook. */
   when: string[];
   /** For claims only: what settles them. */
@@ -31,6 +33,9 @@ export interface TheoryDef {
   id: string;
   kind: 'fault' | 'cause' | 'inference' | 'person';
   statement: string;
+  /** The same idea as a yes or no question in everyday words, and its answer once it is settled. */
+  ask: string;
+  answer: string;
   /** Offered once any of these are in the notebook. */
   offer: string[];
   truth: boolean;

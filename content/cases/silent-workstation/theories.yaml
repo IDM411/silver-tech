@@ -1,4 +1,6 @@
 - id: ssd
+  ask: "Did the drive break?"
+  answer: "No. The drive is healthy."
   kind: fault
   statement: The solid-state drive has failed.
   offer: [e-symptom]
@@ -11,6 +13,8 @@
   settledText: The drive answers, reports itself healthy and gives up its files. It has not failed.
   concept: drivehealth
 - id: legacy
+  ask: "Was the computer set to start in the wrong way?"
+  answer: "Yes. It was set to the old way of starting, and its drive needs the modern way."
   kind: fault
   statement: The firmware is set to legacy boot, and this disk can only start through UEFI.
   offer: [e-fwboot, e-gpt]
@@ -20,6 +24,8 @@
   settledText: Legacy firmware looks for start-up code in the disk's first sector. A GPT disk keeps its loader in the EFI system partition, where legacy firmware never looks. So it reports that nothing can be started.
   concept: uefi
 - id: bcd
+  ask: "Was a file that Windows needs to start missing?"
+  answer: "Yes. The file that tells the computer where Windows is had been deleted."
   kind: fault
   statement: The Windows boot configuration store is missing from the EFI system partition.
   offer: [e-esp, e-deleted, e-bcderror]
@@ -30,6 +36,8 @@
   settledText: Two separate looks agree. The store was there on Thursday morning and it is not there now. Without it, Windows Boot Manager does not know what to load.
   concept: bootchain
 - id: battery
+  ask: "Did a flat battery make the computer forget its settings?"
+  answer: "No. The battery is fine."
   kind: cause
   statement: The CMOS battery ran down and the firmware lost its settings.
   offer: [e-fwboot, e-clock]
@@ -42,6 +50,8 @@
   settledText: The battery is sound. A clock that has lost power returns to a factory date. It does not lose exactly one hour. And lost settings would have returned to UEFI, which is the default.
   concept: power
 - id: update
+  ask: "Did Wednesday's update break the computer?"
+  answer: "No. The computer worked after the update."
   kind: cause
   statement: Wednesday's firmware update broke the start-up settings.
   offer: [c-achter-update, e-fwlog]
@@ -53,6 +63,8 @@
   settledText: The machine started twice after the update, once on Wednesday and once on Thursday. The update was real, and it had nothing to do with this.
   concept: eventlogs
 - id: unplug
+  ask: "Did pulling the plug damage the computer?"
+  answer: "No. The computer was already switched off."
   kind: cause
   statement: Losing power when the desk strip was unplugged damaged the system.
   offer: [c-okonjo-unplug]
@@ -63,6 +75,8 @@
   settledText: Windows had been shut down for about three hours when the strip was pulled. There was nothing running to damage.
   concept: eventlogs
 - id: hand
+  ask: "Did somebody do this on purpose?"
+  answer: "Yes. Somebody sat at the keyboard and did it step by step."
   kind: cause
   statement: Somebody sat at the keyboard and made these changes on purpose.
   offer: [e-fwlog, e-deleted]
@@ -75,6 +89,8 @@
   settledText: Setup was entered twice in one night, with a USB system started in between, and a single file was removed from the partition that matters. Faults do not work in that order.
   concept: eventlogs
 - id: clock
+  ask: "Was the computer's clock put back an hour on Thursday night?"
+  answer: "Yes. After that, every time it wrote down is one hour too early."
   kind: inference
   statement: The firmware clock was put back one hour during the night session on Thursday.
   offer: [e-clock, e-fwlog]
@@ -91,6 +107,8 @@
     an hour later than it says.
   concept: clock
 - id: orrell
+  ask: "Did Orrell do it herself before she left?"
+  answer: "No. It was done after she had gone."
   kind: person
   statement: Orrell disabled her own machine before she left.
   offer: [e-plan, e-draft]
@@ -100,6 +118,8 @@
   replies: { e-plan: "She planned to be away. Read the rest of the note, though. She also planned to come back to this machine." }
   settledText: Windows shut down normally at 18:02, she was out of the door at 18:05, and she did not come back. The changes were made that night.
 - id: achterberg
+  ask: "Did Achterberg do it during his visit?"
+  answer: "No. He had left before it began."
   kind: person
   statement: Achterberg altered the workstation during his visit on Thursday.
   offer: [c-achter-update, e-badge, e-fwnopw]
@@ -110,6 +130,8 @@
   fits: [e-fwnopw, c-achter-update]
   settledText: The session began at 23:36, half an hour after he left. The entry that seemed to catch him was written by a clock that was an hour slow. While that clock appears to put him at the desk, the switch has him typing in the basement.
 - id: falk
+  ask: "Did Falk do it to delay the story?"
+  answer: "No. He was not in the building that night."
   kind: person
   statement: Falk disabled the machine to hold the story.
   offer: [c-falk-attempt, e-draft]
@@ -118,6 +140,8 @@
   fits: [c-falk-attempt]
   settledText: Falk went home at 18:40 and came back at 08:04. He was nowhere near the desk that night. What he has been slow to mention is a different matter.
 - id: vance
+  ask: "Was Vance the only person in the building when it was done?"
+  answer: "Yes. By then everybody else had gone home."
   kind: person
   statement: Vance was in the building, and nobody else was, when the workstation was altered.
   offer: [e-badge, c-vance-left]

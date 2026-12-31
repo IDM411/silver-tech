@@ -79,6 +79,7 @@
   supports: [[e-fwlog]]
   settled: { supported: "His account matches the log entry by entry: Setup, Secure Boot, the stick, Setup again, boot mode, power off." }
 - id: e-symptom
+  plain: "The computer has power, but it found nothing it could start."
   group: errors
   title: "“No bootable device found”"
   kind: finding
@@ -87,6 +88,7 @@
   when: [boot.nodevice]
   concept: bootchain
 - id: e-dust
+  plain: "The dust was unbroken, so nobody had opened the case."
   group: checks
   title: Unbroken dust on the case
   kind: finding
@@ -94,6 +96,7 @@
   text: The dust across the side panel join was unbroken before we opened it. Nobody had been inside the case recently.
   when: [seam.seen]
 - id: e-port
+  plain: "One USB socket is clean and the other is dusty. Something was plugged in there not long ago."
   group: checks
   title: A wiped USB port
   kind: circumstantial
@@ -101,6 +104,7 @@
   text: The left front USB port is clean while its neighbour is full of dust. Something was plugged in there not long ago.
   when: [usb.seen]
 - id: e-psu
+  plain: "The part that feeds the computer electricity works properly."
   group: checks
   title: Power supply within tolerance
   kind: finding
@@ -109,6 +113,7 @@
   when: [psu.tested]
   concept: power
 - id: e-cmos
+  plain: "You measured the small battery inside, and it is as good as new."
   group: checks
   title: CMOS battery reads 3.02 V
   kind: finding
@@ -117,6 +122,7 @@
   when: [battery.tested]
   concept: power
 - id: e-fwstorage
+  plain: "The computer can see its drive."
   group: checks
   title: Firmware can see the drive
   kind: finding
@@ -125,6 +131,7 @@
   when: [fw.storage]
   concept: drivehealth
 - id: e-fwboot
+  plain: "The computer was set to the old way of starting."
   group: errors
   title: Boot mode is Legacy only
   kind: finding
@@ -133,6 +140,7 @@
   when: [fw.boot]
   concept: uefi
 - id: e-fwnopw
+  plain: "There is no password on the computer's settings, so anybody could change them."
   group: errors
   title: No firmware password
   kind: finding
@@ -141,6 +149,7 @@
   when: [fw.security]
   concept: uefi
 - id: e-clock
+  plain: "The computer's own clock is exactly one hour slow."
   group: errors
   title: Firmware clock is one hour slow
   kind: finding
@@ -149,6 +158,7 @@
   when: [fw.main]
   concept: clock
 - id: e-fwlog
+  plain: "The computer's own diary. Late on Thursday somebody opened the settings, started a USB stick and changed how the computer starts."
   group: events
   title: Firmware event log
   kind: fact
@@ -161,6 +171,7 @@
   when: [fw.log]
   concept: clock
 - id: e-smart
+  plain: "The drive checked itself and found nothing wrong."
   group: checks
   title: Drive health is good
   kind: finding
@@ -169,6 +180,7 @@
   when: [smart.health]
   concept: drivehealth
 - id: e-cycles
+  plain: "The computer was switched on twice after Orrell left, and nobody mentioned it."
   group: events
   title: Two power-ons nobody mentioned
   kind: finding
@@ -177,6 +189,7 @@
   when: [smart.cycles, doc.monitor]
   concept: drivehealth
 - id: e-gpt
+  plain: "The drive is the modern kind. Windows on it starts only in the modern way."
   group: checks
   title: The disk uses GPT
   kind: finding
@@ -185,6 +198,7 @@
   when: [drive.gpt]
   concept: partitions
 - id: e-image
+  plain: "Your copy of the drive is exact."
   group: checks
   title: Verified image of the drive
   kind: finding
@@ -193,6 +207,7 @@
   when: [image.verified]
   concept: handling
 - id: e-esp
+  plain: "The file called BCD, which tells the computer where Windows is, was not in its folder."
   group: errors
   title: The boot store is missing
   kind: finding
@@ -201,6 +216,7 @@
   when: [esp.listed]
   concept: bootchain
 - id: e-deleted
+  plain: "You found traces of the BCD file. It had been there, and it was deleted."
   group: errors
   title: A deleted boot store
   kind: finding
@@ -209,6 +225,7 @@
   when: [esp.deleted]
   concept: bootchain
 - id: e-bcderror
+  plain: "After you fixed the first fault, the computer said that its BCD file was missing."
   group: errors
   title: "A second fault: error 0xc000000f"
   kind: finding
@@ -217,6 +234,7 @@
   when: [boot.bcderror]
   concept: bootchain
 - id: e-ntfs
+  plain: "Orrell's own files are all still there."
   group: checks
   title: Orrell's files are intact
   kind: finding
@@ -225,6 +243,7 @@
   when: [ntfs.readable]
   concept: partitions
 - id: e-syslog
+  plain: "Windows' own diary. It started normally on Thursday morning and was shut down normally at 18:02."
   group: events
   title: Windows log for Thursday
   kind: fact
@@ -233,6 +252,7 @@
   when: [file.events]
   concept: eventlogs
 - id: e-badge
+  plain: "The door's record of who came in and went out, and when."
   group: events
   title: Courier door register
   kind: fact
@@ -242,6 +262,7 @@
     from 20:01 to 22:15, Achterberg from 21:08 to 23:06. Vance left at 19:02, returned at 23:28 and left at 00:03.
   when: [doc.register]
 - id: e-switch
+  plain: "The technician was working in the basement from 22:41 to 23:02."
   group: events
   title: Achterberg's switch session
   kind: fact
@@ -249,6 +270,7 @@
   text: Achterberg was logged in at the basement switch from 22:41 to 23:02 and confirmed steps by hand at 22:55 and 22:58.
   when: [doc.switch]
 - id: e-draft
+  plain: "Orrell's news story, and a list of the payments she was looking into."
   group: papers
   title: The Meridian draft and ledger
   kind: fact
@@ -256,6 +278,7 @@
   text: Orrell's article says Meridian Harbour Group paid to have flood surveys altered. The ledger shows payments to a firm called Lintel Practice that has no office and no staff. Meridian is also negotiating to buy the Courier.
   when: [file.draft, file.ledger]
 - id: e-plan
+  plain: "Her note says that she planned to take a train to meet somebody."
   group: papers
   title: Orrell planned to go
   kind: fact
@@ -263,6 +286,7 @@
   text: Her notes for Thursday plan a 19:20 train to the coast to meet a source, with her telephone off until Saturday. She expected to work on the draft again on Monday, on this machine.
   when: [file.plan]
 - id: e-vmail
+  plain: "Vance asked Orrell whether there was another copy of her story."
   group: papers
   title: Vance asked about the draft
   kind: circumstantial
@@ -270,6 +294,7 @@
   text: On Thursday afternoon Vance asked Orrell whether any copy of the draft existed away from her desk, and whether it could wait until Monday.
   when: [file.vmail]
 - id: e-restored
+  plain: "Your repaired copy started, once both faults were fixed."
   group: checks
   title: The clone starts
   kind: finding

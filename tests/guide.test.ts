@@ -32,6 +32,11 @@ const DO: Record<string, (p: Player) => void> = {
 const play = (p: Player, t: Step) => { if (t.cmd) p.do({ type: t.shell ?? 'linux', line: t.cmd }); else if (t.link) p.tie(t.link.from, t.link.to, t.link.rel); else DO[t.id]?.(p); };
 
 describe('the guide', () => {
+  it('has an everyday question and answer for every theory, and plain words for every finding', () => {
+    for (const t of c.theories) { expect(t.ask, t.id).toMatch(/\?$/); expect(t.answer.startsWith(t.truth ? 'Yes.' : 'No.'), t.id).toBe(true); }
+    for (const e of c.evidence.filter((x) => x.kind !== 'claim')) expect(e.plain, e.id).toBeTruthy();
+    const jargon = /firmware|partition|GPT|EFI|legacy|boot|CMOS|SHA/i; for (const x of [...c.theories.flatMap((t) => [t.ask, t.answer]), ...c.evidence.map((e) => e.plain ?? '')]) expect(x).not.toMatch(jargon);
+  });
   it('leads from the first question to a closed case, each step finished by its own action and not before', () => {
     const p = new Player('apprentice');
     for (const t of steps) {
@@ -55,7 +60,7 @@ describe('the guide', () => {
   it('explains every abbreviation it uses', () => {
     const known = new Set(glossary.flatMap((g) => g.word.split(/[\s-]/)));
     const ok = new Set(['LINTEL', 'MB', 'GB', 'PASSED', 'DISKPART', 'SYSTEM', 'LOG', 'CD', 'S', 'F2']);
-    for (const t of steps) for (const w of [t.do ?? '', t.link?.idea ?? '', t.why, t.see ?? ''].join(' ').match(/\b[A-Z]{2,}\b/g) ?? []) expect(known.has(w) || ok.has(w), `${t.id}: ${w}`).toBe(true);
+    for (const t of steps) for (const w of [t.do ?? '', t.link?.q ?? '', t.why, t.see ?? ''].join(' ').match(/\b[A-Z]{2,}\b/g) ?? []) expect(known.has(w) || ok.has(w), `${t.id}: ${w}`).toBe(true);
   });
   it('keeps its place in a save, and switches on for beginners with an older save', () => {
     const p = new Player('apprentice'); const g = { on: true, seen: ['welcome'] };

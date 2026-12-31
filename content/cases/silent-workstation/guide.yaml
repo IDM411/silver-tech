@@ -589,26 +589,31 @@
     - id: boardintro
       title: What the evidence board is for
       tool: board
-      do: "You know what happened. Now you show how you know. A theory is an idea that may be true or false, such as “the drive has failed”. Evidence is something you found. On this board you join one piece of evidence to one theory. To look something up as you work, press “Case notes” at the top."
-      why: "Each time you say one of two things. “It supports” means the evidence helps to show that the theory is true. “It contradicts” means the evidence shows that the theory is false. I will take you through them one at a time."
-      button: Let's do one together
+      do: "You have found a lot. Now you put it together. The board asks you one question at a time. For each one you choose the proof, and then you answer yes or no. If you want to look something up, press “Case notes” at the top."
+      why: "Anybody can guess. A detective can say how they know. You cannot break anything here, so if an answer is wrong, just try again."
+      button: Show me the first question
     - id: tiessd
       title: Did the drive break?
       tool: board
-      target: rel
-      link: { from: e-smart, to: ssd, rel: contradicts, idea: The drive has broken. }
+      link:
+        from: e-smart
+        to: ssd
+        rel: contradicts
+        q: Which of these tells you about the drive's health?
+        options:
+          - { id: e-plan, note: "That is about where Orrell went. Look for a test of the drive." }
+          - { id: e-smart, ok: true, note: "Yes. You asked the drive to check itself, and it found nothing wrong." }
+          - { id: e-clock, note: "That is about the clock. Look for a test of the drive." }
       why: This was the easy answer that Falk hoped for. You asked the drive about its health, and it was fine.
       done: [[ssd]]
-      see: "The theory is crossed out, because a healthy drive cannot also be a broken one. That is all there is to it: one piece of evidence, one theory, one button."
+      see: "So something else stopped the computer. That is how every question works: choose the proof, then answer yes or no."
     - id: legacy1
       title: Was it looking in the wrong way?
       tool: board
-      target: rel
       link:
         from: e-fwboot
         to: legacy
         rel: supports
-        idea: The computer was set to the old way of starting, and this drive needs the modern way.
         q: Which thing that you found shows how the computer was set?
         options:
           - { id: e-image, note: "That shows your copy is exact. It says nothing about the settings." }
@@ -616,16 +621,14 @@
           - { id: e-plan, note: "That is about where she went. Look for a setting." }
       why: This was fault number one.
       done: [["tie:e-fwboot>legacy", legacy]]
-      see: "Good. The board still says “Not proved yet”, and that is normal. This theory has two halves: how the computer was set, and what the drive needs. You have shown the first half."
+      see: "That is half of it. You have shown how the computer was set. Now show what the drive needs."
     - id: legacy2
       title: What did the drive need?
       tool: board
-      target: rel
       link:
         from: e-gpt
         to: legacy
         rel: supports
-        idea: The computer was set to the old way of starting, and this drive needs the modern way.
         q: Which thing that you found shows that this drive needs the modern way?
         options:
           - { id: e-gpt, ok: true, note: "Yes. Windows on a GPT drive starts only in the modern way, UEFI." }
@@ -633,33 +636,29 @@
           - { id: e-clock, note: "The clock has nothing to do with how a drive is started." }
       why: Two facts that fit together are much stronger than one.
       done: [[legacy]]
-      see: "Proved. Because your repair also worked, the board calls it a root cause. That means the real reason, and not just a sign of it."
+      see: "This is the first of the two real faults. The computer was looking for Windows in a place where this drive does not keep it."
     - id: bcd1
       title: Was a start-up file missing?
       tool: board
-      target: rel
       link:
         from: e-esp
         to: bcd
         rel: supports
-        idea: The BCD file, the list that tells the computer where Windows is, was gone.
         q: Where did you first notice that the file was gone?
         options:
           - { id: e-syslog, note: "That shows Windows working on Thursday. It does not mention the missing file." }
           - { id: e-fwboot, note: "That is the first fault. This is about the second one." }
           - { id: e-esp, ok: true, note: "Yes. You listed the folder, and BCD was not in it." }
-      why: "This was fault number two. The board calls the BCD file the “boot configuration store”. It is the same thing."
+      why: "This was fault number two."
       done: [["tie:e-esp>bcd", bcd]]
       see: That is one look at it. Now find a second one that agrees.
     - id: bcd2
       title: Was it ever there?
       tool: board
-      target: rel
       link:
         from: e-deleted
         to: bcd
         rel: supports
-        idea: The BCD file, the list that tells the computer where Windows is, was gone.
         q: What else shows that the file had been there and was removed?
         options:
           - { id: e-deleted, ok: true, note: "Yes. You found _CD among the deleted files. That is BCD without its first letter." }
@@ -667,33 +666,29 @@
           - { id: e-badge, note: "That shows who was in the building. You will use it later." }
       why: One finding could be a mistake. Two that agree are hard to argue with.
       done: [[bcd]]
-      see: Both faults are proved. Next you will clear away the innocent explanations.
+      see: "This is the second real fault. Now you know what broke. Next, ask whether it could have been an accident."
     - id: clearbattery
       title: Was it the battery?
       tool: board
-      target: rel
       link:
         from: e-cmos
         to: battery
         rel: contradicts
-        idea: The small battery ran flat, and the computer forgot its settings.
         q: Which thing that you found shows that the battery was not flat?
         options:
           - { id: e-fwnopw, note: "That is about a password. Look for a measurement." }
           - { id: e-cmos, ok: true, note: "Yes. You measured it, and it was as good as new." }
           - { id: e-esp, note: "That is about a missing file. You tested the battery itself." }
-      why: "If you skip the innocent explanations, somebody will ask about them. Remember that you are showing this one is false."
+      why: "If you do not rule out an accident, somebody will ask about it."
       done: [[battery]]
-      see: Crossed out. A flat battery was a fair idea, and your measurement ended it.
+      see: A flat battery was a fair idea, and your measurement ended it.
     - id: clearupdate
       title: Was it Wednesday's update?
       tool: board
-      target: rel
       link:
         from: e-syslog
         to: update
         rel: contradicts
-        idea: The technician's update on Wednesday broke the computer.
         q: "The update was on Wednesday. Which record shows the computer working after it?"
         options:
           - { id: e-syslog, ok: true, note: "Yes. Windows started normally on Thursday morning, after the update." }
@@ -705,12 +700,10 @@
     - id: clearplug
       title: Was it the pulled plug?
       tool: board
-      target: rel
       link:
         from: e-syslog
         to: unplug
         rel: contradicts
-        idea: The cleaner pulled the plug while the computer was running, and that damaged it.
         q: "The cleaner pulled the plug at about nine. Which record shows that the computer was already off?"
         options:
           - { id: e-badge, note: "That shows when she was in the building. It does not say whether the computer was on." }
@@ -725,12 +718,10 @@
     - id: clock1
       title: Can you trust the clock?
       tool: board
-      target: rel
       link:
         from: e-clock
         to: clock
         rel: supports
-        idea: Somebody's visit on Thursday night put the computer's clock back by one hour.
         q: Which thing that you found shows that the clock is wrong?
         options:
           - { id: e-cmos, note: "A good battery keeps the clock running. It does not tell you whether the time is right." }
@@ -742,12 +733,10 @@
     - id: clock2
       title: When did the clock jump?
       tool: board
-      target: rel
       link:
         from: e-fwlog
         to: clock
         rel: supports
-        idea: Somebody's visit on Thursday night put the computer's clock back by one hour.
         q: Which record shows the time jumping backwards on Thursday night?
         options:
           - { id: e-badge, note: "The door's clock is correct, so its times never jump." }
@@ -765,12 +754,10 @@
     - id: who1
       title: Who was in the building?
       tool: board
-      target: rel
       link:
         from: e-badge
         to: vance
         rel: supports
-        idea: Vance was in the building when it was done, and nobody else was.
         q: Which record shows who was inside at 23:56?
         options:
           - { id: e-badge, ok: true, note: "Yes. Vance's badge came in at 23:28 and left at 00:03. Everybody else had gone." }
@@ -778,16 +765,14 @@
           - { id: e-deleted, note: "That shows what was done, not who was there." }
       why: You have the real time. Now you need the door.
       done: [["tie:e-badge>vance", vance]]
-      see: That is the door. Now join it to the time that the change was made.
+      see: That tells you who was inside. Now show when the change was made.
     - id: who2
       title: When was the change made?
       tool: board
-      target: rel
       link:
         from: e-fwlog
         to: vance
         rel: supports
-        idea: Vance was in the building when it was done, and nobody else was.
         q: Which record shows when the settings were changed?
         options:
           - { id: e-smart, note: "That is about the drive's health." }
@@ -799,12 +784,10 @@
     - id: hand1
       title: Was it done on purpose?
       tool: board
-      target: rel
       link:
         from: e-fwlog
         to: hand
         rel: supports
-        idea: Somebody sat at the keyboard and did this on purpose.
         q: Which record lists the steps that somebody took that night?
         options:
           - { id: e-gpt, note: "That is about how the drive is divided." }
@@ -816,12 +799,10 @@
     - id: hand2
       title: What was removed?
       tool: board
-      target: rel
       link:
         from: e-deleted
         to: hand
         rel: supports
-        idea: Somebody sat at the keyboard and did this on purpose.
         q: Which finding shows that exactly the right file was removed?
         options:
           - { id: e-deleted, ok: true, note: "Yes. Of all the files on the drive, the one that Windows needs to start was deleted." }
