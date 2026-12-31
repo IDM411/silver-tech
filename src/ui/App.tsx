@@ -12,6 +12,7 @@ import { Board } from './Board';
 import { Casebook } from './Casebook';
 import { Game, TOOLS, toolsOf, type Ctx, type Places, type Tool } from './ctx';
 import { Desk } from './Desk';
+import { findDiscord, playing } from './discord';
 import { Files } from './Files';
 import { Guide } from './Guide';
 import { CaseNotes } from './Notes';
@@ -41,6 +42,21 @@ export function openSave(text: string | null): Saved | null {
   } catch { return null; }
 }
 const toolFromHash = (): Tool => { const h = location.hash.slice(1); return TOOLS.some((t) => t.id === h) ? (h as Tool) : 'desk'; };
+
+/** Everything the game has kept in this browser, as one code. The Discord switch stays behind, so that it is never on by surprise. */
+const KEPT = /^(save(:[\w-]+)?|book:[\w-]+|last|profile|sound)$/;
+const kept = () => Object.keys(localStorage).filter((k) => k.startsWith(`${KEY}:`) && KEPT.test(k.slice(KEY.length + 1)));
+const everything = () => { try { return btoa(Array.from(new TextEncoder().encode(JSON.stringify({ all: Object.fromEntries(kept().map((k) => [k.slice(KEY.length + 1), localStorage.getItem(k)])) })), (b) => String.fromCharCode(b)).join('')); } catch { return ''; } };
+/** Puts such a code in place of what is here. Answers null if the text is not one. */
+function replaceAll(text: string, sure: boolean): 'ask' | 'done' | null {
+  try {
+    const all = Object.entries(JSON.parse(text).all as Record<string, unknown>);
+    if (!all.length || !all.every(([k, v]) => KEPT.test(k) && typeof v === 'string' && (k === 'last' || JSON.parse(v)))) return null;
+    if (!sure && kept().some((k) => /:(save|book)/.test(k))) return 'ask';
+    kept().forEach((k) => localStorage.removeItem(k)); all.forEach(([k, v]) => localStorage.setItem(`${KEY}:${k}`, v as string));
+    return 'done';
+  } catch { return null; }
+}
 
 export function App() {
   const [saves, setSaves] = useState<Record<string, Saved>>(() => {
@@ -78,6 +94,15 @@ export function App() {
   useEffect(() => { write('profile', JSON.stringify(profile)); }, [profile]);
   useEffect(() => { mix(levels); write('sound', JSON.stringify(levels)); }, [levels]);
   useEffect(() => { addEventListener('pointerdown', wake); addEventListener('keydown', wake); return () => { removeEventListener('pointerdown', wake); removeEventListener('keydown', wake); }; }, []);
+
+  useEffect(() => { void findDiscord(); }, []);
+  // What friends may see on Discord: the names on the shelf and a chapter number, never what was found.
+  const shownCase = s && caseOf(s.caseId)!, shownBook = !s && reading ? bookOf(reading)! : null, shownAt = shownBook ? readings[shownBook.id] : null;
+  useEffect(() => {
+    if (shownCase) playing({ details: `Case ${shownCase.number}: ${shownCase.title}`, state: s!.phase === 'closed' ? 'Case closed' : 'Investigating' });
+    else if (shownBook && shownAt) playing({ details: `Case ${shownBook.number}: ${shownBook.title}`, state: shownAt.at === shownBook.scenes.length - 1 ? 'On the last page' : `Chapter ${shownAt.at + 1} of ${shownBook.scenes.length - 1}` });
+    else playing(study ? { details: 'In the library', state: 'Practising' } : { details: 'At the bookshelf', state: 'Choosing a case' });
+  }, [shownCase, shownBook, shownAt?.at, s?.phase, study]);
 
   const start = (x: Saved) => {
     live.current = x.game; setPlaces(x.places); setGuide(x.guide); setFull(null); setNotes([]); setS(x.game); write('last', x.game.caseId);
@@ -126,7 +151,8 @@ export function App() {
       onRead={(id, again) => { const r = readings[id]; if (!r || again) turn(id, { ...opened(), closed: !!r?.closed }); write('last', id); sfx('page'); setPicked(id); setReading(id); }} onStudy={(f) => { sfx('page'); setStudy(f); scrollTo(0, 0); }} levels={levels} setLevels={setLevels}
       onContinue={(id) => start(saves[id])}
       onNew={(id, d: Difficulty) => { const g = newGame(caseOf(id)!, d); start({ game: g, places: {}, guide: newGuide(g) }); go('desk'); }}
-      onImport={(t) => { const o = openSave(t); if (!o) return false; start(o); return true; }} />;
+      everything={everything}
+      onImport={(t, sure) => { const o = openSave(t); if (o) { start(o); return 'done'; } const r = replaceAll(t, sure); if (r === 'done') location.reload(); return r; }} />;
   }
   const c = caseOf(s.caseId)!;
   if (s.phase === 'briefing') return <Title intro={c} onBegin={() => { act({ type: 'accept' }); go('desk'); }} levels={levels} setLevels={setLevels} />;

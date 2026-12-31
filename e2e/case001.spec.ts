@@ -105,8 +105,8 @@ test('fits a phone', async ({ page: p }) => {
 test('moves a case with a save code', async ({ page: p, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']); await begin(p); await tool(p, 'Interview room'); await press(p, 'Who has touched it since?'); await tool(p, 'Case file'); await press(p, 'Copy the save code'); await expect(p.getByText('Copied.')).toBeVisible();
   const code = await p.evaluate(() => navigator.clipboard.readText()); await p.evaluate(() => localStorage.clear()); await p.goto('/?fresh'); 
-  await p.getByText('Load a save code').click(); await p.getByLabel('Paste the code from another browser').fill('nonsense'); await press(p, 'Load'); await expect(p.getByText('That code is damaged')).toBeVisible();
-  await p.getByLabel('Paste the code from another browser').fill(code); await press(p, 'Load'); await tool(p, 'Notebook'); await expect(p.getByText('Nobody has touched it since').first()).toBeVisible();
+  await p.getByText('Move your progress').click(); await p.getByLabel('Paste a code from another browser').fill('nonsense'); await press(p, 'Load'); await expect(p.getByText('That code is damaged')).toBeVisible();
+  await p.getByLabel('Paste a code from another browser').fill(code); await press(p, 'Load'); await tool(p, 'Notebook'); await expect(p.getByText('Nobody has touched it since').first()).toBeVisible();
 });
 
 test('lets clicks through the evidence slips to the controls beneath', async ({ page: p }) => {

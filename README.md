@@ -30,6 +30,8 @@ Set `CHROMIUM` to a browser's path to use one you already have. Set `SHOTS` to a
 - Practice that brings back commands with less help each time, and workbench jobs in a new order.
 - Thirteen lessons with checks, and a competence record kept apart from story progress.
 - Automatic saving in the browser for each case, and a save code to move a case to another device.
+- One code that moves all progress to another browser.
+- An optional Discord status, off until the player turns it on. It works only in the computer version (`npm run build && npm run play`, or the files in `desktop/`), because a web page cannot reach the Discord app. It shows the game, the case and the chapter number, and never clues or answers. Each player uses their own Discord Application ID.
 - Everything runs without a server, an account or AI.
 
 ## What is not built

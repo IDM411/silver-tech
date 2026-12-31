@@ -47,3 +47,7 @@ AI may reword dialogue, explain a concept another way or draft a candidate case.
 ## The shorter books
 
 `src/booktext.ts` reads the text files in `content/books/`, and `src/books.ts` offers the result. `src/ui/Casebook.tsx` shows an open book and `src/ui/Workbench.tsx` its jobs, of three kinds: parts to choose, steps to order and commands to type. A book needs no `GameState`. Its place is saved as `book:<id>`, and finished jobs go into the profile, where practice finds them.
+
+## Discord status
+
+`desktop/play.mjs` serves the built game on `127.0.0.1:4817` and passes the player's status to the Discord app over its local pipe, as Discord's own archived library does. It has no dependencies, answers only the game's own page and lets only four fields through. `src/ui/discord.ts` looks for it, and without it the switch does not appear. The status is removed when the player turns it off, closes the page or closes the helper.

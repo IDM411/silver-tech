@@ -1,0 +1,29 @@
+THE DIGITAL DETECTIVE, WITH DISCORD
+
+You only need this folder if you want Discord to show that you are playing.
+The game is the same without it.
+
+ONCE
+1. Unzip the whole folder. Keep the files together.
+2. Double-click "Play on Windows.bat" or "Play on Mac.command".
+   If it says that Node.js is missing, install it from the page that opens,
+   and then double-click again.
+3. The game opens in your browser. Click "Discord: off" at the top or under
+   the bookshelf, and follow the three steps there. It takes two minutes.
+
+EVERY TIME
+Double-click the same file, and have the Discord app open on this computer.
+Discord in a browser or on a phone alone cannot do it.
+
+TO TURN IT OFF
+Click "Discord: on" in the game. It disappears from your profile.
+It is also off as soon as you close the small black window.
+
+WHAT PEOPLE SEE
+The name of the game, the case you are on, which chapter, and for how long.
+Never clues, answers or your notes.
+
+BRING YOUR PROGRESS
+This copy of the game has its own saves. In the old copy, open
+"Move your progress" under the bookshelf and copy the code.
+Then paste it in the same place here.

@@ -200,3 +200,6 @@ button.link:hover:not(:disabled):not([aria-pressed=true]){background:none;text-d
 .title:has(.wide){align-items:start}.teaser{min-height:4.6em}
 .shelf .vol{position:relative}.shelf .vol:hover::after{content:'';position:absolute;inset:100% 0 -12px}
 .task{font-size:19.5px}@media(max-width:600px){.shelf .vol b{font-size:21px}}
+.discordpanel{width:300px;font:500 16px/1.4 var(--sans)}.discordpanel ol{margin:0 0 12px;padding-left:20px}.discordpanel li{margin-bottom:6px}.discordpanel button{width:100%;margin-top:8px}.discordpanel a{color:var(--amber)}
+@media(max-width:600px){.discordpanel{position:fixed;inset:auto 12px 12px!important;width:auto}}
+.plate details>label{display:block;margin-top:14px}

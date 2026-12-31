@@ -15,12 +15,13 @@ const LEVELS: { id: Difficulty; name: string; text: string }[] = [
 ];
 type Props = { levels: Levels; setLevels: (l: Levels) => void } & (
   | { intro: CaseDef; onBegin: () => void }
-  | { intro?: undefined; saves: Record<string, Saved>; picked: string; readings: Record<string, Reading>; onRead: (id: string, again?: boolean) => void; onStudy: (what: string) => void; onContinue: (id: string) => void; onNew: (id: string, d: Difficulty) => void; onImport: (t: string) => boolean });
+  | { intro?: undefined; saves: Record<string, Saved>; picked: string; readings: Record<string, Reading>; onRead: (id: string, again?: boolean) => void; onStudy: (what: string) => void; onContinue: (id: string) => void; onNew: (id: string, d: Difficulty) => void; everything: () => string; onImport: (t: string, sure: boolean) => 'ask' | 'done' | null });
 
 export function Title(p: Props) {
   const [level, setLevel] = useState<Difficulty>('apprentice');
   const [code, setCode] = useState('');
-  const [bad, setBad] = useState(false);
+  const [load, setLoad] = useState<'ask' | 'bad' | null>(null);
+  const [copied, setCopied] = useState('');
   const [over, setOver] = useState<string | null>(null);
   const [again, setAgain] = useState('');
   const [line, setLine] = useState(0);
@@ -45,6 +46,10 @@ export function Title(p: Props) {
       </main>
     );
   }
+  const bring = (sure: boolean) => {
+    let t = ''; try { t = new TextDecoder().decode(Uint8Array.from(atob(code.trim()), (x) => x.charCodeAt(0))); } catch { /* reported below */ }
+    const r = p.onImport(t, sure); setLoad(r === 'ask' ? 'ask' : r ? null : 'bad');
+  };
   const state = (id: string) => { const g = p.saves[id]?.game, r = p.readings[id]; return !g && !r ? 'New' : g?.phase === 'closed' || r?.closed ? 'Closed' : 'Open'; };
   const shelf = [...cases, ...books].map((x) => ({ id: x.id, number: x.number, title: x.title, teaser: x.teaser, state: state(x.id) }));
   const isCase = (id: string) => cases.some((x) => x.id === id);
@@ -81,11 +86,14 @@ export function Title(p: Props) {
           {chosen && <p>You will lose your place in this book. What you have practised is kept. <button className="danger" onClick={() => (isCase(chosen.id) ? p.onNew(chosen.id, level) : p.onRead(chosen.id, true))}>Begin it again</button></p>}
         </details>}
         <details>
-          <summary>Load a save code</summary>
-          <label htmlFor="code">Paste the code from another browser</label>
-          <textarea id="code" rows={3} value={code} onChange={(e) => { setCode(e.target.value); setBad(false); }} />
-          <button onClick={() => { let t = ''; try { t = new TextDecoder().decode(Uint8Array.from(atob(code.trim()), (x) => x.charCodeAt(0))); } catch { /* reported below */ } if (!p.onImport(t)) setBad(true); }}>Load</button>
-          {bad && <p role="alert">That code is damaged or belongs to another version.</p>}
+          <summary>Move your progress</summary>
+          <p>Take every book, your practice and your place in each case to another browser or computer.</p>
+          <button onClick={() => { const c = p.everything(); navigator.clipboard?.writeText(c).then(() => setCopied('Copied.'), () => setCopied(c)) ?? setCopied(c); }}>Copy all my progress</button>
+          {copied && (copied === 'Copied.' ? <p role="status">Copied. Now paste it in the other place.</p> : <label>Select and copy this<textarea readOnly rows={3} value={copied} onFocus={(e) => e.target.select()} /></label>)}
+          <label htmlFor="code">Paste a code from another browser</label>
+          <textarea id="code" rows={3} value={code} onChange={(e) => { setCode(e.target.value); setLoad(null); }} />
+          {load === 'ask' ? <p role="alert">This will replace the progress that is saved here. <button className="danger" onClick={() => bring(true)}>Replace it</button></p> : <button onClick={() => bring(false)}>Load</button>}
+          {load === 'bad' && <p role="alert">That code is damaged or belongs to another version.</p>}
         </details>
         <p className="fine">Cases 001 and 002 are long, with a whole office to search. The others are shorter. You can stop at any time. Progress is saved in this browser.</p>
       </div>

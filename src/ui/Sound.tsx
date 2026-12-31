@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { DiscordSwitch } from './Discord';
 import { sfx, wake, type Levels } from './sound';
 
 const ROWS = [['music', 'Music'], ['effects', 'Sound effects'], ['rain', 'Rain']] as const;
@@ -15,7 +16,8 @@ export function SoundControls({ levels, setLevels }: { levels: Levels; setLevels
     return () => { removeEventListener('pointerdown', away); removeEventListener('keydown', esc); };
   }, [open]);
   const change = (l: Levels) => { setLevels(l); wake(); };
-  return (
+  return (<>
+    <DiscordSwitch />
     <div className="soundbox" ref={box}>
       <button ref={button} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{levels.mute ? 'Sound off' : 'Sound'}</button>
       {open && <div id={id} className="soundpanel" role="group" aria-label="Sound settings">
@@ -24,5 +26,5 @@ export function SoundControls({ levels, setLevels }: { levels: Levels; setLevels
         <button onClick={() => change({ ...levels, mute: !levels.mute })}>{levels.mute ? 'Turn sound on' : 'Turn all sound off'}</button>
       </div>}
     </div>
-  );
+  </>);
 }
