@@ -48,7 +48,7 @@ export function matrix(ls: Lesson[] = lessons, uses: Record<string, string[]> = 
 
 /* ---------- the competence record, kept apart from any one save ---------- */
 
-export interface Profile { v: 1; proofs: Record<string, Partial<Record<Proof, number>>>; read: string[]; /** Practice: how strong each skill is, and when to repeat it. */ drills?: Record<string, { level: number; due: number }>; /** What has been seen in any case, and which cases are closed. */ met?: string[]; closed?: string[] }
+export interface Profile { v: 1; proofs: Record<string, Partial<Record<Proof, number>>>; read: string[]; /** Practice: how strong each skill is, and when to repeat it. */ drills?: Record<string, { level: number; due: number }>; /** What has been seen in any case, and which cases are closed. */ met?: string[]; closed?: string[]; /** Skills ever done without help, and skills ever still known a day or more later. These only grow. */ solo?: string[]; kept?: string[] }
 export const newProfile = (): Profile => ({ v: 1, proofs: {}, read: [] });
 const DAY = 86400000;
 

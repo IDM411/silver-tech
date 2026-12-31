@@ -4,7 +4,8 @@ import { caseOf, cases } from '../cases';
 import { apply, fromSave, hard, newGame, theoryStatus, toSave } from '../engine/engine';
 import type { Action, Difficulty, GameState, Outcome } from '../engine/types';
 import { creditCase, loadProfile, prove, type Profile } from '../curriculum/curriculum';
-import { firstJob, remember } from '../curriculum/practice';
+import { firstJob, remember, settle } from '../curriculum/practice';
+import { rankOf } from '../curriculum/ranks';
 import { newGuide, readGuide, type GuideState } from '../guide';
 import { clockAt } from '../sim/time';
 import { Bench } from './Bench';
@@ -22,6 +23,7 @@ import { CaseFile, Notebook, Report } from './Papers';
 import { People } from './People';
 import { BenchTerminal } from './Shell';
 import { Title } from './Title';
+import { Badge, toNext } from './SkillTree';
 import { SoundControls } from './SoundControls';
 import { cue, readLevels, setLevels as mix, sfx, wake, type Levels } from './sound';
 
@@ -78,7 +80,7 @@ export function App() {
   const [full, setFull] = useState<boolean | null>(null);
   const [profile, setProfile] = useState<Profile>(() =>
     // Whatever was learned in any saved case counts from the start.
-    Object.values(saves).reduce((p, x) => remember(p, x.game.obs, x.game.phase === 'closed' ? x.game.caseId : undefined), loadProfile(read('profile'))));
+    settle(Object.values(saves).reduce((p, x) => remember(p, x.game.obs, x.game.phase === 'closed' ? x.game.caseId : undefined), loadProfile(read('profile')))));
   const [tool, setTool] = useState<Tool>(toolFromHash);
   const [focus, setFocus] = useState<string | null>(null);
   const [notes, setNotes] = useState<{ id: number; tone: string; title?: string; text: string }[]>([]);
@@ -135,10 +137,18 @@ export function App() {
   }, []);
 
   const turn = (id: string, r: Reading) => { setReadings((x) => ({ ...x, [id]: r })); write(`book:${id}`, JSON.stringify(r)); };
+  // A new rank is told once, wherever the player is.
+  const rank = rankOf(profile).at, hadRank = useRef(rank);
+  const [promoted, setPromoted] = useState(false);
+  useEffect(() => { if (rank <= hadRank.current) return; hadRank.current = rank; setPromoted(true); sfx('close'); }, [rank]);
+  useEffect(() => { if (!promoted) return; const t = setTimeout(() => setPromoted(false), 12000); return () => clearTimeout(t); }, [promoted, rank]);
+  return <>{screen()}{promoted && <div className="promoted" role="status"><Badge at={rank} /><div><b>{`You are now ${/^[AEIOU]/.test(rankOf(profile).name) ? 'an' : 'a'} ${rankOf(profile).name}`}</b><span>{toNext(profile)}</span></div><button aria-label="Close this message" onClick={() => setPromoted(false)}>×</button></div>}</>;
+
+  function screen() {
   if (!s && reading) {
     const b = bookOf(reading)!;
     return <Casebook book={b} r={readings[reading]} set={(r) => turn(b.id, r)} levels={levels} setLevels={setLevels}
-      onJob={(o) => setProfile((p) => firstJob(p, o, Date.now()))}
+      onJob={(o, alone) => setProfile((p) => firstJob(p, o, Date.now(), alone))}
       onClose={() => { turn(b.id, { ...readings[b.id], stage: 4, closed: true }); setProfile((p) => remember(p, [], b.id)); }}
       leave={() => { setPicked(b.id); setReading(null); scrollTo(0, 0); }} />;
   }
@@ -149,7 +159,7 @@ export function App() {
     return <Game.Provider value={ctx}><header className="bar"><button className="home" onClick={back}>Back to the shelf</button><div className="barend"><SoundControls levels={levels} setLevels={setLevels} /></div></header><div className="stage"><main className="tool library"><Library /></main></div></Game.Provider>;
   }
   if (!s) {
-    return <Title saves={saves} picked={picked} readings={readings}
+    return <Title profile={profile} saves={saves} picked={picked} readings={readings}
       onRead={(id, again) => { const r = readings[id]; if (!r || again) turn(id, { ...opened(), closed: !!r?.closed }); write('last', id); sfx('page'); setPicked(id); setReading(id); }} onStudy={(f) => { sfx('page'); setStudy(f); scrollTo(0, 0); }} levels={levels} setLevels={setLevels}
       onContinue={(id) => start(saves[id])}
       onNew={(id, d: Difficulty) => { const g = newGame(caseOf(id)!, d); start({ game: g, places: {}, guide: newGuide(g) }); go('desk'); }}
@@ -193,4 +203,5 @@ export function App() {
       </div>
     </Game.Provider>
   );
+  }
 }

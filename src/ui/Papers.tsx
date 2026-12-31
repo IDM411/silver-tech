@@ -1,3 +1,4 @@
+import { NewTrophy } from './Trophies';
 import { useState } from 'react';
 import { challenges, hard, MAX_CITES, objectiveDone, theoryStatus } from '../engine/engine';
 import { clockAt } from '../sim/time';
@@ -126,6 +127,7 @@ function Closed() {
       <article className="paper letterend"><h1>Case {c.number} is closed</h1>
         {c.epilogue.letter.map((p, i) => <p key={i}>{p}</p>)}
         {s.machine.original.altered && <p>{c.epilogue.altered}</p>}
+        <NewTrophy id={c.id} />
       </article>
       <aside>
         <h2>{clean ? 'Proven without a fault' : 'Proven'}</h2>

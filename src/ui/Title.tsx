@@ -2,10 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { books, type Reading } from '../books';
 import { cases } from '../cases';
 import type { CaseDef, Difficulty } from '../engine/types';
+import type { Profile } from '../curriculum/curriculum';
+import { rankOf } from '../curriculum/ranks';
 import type { Saved } from './App';
 import { Scene } from './Scene';
+import { Badge, toNext } from './SkillTree';
 import { SoundControls } from './SoundControls';
 import { slide, type Levels } from './sound';
+import { Thing, TROPHIES } from './Trophies';
 
 const LEVELS: { id: Difficulty; name: string; text: string }[] = [
   { id: 'apprentice', name: 'Apprentice Detective', text: 'New to computers? Start here. A guide stays with you, gives you one step at a time and explains every word.' },
@@ -15,7 +19,7 @@ const LEVELS: { id: Difficulty; name: string; text: string }[] = [
 ];
 type Props = { levels: Levels; setLevels: (l: Levels) => void } & (
   | { intro: CaseDef; onBegin: () => void; onBack: () => void }
-  | { intro?: undefined; saves: Record<string, Saved>; picked: string; readings: Record<string, Reading>; onRead: (id: string, again?: boolean) => void; onStudy: (what: string) => void; onContinue: (id: string) => void; onNew: (id: string, d: Difficulty) => void; everything: () => string; onImport: (t: string, sure: boolean) => 'ask' | 'done' | null });
+  | { intro?: undefined; profile: Profile; saves: Record<string, Saved>; picked: string; readings: Record<string, Reading>; onRead: (id: string, again?: boolean) => void; onStudy: (what: string) => void; onContinue: (id: string) => void; onNew: (id: string, d: Difficulty) => void; everything: () => string; onImport: (t: string, sure: boolean) => 'ask' | 'done' | null });
 
 export function Title(p: Props) {
   const [level, setLevel] = useState<Difficulty>('apprentice');
@@ -24,6 +28,7 @@ export function Title(p: Props) {
   const [copied, setCopied] = useState('');
   const [over, setOver] = useState<string | null>(null);
   const [again, setAgain] = useState('');
+  const [thing, setThing] = useState<string | null>(null);
   const [line, setLine] = useState(0);
   const rack = useRef<HTMLDivElement>(null);
   /** Points the lamp at a place on the shelf. The style sheet does the rest. */
@@ -70,6 +75,7 @@ export function Title(p: Props) {
   const c = shelf.find((x) => x.id === (over ?? p.picked)) ?? shelf.find((x) => x.state !== 'Closed') ?? shelf[0];
   lit.current = shelf.indexOf(c);
   const begun = shelf.filter((x) => x.state !== 'New');
+  const rank = rankOf(p.profile), won = shelf.filter((x) => x.state === 'Closed' || p.profile.closed?.includes(x.id)), held = won.find((x) => x.id === thing);
   const chosen = begun.find((x) => x.id === again);
   return (
     <main className="title">
@@ -77,6 +83,7 @@ export function Title(p: Props) {
       <div className="plate wide">
         <h1>The Digital Detective</h1>
         <p className="lede">Take a book from the shelf and its case begins. New to computers? Start with 001.</p>
+        <button className="myrank" onClick={() => p.onStudy('path')}><Badge at={rank.at} /><span><b>{rank.name}</b><small>{toNext(p.profile)}</small></span><span className="more">See the skill tree</span></button>
         <div className="shelf" role="group" aria-label="Cases" ref={rack} onPointerMove={(e) => { if (e.pointerType === 'mouse') { const r = e.currentTarget.getBoundingClientRect(); shine(e.clientX - r.left, e.clientY - r.top); } }} onPointerLeave={() => { setOver(null); rest(); }}>
           {[0, 4, 8, 12].map((k) => { const four = shelf.slice(k, k + 4).map((x, n) => ({ ...x, look: `vol v${(k + n) % 5} h${(k + n) % 3} ${x.title.length > 14 ? 'thick' : 'thin'} ${x.state.toLowerCase()}` })); return (
             <div className="half" key={k}>
@@ -87,7 +94,8 @@ export function Title(p: Props) {
               <div className="hits">{four.map((x) => <button key={x.id} className={x.look} aria-describedby="teaser" onPointerEnter={(e) => { if (e.pointerType === 'mouse') { setOver(x.id); slide(); } }} onFocus={() => setOver(x.id)} onClick={() => open(x.id)}><span className="sr">{`${x.number} ${x.title} ${x.state}`}</span></button>)}</div>
             </div>); })}
         </div>
-        <p id="teaser" className="teaser"><b>{`${c.number}. ${c.title}.`}</b> {c.teaser}</p>
+        <div className="trophies" role="group" aria-label="Trophies" onPointerLeave={() => setThing(null)}>{shelf.map((x) => (won.includes(x) ? <button key={x.id} aria-label={TROPHIES[x.id].name} aria-describedby="teaser" onPointerEnter={(e) => { if (e.pointerType === 'mouse') setThing(x.id); }} onFocus={() => setThing(x.id)} onBlur={() => setThing(null)} onClick={() => setThing(x.id)}><Thing id={x.id} /></button> : <span key={x.id} className="gap" title={`Close Case ${x.number} to fill this place`}><i>{x.number}</i></span>))}</div>
+        <p id="teaser" className="teaser">{held ? <><b>{TROPHIES[held.id].name}.</b> {TROPHIES[held.id].from} <i>{`Case ${held.number}, ${held.title}.`}</i></> : <><b>{`${c.number}. ${c.title}.`}</b> {c.teaser}</>}</p>
         <div className="row">{c.state === 'Open' && <button className="primary" onClick={() => open(c.id)}>Continue the case</button>}<button onClick={() => p.onStudy('practice')}>Practice</button><button onClick={() => p.onStudy('path')}>Your path</button><button onClick={() => p.onStudy('handbook')}>Handbook</button><SoundControls levels={p.levels} setLevels={p.setLevels} /></div>
         <details>
           <summary>How much help do you want?</summary>

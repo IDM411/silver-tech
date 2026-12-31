@@ -48,6 +48,10 @@ AI may reword dialogue, explain a concept another way or draft a candidate case.
 
 `src/booktext.ts` reads the text files in `content/books/`, and `src/books.ts` offers the result. `src/ui/Casebook.tsx` shows an open book and `src/ui/Workbench.tsx` its jobs, of three kinds: parts to choose, steps to order and commands to type. A book needs no `GameState`. Its place is saved as `book:<id>`, and finished jobs go into the profile, where practice finds them.
 
+## Skill tree and ranks
+
+`content/curriculum/tree.yaml` places every skill, and a test checks that each has exactly one place. `src/curriculum/ranks.ts` works out leaves and ranks from the profile. The profile keeps two lists that only grow: `solo`, skills ever done without help, and `kept`, skills ever still known a day later. `settle` fills them from older records.
+
 ## Discord status
 
 `desktop/` holds a small Go program with the built game inside it, so a player needs nothing else installed. It serves the game on `127.0.0.1:4817` and passes the player's status to the Discord app over its local pipe. It answers only the game's own page and lets only four fields through. The Application ID is public and is built in from `desktop/discord-id.txt`; while that is empty, the page asks for one. `src/ui/discord.ts` looks for the program, and without it the switch does not appear. The status is removed when the player turns it off, closes the page or closes the program. `desktop/build.sh` builds it for this computer, and `desktop/build.sh all` makes the Windows and Mac downloads, which are not signed. `go test ./...` in `desktop/` tests it against a stand-in for the Discord app.

@@ -32,6 +32,7 @@ Set `CHROMIUM` to a browser's path to use one you already have. Set `SHOTS` to a
 - Automatic saving in the browser for each case, and a save code to move a case to another device.
 - One code that moves all progress to another browser.
 - An optional Discord status, off until the player turns it on. It works only in the computer version (one program with the game inside it, built by `desktop/build.sh`, which needs Go), because a web page cannot reach the Discord app. It shows the game, the case and the chapter number, and never clues or answers. The game's Discord Application ID goes in `desktop/discord-id.txt`. While that file is empty, the game asks the player for one.
+- A skill tree with a leaf for each of the 85 skills, detective ranks that count only work done without help, and a trophy shelf with one object from each closed case.
 - Everything runs without a server, an account or AI.
 
 ## What is not built

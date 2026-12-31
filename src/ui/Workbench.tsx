@@ -15,7 +15,7 @@ export function Workbench({ job, seed, onDone, next }: { job: Job; seed: string;
       <h2 tabIndex={-1} data-focus>{job.title}</h2>
       <p>{job.goal}</p>
       <View job={job} seed={seed} work={work} solved={solved} />
-      {solved && <div className="qnote" role="status"><b>It works.</b> {job.done}</div>}
+      {solved && <div className="qnote" role="status"><b>It works.</b> {job.done}{first.current && <> <b>You did it without help, so its leaf lights up on your skill tree.</b></>}</div>}
       {solved && <button className="primary" onClick={() => onDone(first.current)}>{next}</button>}
     </section>);
 }

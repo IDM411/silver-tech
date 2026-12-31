@@ -28,6 +28,9 @@ const WAIT = [0, 0, 0, 1, 3, 7, 21];
 export const TOP = WAIT.length - 1;
 export const STRENGTH = ['Not practised yet', 'Done with the answer in view', 'Done with part of it hidden', 'Done from memory', 'Still remembered a day later', 'Still remembered days later', 'Yours to keep'];
 
+/** The first go at the workbench has no answer in view, so it is told in other words. */
+export const level = (d: Drill, n: number) => (d.bench && n === 1 ? 'Done once at the workbench' : STRENGTH[n]);
+
 export const known = (obs: string[]) => allDrills.filter((d) => d.unlock.some((o) => obs.includes(o)));
 /** Keeps what one case taught when another is opened. */
 export function remember(p: Profile, obs: string[], closed?: string): Profile {
@@ -45,17 +48,24 @@ export const due = (p: Profile, obs: string[], now: number) => known(obs).filter
 export const round = (p: Profile, obs: string[], now: number) =>
   due(p, obs, now).map((d, i) => ({ d, i, k: strength(p, d.id) ? 0 : 1 })).sort((a, b) => a.k - b.k || a.i - b.i).slice(0, 4).map((x) => x.d);
 
+/** Notes what the record shows was done without help. It also reads records from before this was noted. */
+export function settle(p: Profile): Profile {
+  const add = (was: string[] = [], least: number) => { const more = allDrills.filter((d) => strength(p, d.id) >= least && !was.includes(d.id)).map((d) => d.id); return more.length ? [...was, ...more] : was; };
+  const solo = add(p.solo, 3), kept = add(p.kept, 4);
+  return solo.length === (p.solo?.length ?? 0) && kept.length === (p.kept?.length ?? 0) ? p : { ...p, solo, kept };
+}
 export function practise(p: Profile, d: Drill, ok: boolean, now: number): Profile {
   const was = strength(p, d.id);
   // A job done with a mistake or two was still done. It waits a day, not a minute.
   if (d.bench && !ok) return { ...p, drills: { ...p.drills, [d.id]: { level: 1, due: now + DAY } } };
   const level = ok ? Math.min(TOP, Math.max(was + 1, d.options || d.bench ? 3 : 0)) : Math.max(0, Math.min(was, 2) - 1);
-  return { ...p, drills: { ...p.drills, [d.id]: { level, due: now + WAIT[level] * DAY } } };
+  return settle({ ...p, drills: { ...p.drills, [d.id]: { level, due: now + WAIT[level] * DAY } } });
 }
-/** The first go at a workbench job, inside its book. It comes back as practice a day later. */
-export function firstJob(p: Profile, objective: string, now: number): Profile {
+/** The first go at a workbench job, inside its book. It comes back as practice a day later. `alone` means that it worked at the first try. */
+export function firstJob(p: Profile, objective: string, now: number, alone = false): Profile {
   const id = `job:${objective}`, q = remember(p, [id]);
-  return q.drills?.[id] ? q : { ...q, drills: { ...q.drills, [id]: { level: 1, due: now + DAY } } };
+  const r = alone && !q.solo?.includes(id) ? { ...q, solo: [...(q.solo ?? []), id] } : q;
+  return r.drills?.[id] ? r : { ...r, drills: { ...r.drills, [id]: { level: 1, due: now + DAY } } };
 }
 export function mark(d: Drill, line: string): { ok: boolean; note?: string } {
   const flags = d.any ? 'i' : '';

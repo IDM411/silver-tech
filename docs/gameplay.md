@@ -85,6 +85,15 @@ One case shows a command once, and nobody remembers a command from that. The lib
 - A skill appears once the player has met it in the case. Progress is kept in the browser with the competence record, apart from any one save.
 - “Your path” shows where the player is between a guided case and professional work. It says plainly which parts are not built.
 
+## Skill tree, ranks and trophies
+
+- The tree has one leaf for each of the 85 skills: the 63 workbench jobs and the 22 practice jobs from Cases 001 and 002. Nine boughs group them, with first steps near the trunk and harder work at the tips. The order is our own judgement and locks nothing.
+- A leaf is dark until the skill is met, a bud once it is tried, lit once it is done without help, and a star while it is still known a day or more later. “Without help” means at the first try at a workbench, or from memory in practice.
+- Ranks run from Recruit to Commissioner. They count skills ever done without help, and skills ever still known a day later. There are no points, and a rank is never lost.
+- Work from before the ranks counts where the record shows how it was done. The first go at a workbench job was not marked as helped or not before, so those jobs show as buds until practice proves them.
+- Each closed case puts one object on the shelf below the books. Its name is not shown before that.
+- A full tree means that every job in the game was done alone. It does not mean ready for the exam, and the page still says so.
+
 Terms that sound alike, such as UEFI settings and boot configuration, are explained side by side at the step where they meet and again in the library.
 
 ## Interviews
@@ -97,7 +106,7 @@ Two recorded pieces take turns: a slow one for saxophone and electric piano, and
 
 ## Not in Phase 1
 
-Skill trees, experience points, procedural variation, imported case packs and AI are later phases.
+Experience points, procedural variation, imported case packs and AI are later phases.
 
 ## Less help as the cases go on
 

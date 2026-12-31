@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { matrix } from '../curriculum/curriculum';
 import { books, jobOf } from '../books';
-import { allDrills, due, help, known, mark, pairs, practise, round, strength, STRENGTH, type Drill, type Pair } from '../curriculum/practice';
+import { allDrills, due, help, known, level, mark, pairs, practise, round, strength, STRENGTH, type Drill, type Pair } from '../curriculum/practice';
 import { useGame } from './ctx';
+import { SkillTree } from './SkillTree';
 import { sfx } from './sound';
 import { Workbench } from './Workbench';
 
@@ -37,7 +38,7 @@ function Job({ d, level, onDone }: { d: Drill; level: number; onDone: (ok: boole
         {(level === 0 || state !== 'try') && <dl className="qparts">{d.parts!.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
         {state === 'try' && <form className="drillbox" onSubmit={(e) => { e.preventDefault(); if (line.trim()) check(); }}><label htmlFor="drill">{d.prompt ?? '~$'}<span className="sr"> Type the command</span></label><input id="drill" value={line} onChange={(e) => setLine(e.target.value)} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} /><button className="primary">Check</button></form>}
         {state === 'try' && note && <p className="qnote" role="status">{note}</p>}
-        {state === 'right' && <p className="qnote" role="status"><b>That works.</b> {misses ? 'You got there. You will see this one again soon.' : level < 2 ? 'Next time you will get less help.' : 'And you did it without any help.'}</p>}
+        {state === 'right' && <p className="qnote" role="status"><b>That works.</b> {misses ? 'You got there. You will see this one again soon.' : level < 2 ? 'Next time you will get less help.' : 'And you did it without any help, so its leaf is lit on your skill tree.'}</p>}
         {state === 'told' && <p className="qnote" role="status">{note && `${note} `}<b>This is the line to use.</b> Read what each part does. It will come round again, with more help.</p>}</>}
       <div className="row">{state !== 'try' ? <button className="primary" autoFocus onClick={() => onDone(state === 'right' && !misses)}>Next</button> : !d.options && level > 0 && <button onClick={() => { setNote(''); setState('told'); }}>Show me</button>}</div>
     </section>);
@@ -67,7 +68,7 @@ export function Practice() {
       <p>Nobody remembers a command from typing it once. Here you use each one again in a new situation. First you see the whole line, then part of it, then nothing. After that it comes back after 1 day, 3 days, a week and 3 weeks.</p>
       <p>Jobs from the workbench come back too, with the choices in a new order. You do not have to learn anything by heart. Working technicians look commands up all the time. What matters is knowing which tool does which job, and what could go wrong.</p>
       {mine.length ? <><button className="primary" disabled={!ready.length} onClick={() => { setWon([]); setQueue(round(profile, met, Date.now()).map((d) => d.id)); }}>{ready.length ? 'Start a round' : 'Nothing is due today'}</button>
-        <h2>Your skills</h2><ul className="skills">{mine.map((d) => <li key={d.id}><span>{d.skill}</span><span className="dots" aria-hidden="true">{STRENGTH.slice(1).map((_, i) => <i key={i} className={i < strength(profile, d.id) ? 'on' : ''} />)}</span><small>{STRENGTH[strength(profile, d.id)]}</small></li>)}</ul></>
+        <h2>Your skills</h2><ul className="skills">{mine.map((d) => <li key={d.id}><span>{d.skill}</span><span className="dots" aria-hidden="true">{STRENGTH.slice(1).map((_, i) => <i key={i} className={i < strength(profile, d.id) ? 'on' : ''} />)}</span><small>{level(d, strength(profile, d.id))}</small></li>)}</ul></>
         : <p>Skills appear here once you have used them in a case. <button className="link" onClick={() => go('desk')}>{shelf ? 'Back to the shelf' : 'Back to the desk'}</button></p>}
       {mine.length > 0 && mine.length < allDrills.length && <p className="fine">{allDrills.length - mine.length} more will appear as you go through the books.</p>}
     </div>);
@@ -83,7 +84,7 @@ export function Path() {
   const stage = !closed.length ? 1 : alone < mine.length ? 2 : kept < mine.length ? 3 : 4;
   const at = (n: number) => (n < stage ? 'yes' : n === stage ? 'now' : 'no');
   return (
-    <div className="path paper">
+    <><SkillTree /><div className="path paper">
       <h2>From beginner to professional</h2>
       <p>One case does not make a technician. A skill grows when you use it again with less help, and then in places you have not seen before.</p>
       <ol>
@@ -97,6 +98,6 @@ export function Path() {
       <dl className="how"><div><dt>A+</dt><dd>Repairing and supporting computers. Every one of its {rows.length} topics has a chapter with a job to do. That gives you a first go at each. It does not yet make you ready for the exam.</dd></div><div><dt>Network+</dt><dd>How computers are joined together. Case 002 gives a first taste. The rest is not built yet.</dd></div><div><dt>Security+</dt><dd>Protecting computers and people. Not built yet.</dd></div></dl>
       <h2>What a game cannot do for you</h2>
       <p>To work in this field you will also need practice exams, and time with real machines. An old computer that you are allowed to break is one of the best teachers there is.</p>
-    </div>);
+    </div></>);
 }
 export const Pairs = () => <div className="paper"><h2>Easily confused</h2>{pairs.map((p) => <Alike key={p.id} p={p} />)}</div>;
