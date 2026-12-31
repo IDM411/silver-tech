@@ -81,9 +81,12 @@ export function Title(p: Props) {
     <main className="title">
       <Scene />
       <div className="plate wide">
-        <h1>The Digital Detective</h1>
-        <p className="lede">Take a book from the shelf and its case begins. New to computers? Start with 001.</p>
-        <button className="myrank" onClick={() => p.onStudy('path')}><Badge at={rank.at} /><span><b>{rank.name}</b><small>{toNext(p.profile)}</small></span><span className="more">See the skill tree</span></button>
+        <header className="cornice">
+          <div><h1>The Digital Detective</h1><p className="lede">Take a book from the shelf and its case begins. New to computers? Start with 001.</p></div>
+          <button className="myrank" onClick={() => p.onStudy('path')}><Badge at={rank.at} /><span><b>{rank.name}</b><small>{toNext(p.profile)}</small><span className="more">See the skill tree</span></span></button>
+        </header>
+        <div className="stack">
+        <div className="shelfcard"><p id="teaser" className="teaser"><b><span>{c.number}.</span> {c.title}.</b> {c.teaser}</p>{c.state === 'Open' && <button className="primary" onClick={() => open(c.id)}>Continue the case</button>}</div>
         <div className="shelf" role="group" aria-label="Cases" ref={rack} onPointerMove={(e) => { if (e.pointerType === 'mouse') { const r = e.currentTarget.getBoundingClientRect(); shine(e.clientX - r.left, e.clientY - r.top); } }} onPointerLeave={() => { setOver(null); rest(); }}>
           {[0, 4, 8, 12].map((k) => { const four = shelf.slice(k, k + 4).map((x, n) => ({ ...x, look: `vol v${(k + n) % 5} h${(k + n) % 3} ${x.title.length > 14 ? 'thick' : 'thin'} ${x.state.toLowerCase()}` })); return (
             <div className="half" key={k}>
@@ -94,9 +97,10 @@ export function Title(p: Props) {
               <div className="hits">{four.map((x) => <button key={x.id} className={x.look} aria-describedby="teaser" onPointerEnter={(e) => { if (e.pointerType === 'mouse') { setOver(x.id); slide(); } }} onFocus={() => setOver(x.id)} onClick={() => open(x.id)}><span className="sr">{`${x.number} ${x.title} ${x.state}`}</span></button>)}</div>
             </div>); })}
         </div>
-        <div className="trophies" role="group" aria-label="Trophies" onPointerLeave={() => setThing(null)}>{shelf.map((x) => (won.includes(x) ? <button key={x.id} aria-label={TROPHIES[x.id].name} aria-describedby="teaser" onPointerEnter={(e) => { if (e.pointerType === 'mouse') setThing(x.id); }} onFocus={() => setThing(x.id)} onBlur={() => setThing(null)} onClick={() => setThing(x.id)}><Thing id={x.id} /></button> : <span key={x.id} className="gap" title={`Close Case ${x.number} to fill this place`}><i>{x.number}</i></span>))}</div>
-        <p id="teaser" className="teaser">{held ? <><b>{TROPHIES[held.id].name}.</b> {TROPHIES[held.id].from} <i>{`Case ${held.number}, ${held.title}.`}</i></> : <><b>{`${c.number}. ${c.title}.`}</b> {c.teaser}</>}</p>
-        <div className="row">{c.state === 'Open' && <button className="primary" onClick={() => open(c.id)}>Continue the case</button>}<button onClick={() => p.onStudy('practice')}>Practice</button><button onClick={() => p.onStudy('path')}>Your path</button><button onClick={() => p.onStudy('handbook')}>Handbook</button><SoundControls levels={p.levels} setLevels={p.setLevels} /></div>
+        </div>
+        <div className="trophies" role="group" aria-label="Trophies" onPointerLeave={() => setThing(null)}>{shelf.map((x) => (won.includes(x) ? <button key={x.id} aria-label={TROPHIES[x.id].name} aria-describedby="object" onPointerEnter={(e) => { if (e.pointerType === 'mouse') setThing(x.id); }} onFocus={() => setThing(x.id)} onBlur={() => setThing(null)} onClick={() => setThing(x.id)}><Thing id={x.id} /></button> : <span key={x.id} className="gap" title={`Close Case ${x.number} to fill this place`}><i>{x.number}</i></span>))}</div>
+        {won.length > 0 && <p id="object" className="object">{held ? <><b>{TROPHIES[held.id].name}.</b> {TROPHIES[held.id].from} <i>{`Case ${held.number}, ${held.title}.`}</i></> : 'Each case that you close leaves one object here. Point at one, or tap it, to see what it is.'}</p>}
+        <div className="row"><button onClick={() => p.onStudy('practice')}>Practice</button><button onClick={() => p.onStudy('path')}>Your path</button><button onClick={() => p.onStudy('handbook')}>Handbook</button><SoundControls levels={p.levels} setLevels={p.setLevels} /></div>
         <details>
           <summary>How much help do you want?</summary>
           <fieldset>

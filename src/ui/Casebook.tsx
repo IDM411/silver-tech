@@ -20,22 +20,23 @@ export function Casebook({ book, r, set, onJob, onClose, leave, levels, setLevel
   // A new chapter begins at the top. Within a chapter the eye goes to the page where something changed.
   useEffect(() => { setPick(null); setWrongClue(null); setLook(false); left.current?.focus({ preventScroll: true }); scrollTo(0, 0); }, [r.at]);
   useEffect(() => { if (!moved.current) { moved.current = true; return; } if (!r.stage) return; const el = right.current; el?.querySelector<HTMLElement>('[data-focus]')?.focus({ preventScroll: true }); el?.scrollIntoView({ block: 'start' }); }, [r.stage]);
+  // They lie on the right-hand page while you look, and beside the story afterwards.
+  const clues = <ul className="clues">{s.clues.map((c, i) => <li key={c.name}>{r.seen.includes(i) ? <><b>{c.name}</b><p><Words>{c.text}</Words></p></> : <button onClick={() => { sfx('page'); set({ ...r, seen: [...r.seen, i] }); }}>Look at: {c.name.charAt(0).toLowerCase() + c.name.slice(1)}</button>}</li>)}</ul>;
   const stage = (n: number) => { sfx('page'); set({ ...r, stage: n }); };
   return (
     <div className="reading">
       <header className="bar"><button className="home" onClick={leave}>Back to the shelf</button><span className="booktitle gilt">{`${book.number}. ${book.title}`}</span>
         <div className="barend">{job && <button aria-expanded={look} onClick={() => setLook(!look)}>Handbook</button>}<SoundControls levels={levels} setLevels={setLevels} /></div></header>
       {look && job && <aside className="lookup paper" aria-label="Handbook"><div className="row"><h2>Look it up</h2><button onClick={() => setLook(false)}>Close the handbook</button></div><p className="fine">You do not have to learn this. Open a heading when you meet a word that you do not know.</p><Handbook topic={s.id} /></aside>}
-      <main className="spread">
+      <main className={`spread v${(Number(book.number) - 1) % 5}`}>
         <article className="page lefty">
           <p className="qlabel">{last ? 'The last page' : `Chapter ${r.at + 1} of ${book.scenes.length - 1}`}</p>
           <h1 ref={left} tabIndex={-1}>{s.title}</h1>
           <p className="tale"><Words>{s.story}</Words></p>
-          <h2>What you can see</h2>
-          <ul className="clues">{s.clues.map((c, i) => <li key={c.name}>{r.seen.includes(i) ? <><b>{c.name}</b><p><Words>{c.text}</Words></p></> : <button onClick={() => { sfx('page'); set({ ...r, seen: [...r.seen, i] }); }}>Look at: {c.name.charAt(0).toLowerCase() + c.name.slice(1)}</button>}</li>)}</ul>
+          {r.stage > 0 && <><h2>What you can see</h2>{clues}</>}
         </article>
         <div className="page righty" ref={right}>
-          {r.stage === 0 && <><h2 tabIndex={-1} data-focus>{all ? 'You have seen everything' : 'Look around first'}</h2><p>{all ? (job ? 'Before you decide anything, try this kind of thing with your own hands.' : 'Now put it together.') : 'Click on each thing in the list. You will need them soon.'}</p><button className="primary" disabled={!all} onClick={() => stage(job ? 1 : 2)}>{job ? 'Go to the workbench' : 'Go on'}</button></>}
+          {r.stage === 0 && <><h2 tabIndex={-1} data-focus>{all ? 'You have seen everything' : 'Look around first'}</h2>{!all && <p>Click on each thing to see it up close. You will need them soon.</p>}{clues}{all && <p>{job ? 'Before you decide anything, try this kind of thing with your own hands.' : 'Now put it together.'}</p>}<button className="primary" disabled={!all} onClick={() => stage(job ? 1 : 2)}>{job ? 'Go to the workbench' : 'Go on'}</button></>}
           {r.stage === 1 && job && <Workbench key={s.id} job={job} seed={book.id} next="Back to the case" onDone={(alone) => { onJob(s.id, alone); stage(2); }} />}
           {r.stage === 2 && <section aria-label="Question"><p className="qlabel">Back to the case</p><h2 tabIndex={-1} data-focus>{s.ask}</h2>
             <div className="qpicks">{options.map((o, i) => <button key={i} aria-pressed={pick === i} className={pick === i ? (o.ok ? 'right' : 'wrong') : ''} onClick={() => { if (pick !== null && options[pick].ok) return; setPick(i); sfx(o.ok ? 'right' : 'wrong'); }}>{o.text}</button>)}</div>

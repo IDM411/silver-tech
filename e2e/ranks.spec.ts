@@ -27,6 +27,6 @@ test('the fifth skill done without help brings a rank, and its leaf is lit', asy
 });
 test('a closed case leaves its object on the trophy shelf, and the others stay secret', async ({ page: p }) => {
   await seed(p, { closed: ['book-004'] }); await p.goto('/'); const shelf = p.getByRole('group', { name: 'Trophies' });
-  await expect(shelf.getByRole('button')).toHaveCount(1); await shelf.getByRole('button', { name: 'The long lens' }).click(); await expect(p.locator('#teaser')).toContainText('every Tuesday'); await expect(shelf).not.toContainText('sand'); await accessible(p, 'trophies');
+  await expect(shelf.getByRole('button')).toHaveCount(1); await shelf.getByRole('button', { name: 'The long lens' }).click(); await expect(p.locator('#object')).toContainText('every Tuesday'); await expect(shelf).not.toContainText('sand'); await accessible(p, 'trophies');
   await p.setViewportSize({ width: 375, height: 760 }); expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375); await p.locator('.myrank').click(); expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375); await accessible(p, 'tree on a phone');
 });
