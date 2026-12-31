@@ -82,7 +82,7 @@ async function deed(p: Page, wrong: boolean) {
 test('the last chapter gives a fault that was not seen before, and closes the book', async ({ page: p }) => {
   await open(p, LATER, seedFor(LATER, 'eps8')); await B(p, 'Go to the bench').click(); await expect(p.getByText('Give me a hint')).toHaveCount(0);
   await press(p, 'power, mains, panel, cable eps8, mains, power, chart'); await hand(p, LATER); await expect(p.getByRole('region', { name: 'Found' })).toContainText('Nobody helped you'); await accessible(p, 'closed'); await shot(p, '007-8', true);
-  const pr = await p.evaluate(() => JSON.parse(localStorage.getItem('digital-detective:profile')!)); expect(pr.closed).toContain('book-007'); expect(pr.solo).toContain('job:1201-5.1');
+  const pr = await p.evaluate(() => JSON.parse(localStorage.getItem('digital-detective:profile')!)); expect(pr.closed).toContain('book-007'); expect(pr.solo).toContain('job:1201-5.1'); expect(pr.elsewhere).toEqual(['job:1201-5.1']); expect(pr.clean).toEqual(['book-007']); await p.getByText('What it was not').click(); await expect(p.locator('.ruled dt')).toHaveCount(3);
   await B(p, 'Take another strange computer').click(); expect(faultOf(LATER, (await kept(p)).more)!.truth).not.toBe('eps8'); expect((await kept(p)).closed).toBe(true);
 });
 test('keeps the bench after a reload, and hints cost the claim to have worked alone', async ({ page: p }) => {

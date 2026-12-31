@@ -28,7 +28,7 @@ This is the state before the rebuild of Case 007, except where a line says other
 3. **Choices can be guessed.** 205 of 229 choosing parts have only two options. The right one is the longest in 73 per cent, and 17 of the 51 choosing jobs fall to “always take the longest”. In the stories the right answer is the longest in 64 of 77 questions.
 4. **One pattern repeats 63 times:** three clues, a job, a question, a proof. The clues are nearly all relevant, there is seldom a second believable explanation, and nothing goes wrong if the player is careless.
 5. **Ten technical mistakes** were found in an earlier review, such as steps that need no fixed order being given one. They were corrected on 31 December 2026.
-6. **The two kinds of progress are mixed.** Detective rank is counted from practice skills. Knowledge has no record of misconceptions or of how much help was used, only of whether a job was done alone.
+6. **The two kinds of progress are mixed.** *(Separated on 31 December 2026.)* Detective rank is counted from practice skills. Knowledge has no record of misconceptions or of how much help was used, only of whether a job was done alone.
 7. **Weights differ from the exam.** Software troubleshooting is 23 per cent of Core 2 but 4 of the 36 chapters.
 8. **Reliability.** A damaged saved profile is replaced without a backup. There is no setting for text size.
 

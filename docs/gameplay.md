@@ -89,7 +89,9 @@ One case shows a command once, and nobody remembers a command from that. The lib
 
 - The tree has one leaf for each of the 85 skills: the 63 workbench jobs and the 22 practice jobs from Cases 001 and 002. Nine boughs group them, with first steps near the trunk and harder work at the tips. The order is our own judgement and locks nothing.
 - A leaf is dark until the skill is met, a bud once it is tried, lit once it is done without help, and a star while it is still known a day or more later. “Without help” means at the first try at a workbench, or from memory in practice.
-- Ranks run from Recruit to Commissioner. They count skills ever done without help, and skills ever still known a day later. There are no points, and a rank is never lost.
+- Ranks run from Recruit to Commissioner. They count closed cases, and nothing about skill. There are no points. A rank is never lost, also not one that was earned when skills still made the rank.
+- What a player can do is shown by the tree alone: met, done without help, done without help somewhere new, still known a day later. “Somewhere new” comes from the last chapter of a rebuilt case, where nothing helps.
+- A wrong answer in a shorter book, at its workbench or in Case 007 is kept as something to look at again, with the reason. It goes away when the job of that topic works at the first try in practice.
 - Work from before the ranks counts where the record shows how it was done. The first go at a workbench job was not marked as helped or not before, so those jobs show as buds until practice proves them.
 - Each closed case puts one object on the shelf below the books. Its name is not shown before that.
 - A full tree means that every job in the game was done alone. It does not mean ready for the exam, and the page still says so.

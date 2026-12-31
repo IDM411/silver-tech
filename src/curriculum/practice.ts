@@ -2,7 +2,7 @@
 import drillData from '../../content/curriculum/drills.yaml';
 import pairData from '../../content/curriculum/pairs.yaml';
 import { jobs } from '../books';
-import { lessons, type Profile } from './curriculum';
+import { lessons, type Profile, type Slip } from './curriculum';
 
 export interface Drill {
   id: string; skill: string; lesson: string; unlock: string[]; job: string;
@@ -56,6 +56,8 @@ export function settle(p: Profile): Profile {
 }
 export function practise(p: Profile, d: Drill, ok: boolean, now: number): Profile {
   const was = strength(p, d.id);
+  // A job that works at the first try shows that its wrong ideas are gone.
+  if (d.bench && ok && p.slips?.length) p = { ...p, slips: p.slips.filter((s) => s.topic !== d.bench) };
   // A job done with a mistake or two was still done. It waits a day, not a minute.
   if (d.bench && !ok) return { ...p, drills: { ...p.drills, [d.id]: { level: 1, due: now + DAY } } };
   const level = ok ? Math.min(TOP, Math.max(was + 1, d.options || d.bench ? 3 : 0)) : Math.max(0, Math.min(was, 2) - 1);
@@ -67,6 +69,10 @@ export function firstJob(p: Profile, objective: string, now: number, alone = fal
   const r = alone && !q.solo?.includes(id) ? { ...q, solo: [...(q.solo ?? []), id] } : q;
   return r.drills?.[id] ? r : { ...r, drills: { ...r.drills, [id]: { level: 1, due: now + DAY } } };
 }
+/** Notes that a job was done without help in a place that was not seen before. */
+export function newPlace(p: Profile, objective: string): Profile { const id = `job:${objective}`; return p.elsewhere?.includes(id) ? p : { ...p, elsewhere: [...(p.elsewhere ?? []), id] }; }
+/** Remembers a wrong idea, so that it can be looked at again. The newest 40 are kept. */
+export const slip = (p: Profile, s: Slip): Profile => (p.slips?.some((x) => x.topic === s.topic && x.said === s.said) ? p : { ...p, slips: [...(p.slips ?? []), s].slice(-40) });
 export function mark(d: Drill, line: string): { ok: boolean; note?: string } {
   const flags = d.any ? 'i' : '';
   const l = line.trim().replace(/\s+/g, ' ');

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { jobOf, shuffle, topicOf, type Book, type Reading } from '../books';
+import type { Slip } from '../curriculum/curriculum';
 import { SoundControls } from './SoundControls';
 import { sfx, type Levels } from './sound';
 import { NewTrophy } from './Trophies';
@@ -9,7 +10,7 @@ import { Workbench } from './Workbench';
 /** The points of one topic in plain words, to look things up in. */
 export const Handbook = ({ topic }: { topic: string }) => <div className="handbook">{topicOf(topic)!.groups.map((g) => <details key={g.name}><summary>{g.name}</summary><dl className="how">{g.points.map((p) => <div key={p.name}><dt>{p.name}</dt><dd>{p.plain}</dd></div>)}</dl></details>)}</div>;
 
-export function Casebook({ book, r, set, onJob, onClose, leave, levels, setLevels }: { book: Book; r: Reading; set: (r: Reading) => void; onJob: (objective: string, alone: boolean) => void; onClose: () => void; leave: () => void; levels: Levels; setLevels: (l: Levels) => void }) {
+export function Casebook({ book, r, set, onJob, onSlip, onClose, leave, levels, setLevels }: { book: Book; r: Reading; set: (r: Reading) => void; onJob: (objective: string, alone: boolean) => void; onSlip: (s: Slip) => void; onClose: () => void; leave: () => void; levels: Levels; setLevels: (l: Levels) => void }) {
   const s = book.scenes[r.at], last = r.at === book.scenes.length - 1, job = jobOf(s.id);
   const [pick, setPick] = useState<number | null>(null);
   const [wrongClue, setWrongClue] = useState<number | null>(null);
@@ -38,9 +39,9 @@ export function Casebook({ book, r, set, onJob, onClose, leave, levels, setLevel
         </article>
         <div className="page righty" ref={right}>
           {r.stage === 0 && <><h2 tabIndex={-1} data-focus>{all ? 'You have seen everything' : 'Look around first'}</h2><p>{all ? (job ? 'Before you decide anything, try this kind of thing with your own hands.' : 'Now put it together.') : 'Click on each thing in the list. You will need them soon.'}</p><button className="primary" disabled={!all} onClick={() => stage(job ? 1 : 2)}>{job ? 'Go to the workbench' : 'Go on'}</button></>}
-          {r.stage === 1 && job && <Workbench key={s.id} job={job} seed={book.id} next="Back to the case" onDone={(alone) => { onJob(s.id, alone); stage(2); }} />}
+          {r.stage === 1 && job && <Workbench key={s.id} job={job} seed={book.id} next="Back to the case" onSlip={(said, why) => onSlip({ topic: s.id, said, why })} onDone={(alone) => { onJob(s.id, alone); stage(2); }} />}
           {r.stage === 2 && <section aria-label="Question"><p className="qlabel">Back to the case</p><h2 tabIndex={-1} data-focus>{s.ask}</h2>
-            <div className="qpicks">{options.map((o, i) => <button key={i} aria-pressed={pick === i} className={pick === i ? (o.ok ? 'right' : 'wrong') : ''} onClick={() => { if (pick !== null && options[pick].ok) return; setPick(i); sfx(o.ok ? 'right' : 'wrong'); }}>{o.text}</button>)}</div>
+            <div className="qpicks">{options.map((o, i) => <button key={i} aria-pressed={pick === i} className={pick === i ? (o.ok ? 'right' : 'wrong') : ''} onClick={() => { if (pick !== null && options[pick].ok) return; setPick(i); sfx(o.ok ? 'right' : 'wrong'); if (!o.ok && job) onSlip({ topic: s.id, said: o.text, why: o.note }); }}>{o.text}</button>)}</div>
             {pick !== null && <p className="qnote" role="status">{options[pick].note}</p>}
             {pick !== null && options[pick].ok && <button className="primary" onClick={() => stage(3)}>Prove it</button>}</section>}
           {r.stage === 3 && <section aria-label="Proof"><p className="qlabel">A detective needs proof</p><h2 tabIndex={-1} data-focus>Which of these shows it best?</h2>

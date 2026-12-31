@@ -4,8 +4,8 @@ import { caseOf, cases } from '../cases';
 import { apply, fromSave, hard, newGame, theoryStatus, toSave } from '../engine/engine';
 import type { Action, Difficulty, GameState, Outcome } from '../engine/types';
 import { creditCase, openProfile, prove, type Profile } from '../curriculum/curriculum';
-import { firstJob, remember, settle } from '../curriculum/practice';
-import { rankOf } from '../curriculum/ranks';
+import { firstJob, newPlace, remember, settle, slip } from '../curriculum/practice';
+import { keepRank, rankOf } from '../curriculum/ranks';
 import { newGuide, readGuide, type GuideState } from '../guide';
 import { clockAt } from '../sim/time';
 import { Bench } from './Bench';
@@ -86,7 +86,7 @@ export function App() {
   useEffect(() => { if (record.damaged) write('profile-damaged', record.damaged); else if (read('profile')) write('profile-copy', JSON.stringify(record.profile)); }, [record]);
   const [profile, setProfile] = useState<Profile>(() =>
     // Whatever was learned in any saved case counts from the start.
-    settle(Object.values(saves).reduce((p, x) => remember(p, x.game.obs, x.game.phase === 'closed' ? x.game.caseId : undefined), record.profile)));
+    settle(Object.values(saves).reduce((p, x) => remember(p, x.game.obs, x.game.phase === 'closed' ? x.game.caseId : undefined), keepRank(record.profile))));
   const [tool, setTool] = useState<Tool>(toolFromHash);
   const [focus, setFocus] = useState<string | null>(null);
   const [notes, setNotes] = useState<{ id: number; tone: string; title?: string; text: string }[]>([]);
@@ -138,7 +138,7 @@ export function App() {
     }
     const settled = c.theories.filter((t) => theoryStatus(c, o.state, t.id) !== 'open').map((t) => t.id);
     const accepted = (o.state.lastResult ?? []).filter((r) => r.verdict === 'proven').map((r) => r.id);
-    setProfile((p) => remember(creditCase(p, [...o.state.obs, ...settled], accepted, Date.now()), o.state.obs, o.state.phase === 'closed' ? c.id : undefined));
+    setProfile((p) => { const q = remember(creditCase(p, [...o.state.obs, ...settled], accepted, Date.now()), o.state.obs, o.state.phase === 'closed' ? c.id : undefined); return o.state.phase === 'closed' && !o.state.returned && !q.clean?.includes(c.id) ? { ...q, clean: [...(q.clean ?? []), c.id] } : q; });
     return o;
   }, []);
 
@@ -154,10 +154,11 @@ export function App() {
   if (!s && reading) {
     const b = bookOf(reading)!;
     if (b.id === ENGINE) return <Engine book={b} r={readings[reading]} set={(r) => turn(b.id, r)} levels={levels} setLevels={setLevels}
-      onJob={(o, alone) => setProfile((p) => firstJob(p, o, Date.now(), alone))} onClose={() => setProfile((p) => remember(p, [], b.id))}
+      onJob={(o, alone, elsewhere) => setProfile((p) => { const q = firstJob(p, o, Date.now(), alone); return alone && elsewhere ? newPlace(q, o) : q; })} onSlip={(x) => setProfile((p) => slip(p, x))}
+      onClose={(clean) => setProfile((p) => { const q = remember(p, [], b.id); return clean && !q.clean?.includes(b.id) ? { ...q, clean: [...(q.clean ?? []), b.id] } : q; })}
       leave={() => { setPicked(b.id); setReading(null); scrollTo(0, 0); }} />;
     return <Casebook book={b} r={readings[reading]} set={(r) => turn(b.id, r)} levels={levels} setLevels={setLevels}
-      onJob={(o, alone) => setProfile((p) => firstJob(p, o, Date.now(), alone))}
+      onJob={(o, alone) => setProfile((p) => firstJob(p, o, Date.now(), alone))} onSlip={(x) => setProfile((p) => slip(p, x))}
       onClose={() => { turn(b.id, { ...readings[b.id], stage: 4, closed: true }); setProfile((p) => remember(p, [], b.id)); }}
       leave={() => { setPicked(b.id); setReading(null); scrollTo(0, 0); }} />;
   }

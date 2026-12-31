@@ -26,7 +26,7 @@ Each step is one branch and one pull request that can be reviewed alone.
 1. **Corrections.** *Done.* The ten technical mistakes, the guessable choices and a backup for damaged saves.
 2. **The benchmark case.** *Built, and waiting for people to play it.* Case 007, as described below. Change it until it is good.
 3. **Standards.** Write down what the benchmark taught: a template, a checklist and tests for later cases.
-4. **Two records.** Detective progress and knowledge, apart. See below.
+4. **Two records.** *Built.* Detective progress and knowledge, apart. See below.
 5. **Networks,** Cases 004 and 005.
 6. **The Windows desktop,** Cases 010, 011 and 013. This is the largest system, and it answers the shortage of software troubleshooting.
 7. **Phones, printers, screens, cloud,** Cases 003, 006, 008, 009 and 014.
@@ -84,7 +84,7 @@ Tests on the bench cost time only where time matters, with the dying disc. Smell
 | Raised by | Closing cases well | Doing the thing. Heavy help or a lucky guess does not raise it |
 | Also keeps | Nothing about skill | Wrong ideas shown by mistakes, how much help was used, and which case to try next |
 
-Ranks already earned stay. The profile gets a second version, and the old one is kept as a backup. The two records need new fields, not a new architecture.
+Ranks already earned stay. The profile gets a second version, and the old one is kept as a backup. The two records need new fields, not a new architecture. *Built, except for these: how much help was used is kept only as with or without, evidence found does not count for the detective, and the next case suggested is simply the first open one.*
 
 ## How each case is judged
 

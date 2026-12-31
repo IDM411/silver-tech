@@ -20,7 +20,7 @@ export interface More {
   did: Do[]; saw: string[]; minutes: number;
   hints: number; /** Reports sent back in this chapter. */ sent: number; asked: number;
   ev: string[]; /** Questions put to people, and things shown to them. */ said: string[];
-  /** How each finished chapter went. */ marks: Record<number, { alone: boolean; minutes: number }>;
+  /** How each finished chapter went. */ marks: Record<number, { alone: boolean; minutes: number; /** Reports that came back. */ sent?: number }>;
   bare: PartId[]; spoiled: boolean; saved: Pc['copy']; /** Strange computers tried in the last chapter. */ round: number;
 }
 export type Step = { act: 'pc'; a: Do } | { act: 'log' } | { act: 'read' } | { act: 'hint' } | { act: 'say'; key: string; ev?: string } | { act: 'back' } | { act: 'again' };
@@ -173,6 +173,11 @@ export function judge(at: number, m: More, cause: Fault, chosen: number[]): Verd
   if (still.length) return { ok: false, note: `Your cause fits. But so ${still.length === 1 ? 'does another one' : 'do others'}: ${still.map((x) => FAULTS[x].name.charAt(0).toLowerCase() + FAULTS[x].name.slice(1)).join('; ')}. Add an observation that rules ${still.length === 1 ? 'it' : 'them'} out, or go back and make one.` };
   return { ok: true, note: FAULTS[f.truth].was };
 }
+/** For the end of a chapter: the causes that it was not, each with the first thing that gave it away. */
+export function ruledOut(at: number, m: More): { name: string; how: string }[] {
+  const f = faultOf(at, m)!;
+  return f.among.filter((x) => x !== f.truth).map((x) => { const as = replay(FAULTS[x].make(f.base), m.did), i = m.did.findIndex((_, k) => as[k] !== m.saw[k]); return { name: FAULTS[x].name, how: i < 0 ? 'Nothing that you saw rules it out.' : `${told(m.did[i])} It would have been: “${as[i].split('|')[0]}”` }; });
+}
 /** Judges one part of the last report. */
 export function judgeSection(s: Section, pick: number, chosen: string[]): Verdict {
   const o = s.options[pick]; if (!o.ok) return { ok: false, note: o.note };
@@ -184,7 +189,7 @@ export function judgeSection(s: Section, pick: number, chosen: string[]): Verdic
 /** Closes a chapter and says how it went. `alone` means without hints and with a report that was right the first time. */
 export function finish(at: number, m: More): More {
   const alone = chapters[at].help !== 'full' && chapters[at].help !== 'some' && !m.hints && !m.sent && !m.asked;
-  return { ...m, marks: { ...m.marks, [at]: { alone, minutes: m.minutes } }, ...(at === RESCUE ? { ev: [...new Set([...m.ev, 'chart'])], saved: m.pc.copy } : {}) };
+  return { ...m, marks: { ...m.marks, [at]: { alone, minutes: m.minutes, sent: m.sent } }, ...(at === RESCUE ? { ev: [...new Set([...m.ev, 'chart'])], saved: m.pc.copy } : {}) };
 }
 export const foundIn = (at: number, m: More) => { const c = chapters[at]; return (at === DISCS && m.spoiled && c.foundSpoiled) || (at === RESCUE && m.saved === 'march' && c.foundMarch) || c.found; };
 

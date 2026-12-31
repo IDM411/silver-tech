@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { shuffle, topicOf, type Book, type Reading } from '../books';
-import { begin, BUILD, chapters, DEED, DISCS, faultOf, findings, finish, foundIn, judge, judgeSection, LATER, notes, openReading, people, report, RESCUE, step, wanted, type More, type Result, type Step, type Verdict } from '../clockmaker';
+import { begin, BUILD, chapters, DEED, DISCS, faultOf, findings, finish, foundIn, judge, judgeSection, LATER, notes, openReading, people, report, RESCUE, ruledOut, step, wanted, type More, type Result, type Step, type Verdict } from '../clockmaker';
+import type { Slip } from '../curriculum/curriculum';
 import { FAULTS, PARTS, type Fault } from '../sim/pc';
 import { Handbook } from './Casebook';
 import { PcBench } from './PcBench';
@@ -13,9 +14,9 @@ const FIRSTWORD = ['Everything is on the table in front of you. Do one thing at 
 type Set = (r: Reading, m: More) => void;
 
 /** One choice, with a reason for each answer. */
-function Ask({ ask, options, k, wrong, right }: { ask: string; options: { text: string; ok?: boolean; note: string }[]; k: string; wrong: () => void; right: () => void }) {
+function Ask({ ask, options, k, wrong, right }: { ask: string; options: { text: string; ok?: boolean; note: string }[]; k: string; wrong: (o: { text: string; note: string }) => void; right: () => void }) {
   const [pick, setPick] = useState<number | null>(null), list = useMemo(() => shuffle(options, k), [k]), done = pick !== null && !!list[pick].ok;
-  return <section aria-label="Question"><h2 tabIndex={-1} data-focus>{ask}</h2><div className="qpicks">{list.map((o, i) => <button key={o.text} aria-pressed={pick === i} className={pick === i ? (o.ok ? 'right' : 'wrong') : ''} onClick={() => { if (done) return; setPick(i); sfx(o.ok ? 'right' : 'wrong'); if (!o.ok) wrong(); }}>{o.text}</button>)}</div>
+  return <section aria-label="Question"><h2 tabIndex={-1} data-focus>{ask}</h2><div className="qpicks">{list.map((o, i) => <button key={o.text} aria-pressed={pick === i} className={pick === i ? (o.ok ? 'right' : 'wrong') : ''} onClick={() => { if (done) return; setPick(i); sfx(o.ok ? 'right' : 'wrong'); if (!o.ok) wrong(o); }}>{o.text}</button>)}</div>
     {pick !== null && <p className="qnote" role="status">{list[pick].note}</p>}{done && <button className="primary" onClick={right}>Go on</button>}</section>;
 }
 /** A list to tick things in. */
@@ -23,10 +24,10 @@ const Ticks = ({ legend, items, on, flip }: { legend: string; items: { id: strin
 const toggle = (list: string[], x: string) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
 
 /** The report on a fault: what it was, and what shows it. */
-function FaultReport({ at, m, sent, done, back }: { at: number; m: More; sent: () => void; done: () => void; back: () => void }) {
+function FaultReport({ at, m, sent, slip, done, back }: { at: number; m: More; sent: () => void; slip: (said: string, why: string) => void; done: () => void; back: () => void }) {
   const f = faultOf(at, m)!, seen = notes(at, m), causes = useMemo(() => shuffle([...f.among], `${m.seed}${at}${m.round}`), [at]);
   const [cause, setCause] = useState<Fault | null>(null), [on, setOn] = useState<string[]>([]), [v, setV] = useState<Verdict | null>(null);
-  const hand = () => { const r = judge(at, m, cause!, on.map(Number)); setV(r); sfx(r.ok ? 'stamp' : 'wrong'); if (!r.ok) sent(); };
+  const hand = () => { const r = judge(at, m, cause!, on.map(Number)); setV(r); sfx(r.ok ? 'stamp' : 'wrong'); if (!r.ok) { sent(); if (cause !== f.truth) slip(FAULTS[cause!].name, r.note); } };
   return <section aria-label="Report" className="report7"><p className="qlabel">Your report</p><h2 tabIndex={-1} data-focus>What was it, and how do you know?</h2>
     <fieldset className="ticks"><legend>1. It was this</legend>{causes.map((x) => <label key={x}><input type="radio" name="cause" checked={cause === x} disabled={!!v?.ok} onChange={() => { setCause(x); setV(null); }} /><span><b>{FAULTS[x].name}</b></span></label>)}</fieldset>
     {seen.length ? <Ticks legend="2. This shows it. Tick what you need, so that no other cause is left" items={seen.map((x) => ({ id: String(x.i), head: x.did, text: x.saw }))} on={on} flip={(id) => { if (v?.ok) return; setOn(toggle(on, id)); setV(null); }} /> : <p>You have not seen anything yet that tells one cause from another.</p>}
@@ -65,7 +66,7 @@ const Notebook = ({ m, at, close }: { m: More; at: number; close: () => void }) 
   {m.did.length > 0 && at !== DEED && !!faultOf(at, m) && <><h3>What you have seen in this chapter</h3><ul>{notes(at, m).map((x) => <li key={x.i}><b>{x.did}</b> {x.saw}</li>)}</ul></>}</aside>;
 
 /** Case 007, around a computer that is taken apart and mended. */
-export function Engine({ book, r: first, set, onJob, onClose, leave, levels, setLevels }: { book: Book; r: Reading; set: (r: Reading) => void; onJob: (objective: string, alone: boolean) => void; onClose: () => void; leave: () => void; levels: Levels; setLevels: (l: Levels) => void }) {
+export function Engine({ book, r: first, set, onJob, onSlip, onClose, leave, levels, setLevels }: { book: Book; r: Reading; set: (r: Reading) => void; onJob: (objective: string, alone: boolean, elsewhere?: boolean) => void; onSlip: (s: Slip) => void; onClose: (clean: boolean) => void; leave: () => void; levels: Levels; setLevels: (l: Levels) => void }) {
   const [start] = useState(() => openReading(first)), [{ r, m }, setNow] = useState<{ r: Reading; m: More }>(start), [rebuilt, setRebuilt] = useState(start.rebuilt);
   const [side, setSide] = useState<'' | 'notes' | 'book'>(''), [hinted, setHinted] = useState(false), page = useRef<HTMLElement>(null), moved = useRef(false);
   const { at, stage } = r, c = chapters[at], s = book.scenes[at], topic = topicOf(s.id), last = at === LATER, f = faultOf(at, m), bench = at !== DEED;
@@ -75,8 +76,8 @@ export function Engine({ book, r: first, set, onJob, onClose, leave, levels, set
   const doing = (x: Step) => { const y = step(at, m, x); save(r, y.m); return y; };
   const chapter = (n: number, was?: More) => { sfx('page'); setSide(''); setHinted(false); setRebuilt(false); save({ at: n, stage: 0, seen: [], closed: r.closed }, begin(n, was)); };
   const done = () => {
-    const nm = finish(at, m), alone = nm.marks[at].alone; if (topic) onJob(s.id, alone); else if (last) onJob('1201-5.1', alone);
-    setSide(''); sfx(last ? 'close' : 'found'); save({ ...r, stage: 4, closed: r.closed || last }, nm); if (last) onClose();
+    const nm = finish(at, m), alone = nm.marks[at].alone; if (topic) onJob(s.id, alone); else if (last) onJob('1201-5.1', alone, true);
+    setSide(''); sfx(last ? 'close' : 'found'); save({ ...r, stage: 4, closed: r.closed || last }, nm); if (last) onClose(Object.values(nm.marks).every((x) => !x.sent));
   };
   const need = bench ? wanted(at, m) : '', unread = findings.filter((e) => e.from === DEED && e.id !== 'words' && !m.ev.includes(e.id)).length, unheard = people.filter((p) => !m.said.some((k) => k.startsWith(`${p.id}:`)));
   const [asked, setAsked] = useState(0), asks = c.asks ?? [], bare = m.pc.bare.filter((x) => x in PARTS), hints = (c.hints ?? []).slice(0, m.hints);
@@ -101,11 +102,12 @@ export function Engine({ book, r: first, set, onJob, onClose, leave, levels, set
     </PcBench>
     <div className="handin"><p role="status">{need || (f ? 'It works. Now write down what it was.' : at === BUILD ? 'It is running. You built this.' : at === DISCS ? 'You have learned what you can here.' : 'Three copies, in two places. That will do.')}</p><button className="primary" disabled={!!need} onClick={() => { setAsked(0); if (f || asks.length) to(2); else done(); }}>{f ? 'Write the report' : asks.length ? 'Go on' : 'Finish this chapter'}</button>
       {at !== BUILD && m.did.length > 0 && <button className="link" onClick={() => doing({ act: 'back' })}>{at === RESCUE ? 'Begin this evening again' : 'Put everything back as you found it'}</button>}</div></>);
-  if (stage === 2 && f) return shell(<FaultReport at={at} m={m} sent={() => save(r, { ...m, sent: m.sent + 1 })} done={done} back={() => to(1)} />);
+  if (stage === 2 && f) return shell(<FaultReport at={at} m={m} slip={(said, why) => onSlip({ topic: last ? '1201-5.1' : s.id, said, why })} sent={() => save(r, { ...m, sent: m.sent + 1 })} done={done} back={() => to(1)} />);
   if (stage === 2 && at === DEED) return shell(<DeedReport m={m} sent={() => save(r, { ...m, sent: m.sent + 1 })} done={done} back={() => to(1)} />);
-  if (stage === 2 && asks[asked]) return shell(<Ask key={asked} {...asks[asked]} k={`${m.seed}${s.id}${asked}`} wrong={() => save(r, { ...m, asked: m.asked + 1 })} right={() => (asked + 1 < asks.length ? setAsked(asked + 1) : done())} />);
+  if (stage === 2 && asks[asked]) return shell(<Ask key={asked} {...asks[asked]} k={`${m.seed}${s.id}${asked}`} wrong={(o) => { onSlip({ topic: s.id, said: o.text, why: o.note }); save(r, { ...m, asked: m.asked + 1 }); }} right={() => (asked + 1 < asks.length ? setAsked(asked + 1) : done())} />);
   const mark = m.marks[at];
   return shell(<section aria-label="Found"><h1 tabIndex={-1} data-focus>{last ? 'The case is closed' : 'What you found'}</h1>{f && <p className="tale">{FAULTS[f.truth].was}</p>}<p className="tale">{foundIn(at, m)}</p>
+    {f && m.did.length > 0 && <details className="ruled"><summary>What it was not, and how you could tell</summary><dl className="how">{ruledOut(at, m).map((x) => <div key={x.name}><dt>{x.name}</dt><dd>{x.how}</dd></div>)}</dl></details>}
     {bare.length > 0 && <p className="qnote">You worked without the wrist strap this time. Nothing happened that you could see. That is the trouble with it: a small spark can hurt a part, and it fails weeks later.</p>}
     <div className="qnote"><b>What a professional knows.</b> {c.pro}</div>
     {last && <p>{mark?.alone ? 'Nobody helped you with this one, and your first report was right.' : 'You solved it, but the first report came back. Another computer with another fault is waiting, if you want to try again.'}</p>}
