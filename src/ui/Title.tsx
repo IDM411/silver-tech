@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { books, type Reading } from '../books';
 import { cases } from '../cases';
 import type { CaseDef, Difficulty } from '../engine/types';
@@ -30,24 +30,13 @@ export function Title(p: Props) {
   const shine = (x: number, y: number) => {
     const el = rack.current; if (!el) return;
     el.style.setProperty('--lx', `${x}px`); el.style.setProperty('--ly', `${y}px`);
-    for (const b of el.querySelectorAll<HTMLElement>('.vol')) { const d = (x - b.offsetLeft - b.offsetWidth / 2) / 260; b.style.setProperty('--side', String(Math.max(-1, Math.min(1, d)))); }
+    for (const b of el.querySelectorAll<HTMLElement>('.row3d .vol')) { const d = (x - b.offsetLeft - b.offsetWidth / 2) / 260; b.style.setProperty('--side', String(Math.max(-1, Math.min(1, d)))); }
   };
   /** Without a mouse over the shelf, the lamp stays on the chosen book. */
-  const rest = () => { const b = rack.current?.querySelectorAll<HTMLElement>('.vol')[lit.current]; if (b) shine(b.offsetLeft + b.offsetWidth / 2, b.offsetTop + b.offsetHeight / 2); };
-  /** All books are seen by one eye, in front of the middle of the shelf. So each shows its top, and the side that faces the middle. */
-  const arrange = () => {
-    const el = rack.current; if (!el) return;
-    const mid = el.clientWidth / 2;
-    for (const b of el.querySelectorAll<HTMLElement>('.vol')) {
-      const d = mid - b.offsetLeft;
-      b.style.setProperty('--eye', `${d}px`); b.style.setProperty('--near', String(100 - Math.round(Math.abs(d - b.offsetWidth / 2) / 10)));
-      b.toggleAttribute('data-right', d < b.offsetWidth / 2);
-    }
-    rest();
-  };
+  const rest = () => { const b = rack.current?.querySelectorAll<HTMLElement>('.hits .vol')[lit.current]; if (b) shine(b.offsetLeft + b.offsetWidth / 2, b.offsetTop + b.offsetHeight / 2); };
   const lit = useRef(0);
   useEffect(() => { if (!rack.current?.matches(':hover')) rest(); }, [over]);
-  useLayoutEffect(() => { arrange(); addEventListener('resize', arrange); return () => removeEventListener('resize', arrange); }, []);
+  useEffect(() => { rest(); addEventListener('resize', rest); return () => removeEventListener('resize', rest); }, []);
   useEffect(() => {
     if (!p.intro) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setLine(99); return; }
@@ -89,7 +78,14 @@ export function Title(p: Props) {
         <h1>The Digital Detective</h1>
         <p className="lede">Take a book from the shelf and its case begins. New to computers? Start with 001.</p>
         <div className="shelf" role="group" aria-label="Cases" ref={rack} onPointerMove={(e) => { if (e.pointerType === 'mouse') { const r = e.currentTarget.getBoundingClientRect(); shine(e.clientX - r.left, e.clientY - r.top); } }} onPointerLeave={() => { setOver(null); rest(); }}>
-          {[0, 4, 8, 12].map((k) => <div className="half" key={k}>{shelf.slice(k, k + 4).map((x, n) => { const i = k + n; return <button key={x.id} className={`vol v${i % 5} h${i % 3} ${x.title.length > 14 ? 'thick' : 'thin'} ${x.state.toLowerCase()}`} aria-describedby="teaser" onPointerEnter={(e) => { if (e.pointerType === 'mouse') { setOver(x.id); sfx('book'); } }} onFocus={() => setOver(x.id)} onClick={() => open(x.id)}><span className="bk"><span className="sp"><small>{x.number}</small><b>{x.title}</b><i>{x.state}</i></span></span></button>; })}</div>)}
+          {[0, 4, 8, 12].map((k) => { const four = shelf.slice(k, k + 4).map((x, n) => ({ ...x, look: `vol v${(k + n) % 5} h${(k + n) % 3} ${x.title.length > 14 ? 'thick' : 'thin'} ${x.state.toLowerCase()}` })); return (
+            <div className="half" key={k}>
+              {/* What is seen: the shadows on the board, and then the books. */}
+              <div className="row3d" aria-hidden="true">{four.map((x) => <div key={x.id} className={`${x.look}${over === x.id ? ' up' : ''}`}><span className="floor" /></div>)}</div>
+              <div className="row3d" aria-hidden="true">{four.map((x) => <div key={x.id} className={`${x.look}${over === x.id ? ' up' : ''}`}><span className="bk"><span className="top" /><span className="side" /><span className="side far" /><span className="sp"><small>{x.number}</small><b>{x.title}</b><i>{x.state}</i></span></span></div>)}</div>
+              {/* What is clicked: plain buttons that never move. */}
+              <div className="hits">{four.map((x) => <button key={x.id} className={x.look} aria-describedby="teaser" onPointerEnter={(e) => { if (e.pointerType === 'mouse') { setOver(x.id); sfx('book'); } }} onFocus={() => setOver(x.id)} onClick={() => open(x.id)}><span className="sr">{`${x.number} ${x.title} ${x.state}`}</span></button>)}</div>
+            </div>); })}
         </div>
         <p id="teaser" className="teaser"><b>{`${c.number}. ${c.title}.`}</b> {c.teaser}</p>
         <div className="row">{c.state === 'Open' && <button className="primary" onClick={() => open(c.id)}>Continue the case</button>}<button onClick={() => p.onStudy('practice')}>Practice</button><button onClick={() => p.onStudy('path')}>Your path</button><button onClick={() => p.onStudy('handbook')}>Handbook</button><SoundControls levels={p.levels} setLevels={p.setLevels} /></div>
