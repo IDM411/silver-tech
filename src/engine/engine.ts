@@ -5,6 +5,7 @@
 import { runLinux, type ShellResult } from '../sim/linux';
 import { bootTarget, newMachine, setFirmware, type DriveId } from '../sim/machine';
 import { find, volume } from '../sim/fs';
+import { newNet, page, runNet } from '../sim/net';
 import { runWinre } from '../sim/winre';
 import type {
   Action, CaseDef, Difficulty, EvidenceDef, GameState, Groups, Hint, Needs, Outcome, Relation,
@@ -18,10 +19,11 @@ export function newGame(c: CaseDef, difficulty: Difficulty): GameState {
   return {
     v: 1, caseId: c.id, difficulty, phase: 'briefing', minutes: c.startMinutes,
     obs: [], evidence: [], asked: [], transcript: {}, pins: [], ties: [], notes: [], hintsUsed: [],
-    custody: [{ minutes: c.startMinutes, text: 'Workstation received at Quillon Row, sealed, from the Courier.' }],
+    custody: [{ minutes: c.startMinutes, text: c.received }],
     machine: newMachine(),
     linux: { cwd: '/cases/001', mounts: {}, loop: false, lines: [], history: [] },
     winre: { cwd: 'X:\\Sources', letters: {}, diskpart: null, lines: [], history: [], pending: null },
+    net: c.net ? newNet(c.net) : null,
     report: { choices: {}, cites: {} }, returned: 0, misties: 0, stumbles: 0, lastResult: null, defended: {}, tried: [],
   };
 }
@@ -59,7 +61,7 @@ export const coincidences = (c: CaseDef, s: GameState) =>
 
 /** A technical fault becomes a root cause only after a repair has proved it. */
 export const isRootCause = (c: CaseDef, s: GameState, t: TheoryDef) =>
-  t.kind === 'fault' && t.truth && theoryStatus(c, s, t.id) === 'established' && s.obs.includes('boot.restored');
+  t.kind === 'fault' && t.truth && theoryStatus(c, s, t.id) === 'established' && s.obs.includes(c.provedBy);
 
 export function met(c: CaseDef, s: GameState, n?: Needs): boolean {
   if (!n) return true;
@@ -113,8 +115,7 @@ export function apply(c: CaseDef, prev: GameState, a: Action): Outcome {
   const record = (text: string) => { s.custody.push({ minutes: s.minutes, text }); };
   const m = s.machine;
 
-  const shell = (kind: 'linux' | 'winre', line: string, prompt: string, r: ShellResult) => {
-    const sh = s[kind];
+  const shell = (sh: Pick<GameState['linux'], 'lines' | 'history'>, line: string, prompt: string, r: ShellResult) => {
     if (r.clear) sh.lines = [];
     else sh.lines.push({ kind: 'in', text: `${prompt} ${line}` }, ...r.lines);
     if (r.remark) { sh.lines.push({ kind: 'note', text: r.remark }); }
@@ -274,17 +275,38 @@ export function apply(c: CaseDef, prev: GameState, a: Action): Outcome {
 
     case 'linux': {
       const prompt = `${s.linux.cwd === '/cases/001' ? '~' : s.linux.cwd}$`;
-      shell('linux', a.line, prompt, runLinux(c, s, a.line));
+      shell(s.linux, a.line, prompt, runLinux(c, s, a.line));
       break;
     }
     case 'winre': {
       if (m.screen !== 'winre') break;
       const w = s.winre;
       const prompt = w.diskpart ? 'DISKPART>' : w.pending ? '' : `${w.cwd}>`;
-      shell('winre', a.line, prompt, runWinre(c, s, a.line));
+      shell(s.winre, a.line, prompt, runWinre(c, s, a.line));
       break;
     }
-    case 'clear': s[a.shell].lines = []; break;
+    case 'clear': (a.shell === 'net' ? s.net!.pcs[s.net!.pc] : s[a.shell]).lines = []; break;
+
+    case 'pc': if (s.net?.pcs[a.id]) s.net.pc = a.id; break;
+    case 'net': if (s.net?.pcs[a.pc]) shell(s.net.pcs[a.pc], a.line, 'C:\\>', runNet(c, s, a.pc, a.line)); break;
+    case 'browse': {
+      if (!s.net?.pcs[a.pc]) break;
+      const p = page(c, s, a.pc), first = a.pc === c.net!.pcs[0].id;
+      see(`net.page.${p === 'good' ? (first ? 'fixed' : 'good') : p}`); spend(1);
+      break;
+    }
+    case 'look': {
+      const d = c.net?.devices.find((x) => x.id === a.device);
+      if (!d || !(d.needs ?? []).every((o) => s.obs.includes(o))) break;
+      see(`look.${d.id}`, ...(d.gives ?? []), ...(a.more ? d.more?.gives ?? [] : [])); spend(1);
+      break;
+    }
+    case 'unplugBox': {
+      if (!s.net?.box || !s.obs.includes('look.box')) break;
+      if (!c.net!.record.every((o) => s.obs.includes(o))) { say(c.net!.recordText, 'bad'); break; }
+      s.net.box = false; see('net.unplugged'); spend(2); record('The unknown box was photographed where it lay, then unplugged and sealed in a bag.');
+      break;
+    }
     case 'readFile': {
       const mount = Object.values(s.linux.mounts).find((x) => x.volume === a.volume);
       const f = mount && find(volume(c, a.volume, false), a.path);
@@ -374,6 +396,7 @@ export const toSave = (s: GameState) => JSON.stringify(s);
 export function fromSave(c: CaseDef, text: string): GameState | null {
   try {
     const s = JSON.parse(text);
+    if (s && !('net' in s)) s.net = null; // saved before there were networks
     if (s?.v !== 1 || s.caseId !== c.id || !Array.isArray(s.obs) || !Array.isArray(s.evidence) || !s.machine?.fw || !s.linux || !s.winre || !s.report) return null;
     const fresh = newGame(c, s.difficulty);
     if (Object.keys(fresh).some((k) => !(k in s))) return null;

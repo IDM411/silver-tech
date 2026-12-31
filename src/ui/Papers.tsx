@@ -77,7 +77,7 @@ export function Report() {
   const missing = c.report.filter((r) => !(s.report.choices[r.id] ?? []).length).length;
   return (
     <div className="report">
-      <h1>Report on the workstation of T. Orrell</h1>
+      <h1>{c.reportTitle}</h1>
       <p className="intro">State a conclusion in each section and cite up to {MAX_CITES} items that prove it. {hard(s.difficulty) && 'At this level some sections need more than the obvious two. '}A right answer with the wrong evidence will come back.</p>
       {!hard(s.difficulty) && <div className="row"><button onClick={() => setFull(false)}>Show one part at a time</button></div>}
       {c.report.map((r) => {
@@ -116,7 +116,8 @@ function Defence() {
   );
 }
 function Closed() {
-  const { c, s, go } = useGame();
+  const { c, s, go, cases, leave } = useGame();
+  const next = cases[cases.findIndex((x) => x.id === c.id) + 1];
   const out = c.theories.filter((t) => !t.truth && theoryStatus(c, s, t.id) === 'ruledout').length;
   const wrong = c.theories.filter((t) => !t.truth).length;
   const clean = !s.returned && !s.stumbles && !s.machine.original.altered;
@@ -131,12 +132,13 @@ function Closed() {
         <ul className="plain">
           <li>{s.returned ? `The report was returned ${times(s.returned)} before it was accepted.` : 'The report was accepted the first time.'}</li>
           <li>{s.stumbles ? `Counsel caught you out ${times(s.stumbles)}.` : 'You answered every challenge at the first attempt.'}</li>
-          <li>{s.machine.original.altered ? 'The original drive was altered at the bench.' : 'The original drive is exactly as it was received.'}</li>
+          {!c.net && <li>{s.machine.original.altered ? 'The original drive was altered at the bench.' : 'The original drive is exactly as it was received.'}</li>}
           <li>You ruled out {out} of {wrong} false theories.</li>
         </ul>
         <h2>Before you forget</h2>
         <p>You will not remember those commands from typing them once. Practise them now with less help each time. It takes a few minutes.</p>
         <div className="row"><button className="primary" onClick={() => go('library', 'practice')}>Practise what you used</button><button onClick={() => go('library', 'path')}>See your path</button></div>
+        {next && <><h2>The next case</h2><p>{next.teaser}</p><button onClick={() => leave(next.id)}>{`Go to Case ${next.number}: ${next.title}`}</button></>}
       </aside>
     </div>
   );

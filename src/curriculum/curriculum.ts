@@ -27,7 +27,10 @@ export const lessons = lessonsData as Lesson[];
 export const objectives = objectivesData as Objective[];
 
 /** Which cases use which lessons. A second case adds a second context. */
-export const caseLessons: Record<string, string[]> = { 'silent-workstation': lessons.map((l) => l.id) };
+export const caseLessons: Record<string, string[]> = {
+  'silent-workstation': ['uefi', 'partitions', 'drivehealth', 'bootchain', 'clock', 'power', 'eventlogs', 'handling'],
+  'second-doorman': ['addresses', 'dhcp', 'dns', 'tracing', 'trust', 'eventlogs'],
+};
 
 export type Coverage = 'planned' | 'partial' | 'covered';
 export interface Row { objective: Objective; state: Coverage; bullets: string[]; lessons: string[]; cases: string[]; checks: number }
@@ -45,7 +48,7 @@ export function matrix(ls: Lesson[] = lessons, uses: Record<string, string[]> = 
 
 /* ---------- the competence record, kept apart from any one save ---------- */
 
-export interface Profile { v: 1; proofs: Record<string, Partial<Record<Proof, number>>>; read: string[]; /** Practice: how strong each skill is, and when to repeat it. */ drills?: Record<string, { level: number; due: number }> }
+export interface Profile { v: 1; proofs: Record<string, Partial<Record<Proof, number>>>; read: string[]; /** Practice: how strong each skill is, and when to repeat it. */ drills?: Record<string, { level: number; due: number }>; /** What has been seen in any case, and which cases are closed. */ met?: string[]; closed?: string[] }
 export const newProfile = (): Profile => ({ v: 1, proofs: {}, read: [] });
 const DAY = 86400000;
 

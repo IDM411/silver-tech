@@ -2,19 +2,22 @@ import { describe, expect, it } from 'vitest';
 import { lessons, loadProfile, newProfile } from '../src/curriculum/curriculum';
 import { drills, due, help, mark, pairs, practise, round, strength, TOP } from '../src/curriculum/practice';
 import { SIM_OBS } from '../src/engine/validate';
-import { steps } from '../src/guide';
+import { cases } from '../src/cases';
+import { guideOf } from '../src/guide';
+
+const steps = cases.flatMap((c) => guideOf(c.id).steps), pcs = cases.flatMap((c) => (c.net?.pcs ?? []).flatMap((p) => ['config', 'released', 'renewed'].map((o) => `net.${p.id}.${o}`)));
 
 const DAY = 86400000, all = drills.flatMap((d) => d.unlock);
 const d = (id: string) => drills.find((x) => x.id === id)!;
 describe('practice', () => {
   it('has jobs that refer to real lessons and events, and one right answer each', () => {
     for (const x of drills) {
-      expect(lessons.map((l) => l.id), x.id).toContain(x.lesson); x.unlock.forEach((o) => expect([...SIM_OBS], `${x.id} ${o}`).toContain(o));
+      expect(lessons.map((l) => l.id), x.id).toContain(x.lesson); x.unlock.forEach((o) => expect([...SIM_OBS, ...pcs], `${x.id} ${o}`).toContain(o));
       if (x.options) expect(x.options.filter((o) => o.ok), x.id).toHaveLength(1);
       else { expect(mark(x, x.show!).ok, x.id).toBe(true); expect(mark(x, x.gap!).ok, x.id).toBe(false); expect(x.parts!.length && x.hint, x.id).toBeTruthy(); }
     }
-    // A new setting every time, never the line that the guide already gave.
-    for (const x of drills.filter((y) => y.show && !['volumes'].includes(y.id))) expect(steps.some((t) => t.cmd === x.show), x.id).toBe(false);
+    // A new setting every time, never the line that the guide already gave. Some commands have nothing in them that could be different.
+    for (const x of drills.filter((y) => y.show && !['volumes', 'ipall', 'iprelease', 'iprenew', 'neighbours'].includes(y.id))) expect(steps.some((t) => t.cmd === x.show), x.id).toBe(false);
   });
   it('accepts other correct ways of typing a line', () => {
     const good: [string, string][] = [['smart', 'sudo smartctl  --all /dev/sdc'], ['image', 'dd of=rescue.img bs=4M if=/dev/sdc status=progress'], ['hash', 'sha256sum rescue.img /dev/sdc'], ['mount', 'mount -r /dev/sdc1 /mnt/usb/'], ['mount', 'mount /dev/sdc1 /mnt/usb -o ro'], ['list', 'ls -la /mnt/usb'], ['volumes', 'LIST VOL'], ['letter', 'assign letter=t:'], ['bootfiles', 'bcdboot d:\\windows /f uefi /s t:']];

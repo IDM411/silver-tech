@@ -7,6 +7,7 @@ export const SIM_OBS = [
   'case.opened', 'boot.nodevice', 'boot.bcderror', 'boot.restored', 'winre.started', 'drive.docked', 'drive.detected', 'drive.gpt',
   'fw.main', 'fw.storage', 'fw.boot', 'fw.security', 'fw.log', 'smart.health', 'smart.cycles', 'image.made', 'image.verified',
   'clone.written', 'bcd.rebuilt', 'esp.listed', 'esp.deleted', 'ntfs.readable', 'mounted.esp', 'mounted.windows', 'mounted.recovery',
+  'net.unplugged', 'net.out', 'net.lookup.good', 'net.lookup.bad', 'net.trace.box', 'net.trace.router', 'net.arp', 'net.page.good', 'net.page.warning', 'net.page.dead', 'net.page.fixed',
 ];
 
 export function validateCase(c: CaseDef): string[] {
@@ -27,6 +28,8 @@ export function validateCase(c: CaseDef): string[] {
     ...Object.values(c.volumes).flat().flatMap((f) => f.gives ?? []),
     ...c.exhibits.flatMap((x) => x.gives),
     ...c.parts.flatMap((p) => [...(p.gives ?? []), ...(p.test?.gives ?? [])]),
+    ...(c.net?.pcs ?? []).flatMap((p) => ['config', 'released', 'renewed', 'stranded'].map((x) => `net.${p.id}.${x}`)),
+    ...(c.net?.devices ?? []).flatMap((d) => [`look.${d.id}`, ...(d.gives ?? []), ...(d.more?.gives ?? [])]),
   ]);
   const needObs = (where: string, ids: string[] = []) => ids.filter((x) => !made.has(x)).forEach((x) => bad.push(`${where}: nothing produces ${x}`));
 
@@ -51,6 +54,8 @@ export function validateCase(c: CaseDef): string[] {
       needEv(`character ${p.id}`, n.needs?.evidence); needTh(`character ${p.id}`, n.needs?.theories); needObs(`character ${p.id}`, n.needs?.obs);
     }
   }
+  needObs('network', [...(c.net?.record ?? []), ...(c.net?.devices ?? []).flatMap((d) => d.needs ?? [])]);
+  needObs('repair', [c.provedBy]);
   for (const x of c.exhibits) needObs(`exhibit ${x.id}`, x.needs);
   for (const x of c.loose) needObs(`thread ${x.id}`, x.needs);
   for (const o of c.objectives) { needEv(`objective ${o.id}`, o.done.evidence); needTh(`objective ${o.id}`, [...(o.done.theories ?? []), ...(o.done.any ?? [])]); }

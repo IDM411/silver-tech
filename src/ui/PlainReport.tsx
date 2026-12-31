@@ -1,17 +1,17 @@
 import { useState } from 'react';
 import { assessSection, MAX_CITES } from '../engine/engine';
-import { current, steps, type Step } from '../guide';
+import { current, guideOf, type Step } from '../guide';
 import { useGame } from './ctx';
 import { nameOf } from './evidence';
 import { useArrive } from './Questions';
 import { sfx } from './sound';
 
-const parts = steps.filter((t) => t.part);
+const partsOf = (id: string) => guideOf(id).steps.filter((t) => t.part);
 
 /** One part of the report: choose the answer, choose the proof, then check it. */
 function Part({ t, onNext, next }: { t: Step; onNext: () => void; next: string }) {
   const { c, s, act } = useGame();
-  const p = t.part!;
+  const p = t.part!, parts = partsOf(c.id);
   const r = c.report.find((x) => x.id === p.id)!;
   const ch = s.report.choices[r.id] ?? [], ci = s.report.cites[r.id] ?? [];
   const [checked, setChecked] = useState(false);
@@ -51,11 +51,12 @@ function Part({ t, onNext, next }: { t: Step; onNext: () => void; next: string }
     </section>);
 }
 
-/** The report as seven plain questions, one at a time, with everything written so far on one page at the end. */
+/** The report as plain questions, one at a time, with everything written so far on one page at the end. */
 export function PlainReport() {
   const { c, s, act, guide, setGuide, setFull } = useGame();
   const [mine, setMine] = useState<string | null>(null);
-  const now = guide.on ? current(guide) : undefined;
+  const parts = partsOf(c.id);
+  const now = guide.on ? current(c.id, guide) : undefined;
   const own = parts.find((t) => t.id === mine);
   const step = own ?? (now?.part ? now : undefined);
   const blank = c.report.filter((r) => !(s.report.choices[r.id] ?? []).length).length;

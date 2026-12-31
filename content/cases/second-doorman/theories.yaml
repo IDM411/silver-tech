@@ -1,0 +1,102 @@
+- id: line
+  ask: "Was the internet down?"
+  answer: "No. The internet was working."
+  kind: fault
+  statement: The line to the internet had failed.
+  offer: [e-warning, c-idris-start]
+  truth: false
+  contradicts: [e-line, e-backok]
+  fits: [e-warning]
+  settledText: The real address answered, and the back office used the same line all along.
+  concept: tracing
+- id: pcbroken
+  ask: "Was the front computer broken?"
+  answer: "No. It works, now that it has the right directions."
+  kind: fault
+  statement: The front desk computer is worn out.
+  offer: [c-maud-old, e-warning]
+  truth: false
+  contradicts: [e-fixed, e-line]
+  fits: [e-warning, c-maud-old]
+  replies: { e-warning: "“A warning is a computer doing its job,” Pell says. “Is that what a broken one does?”" }
+  settledText: Nothing in the computer was repaired or replaced, and it works.
+  concept: tracing
+- id: site
+  ask: "Was the website itself broken?"
+  answer: "No. It opened in the back office."
+  kind: fault
+  statement: The records website was at fault.
+  offer: [e-warning]
+  truth: false
+  contradicts: [e-backok, e-line]
+  fits: [e-warning]
+  settledText: The back office opened it at the same moment, with a valid certificate.
+  concept: tracing
+- id: printer
+  ask: "Did the new printer cause it?"
+  answer: "No. The printer was not giving directions to anybody."
+  kind: fault
+  statement: The new printer upset the network.
+  offer: [c-achter-printer, e-printer]
+  truth: false
+  contradicts: [e-printer, e-box]
+  fits: [c-achter-printer]
+  coincidence: [c-achter-printer]
+  replies: { c-achter-printer: "“It is new and it arrived on the right day,” Pell says. “That makes it worth a look. It does not make it guilty.”" }
+  settledText: The printer has its own fixed address. The device at 192.168.10.2 is something else.
+  concept: addresses
+- id: rogue
+  ask: "Was something else in the office giving out directions?"
+  answer: "Yes. A second box was telling the front computer where to go."
+  kind: fault
+  statement: A second DHCP server on the office network gave the front desk computer the wrong gateway and DNS server.
+  offer: [e-frontcfg, e-box]
+  truth: true
+  supports: [[e-frontcfg], [e-notes, e-box, e-backcfg]]
+  fits: [e-trace, e-arp, e-fixed]
+  settledText: Computers ask the whole network for an address and take the first good offer. The front desk asks afresh each morning, and the hidden box answered before the router did.
+  concept: dhcp
+- id: wrongname
+  ask: "Was the front computer sent to a false website?"
+  answer: "Yes. The website's name led to the hidden box."
+  kind: fault
+  statement: On the front desk computer the website's name leads to a false page on 192.168.10.2.
+  offer: [e-wrongname]
+  truth: true
+  supports: [[e-wrongname], [e-rightname, e-warning]]
+  fits: [e-backok, e-trace]
+  settledText: One name, two answers. The false one came from the box, and the certificate gave it away.
+  concept: dns
+- id: purpose
+  ask: "Did somebody do this on purpose?"
+  answer: "Yes. The box was hidden, and somebody used the password that it caught."
+  kind: cause
+  statement: The box was put there on purpose, to collect a password.
+  offer: [e-box, e-signins]
+  truth: true
+  supports: [[e-box], [e-signins]]
+  fits: [e-wrongname, e-warning, c-idris-password]
+  settledText: An accident does not hide itself under a drawer, copy a sign-in page and use the password that night.
+  concept: trust
+- id: when
+  ask: "Was the box plugged in on Wednesday afternoon?"
+  answer: "Yes. It was plugged in at 14:12 on Wednesday."
+  kind: inference
+  statement: The box was connected at 14:12 on Wednesday.
+  offer: [e-ports]
+  truth: true
+  supports: [[e-ports], [e-box]]
+  fits: [c-idris-start]
+  settledText: The box is on port 7, and the switch recorded the moment when port 7 came up.
+  concept: eventlogs
+- id: visitor
+  ask: "Was the visitor there when the box was plugged in?"
+  answer: "Yes. He was there from 14:05 to 14:20."
+  kind: person
+  statement: The visitor who signed as A. Sill had the opportunity to connect the box.
+  offer: [e-visitors, c-maud-visitor]
+  truth: true
+  supports: [[e-visitors], [e-ports]]
+  fits: [c-maud-visitor]
+  replies: { c-maud-visitor: "“She remembers a visit,” Pell says. “The book gives you the minutes.”" }
+  settledText: He was in the building at 14:12 and he had been left alone at that desk. That is opportunity. It is not proof of who he is.

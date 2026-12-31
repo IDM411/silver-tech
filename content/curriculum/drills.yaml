@@ -147,3 +147,117 @@
     - { text: "The repair failed, so undo it", note: "If it had made no difference, you would expect the same message." }
     - { text: "It got further, and a second fault is showing", ok: true, note: "Yes. A new message is often progress. Read it as a new question." }
     - { text: "The computer is beyond repair", note: "It is telling you more than it did before. That is good news." }
+- id: ipall
+  skill: Read a computer's network settings
+  lesson: addresses
+  unlock: [net.front.config, net.back.config]
+  any: true
+  prompt: 'C:\>'
+  job: "A neighbour's Windows laptop is connected to the network but opens nothing. List all of its network settings, including the DNS and DHCP servers."
+  show: ipconfig /all
+  gap: "ipconfig /___"
+  accept: ['^ipconfig(\.exe)? [/-]all$']
+  traps:
+    - { match: '^ipconfig$', note: "Nearly. That gives the short version, without the DNS and DHCP servers. Ask for all of it." }
+    - { match: '^ifconfig', note: "That is an older command from Linux and Mac computers. In Windows it begins with ip." }
+  parts: [[ipconfig, "shows the network settings"], [/all, "means everything"]]
+  hint: "IP, then “config” for configuration, then a slash and the word for everything."
+- id: iprelease
+  skill: Give an address back
+  lesson: dhcp
+  unlock: [net.front.released]
+  any: true
+  prompt: 'C:\>'
+  job: "A laptop still has an address from the wrong network. Make it give the address back."
+  show: ipconfig /release
+  gap: "ipconfig /___"
+  accept: ['^ipconfig(\.exe)? [/-]release$']
+  traps:
+    - { match: '[/-]renew', note: "That asks for an address. First let go of the old one." }
+  parts: [[ipconfig, "is the network settings command"], [/release, "means let go of the address"]]
+  hint: "The word means to let go."
+- id: iprenew
+  skill: Ask for a new address
+  lesson: dhcp
+  unlock: [net.front.renewed]
+  any: true
+  prompt: 'C:\>'
+  job: "The laptop has given its address back. Now make it ask the network for a new one."
+  show: ipconfig /renew
+  gap: "ipconfig /___"
+  accept: ['^ipconfig(\.exe)? [/-]renew$']
+  traps:
+    - { match: '[/-]release', note: "That gives an address back. Now you want to ask for one." }
+  parts: [[ipconfig, "is the network settings command"], [/renew, "means ask for an address"]]
+  hint: "It is the word that you would use for a library book."
+- id: lookup
+  skill: Find out where a name leads
+  lesson: dns
+  unlock: [net.lookup.good, net.lookup.bad]
+  any: true
+  prompt: 'C:\>'
+  job: "Staff say that the page at shop.example looks strange today. Ask which address the name leads to."
+  show: nslookup shop.example
+  gap: "___ shop.example"
+  accept: ['^nslookup(\.exe)? shop\.example\.?$']
+  traps:
+    - { match: '^ping ', note: "Ping does show an address on the way. But it asks a computer to answer. Here you want to ask the DNS server." }
+  parts: [[nslookup, "asks a DNS server about a name"], [shop.example, is the name]]
+  hint: "NS stands for name server. Then comes the word “lookup”."
+- id: pingit
+  skill: Check that a computer answers
+  lesson: tracing
+  unlock: [net.out]
+  any: true
+  prompt: 'C:\>'
+  job: "You want to know whether the router at 192.168.1.1 is answering. Ask it."
+  show: ping 192.168.1.1
+  gap: "___ 192.168.1.1"
+  accept: ['^ping(\.exe)?( -[nl] \d+| -t| -4)* 192\.168\.1\.1$']
+  parts: [[ping, "asks for an answer, and times it"], [192.168.1.1, is the address to ask]]
+  hint: "It is named after the sound of a submarine's sonar."
+- id: trace
+  skill: List every stop on the way
+  lesson: tracing
+  unlock: [net.trace.box]
+  any: true
+  prompt: 'C:\>'
+  job: "A website at 203.0.113.9 is slow. List every stop on the way to it, and leave out the names."
+  show: tracert -d 203.0.113.9
+  gap: "___ -d 203.0.113.9"
+  accept: ['^tracert(\.exe)? [/-]d 203\.0\.113\.9$']
+  traps:
+    - { match: '^tracert(\.exe)? 203', note: "That works, but it stops to look up every name. Add the option that leaves the names out." }
+    - { match: '^traceroute', note: "That is the name on Linux and Mac computers. In Windows it is shorter." }
+  parts: [[tracert, "is short for trace route"], ["-d", "leaves out the names"], [203.0.113.9, is where you want to go]]
+  hint: "The word “trace”, and then “rt”, which is short for route."
+- id: neighbours
+  skill: Match an address to a device
+  lesson: addresses
+  unlock: [net.arp]
+  any: true
+  prompt: 'C:\>'
+  job: "You have an address on your own network and want to know which device it is. List the hardware addresses of the devices nearby."
+  show: arp -a
+  gap: "arp ___"
+  accept: ['^arp(\.exe)? [/-]a$']
+  parts: [[arp, "matches addresses to hardware"], ["-a", "means all of them"]]
+  hint: "Three letters, and then an option that means all."
+- id: compare
+  skill: Compare one that works with one that doesn't
+  lesson: tracing
+  unlock: [net.page.good]
+  job: "In a hotel, room 12 has no internet and room 14 does. Both use the same kind of laptop. What do you do first?"
+  options:
+    - { text: "Replace the laptop in room 12", note: "You do not know that it is broken. Find out what is different first." }
+    - { text: "Compare the network settings of the two laptops", ok: true, note: "Yes. Whatever is different between them is your best clue." }
+    - { text: "Restart every router in the hotel", note: "That would cut off room 14 as well, and you would learn nothing." }
+- id: warning
+  skill: Answer a certificate warning
+  lesson: trust
+  unlock: [net.page.warning]
+  job: "You open your bank's website in a café, and the browser says that the connection is not private. What do you do?"
+  options:
+    - { text: "Close it, type nothing, and try again later from another connection", ok: true, note: "Yes. It may be harmless, but you cannot tell from the page." }
+    - { text: "Click past it, because you typed the name correctly", note: "The name can be right and still lead to the wrong place. You have seen that happen." }
+    - { text: "Type your password quickly before it changes", note: "How fast you type makes no difference to whoever is reading it." }

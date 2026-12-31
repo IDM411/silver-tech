@@ -1,6 +1,6 @@
 import { apply, newGame } from '../src/engine/engine';
 import type { Action, Difficulty, GameState } from '../src/engine/types';
-import { silentWorkstation as c } from '../src/case001';
+import { silentWorkstation as c } from '../src/cases';
 
 /** Drives the engine the way the interface does. */
 export class Player {

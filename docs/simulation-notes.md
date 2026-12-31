@@ -30,3 +30,14 @@ What the simulated tools do, where that comes from, and where they are simpler t
 - Only the options that `help` lists are understood. Others are refused and never given an invented result.
 - Commands that would erase the evidence are stopped by a character, not carried out.
 - After `/f` without `/s`, the refusal is in our own words and not in Microsoft's.
+
+## The office network in Case 002
+
+`src/sim/net.ts` models two Windows computers, a router, a switch and one unknown device. It is a small set of rules and does not send packets.
+
+- `ipconfig` (with `/all`, `/release`, `/renew`, `/flushdns`), `ping`, `nslookup`, `tracert`, `arp -a` and `hostname` give the parts of the real output that matter. Other options are refused, and the refusal says which ones exist here.
+- A lease that is still held is renewed with the server that gave it. A computer without a lease takes the first offer, and here the unknown device always answers first. On a real network this is a race, and the result can change from one day to the next.
+- The unknown device passes other traffic on, so the internet still works through it.
+- Real browsers behave differently for sites that force secure connections. Some would not let anybody past the warning. The case assumes a site that does not do this.
+- Windows normally clears its store of looked-up names when its address changes, so the case does not need `/flushdns`.
+- Addresses outside the building come from ranges reserved for documentation (RFC 5737), hardware addresses from the documentation range in RFC 7042, and names from `.example`.

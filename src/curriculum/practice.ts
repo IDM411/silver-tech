@@ -1,7 +1,7 @@
 /** Practice jobs and when to repeat them. Help is taken away as a skill gets stronger, and then the gaps grow. */
 import drillData from '../../content/curriculum/drills.yaml';
 import pairData from '../../content/curriculum/pairs.yaml';
-import type { Profile } from './curriculum';
+import { lessons, type Profile } from './curriculum';
 
 export interface Drill {
   id: string; skill: string; lesson: string; unlock: string[]; job: string;
@@ -23,6 +23,13 @@ export const TOP = WAIT.length - 1;
 export const STRENGTH = ['Not practised yet', 'Done with the answer in view', 'Done with part of it hidden', 'Done from memory', 'Still remembered a day later', 'Still remembered days later', 'Yours to keep'];
 
 export const known = (obs: string[]) => drills.filter((d) => d.unlock.some((o) => obs.includes(o)));
+/** Keeps what one case taught when another is opened. */
+export function remember(p: Profile, obs: string[], closed?: string): Profile {
+  const keys = new Set([...drills, ...lessons].flatMap((x) => x.unlock)), met = p.met ?? [];
+  const fresh = obs.filter((o) => keys.has(o) && !met.includes(o));
+  const done = closed && !p.closed?.includes(closed) ? [...(p.closed ?? []), closed] : p.closed;
+  return fresh.length || done !== p.closed ? { ...p, met: [...met, ...fresh], closed: done } : p;
+}
 export const strength = (p: Profile, id: string) => p.drills?.[id]?.level ?? 0;
 /** How much help to give: 0 shows the line, 1 leaves gaps, 2 shows nothing. A choice never shows its answer. */
 export const help = (p: Profile, d: Drill) => (d.options ? 2 : Math.min(2, strength(p, d.id)));

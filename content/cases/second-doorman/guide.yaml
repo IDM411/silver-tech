@@ -1,0 +1,622 @@
+# The guided walkthrough of Case 002. Same rules as Case 001: one idea to a step. A skill that has been used before
+# has `recall`: the step says what to do, and the line itself stays hidden until the player asks for it.
+- title: Meet the case
+  steps:
+    - id: welcome
+      title: A new kind of problem
+      do: "Last time one computer would not start. This time two computers both start, and only one of them can open a website. I will still explain everything that is new. When you meet something that you have done before, I will let you try it first."
+      why: "You are at the Greywater Records Office, a quiet archive. Somebody told them to buy a new computer. Find out whether that is true."
+      button: I'm ready
+    - id: start
+      title: Ask when it began
+      tool: people
+      target: "ask:idris.start"
+      do: "Idris Cole works at the front desk. Click “When did the trouble begin?”"
+      why: "It is the same first question as last time: when did it last work?"
+      done: [[say.idris.start]]
+      see: "It worked on Wednesday and failed on Thursday morning. So something changed between the two."
+    - id: closed
+      title: Ask what Idris did
+      tool: people
+      target: "ask:idris.closed"
+      do: "Now click “What did you do when you saw the warning?”"
+      why: What somebody did after a fault can matter as much as the fault.
+      done: [[say.idris.closed]]
+      see: "Idris says that they closed the page. That is a claim. You will check it later."
+    - id: night
+      title: One small question
+      tool: people
+      target: "ask:idris.night"
+      do: "Click “Is the computer left on at night?”"
+      why: "Two computers behave differently, so look for anything that is different about them. Even small things."
+      done: [[say.idris.night]]
+      see: "The front computer is switched off every night. The back office computer never is. Remember that. It will explain something later."
+
+- title: See it on both computers
+  steps:
+    - id: warn
+      title: Open the website at the front desk
+      tool: office
+      target: "pc:front web"
+      do: "Choose “Front desk computer”, then click “Open the records website”."
+      why: "See the fault for yourself, as you did last time."
+      done: [[net.page.warning, net.unplugged]]
+      see: "The browser says that the connection is not private. A real website carries a certificate, which is like an identity card. This one has the wrong name on it, so the browser does not believe that it is the real website."
+      ask:
+        q: What should a person do when they see this warning?
+        options:
+          - { text: "Click past it, because warnings are always wrong", note: "This is how passwords are lost. The browser is telling you that it cannot tell who is on the other end." }
+          - { text: "Stop, type nothing, and tell somebody", ok: true, note: "Yes. A warning like this is worth two minutes of somebody's time." }
+          - { text: "Buy a new computer", note: "The computer is doing its job. It noticed that something was wrong." }
+      lesson: trust
+    - id: good
+      title: Now the back office
+      tool: office
+      target: "pc:back web"
+      do: "Choose “Back office computer”, then click “Open the records website”."
+      why: "If the same thing works in one place and not in another, you can compare the two. That is one of the best tools you will ever have."
+      done: [[net.page.good]]
+      see: "It opens. So the website is fine, and so is the line to the internet. The difference must be between these two computers."
+    - id: frontcfg
+      title: Ask the front computer for its settings
+      tool: office
+      target: "pc:front shell"
+      shell: front
+      do: "Go back to “Front desk computer”. The black window is the Command Prompt. It is the Windows version of the terminal that you used last time. Type this line."
+      cmd: ipconfig /all
+      parts:
+        - [ipconfig, "shows a computer's network settings. IP is the system of addresses that networks use"]
+        - [/all, "means show everything, and not only the short version"]
+      why: "When a computer joins a network, it is given an address, and it is told whom to ask for directions. This line shows what it was told."
+      done: [[net.front.config, net.unplugged]]
+      see: "You only need three lines. The Default Gateway is the way out of the building. The DNS Servers line is who turns names into addresses. The DHCP Server line is who gave out these settings. All three say 192.168.10.2."
+      lesson: addresses
+    - id: backcfg
+      title: Ask the back office computer the same
+      tool: office
+      target: "pc:back shell"
+      shell: back
+      do: "Choose “Back office computer”, and ask it for all of its network settings too."
+      recall: "You did this a moment ago on the other computer. Try to type it from memory."
+      cmd: ipconfig /all
+      parts:
+        - [ipconfig, "shows a computer's network settings"]
+        - [/all, "means show everything"]
+      why: "Now you can put the two side by side."
+      done: [[net.back.config]]
+      see: "Here the same three lines say 192.168.10.1."
+      ask:
+        q: "One computer was told 192.168.10.1, and the other was told 192.168.10.2. What does that suggest?"
+        options:
+          - { text: "Two different things in this office are giving out directions", ok: true, note: "Yes. An office like this should have only one. Think of two doormen at one door, and only one of them works for the building." }
+          - { text: "Every computer should have a different gateway", note: "Every computer has its own address, but they normally share one gateway, the way people share a front door." }
+          - { text: "The number is random", note: "Somebody or something gave the computer that number. The DHCP Server line says who." }
+      pair: dhcp-dns
+      lesson: dhcp
+
+- title: Follow the wrong directions
+  steps:
+    - id: goodname
+      title: Where should the name lead?
+      tool: office
+      target: "pc:back shell"
+      shell: back
+      do: "Stay at the back office computer. Ask it where the website is."
+      cmd: nslookup records.greywater.example
+      parts:
+        - [nslookup, "asks a DNS server for the address that belongs to a name. Say it as “N S lookup”"]
+        - [records.greywater.example, is the name of the website]
+      why: "People use names, and computers use numbers. Before anything can open, the name has to be looked up, as in a telephone book. The telephone book is called DNS."
+      done: [[net.lookup.good]]
+      see: "Look at the last line: 203.0.113.40. That is the real website's address."
+      lesson: dns
+    - id: badname
+      title: Where does the front desk get sent?
+      tool: office
+      target: "pc:front shell"
+      shell: front
+      do: "Choose “Front desk computer”, and ask it the same question about records.greywater.example."
+      recall: "It is the lookup command that you just used, and then the name of the website."
+      cmd: nslookup records.greywater.example
+      parts:
+        - [nslookup, asks for the address that belongs to a name]
+        - [records.greywater.example, is the name of the website]
+      why: "Same question, different doorman."
+      done: [[net.lookup.bad, net.unplugged]]
+      see: "It says 192.168.10.2. Addresses that begin with 192.168 are only used inside a building. So the name of a public website leads to something in this office."
+      ask:
+        q: What have you found?
+        options:
+          - { text: "The website has moved into the office", note: "The back office still found the real one, a long way away." }
+          - { text: "The front computer is being sent to a false website", ok: true, note: "Yes. That is why the certificate had the wrong name on it. The page looked right, and it was not the real one." }
+          - { text: "The front computer cannot spell", note: "You typed the same name on both. The answers were different because different things answered." }
+    - id: ping
+      title: Is the internet itself working?
+      tool: office
+      target: "pc:front shell"
+      shell: front
+      do: "From the front desk computer, knock on the door of the real address."
+      cmd: ping 203.0.113.40
+      parts:
+        - [ping, "asks a computer to answer, and times it"]
+        - [203.0.113.40, "is the real address, from the back office"]
+      why: "Somebody will say that the internet was down. Test it."
+      done: [[net.out]]
+      see: "Four replies, and 0% loss. The way out works. By number it can reach the real website, and by name it is sent to the wrong place. So the trouble is in the directions, not in the line."
+      pair: ping-nslookup
+      lesson: tracing
+    - id: trace
+      title: Which way does it go?
+      tool: office
+      target: "pc:front shell"
+      shell: front
+      do: "Now list every stop on the way."
+      cmd: tracert -d 203.0.113.40
+      parts:
+        - [tracert, "is short for trace route. It lists each stop on the way"]
+        - ["-d", "leaves out the names, which makes it faster"]
+        - [203.0.113.40, is where you want to go]
+      why: "Ping tells you that something arrives. It does not tell you who handled it on the way."
+      done: [[net.trace.box, net.unplugged]]
+      see: "The first stop is 192.168.10.2. Everything that the front computer sends goes through that thing first. An attacker who sits in the middle like this is called “on-path”."
+    - id: arp
+      title: Get a description of the suspect
+      tool: office
+      target: "pc:front shell"
+      shell: front
+      do: "Ask for the hardware address of whatever is at 192.168.10.2."
+      cmd: arp -a
+      parts:
+        - [arp, "lists the devices nearby. It matches each address to a piece of hardware"]
+        - ["-a", means show all of them]
+      why: "An address like 192.168.10.2 can be given to anything. But every network device also has a hardware address, set when it was made and printed on its label. It is like a serial number. It is also called a MAC address."
+      done: [[net.arp, net.unplugged]]
+      see: "192.168.10.2 has the hardware address that ends in 53-c7. It is in your case notes now. If you find a box with that number on it, you have your second doorman."
+
+- title: Find the second doorman
+  steps:
+    - id: notes
+      title: Ask what should be there
+      tool: people
+      target: "who:achterberg ask:achterberg.printer ask:achterberg.notes ask:achterberg.ports"
+      do: "Choose Ruben Achterberg. You know him from the newspaper. Ask when he was last here, what should be connected here, and whether the switch keeps a record."
+      why: "You cannot spot a stranger until you know who lives in the house."
+      track: [["When he was last here", "say.achter.printer"], ["What should be connected", "say.achter.notes"], ["Whether the switch keeps a record", "say.achter.ports"]]
+      done: [[say.achter.printer], [say.achter.notes], [say.achter.ports]]
+      see: "He fitted a new printer on Wednesday, the day before the trouble. That is worth checking. Remember last time, though: things that happen close together are not always connected."
+    - id: papers
+      title: Read his papers
+      tool: case
+      target: "doc:notes doc:ports"
+      do: "Open his network notes and the switch port log in the case file."
+      why: "A switch is the box where all the network cables meet. Each socket on it is called a port, and it has a number."
+      track: [["Achterberg's network notes", "doc.notes"], ["Switch port log", "doc.ports"]]
+      done: [[doc.notes], [doc.ports]]
+      see: "The notes have nothing on port 7, and nothing at 192.168.10.2. But the log says that something was plugged in on port 7 on Wednesday at 14:12."
+      ask:
+        q: What should you do next?
+        options:
+          - { text: "Unplug the printer", note: "The printer is on port 5, and it is in the notes." }
+          - { text: "Follow the cable from port 7", ok: true, note: "Yes. It is the one thing in the building that nobody has written down." }
+          - { text: "Restart everything and hope", note: "It might even work for a while. Then you would never know why." }
+      pair: switch-router
+    - id: switch
+      title: Look at the switch
+      tool: network
+      target: "dev:switch"
+      do: "This is a map of the office network. Click the switch."
+      why: "All the cables end here, so it is the best place to start."
+      done: [[look.switch]]
+      see: "Port 7 has a light, and it has no label. Now you can follow its cable."
+    - id: printer
+      title: Be fair to the printer
+      tool: network
+      target: "dev:printer"
+      do: "Before you follow the cable, click the new printer and read its address."
+      why: "It arrived on the right day, so check it. Ruling something out is progress."
+      done: [[look.printer]]
+      see: "The printer is at 192.168.10.50, and its hardware address is a different one. It is not the thing at 192.168.10.2."
+    - id: box
+      title: Follow the cable
+      tool: network
+      target: "dev:box more"
+      do: "Click the question mark on port 7. Then click “Read the label underneath”."
+      why: "You have a hardware address from arp -a. Now see whether it matches."
+      done: [[look.box.label]]
+      see: "It matches. This little box has been answering computers that ask for directions. It is a travel router, which people take to hotels. It gives out addresses because that is its job. But somebody hid it here, and somebody put a false sign-in page on it."
+    - id: unplug
+      title: Now unplug it
+      tool: network
+      target: unplugBox
+      do: "Click “Photograph it, then unplug it”."
+      why: "You waited until everything was written down. If you had pulled it out first, nobody could have shown what it was doing."
+      done: [[net.unplugged]]
+      see: "The box is out, and it is in an evidence bag. Is the front desk mended? Do not guess. Look."
+
+- title: Mend it and prove it
+  steps:
+    - id: still
+      title: Try the website again
+      tool: office
+      target: "pc:front web"
+      do: "Choose “Front desk computer” and open the records website."
+      why: "Always test a repair. Never assume it."
+      done: [[net.page.dead, net.page.fixed]]
+      see: "Now it does not open at all. That is not a new fault. The computer is still following the old directions, and the thing that gave them has gone."
+      ask:
+        q: What does the computer need?
+        options:
+          - { text: "New directions from the real router", ok: true, note: "Yes. It has to give up its old address and ask for a new one." }
+          - { text: "The box plugged in again", note: "That would send it back to the false page." }
+          - { text: "A new screen", note: "The screen is showing you exactly what is going on." }
+    - id: release
+      title: Give up the old address
+      tool: office
+      target: "pc:front shell"
+      shell: front
+      do: "Tell the front desk computer to let go of its address."
+      cmd: ipconfig /release
+      parts:
+        - [ipconfig, "is the network settings command again"]
+        - [/release, "means give back the address you were lent"]
+      why: "An address is lent for a number of hours. That is called a lease. First give the old one back."
+      done: [[net.front.released, net.front.renewed]]
+      see: "The IPv4 address has gone from the list. For a moment this computer is nobody."
+    - id: renew
+      title: Ask for a new one
+      tool: office
+      target: "pc:front shell"
+      shell: front
+      do: "Now ask the network for a new address."
+      cmd: ipconfig /renew
+      parts:
+        - [ipconfig, "is the same command"]
+        - [/renew, "means ask for an address"]
+      why: "It asks everybody on the network, and now only the real router can answer."
+      done: [[net.front.renewed]]
+      see: "The Default Gateway says 192.168.10.1. That is the real one."
+    - id: fixed
+      title: Prove it
+      tool: office
+      target: "pc:front web"
+      do: "Open the records website on the front desk computer."
+      why: "A diagnosis is a guess until the repair works."
+      done: [[net.page.fixed]]
+      see: "It opens, and there is no warning. Nobody had to buy a computer."
+
+- title: Find out what harm was done
+  steps:
+    - id: confront
+      title: Go back to Idris
+      tool: people
+      target: "who:idris present"
+      do: "Choose Idris Cole. Under “Show Idris something you found”, choose “A warning on the front desk computer” and click “Show it”."
+      why: "The false page was made to collect a password. Be kind. People tell you more when they are not afraid."
+      done: [[say.idris.password]]
+      see: "Idris did type the password. That is not a crime, and it is good that they said so. But now you have to find out whether anybody used it."
+    - id: signins
+      title: Was the password used?
+      tool: people
+      target: "who:achterberg ask:achterberg.signins"
+      do: "Choose Ruben Achterberg, and ask “Has anybody used Idris's password?”"
+      why: "Websites keep a record of who signs in, when, and from where."
+      done: [[say.achter.signins]]
+      see: "The record is in your case file."
+    - id: maud
+      title: Ask who has been here
+      tool: people
+      target: "who:maud ask:maud.old ask:maud.visitors"
+      do: "Choose Maud Ferrier. Ask what she was told about the computer, and who has been in the building this week."
+      why: "Something was plugged in on Wednesday at 14:12. A person had to be there to do it."
+      track: [["What she was told", "say.maud.old"], ["Who has been here", "say.maud.visitors"]]
+      done: [[say.maud.old], [say.maud.visitors]]
+      see: "A visitor was left alone at the front desk on Wednesday afternoon. Maud says that it is all in the visitors' book."
+    - id: records
+      title: Read both records
+      tool: case
+      target: "doc:visitors doc:signins"
+      do: "In the case file, open the visitors' book and the sign-in record."
+      why: "People remember roughly. Records remember to the minute."
+      track: [["Visitors' book", "doc.visitors"], ["Sign-in record", "doc.signins"]]
+      done: [[doc.visitors], [doc.signins]]
+      see: "The visitor was in from 14:05 to 14:20. And on Thursday at 23:12, somebody outside the building used Idris's password to open an old survey of the harbour wall."
+      ask:
+        q: The book says A. Sill. What does that prove?
+        options:
+          - { text: "That a man named A. Sill was here", note: "It proves that somebody wrote that name. Nobody asked to see a card." }
+          - { text: "That somebody signed that name, and was in the building at that time", ok: true, note: "Yes. That is exactly as far as it goes." }
+          - { text: "Nothing at all", note: "It does put a visitor in the building at 14:12. That is worth something." }
+
+- title: Think it through
+  steps:
+    - id: boardintro
+      title: Seven short questions
+      tool: board
+      do: "It is the same board as last time. For each question, choose the proof, and then answer yes or no. “Case notes” at the top has everything that you have found."
+      why: "You know what happened. Now show how you know."
+      button: Show me the first question
+    - id: t-line
+      title: Was the internet down?
+      tool: board
+      link:
+        from: e-line
+        to: line
+        rel: contradicts
+        q: Which test showed that the way out was working?
+        options:
+          - { id: e-visitors, note: "That is about people. Look for the test where you knocked on the real address." }
+          - { id: e-line, ok: true, note: "Yes. You used ping, and the real address answered four times." }
+          - { id: e-arp, note: "That was the hardware address of the box." }
+      why: "It is the first thing that everybody blames."
+      done: [[line]]
+      see: "The line was fine."
+    - id: t-pc
+      title: Was the computer broken?
+      tool: board
+      link:
+        from: e-fixed
+        to: pcbroken
+        rel: contradicts
+        q: What shows that there was nothing wrong with the computer itself?
+        options:
+          - { id: e-fixed, ok: true, note: "Yes. You replaced nothing, and it works." }
+          - { id: e-signins, note: "That shows somebody using the password. Look for the computer working." }
+          - { id: e-warning, note: "That shows the trouble. Look for the moment when it went away." }
+      why: "Somebody told Maud to buy a new one."
+      done: [[pcbroken]]
+      see: "Maud can keep her money."
+    - id: t-printer
+      title: Was it the new printer?
+      tool: board
+      link:
+        from: e-printer
+        to: printer
+        rel: contradicts
+        q: What shows that the printer is not the thing at 192.168.10.2?
+        options:
+          - { id: e-rightname, note: "That is where the real website lives." }
+          - { id: c-idris-start, note: "That tells you when it began. The printer came at about that time too, so this does not clear it." }
+          - { id: e-printer, ok: true, note: "Yes. It has its own address, 192.168.10.50." }
+      why: "It arrived the day before the trouble, so somebody will ask."
+      done: [[printer]]
+      see: "Right day, wrong suspect."
+    - id: t-rogue1
+      title: Who gave the front desk its directions?
+      tool: board
+      link:
+        from: e-frontcfg
+        to: rogue
+        rel: supports
+        q: Which thing shows whom the front computer was listening to?
+        options:
+          - { id: e-frontcfg, ok: true, note: "Yes. Its settings all said 192.168.10.2." }
+          - { id: e-line, note: "That shows that the internet worked." }
+          - { id: e-ports, note: "That tells you when. First show whom it was listening to." }
+      why: "This is the heart of the case."
+      done: [["tie:e-frontcfg>rogue", rogue]]
+      see: "That is one half. It was listening to 192.168.10.2. Now show what that was."
+    - id: t-rogue2
+      title: What was at that address?
+      tool: board
+      link:
+        from: e-box
+        to: rogue
+        rel: supports
+        q: Which thing did you find that has the same hardware address?
+        options:
+          - { id: e-printer, note: "The printer has a different one." }
+          - { id: e-box, ok: true, note: "Yes. The number on the box matched the number from arp -a." }
+          - { id: e-visitors, note: "That is a book. Look for a thing with a label." }
+      why: "Settings on a screen are one thing. A box in your hand is another."
+      done: [[rogue]]
+      see: "The office had two doormen, and one of them did not work there."
+    - id: t-name1
+      title: Where did the name lead?
+      tool: board
+      link:
+        from: e-wrongname
+        to: wrongname
+        rel: supports
+        q: What shows where the front computer was sent?
+        options:
+          - { id: e-notes, note: "Those are Achterberg's notes about the office." }
+          - { id: e-backcfg, note: "That is the other computer." }
+          - { id: e-wrongname, ok: true, note: "Yes. You looked the name up, and it led to the box." }
+      why: "The page looked like the real website. Show that it was not."
+      done: [["tie:e-wrongname>wrongname", wrongname]]
+      see: "Now show where it should have led."
+    - id: t-name2
+      title: Where should it have led?
+      tool: board
+      link:
+        from: e-rightname
+        to: wrongname
+        rel: supports
+        q: What shows the real address?
+        options:
+          - { id: e-rightname, ok: true, note: "Yes. The back office was told 203.0.113.40." }
+          - { id: e-printer, note: "That is the printer's address." }
+          - { id: e-signins, note: "That is about the password." }
+      why: "To call something wrong, you need to know what is right."
+      done: [[wrongname]]
+      see: "One name and two answers. Only one was real."
+    - id: t-purpose1
+      title: Was it done on purpose?
+      tool: board
+      link:
+        from: e-box
+        to: purpose
+        rel: supports
+        q: What suggests that somebody did not want this to be found?
+        options:
+          - { id: e-line, note: "That is a test of the internet." }
+          - { id: e-box, ok: true, note: "Yes. It was taped up under a drawer." }
+          - { id: e-backok, note: "That shows the website working." }
+      why: "Somebody could plug in a box like this by mistake. It does happen."
+      done: [["tie:e-box>purpose", purpose]]
+      see: "It was hidden. Now, was it used?"
+    - id: t-purpose2
+      title: Did anybody gain from it?
+      tool: board
+      link:
+        from: e-signins
+        to: purpose
+        rel: supports
+        q: What shows that somebody used what the box collected?
+        options:
+          - { id: e-signins, ok: true, note: "Yes. The password was used from outside at 23:12 that night." }
+          - { id: e-frontcfg, note: "That shows the wrong directions. Look for the password being used." }
+          - { id: c-achter-printer, note: "That is about the printer." }
+      why: "A mistake does not use a password at eleven at night."
+      done: [[purpose]]
+      see: "Hidden, and then used. This was planned."
+    - id: t-when1
+      title: When was it plugged in?
+      tool: board
+      link:
+        from: e-ports
+        to: when
+        rel: supports
+        q: Which record has the time?
+        options:
+          - { id: c-idris-start, note: "That is only roughly right, and it comes from memory." }
+          - { id: e-ports, ok: true, note: "Yes. The switch wrote it down: port 7, 14:12." }
+          - { id: e-fixed, note: "That is when you mended it." }
+      why: "Once you have the time, you can ask who was there."
+      done: [["tie:e-ports>when", when]]
+      see: "The log says port 7. Now show that port 7 was the box."
+    - id: t-when2
+      title: What was on port 7?
+      tool: board
+      link:
+        from: e-box
+        to: when
+        rel: supports
+        q: What did you find at the end of that cable?
+        options:
+          - { id: e-box, ok: true, note: "Yes. You followed it yourself." }
+          - { id: e-printer, note: "The printer is on port 5." }
+          - { id: e-backcfg, note: "The back office computer is on port 3." }
+      why: "The log gives a number. You have to show what the number means."
+      done: [[when]]
+      see: "Wednesday, 14:12."
+    - id: t-who1
+      title: Who was there?
+      tool: board
+      link:
+        from: e-visitors
+        to: visitor
+        rel: supports
+        q: Which record shows who was in the building?
+        options:
+          - { id: e-visitors, ok: true, note: "Yes. In at 14:05, out at 14:20." }
+          - { id: e-notes, note: "Those notes list machines. Look for people." }
+          - { id: e-trace, note: "That shows the way to the website." }
+      why: "Put a person and a time together."
+      done: [["tie:e-visitors>visitor", visitor]]
+      see: "Now put the other record beside it."
+    - id: t-who2
+      title: Do the times match?
+      tool: board
+      link:
+        from: e-ports
+        to: visitor
+        rel: supports
+        q: Which record tells you the minute when the box was plugged in?
+        options:
+          - { id: e-signins, note: "That is Thursday night." }
+          - { id: e-warning, note: "That was found on Thursday morning." }
+          - { id: e-ports, ok: true, note: "Yes. 14:12 falls between 14:05 and 14:20." }
+      why: "Two records, kept by two different things, agree."
+      done: [[visitor]]
+      see: "He could have done it. Say “could have”, because nobody saw him do it."
+
+- title: Write it up
+  steps:
+    - id: repstart
+      title: Five short parts
+      tool: report
+      do: "The report works in the same way as last time. In each part you choose your answer, and then the proof for it. This one has five parts."
+      why: "Maud needs to know what happened, what to do now, and why she should believe you."
+      button: Show me the first part
+    - id: r-cause
+      title: "Part 1: what was wrong"
+      tool: report
+      part:
+        id: cause
+        choose: "Choose one."
+        proof: "Choose three: what the front computer had been told, the thing that told it, and what shows that your repair worked."
+        offer: [e-frontcfg, e-printer, e-box, e-fixed, e-line]
+        wrong: "On the board you ruled out the internet, the computer and the printer. What is left?"
+        answer: "Choose “A second box was giving the front computer wrong directions”. For proof, choose “The front desk takes directions from 192.168.10.2”, “A hidden box on port 7” and “The front desk works again”."
+      why: "Start with the cause. Everything else follows from it."
+      done: [["proven:cause"]]
+      see: "Cause, culprit and cure, each with its own proof."
+    - id: r-harm
+      title: "Part 2: the harm"
+      tool: report
+      part:
+        id: harm
+        choose: "Choose the one that you can show."
+        proof: "Choose two: Idris telling you about the password, and the record of somebody using it."
+        offer: [e-backok, c-idris-password, e-visitors, e-signins]
+        wrong: "Idris typed something into the false page. Then somebody used it on Thursday night."
+        answer: "Choose “It caught Idris's password, and somebody used it from outside”. For proof, choose “Idris typed the password into the page” and “Sign-in record for the website”."
+      why: "Mending the computer does not undo what was taken."
+      done: [["proven:harm"]]
+      see: "You said what was lost, and you did not make it bigger than it was."
+    - id: r-when
+      title: "Part 3: when"
+      tool: report
+      part:
+        id: when
+        choose: "Choose the time when port 7 came up."
+        proof: "Choose two: the record that has the time, and the thing that was on that port."
+        offer: [e-ports, e-warning, e-box, e-notes]
+        wrong: "The log has several times in it. Port 5 is the printer and port 2 is the front computer. You want port 7."
+        answer: "Choose “Wednesday, 14:12”. For proof, choose “Switch port log” and “A hidden box on port 7”."
+      why: "An exact time lets other people check their own records."
+      done: [["proven:when"]]
+      see: "The right port, and the right minute."
+    - id: r-who
+      title: "Part 4: who"
+      tool: report
+      part:
+        id: who
+        choose: "Choose the one that says what you know, and nothing more."
+        proof: "Choose two: the record of who was in the building, and the record of when the box was plugged in."
+        offer: [e-visitors, e-arp, e-ports, c-idris-closed]
+        wrong: "Two of these go further than your evidence. A name in a book is only what somebody wrote."
+        answer: "Choose “The visitor who signed as A. Sill could have done it. We do not know whether that is his real name”. For proof, choose “Visitors' book” and “Switch port log”."
+      why: "Blaming the wrong person is worse than saying “we do not know yet”."
+      done: [["proven:who"]]
+      see: "That sentence is careful, and it is true."
+    - id: r-remedy
+      title: "Part 5: what to do now"
+      tool: report
+      part:
+        id: remedy
+        choose: "Choose the three that matter most. Two more are good ideas, and you may add them."
+        proof: "Choose two: the record of the password being used, and the record of the empty socket being used."
+        offer: [e-signins, e-printer, e-ports, e-line]
+        wrong: "What was stolen, and how do you make it useless? Which socket was used, and why did it work? And what about the box itself?"
+        answer: "Choose “Change Idris's password everywhere it was used”, “Keep the box unplugged, and store it safely as evidence” and “Turn off the network sockets that nobody uses”. For proof, choose “Sign-in record for the website” and “Switch port log”."
+      why: "Good advice closes the door that was really used."
+      done: [["proven:remedy"]]
+      see: "Every part is written."
+    - id: submitreport
+      title: Hand it in
+      tool: report
+      target: submit
+      do: "Look over your five answers. If you are happy with them, click “Hand in the report”."
+      why: You can hand it in as many times as you like.
+      done: [["phase:defence", "phase:closed"]]
+      see: "Accepted. Somebody you have met before would like a word."
+    - id: defend
+      title: Defend your findings
+      tool: report
+      do: "The lawyer asks you three questions. For each one, choose the answer that says exactly what you know, and no more."
+      why: "She is not against you. If your report survives her, it will survive anybody."
+      stuck: ["For the first question, think of what Idris told you about switching off at night.", "For the second, think of the number that you wrote down before you unplugged the box."]
+      done: [["phase:closed"]]
+      see: "Case closed. You compared two computers, read their network settings, found out where a name really led, traced the way out, matched a hardware address to a box and mended the connection. Next, practise those commands without help."

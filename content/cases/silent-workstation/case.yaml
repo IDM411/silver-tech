@@ -4,6 +4,13 @@ title: The Silent Workstation
 campaign: The Broken Machine
 date: Friday 13 November 2026
 startMinutes: 830
+teaser: A reporter has gone, her computer will not start, and her editor would like to be told that it simply broke.
+length: About an hour, or longer with the guide
+day: { weekday: Fri, date: 13, month: Nov }
+tools: [case, people, bench, terminal, files, board, notebook, library, report]
+reportTitle: Report on the workstation of T. Orrell
+received: Workstation received at Quillon Row, sealed, from the Courier.
+provedBy: boot.restored
 briefing:
   - >-
     Tamsin Orrell has not been seen since Thursday evening. She writes investigations for the

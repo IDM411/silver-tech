@@ -2,7 +2,7 @@
 
 A detective game for the browser that teaches IT support, networking and security through investigations. You examine a machine, question witnesses, tie evidence to theories and defend a written report. A right answer without evidence is sent back.
 
-**Status:** Phase 1. One case can be played from start to finish: Case 001, *The Silent Workstation*.
+**Status:** Phase 1. Two cases can be played from start to finish: Case 001, *The Silent Workstation*, about a computer that will not start, and Case 002, *The Second Doorman*, about a computer that is sent to the wrong place on the network.
 
 ## Run it
 
@@ -20,23 +20,24 @@ Set `CHROMIUM` to a browser's path to use one you already have. Set `SHOTS` to a
 
 ## What works now
 
-- An interview room, workstation bench, Linux bench terminal, Windows recovery prompt, file explorer, evidence board, notebook, library and report.
+- An interview room, workstation bench, network map, office computers with a Windows Command Prompt, Linux bench terminal, Windows recovery prompt, file explorer, evidence board, notebook, library and report.
 - A step-by-step guide for people with no computer knowledge. It gives one action at a time, says why, explains the result and helps less as the case goes on.
 - Plain meanings for unfamiliar words, one click away.
 - An original noir theme, sound effects and rain, each with its own volume. All of it is made in the browser, with no audio files.
 - Four difficulty levels.
-- Eight lessons with checks, and a competence record kept apart from story progress.
-- Automatic saving in the browser, and a save code to move a case to another device.
+- Practice jobs that bring commands back with less help each time.
+- Thirteen lessons with checks, and a competence record kept apart from story progress.
+- Automatic saving in the browser for each case, and a save code to move a case to another device.
 - Everything runs without a server, an account or AI.
 
 ## What is not built
 
-- Cases 002 onwards, and the Network+ and Security+ campaigns.
-- The network laboratory, packet analyser and security operations centre.
+- Cases 003 onwards, and the Network+ and Security+ campaigns.
+- A network laboratory where you build your own network, packet analyser and security operations centre.
 - Skill trees, experience points, procedural variation and imported case packs.
 - Optional AI features, accounts and any server.
 
-Of the 63 CompTIA A+ objectives (220-1201 and 220-1202), 14 are partly covered and none is fully covered. This is not a complete exam course. No outside expert has reviewed the technical content yet.
+Of the 63 CompTIA A+ objectives (220-1201 and 220-1202), 24 are partly covered and none is fully covered. This is not a complete exam course. No outside expert has reviewed the technical content yet.
 
 This project is not affiliated with or endorsed by CompTIA. CompTIA, A+, Network+ and Security+ are its trademarks.
 
@@ -48,5 +49,6 @@ This project is not affiliated with or endorsed by CompTIA. CompTIA, A+, Network
 - [Testing strategy](docs/testing.md)
 - [Simulation notes](docs/simulation-notes.md), which contain mild spoilers
 - [Reference solution to Case 001](docs/spoilers/case-001-solution.md), which **gives the whole case away**
+- [Reference solution to Case 002](docs/spoilers/case-002-solution.md), which does the same for that one
 
 The case files in `content/` and the tests also contain the solution. Play first.

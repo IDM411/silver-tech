@@ -159,8 +159,9 @@ export function cue(a: Action, before: GameState, o: Outcome): Effect | null {
   if (o.found.length) return 'found';
   if (a.type === 'move') return JSON.stringify(s.machine) !== JSON.stringify(before.machine) ? 'clunk' : 'click';
   if (a.type === 'bench') return s.machine.open !== before.machine.open ? 'panel' : a.do === 'plug' || a.do === 'unplug' || a.do === 'usb' ? 'clunk' : 'click';
-  if (a.type === 'linux' || a.type === 'winre') return 'enter';
-  if (a.type === 'readFile' || a.type === 'exhibit') return 'page';
-  if (a.type === 'inspect' || a.type === 'test' || a.type.startsWith('firmware') || a.type === 'untie') return 'click';
+  if (a.type === 'unplugBox') return s.net?.box === before.net?.box ? 'click' : 'clunk';
+  if (a.type === 'linux' || a.type === 'winre' || a.type === 'net') return 'enter';
+  if (a.type === 'browse' || a.type === 'readFile' || a.type === 'exhibit') return 'page';
+  if (a.type === 'look' || a.type === 'pc' || a.type === 'inspect' || a.type === 'test' || a.type.startsWith('firmware') || a.type === 'untie') return 'click';
   return null;
 }

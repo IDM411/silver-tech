@@ -42,11 +42,11 @@ function Job({ d, level, onDone }: { d: Drill; level: number; onDone: (ok: boole
 }
 
 export function Practice() {
-  const { s, profile, setProfile, go } = useGame();
+  const { met, profile, setProfile, go } = useGame();
   const [queue, setQueue] = useState<string[] | null>(null);
   const [turn, setTurn] = useState(0);
   const [won, setWon] = useState<string[]>([]);
-  const mine = known(s.obs), ready = due(profile, s.obs, Date.now());
+  const mine = known(met), ready = due(profile, met, Date.now());
   if (queue?.length) {
     const d = drills.find((x) => x.id === queue[0])!;
     return <><p className="fine">{queue.length === 1 ? 'Last one, unless you miss it' : `${queue.length} skills left in this round`} <button className="link" onClick={() => setQueue(null)}>Stop here</button></p>
@@ -63,7 +63,7 @@ export function Practice() {
       {queue && <div className="qnote finished" role="status"><b>Round finished.</b> You did {won.length === 1 ? 'one skill' : `${won.length} skills`} without help. {ready.length ? 'There is another round ready if you want it.' : 'Come back tomorrow. Remembering it after a night is what makes it stick.'}</div>}
       <p>Nobody remembers a command from typing it once. Here you use each one again in a new situation. First you see the whole line, then part of it, then nothing. After that it comes back after 1 day, 3 days, a week and 3 weeks.</p>
       <p>You do not have to learn every letter by heart. Working technicians look commands up all the time. What matters is knowing which tool does which job, and what could go wrong.</p>
-      {mine.length ? <><button className="primary" disabled={!ready.length} onClick={() => { setWon([]); setQueue(round(profile, s.obs, Date.now()).map((d) => d.id)); }}>{ready.length ? 'Start a round' : 'Nothing is due today'}</button>
+      {mine.length ? <><button className="primary" disabled={!ready.length} onClick={() => { setWon([]); setQueue(round(profile, met, Date.now()).map((d) => d.id)); }}>{ready.length ? 'Start a round' : 'Nothing is due today'}</button>
         <h2>Your skills</h2><ul className="skills">{mine.map((d) => <li key={d.id}><span>{d.skill}</span><span className="dots" aria-hidden="true">{STRENGTH.slice(1).map((_, i) => <i key={i} className={i < strength(profile, d.id) ? 'on' : ''} />)}</span><small>{STRENGTH[strength(profile, d.id)]}</small></li>)}</ul></>
         : <p>Skills appear here once you have used them in the case. <button className="link" onClick={() => go('desk')}>Back to the desk</button></p>}
       {mine.length > 0 && mine.length < drills.length && <p className="fine">{drills.length - mine.length} more will appear as you go through the case.</p>}
@@ -72,26 +72,26 @@ export function Practice() {
 
 /** Where the player is, and an honest account of what is built. */
 export function Path() {
-  const { s, profile, go } = useGame();
+  const { met, profile, go, cases, leave } = useGame();
   const rows = matrix(), some = rows.filter((r) => r.state === 'partial').length, full = rows.filter((r) => r.state === 'covered').length;
-  const alone = drills.filter((d) => strength(profile, d.id) >= 3).length, kept = drills.filter((d) => strength(profile, d.id) >= 4).length;
-  const closed = s.phase === 'closed';
+  const mine = known(met), alone = mine.filter((d) => strength(profile, d.id) >= 3).length, kept = mine.filter((d) => strength(profile, d.id) >= 4).length;
+  const closed = cases.filter((x) => profile.closed?.includes(x.id)), next = cases.find((x) => !closed.includes(x));
   const Stage = ({ done, title, children }: { done: 'yes' | 'now' | 'no'; title: string; children: ReactNode }) => <li className={`at-${done}`}><h3>{title} <span className={`tag ${done === 'yes' ? 'green' : done === 'now' ? 'amber' : 'grey'}`}>{done === 'yes' ? 'Done' : done === 'now' ? 'You are here' : 'Not yet'}</span></h3>{children}</li>;
-  const stage = !closed ? 1 : alone < drills.length ? 2 : kept < drills.length ? 3 : 4;
+  const stage = !closed.length ? 1 : alone < mine.length ? 2 : kept < mine.length ? 3 : 4;
   const at = (n: number) => (n < stage ? 'yes' : n === stage ? 'now' : 'no');
   return (
     <div className="path paper">
       <h2>From beginner to professional</h2>
       <p>One case does not make a technician. A skill grows when you use it again with less help, and then in places you have not seen before.</p>
       <ol>
-        <Stage done={at(1)} title="1. Do it with a guide"><p>Work through the first case with somebody beside you. You see what each tool is for.</p></Stage>
-        <Stage done={at(2)} title="2. Do it without looking"><p>{alone} of {drills.length} skills done from memory.</p><button onClick={() => go('library', 'practice')}>Go to practice</button></Stage>
-        <Stage done={at(3)} title="3. Still know it next week"><p>{kept} of {drills.length} skills remembered a day or more later. To test yourself harder, begin the first case again as Investigator, with no guide.</p></Stage>
-        <Stage done={at(4)} title="4. Use it on problems you have not seen"><p>This needs more cases, and they are not built yet. Case 001 is the only one today. Later cases should give less help and mix old skills with new ones.</p></Stage>
+        <Stage done={at(1)} title="1. Do it with a guide"><p>Work through a case with somebody beside you. You see what each tool is for.</p></Stage>
+        <Stage done={at(2)} title="2. Do it without looking"><p>{alone} of {mine.length} skills done from memory. New cases add more.</p><button onClick={() => go('library', 'practice')}>Go to practice</button></Stage>
+        <Stage done={at(3)} title="3. Still know it next week"><p>{kept} of {mine.length} skills remembered a day or more later. To test yourself harder, begin a finished case again as Investigator, with no guide.</p></Stage>
+        <Stage done={at(4)} title="4. Use it on problems you have not seen"><p>{closed.length} of {cases.length} cases finished. Each new case is a different kind of problem. You do not have to finish the steps above first. Many more cases are needed, and they are not built yet.</p>{next && <button onClick={() => leave(next.id)}>{`Go to Case ${next.number}: ${next.title}`}</button>}</Stage>
       </ol>
       <h2>The three certificates</h2>
       <p>Employers use these to check what a beginner knows. The game is planned around them, in this order.</p>
-      <dl className="how"><div><dt>A+</dt><dd>Repairing and supporting computers. The first case touches {some} of its {rows.length} topics and covers {full} of them fully.</dd></div><div><dt>Network+</dt><dd>How computers are joined together. Not built yet.</dd></div><div><dt>Security+</dt><dd>Protecting computers and people. Not built yet.</dd></div></dl>
+      <dl className="how"><div><dt>A+</dt><dd>Repairing and supporting computers. The {cases.length} cases touch {some} of its {rows.length} topics and cover {full} of them fully.</dd></div><div><dt>Network+</dt><dd>How computers are joined together. Case 002 gives a first taste. The rest is not built yet.</dd></div><div><dt>Security+</dt><dd>Protecting computers and people. Not built yet.</dd></div></dl>
       <h2>What a game cannot do for you</h2>
       <p>To work in this field you will also need practice exams, and time with real machines. An old computer that you are allowed to break is one of the best teachers there is.</p>
     </div>);

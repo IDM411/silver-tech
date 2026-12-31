@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { apply } from '../src/engine/engine';
 import type { Action } from '../src/engine/types';
-import { silentWorkstation as c } from '../src/case001';
+import { silentWorkstation as c } from '../src/cases';
 import { BARS, CHORDS, HORN, pass, PASSES } from '../src/ui/score';
 import { cue, DEFAULTS, readLevels } from '../src/ui/sound';
 import { investigate, Player, writeUp } from './play';

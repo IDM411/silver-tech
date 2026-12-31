@@ -1,11 +1,11 @@
 import { hard, nextHint, objectiveDone } from '../engine/engine';
-import { TOOLS, useGame, type Tool } from './ctx';
+import { TOOLS, toolsOf, useGame, type Tool } from './ctx';
 import { Scene } from './Scene';
 
 // Where each tool sits in the picture, as percentages of its width and height.
 const SPOTS: Record<Exclude<Tool, 'desk'>, [number, number, number, number]> = {
   board: [32.5, 7.5, 40, 41.5], library: [79.5, 6.5, 20.5, 45], people: [3, 6, 24, 50], terminal: [34.5, 49.5, 22, 34],
-  bench: [58.6, 47.2, 11, 30.5], report: [76.4, 61.5, 13.5, 19.5], case: [11.5, 75, 18, 21], notebook: [60.5, 81, 16, 17], files: [33.5, 85, 17.5, 13.5],
+  bench: [58.6, 47.2, 11, 30.5], report: [76.4, 61.5, 13.5, 19.5], case: [11.5, 75, 18, 21], notebook: [60.5, 81, 16, 17], files: [33.5, 85, 17.5, 13.5], office: [34.5, 49.5, 22, 34], network: [58.6, 47.2, 11, 30.5],
 };
 export function Desk() {
   const { c, s, go, act, guide } = useGame();
@@ -17,7 +17,7 @@ export function Desk() {
       <h1 className="sr">Your desk at 9 Quillon Row</h1>
       <div className="room">
         <Scene />
-        {TOOLS.map((t) => { const [l, y, w, h] = SPOTS[t.id as keyof typeof SPOTS]; return (
+        {toolsOf(c).map((t) => { const [l, y, w, h] = SPOTS[t.id as keyof typeof SPOTS]; return (
           <button key={t.id} className={`spot s-${t.id}`} data-g={`tool:${t.id}`} style={{ left: `${l}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }} onClick={() => go(t.id)}>
             <span><b>{t.name}</b><small>{t.hint}</small></span>
           </button>); })}

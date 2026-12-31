@@ -49,6 +49,19 @@ For each concept the record holds six kinds of proof: explain, recognise, apply,
 | Event logs | 220-1202 1.4 |
 | Evidence handling | 220-1202 1.9, 4.6 |
 
+## Concepts in Case 002
+
+| Concept | Core objectives it serves in part |
+| --- | --- |
+| Addresses, masks and gateways | 220-1201 2.5, 2.6, 220-1202 1.5, 1.7 |
+| DHCP | 220-1201 2.1, 2.3, 2.4, 2.6, 220-1202 1.7 |
+| DNS | 220-1201 2.1, 2.3, 2.4, 220-1202 1.5, 1.7 |
+| Finding where a connection fails | 220-1201 5.5, 220-1202 1.5 |
+| Certificate warnings, spoofing and impersonation | 220-1202 2.5, 2.11, 4.1 |
+| Event logs, used again | 220-1202 1.4 |
+
+Together the two cases touch 24 of the 63 objectives in part. None is fully covered.
+
 ## Sources
 
 - [Core 1 objectives, document version 4.0](https://lecbyo.files.cmp.optimizely.com/download/34be017cb73211ef8985a6f347fbf652)

@@ -1,0 +1,197 @@
+- id: c-idris-start
+  group: said
+  title: "“It was fine on Wednesday”"
+  kind: claim
+  source: Idris Cole
+  text: Idris says the records website opened normally all day on Wednesday and has shown a warning since Thursday morning.
+  when: [say.idris.start]
+  supports: [[e-signins, e-ports]]
+  settled: { supported: "The website's own record shows a normal sign-in on Wednesday morning. The box on port 7 arrived that afternoon." }
+- id: c-idris-closed
+  group: said
+  title: "“I closed the page straight away”"
+  kind: claim
+  source: Idris Cole
+  text: Idris says that when the warning appeared on Thursday they closed the page and typed nothing.
+  when: [say.idris.closed]
+  contradicts: [c-idris-password, e-signins]
+  settled: { contradicted: "Idris did type the password, and somebody else used it that night. Idris was ashamed of it, which is common and human. It is also why people should be thanked for owning up." }
+- id: c-maud-old
+  group: said
+  title: "“The front computer is worn out”"
+  kind: claim
+  source: Maud Ferrier
+  text: Maud has been told that the front desk computer is worn out and must be replaced.
+  when: [say.maud.old]
+  contradicts: [e-fixed]
+  settled: { contradicted: "The same computer works perfectly once it is given the right directions." }
+- id: c-maud-visitor
+  group: said
+  title: A visitor was left alone at the front desk
+  kind: claim
+  source: Maud Ferrier
+  text: On Wednesday afternoon a man came about “the foundations”. Maud left him at the front desk for about ten minutes while she looked for a plan.
+  when: [say.maud.visitors]
+  supports: [[e-visitors]]
+  settled: { supported: "The visitors' book has him in at 14:05 and out at 14:20." }
+- id: c-achter-printer
+  group: said
+  title: Achterberg fitted a printer on Wednesday
+  kind: claim
+  source: Ruben Achterberg
+  text: Achterberg connected a new printer on Wednesday morning, the day before the trouble began.
+  when: [say.achter.printer]
+  supports: [[e-ports, e-visitors, e-notes]]
+  settled: { supported: "Port 5 came up at 10:22 on Wednesday, while he was in the building." }
+- id: c-idris-password
+  group: said
+  title: Idris typed the password into the page
+  kind: claim
+  source: Idris Cole
+  text: Idris admits clicking past the warning on Thursday morning and typing a name and password. The page then said “try again later”.
+  when: [say.idris.password]
+  supports: [[e-signins, e-wrongname]]
+  settled: { supported: "The page was not the real website. The password was used from outside the building that night." }
+- id: e-warning
+  plain: "The front computer did not trust the page that it was sent to, and it said so."
+  group: errors
+  title: A warning on the front desk computer
+  kind: finding
+  source: Front desk computer
+  text: "The browser on the front desk computer warns that the connection is not private. The certificate was made out to “travel-router.setup” and not to the records website."
+  when: [net.page.warning]
+  concept: trust
+- id: e-backok
+  plain: "The website itself is working."
+  group: checks
+  title: The website opens in the back office
+  kind: finding
+  source: Back office computer
+  text: The back office computer opens the records website with a valid certificate, over the same line to the internet.
+  when: [net.page.good]
+  concept: tracing
+- id: e-frontcfg
+  plain: "The front computer was told to ask 192.168.10.2 for directions."
+  group: errors
+  title: The front desk takes directions from 192.168.10.2
+  kind: finding
+  source: Front desk computer
+  text: "On the front desk computer the default gateway, the DHCP server and the DNS server are all 192.168.10.2."
+  when: [net.front.config]
+  concept: dhcp
+- id: e-backcfg
+  plain: "The back office computer was told to ask 192.168.10.1, which is the office's own router."
+  group: checks
+  title: The back office takes directions from 192.168.10.1
+  kind: finding
+  source: Back office computer
+  text: "On the back office computer the default gateway, the DHCP server and the DNS server are all 192.168.10.1, which is the router."
+  when: [net.back.config]
+  concept: dhcp
+- id: e-wrongname
+  plain: "When the front computer asked where the website is, it was sent to a box inside the building."
+  group: errors
+  title: The name leads to 192.168.10.2
+  kind: finding
+  source: Front desk computer
+  text: "Asked for the address of the records website, 192.168.10.2 gives its own address. A public website cannot be at a private address inside this office."
+  when: [net.lookup.bad]
+  concept: dns
+- id: e-rightname
+  plain: "The website's real address is 203.0.113.40."
+  group: checks
+  title: The name should lead to 203.0.113.40
+  kind: finding
+  source: Office computers
+  text: Asked the same question, the office router gives the website's public address, 203.0.113.40.
+  when: [net.lookup.good]
+  concept: dns
+- id: e-line
+  plain: "The line to the internet is working."
+  group: checks
+  title: The real website's address answers
+  kind: finding
+  source: Office computers
+  text: The website's real address answers a ping from inside the office, with nothing lost.
+  when: [net.out]
+  concept: tracing
+- id: e-trace
+  plain: "Everything that the front computer sends goes through the unknown box first."
+  group: checks
+  title: The first stop on the way out is 192.168.10.2
+  kind: finding
+  source: Front desk computer
+  text: A trace from the front desk computer goes to 192.168.10.2 first and only then to the router. Everything it sends passes through that device.
+  when: [net.trace.box]
+  concept: tracing
+- id: e-arp
+  plain: "We wrote down the number that belongs to the box before we touched it."
+  group: checks
+  title: The hardware address behind 192.168.10.2
+  kind: finding
+  source: Front desk computer
+  text: "The device that uses 192.168.10.2 has the hardware address 00-00-5E-00-53-C7. This was recorded before anything was unplugged."
+  when: [net.arp]
+  concept: addresses
+- id: e-notes
+  plain: "The office has one box that gives out directions. Nobody put in a second one."
+  group: events
+  title: Achterberg's network notes
+  kind: fact
+  source: Ruben Achterberg
+  text: "Only the router, 192.168.10.1, should give out addresses here. There is nothing in the notes on port 7 or at 192.168.10.2."
+  when: [doc.notes]
+  concept: dhcp
+- id: e-box
+  plain: "We found a small box hidden under the front desk. It is the thing that was giving the wrong directions."
+  group: checks
+  title: A hidden box on port 7
+  kind: finding
+  source: Records Office, front desk
+  text: "A travel router was taped under the front desk drawer and connected to port 7. The hardware address on its label is the one that was using 192.168.10.2."
+  when: [look.box, look.box.label]
+  concept: addresses
+- id: e-printer
+  plain: "The new printer has its own address, and it does not give directions to anybody."
+  group: checks
+  title: The printer is at 192.168.10.50
+  kind: finding
+  source: Records Office
+  text: "The new printer has a fixed address, 192.168.10.50, and its own hardware address. It is not the device at 192.168.10.2."
+  when: [look.printer]
+  concept: addresses
+- id: e-ports
+  plain: "Something was plugged in on port 7 at 14:12 on Wednesday."
+  group: events
+  title: Switch port log
+  kind: fact
+  source: Office network switch
+  text: "Port 7 came up at 14:12 on Wednesday 18 November and stayed up. Port 5, the printer, came up at 10:22 that morning."
+  when: [doc.ports]
+  concept: eventlogs
+- id: e-visitors
+  plain: "Only one visitor was in the building at 14:12. He signed in as A. Sill."
+  group: events
+  title: Visitors' book
+  kind: fact
+  source: Greywater Records Office
+  text: "A visitor who signed as A. Sill was in from 14:05 to 14:20 on Wednesday. Achterberg had left at 10:50."
+  when: [doc.visitors]
+- id: e-signins
+  plain: "Somebody outside the building used Idris's password on Thursday night."
+  group: events
+  title: Sign-in record for the website
+  kind: fact
+  source: The company that runs the website
+  text: "Idris Cole's name and password were used at 23:12 on Thursday from outside the building, to open the 1987 harbour wall survey. There was no real sign-in from the front desk that day."
+  when: [doc.signins]
+  concept: trust
+- id: e-fixed
+  plain: "The front computer works again now that the box is gone."
+  group: checks
+  title: The front desk works again
+  kind: finding
+  source: Front desk computer
+  text: "With the box unplugged and a new address taken from the router, the front desk computer opens the records website with a valid certificate."
+  when: [net.unplugged, net.page.fixed]
+  concept: dhcp

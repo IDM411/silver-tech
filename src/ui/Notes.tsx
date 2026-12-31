@@ -14,7 +14,7 @@ export function CaseNotes({ close }: { close: () => void }) {
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
     addEventListener('keydown', esc); return () => removeEventListener('keydown', esc);
   }, [close]);
-  const door = s.obs.includes('doc.register') ? c.exhibits.find((x) => x.id === 'register')!.rows.slice(1) : [];
+  const door = s.obs.includes('doc.register') ? c.exhibits.find((x) => x.gives.includes('doc.register'))!.rows.slice(1) : [];
   const times = (name: string) => door.filter((r) => r[2].endsWith(name.split(' ').at(-1)!));
   const moves = (name: string) => times(name).length > 0 && <details><summary>Door times</summary><ul className="plain">{times(name).map((r) => <li key={r[0] + r[1]}>{r[0]} <b>{r[1] === 'In' ? 'came in' : 'went out'}</b></li>)}</ul></details>;
   const groups = grouped(c, s);

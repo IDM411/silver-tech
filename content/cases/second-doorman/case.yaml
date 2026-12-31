@@ -1,0 +1,108 @@
+id: second-doorman
+number: "002"
+title: The Second Doorman
+campaign: The Broken Machine
+date: Friday 20 November 2026
+startMinutes: 570
+teaser: At a quiet archive, one computer is sent to the right place and another is not. Somebody is giving out wrong directions.
+length: About forty minutes, or longer with the guide
+day: { weekday: Fri, date: 20, month: Nov }
+tools: [case, people, network, office, board, notebook, library, report]
+reportTitle: Report on the network of the Greywater Records Office
+received: Pell and you were let in to the Records Office at half past nine. Nothing has been moved.
+provedBy: net.page.fixed
+briefing:
+  - >-
+    The Greywater Records Office keeps every map, deed and flood survey the city has ever paid for. Since
+    yesterday morning, the computer at its front desk has refused to open the records website.
+  - >-
+    The computer in the back office opens the same website without any trouble. The two machines are the same
+    model, bought on the same day. Maud Ferrier, who runs the place, has been told to buy a new one.
+  - >-
+    When two things ought to behave alike and do not, compare them until you find the difference. Then ask how the
+    difference got there. Do not unplug anything until you have written down how you found it. A. Pell
+objectives:
+  - { id: compare, text: Find the difference between the two computers, done: { evidence: [e-frontcfg, e-backcfg] } }
+  - { id: cause, text: Find out what is sending the front desk to the wrong place, done: { theories: [rogue, wrongname] } }
+  - { id: repair, text: Get the front desk working again, done: { evidence: [e-fixed] } }
+  - { id: harm, text: Find out what harm was done, done: { evidence: [e-signins] } }
+  - { id: visitor, text: Work out when it began and who was there, done: { theories: [when, visitor] } }
+loose:
+  - id: survey
+    text: The person who used Idris Cole's password opened one thing only, the 1987 survey of the harbour wall. Meridian is building on that ground.
+    needs: [doc.signins]
+  - id: sill
+    text: A visitor signed the book as A. Sill and said he had come about the foundations. Nobody asked to see a card. A sill and a lintel are both parts of a doorway.
+    needs: [doc.visitors]
+groups:
+  - { id: errors, title: Errors and odd settings }
+  - { id: checks, title: Tests and checks }
+  - { id: events, title: Records of events }
+  - { id: said, title: What witnesses said }
+theoryGroups: { fault: What went wrong, cause: Accident or not, inference: When it began, person: Who was there }
+others:
+  - { name: Pell, role: Your boss, who: "She runs the detective agency at 9 Quillon Row, and she checks your report." }
+  - { name: A. Sill, role: Visitor, who: "A man who signed the visitors' book on Wednesday. We do not know whether that is his real name.", needs: [doc.visitors] }
+exhibits:
+  - id: notes
+    title: Achterberg's network notes
+    needs: [say.achter.notes]
+    note: His own list of everything that he has connected in this building.
+    rows:
+      - [Port, Device, Address]
+      - ["1", "Router. Gives out addresses 100 to 199. Gateway and DNS for everybody", 192.168.10.1]
+      - ["2", Front desk computer, given out by the router]
+      - ["3", Back office computer, given out by the router]
+      - ["5", "Printer, fitted on 18 November", "192.168.10.50, set by hand"]
+      - ["4, 6, 7, 8", Not used, none]
+    gives: [doc.notes]
+  - id: ports
+    title: Switch port log
+    needs: [say.achter.ports]
+    note: Kept by the switch, which takes its time from a time server. “Up” means that something was plugged in and switched on.
+    rows:
+      - [Time, Port, Event]
+      - ["Wed 18 Nov 10:22", "5", Up]
+      - ["Wed 18 Nov 14:12", "7", Up]
+      - ["Wed 18 Nov 17:31", "2", Down]
+      - ["Thu 19 Nov 08:29", "2", Up]
+      - ["Thu 19 Nov 17:30", "2", Down]
+      - ["Fri 20 Nov 08:30", "2", Up]
+    gives: [doc.ports]
+  - id: visitors
+    title: Visitors' book
+    needs: [say.maud.visitors]
+    note: Filled in by hand at the front desk.
+    rows:
+      - [Day, In, Out, Name, Reason]
+      - [Tue 17 Nov, "11:00", "12:10", J. Harrow, Family history]
+      - [Wed 18 Nov, "10:05", "10:50", R. Achterberg, New printer]
+      - [Wed 18 Nov, "14:05", "14:20", A. Sill, Foundations]
+      - [Thu 19 Nov, "15:30", "16:15", J. Harrow, Family history]
+    gives: [doc.visitors]
+  - id: signins
+    title: Sign-in record for the records website
+    needs: [say.achter.signins]
+    note: Sent by the company that runs the website. It lists every use of Idris Cole's name and password this week.
+    rows:
+      - [Time, Signed in from, Opened]
+      - ["Mon 16 Nov 08:41", The Records Office, Request list]
+      - ["Tue 17 Nov 08:39", The Records Office, Request list]
+      - ["Wed 18 Nov 08:40", The Records Office, Request list]
+      - ["Thu 19 Nov 23:12", An address that is not in this building, "Harbour wall survey, 1987"]
+    gives: [doc.signins]
+hints:
+  - { id: h-talk, unless: [say.idris.start], tool: people, text: "Begin with the person who sits at the desk.", nudge: Ask Idris Cole when it began and what they saw. }
+  - { id: h-page, unless: [net.page.warning, net.page.good], tool: office, text: See the fault yourself on both computers., nudge: Open the records website on the front desk computer and then on the back office computer. }
+  - { id: h-config, unless: [net.front.config, net.back.config], tool: office, text: The two computers were told different things., nudge: "Run ipconfig /all on each one, and compare them line by line." }
+  - { id: h-name, unless: [net.lookup.bad, net.lookup.good], tool: office, text: A name has to be turned into an address before anything can be opened., nudge: Run nslookup records.greywater.example on each computer. }
+  - { id: h-line, unless: [net.out, net.trace.box], tool: office, text: Is the line to the outside working at all?, nudge: "On the front desk computer, ping the website's real address, and then follow the way there with tracert -d." }
+  - { id: h-arp, unless: [net.arp], tool: office, text: An address can be given to anything. A hardware address belongs to one device., nudge: "Run arp -a on the front desk computer and write down what is at 192.168.10.2." }
+  - { id: h-notes, unless: [doc.notes, doc.ports], tool: people, text: Somebody knows what ought to be connected here., nudge: "Ask Achterberg for his network notes and for the switch's log. Then open both in the case file." }
+  - { id: h-box, unless: [look.box.label], tool: network, text: One cable is not in anybody's notes., nudge: "Look at the switch, then follow the cable from port 7 and read the label on what you find." }
+  - { id: h-unplug, unless: [net.unplugged], tool: network, text: You have written down how it was. Now you may change it., nudge: Unplug the box on the network map. }
+  - { id: h-renew, unless: [net.page.fixed], tool: office, text: The front desk is still following its old directions., nudge: "On the front desk computer run ipconfig /release and then ipconfig /renew. Then open the website again." }
+  - { id: h-harm, unless: [say.idris.password, doc.signins], tool: people, text: The page asked for a password. Did it get one?, nudge: "Show Idris the warning or the wrong address. Then ask Achterberg whether anybody has used Idris's name." }
+  - { id: h-book, unless: [doc.visitors], tool: people, text: The switch tells you when. The book may tell you who was there., nudge: Ask Maud who has been in the building and open the visitors' book. }
+  - { id: h-board, unless: [rogue, wrongname, when, visitor], tool: board, text: Put what you found together., nudge: Pin the theories about the second giver of addresses and about Wednesday afternoon. Tie the findings to them. }
+  - { id: h-report, unless: [never], tool: report, text: You have enough to write it up., nudge: Cite the item that proves each statement. }

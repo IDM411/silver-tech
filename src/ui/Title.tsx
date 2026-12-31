@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { silentWorkstation as c } from '../case001';
-import type { Difficulty, GameState } from '../engine/types';
+import { cases } from '../cases';
+import type { CaseDef, Difficulty } from '../engine/types';
+import type { Saved } from './App';
 import { Scene } from './Scene';
 import { SoundControls } from './Sound';
 import type { Levels } from './sound';
@@ -12,8 +13,8 @@ const LEVELS: { id: Difficulty; name: string; text: string }[] = [
   { id: 'master', name: 'Master Detective', text: 'As Consulting, but theories are not suggested and a returned report does not say where it fails.' },
 ];
 type Props = { levels: Levels; setLevels: (l: Levels) => void } & (
-  | { intro: true; onBegin: () => void; saved?: undefined }
-  | { intro?: undefined; saved: GameState | null; onContinue: () => void; onNew: (d: Difficulty) => void; onImport: (t: string) => boolean });
+  | { intro: CaseDef; onBegin: () => void }
+  | { intro?: undefined; saves: Record<string, Saved>; picked: string; onPick: (id: string) => void; onContinue: (id: string) => void; onNew: (id: string, d: Difficulty) => void; onImport: (t: string) => boolean });
 
 export function Title(p: Props) {
   const [level, setLevel] = useState<Difficulty>('apprentice');
@@ -29,6 +30,7 @@ export function Title(p: Props) {
   }, [p.intro]);
 
   if (p.intro) {
+    const c = p.intro;
     return (
       <main className="title intro">
         <Scene />
@@ -41,18 +43,23 @@ export function Title(p: Props) {
       </main>
     );
   }
+  // The case picked last, or else the first that is not closed.
+  const c = cases.find((x) => x.id === p.picked) ?? cases.find((x) => p.saves[x.id]?.game.phase !== 'closed') ?? cases[0];
+  const saved = p.saves[c.id]?.game;
+  const state = (id: string) => { const g = p.saves[id]?.game; return !g ? 'New' : g.phase === 'closed' ? 'Closed' : 'In progress'; };
   return (
     <main className="title">
       <Scene />
       <div className="plate">
         <h1>The Digital Detective</h1>
-        <p className="lede">Case {c.number}: {c.title}. A reporter has gone, her computer will not start, and her editor would like to be told that it simply broke.</p>
-        {p.saved && (
-          <p className="resume"><button className="primary" onClick={p.onContinue}>Continue the case</button>
-            <span>{p.saved.phase === 'closed' ? 'Closed' : `${p.saved.evidence.length} items in the notebook`}, {LEVELS.find((l) => l.id === p.saved!.difficulty)!.name}</span></p>
+        <div className="shelf" role="group" aria-label="Cases">{cases.map((x) => <button key={x.id} aria-pressed={x.id === c.id} onClick={() => { p.onPick(x.id); setSure(false); }}><small>Case {x.number}. {state(x.id)}</small><b>{x.title}</b></button>)}</div>
+        <p className="lede">{c.teaser}</p>
+        {saved && (
+          <p className="resume"><button className="primary" onClick={() => p.onContinue(c.id)}>Continue the case</button>
+            <span>{saved.phase === 'closed' ? 'Closed' : `${saved.evidence.length} items in the notebook`}, {LEVELS.find((l) => l.id === saved.difficulty)!.name}</span></p>
         )}
         <fieldset>
-          <legend>{p.saved ? 'Or begin again as' : 'Begin as'}</legend>
+          <legend>{saved ? 'Or begin again as' : 'Begin as'}</legend>
           {LEVELS.map((l) => (
             <label key={l.id} className={level === l.id ? 'on' : ''}>
               <input type="radio" name="level" checked={level === l.id} onChange={() => setLevel(l.id)} />
@@ -60,9 +67,9 @@ export function Title(p: Props) {
             </label>
           ))}
         </fieldset>
-        {p.saved && !sure
+        {saved && !sure
           ? <button onClick={() => setSure(true)}>Begin a new investigation</button>
-          : <button className={p.saved ? 'danger' : 'primary'} onClick={() => p.onNew(level)}>{p.saved ? 'Discard the old one and begin' : 'Begin the investigation'}</button>}
+          : <button className={saved ? 'danger' : 'primary'} onClick={() => p.onNew(c.id, level)}>{saved ? 'Discard the old one and begin' : 'Begin the investigation'}</button>}
         <details>
           <summary>Load a save code</summary>
           <label htmlFor="code">Paste the code from another browser</label>
@@ -70,7 +77,7 @@ export function Title(p: Props) {
           <button onClick={() => { let t = ''; try { t = new TextDecoder().decode(Uint8Array.from(atob(code.trim()), (x) => x.charCodeAt(0))); } catch { /* reported below */ } if (!p.onImport(t)) setBad(true); }}>Load</button>
           {bad && <p role="alert">That code is damaged or belongs to another version.</p>}
         </details>
-        <p className="fine">About an hour, or longer with the guide. You can stop at any time. Progress is saved in this browser.</p>
+        <p className="fine">{c.length}. You can stop at any time. Progress is saved in this browser.</p>
         <SoundControls levels={p.levels} setLevels={p.setLevels} />
       </div>
     </main>

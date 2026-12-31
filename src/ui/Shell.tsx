@@ -4,17 +4,18 @@ import { winrePrompt } from '../sim/winre';
 import { useGame } from './ctx';
 import { sfx } from './sound';
 
-export function Shell({ kind }: { kind: 'linux' | 'winre' }) {
+export function Shell({ kind }: { kind: 'linux' | 'winre' | 'net' }) {
   const { c, s, act } = useGame();
   const [line, setLine] = useState('');
   const [at, setAt] = useState<number | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const sh = s[kind];
+  const pc = s.net?.pc ?? '';
+  const sh = kind === 'net' ? s.net!.pcs[pc] : s[kind];
   useEffect(() => { box.current?.scrollTo(0, box.current.scrollHeight); }, [sh.lines.length]);
   useEffect(() => { if (matchMedia('(pointer: fine)').matches) input.current?.focus({ preventScroll: true }); }, []);
-  const prompt = kind === 'winre' ? winrePrompt(s) : `${s.linux.cwd === '/cases/001' ? '~' : s.linux.cwd}$`;
-  const run = () => { act({ type: kind, line }); setLine(''); setAt(null); };
+  const prompt = kind === 'net' ? 'C:\\>' : kind === 'winre' ? winrePrompt(s) : `${s.linux.cwd === '/cases/001' ? '~' : s.linux.cwd}$`;
+  const run = () => { act(kind === 'net' ? { type: 'net', pc, line } : { type: kind, line }); setLine(''); setAt(null); };
   const key = (e: KeyboardEvent) => {
     if ((e.key.length === 1 || e.key === 'Backspace') && !e.ctrlKey && !e.metaKey) sfx('key');
     const h = sh.history;
@@ -28,6 +29,7 @@ export function Shell({ kind }: { kind: 'linux' | 'winre' }) {
     <div className={`shell ${kind}`} onClick={() => { if (!getSelection()?.toString()) input.current?.focus({ preventScroll: true }); }}>
       <div className="lines" ref={box} role="log" aria-label="Terminal output" tabIndex={0}>
         {kind === 'winre' && !sh.lines.length && <pre>Microsoft Windows Recovery Environment{'\n'}Started in {s.machine.winreMode === 'uefi' ? 'UEFI' : 'legacy BIOS'} mode. Type "help" for the commands available.</pre>}
+        {kind === 'net' && !sh.lines.length && <pre>Microsoft Windows{'\n'}{c.net!.pcs.find((p) => p.id === pc)!.host}. Type "help" for the commands available.</pre>}
         {kind === 'linux' && !sh.lines.length && <pre>quillon-bench, Debian. Type "help" for the commands available.</pre>}
         {sh.lines.map((l, i) => <pre key={i} className={l.kind}>{l.text}</pre>)}
       </div>

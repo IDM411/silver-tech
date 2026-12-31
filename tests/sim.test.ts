@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { completeLinux, HASH_RECEIVED } from '../src/sim/linux';
 import { bootTarget, newMachine, setFirmware } from '../src/sim/machine';
-import { silentWorkstation as c } from '../src/case001';
+import { silentWorkstation as c } from '../src/cases';
 import { cloneAndRepair, dockOriginal, image, openUp, Player } from './play';
 
 const ready = () => { const p = new Player(); openUp(p); dockOriginal(p); return p; };

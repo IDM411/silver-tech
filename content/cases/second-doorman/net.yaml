@@ -1,0 +1,46 @@
+# The office network. Addresses that are outside the building come from the ranges set aside for examples.
+epoch: "2026-11-20"
+domain: greywater.example
+site: records.greywater.example
+real: 203.0.113.40
+isp: 198.51.100.1
+page: { title: Greywater Records Online, lines: ["Good morning. You are signed in from the Records Office.", "Requests waiting: 4", "Maps and surveys. Deeds. Parish books."] }
+certificate: { name: travel-router.setup, by: travel-router.setup }
+router: { ip: 192.168.10.1, mac: 00-00-5E-00-53-01, hours: 8 }
+box: { ip: 192.168.10.2, mac: 00-00-5E-00-53-C7, hours: 24 }
+pcs:
+  - { id: front, name: Front desk computer, host: RECORDS-FRONT, mac: 00-00-5E-00-53-21, port: 2, starts: box, at: 511, from: { router: 192.168.10.121, box: 192.168.10.200 } }
+  - { id: back, name: Back office computer, host: RECORDS-BACK, mac: 00-00-5E-00-53-22, port: 3, starts: router, at: 470, from: { router: 192.168.10.104, box: 192.168.10.201 } }
+record: [net.page.warning, net.front.config, net.lookup.bad, net.arp]
+recordText: "“Not yet,” Pell says. “Once that is out, nobody can see what it was doing. Record it first, on the front desk computer: the warning page, its settings with ipconfig /all, the address it is given for the website with nslookup, and the hardware address with arp -a.”"
+devices:
+  - id: internet
+    name: The line to the internet
+    short: Internet
+    look: The line comes in through the wall and goes to the router. Its light is steady.
+  - id: router
+    name: Router
+    short: Router
+    look: "This box joins the office to the internet. Achterberg's sticker says: address 192.168.10.1. It also hands out addresses to the computers here. Hardware address 00-00-5E-00-53-01."
+  - id: switch
+    name: Network switch
+    short: Switch
+    look: "Every network cable in the office ends here. It has eight ports, and each has a small light. Ports 1, 2, 3, 5 and 7 are lit. Ports 1, 2, 3 and 5 have neat labels. Port 7 has a light and no label."
+  - id: front
+    name: Front desk computer
+    short: Front desk
+    look: "A small computer under the front desk, with a cable to port 2. Idris switches it off every evening."
+  - id: back
+    name: Back office computer
+    short: Back office
+    look: "The same model, with a cable to port 3. A note on it says “Leave on overnight. Backups.”"
+  - id: printer
+    name: New printer
+    short: Printer
+    look: "Its cable goes to port 5. It has a sticker from Achterberg: fitted 18 November, address 192.168.10.50, set by hand. Its hardware address is 00-00-5E-00-53-50."
+  - id: box
+    name: What is on port 7
+    short: "?"
+    needs: [look.switch]
+    look: "You follow the cable from port 7 along the wall and in behind the front desk. It ends at a grey box the size of a matchbox, held under the drawer with tape. It has its own power lead. There is no sticker from Achterberg."
+    more: { label: Read the label underneath, text: "“Travel router. Hardware address 00-00-5E-00-53-C7.” That is the address that arp -a gave you for 192.168.10.2.", gives: [look.box.label] }

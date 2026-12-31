@@ -47,3 +47,20 @@
 - { word: custody record, plain: "A list of who handled the evidence, when, and what they did." }
 - { word: network switch, plain: "A box that joins the computers in a building together." }
 - { word: administrator password, plain: "A password that stops other people from changing important settings." }
+- { word: DHCP server, plain: "The device that lends each computer an address and tells it whom to ask for directions." }
+- { word: DHCP, plain: "The service that lends each computer an address on the network.", exact: true }
+- { word: DNS server, plain: "The device that turns website names into addresses." }
+- { word: DNS, plain: "The telephone book of a network. It turns names into addresses.", exact: true }
+- { word: default gateway, plain: "The way out of the building's network. It is normally the router." }
+- { word: gateway, plain: "The way out of the building's network. It is normally the router." }
+- { word: subnet mask, plain: "It says which part of an address names the network and which part names the device." }
+- { word: IP, plain: "The system of addresses that networks use. An IP address is like a street address for a computer.", exact: true }
+- { word: hardware address, plain: "A number that each network device is given when it is made. It is also called a MAC address." }
+- { word: MAC, plain: "A hardware address: a number that each network device is given when it is made.", exact: true }
+- { word: certificate, plain: "A website's identity card. The browser checks it before it shows the page." }
+- { word: travel router, plain: "A small box that makes its own little network, for example in a hotel room." }
+- { word: router, plain: "The box that joins one network to another. In an office it is the way to the internet." }
+- { word: switch port, plain: "One of the sockets on a network switch." }
+- { word: Command Prompt, plain: "The Windows window where you type commands." }
+- { word: on-path, plain: "Sitting in the middle, so that everything you send goes through somebody else first." }
+- { word: browser, plain: "The program that opens websites, such as Edge, Chrome or Firefox." }

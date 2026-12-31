@@ -1,18 +1,20 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { silentWorkstation as c } from '../case001';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { caseOf, cases } from '../cases';
 import { apply, fromSave, hard, newGame, theoryStatus, toSave } from '../engine/engine';
 import type { Action, Difficulty, GameState, Outcome } from '../engine/types';
 import { creditCase, loadProfile, prove, type Profile } from '../curriculum/curriculum';
+import { remember } from '../curriculum/practice';
 import { newGuide, readGuide, type GuideState } from '../guide';
 import { clockAt } from '../sim/time';
 import { Bench } from './Bench';
 import { Board } from './Board';
-import { Game, TOOLS, type Ctx, type Places, type Tool } from './ctx';
+import { Game, TOOLS, toolsOf, type Ctx, type Places, type Tool } from './ctx';
 import { Desk } from './Desk';
 import { Files } from './Files';
 import { Guide } from './Guide';
 import { CaseNotes } from './Notes';
 import { Library } from './Library';
+import { NetworkMap, Office } from './Office';
 import { CaseFile, Notebook, Report } from './Papers';
 import { People } from './People';
 import { BenchTerminal } from './Shell';
@@ -24,34 +26,41 @@ const KEY = 'digital-detective';
 const read = (k: string) => { try { return localStorage.getItem(`${KEY}:${k}`); } catch { return null; } };
 const write = (k: string, v: string) => { try { localStorage.setItem(`${KEY}:${k}`, v); return true; } catch { return false; } };
 
-interface Saved { game: GameState; places: Places; guide: GuideState }
+export interface Saved { game: GameState; places: Places; guide: GuideState }
 /** Keeps the open tool's tab in sight where the bar scrolls sideways. */
 const showTab = (el: HTMLButtonElement | null) => { const nav = el?.parentElement; if (el && nav) nav.scrollLeft = el.offsetLeft - nav.offsetLeft - (nav.clientWidth - el.offsetWidth) / 2; };
 
 export function openSave(text: string | null): Saved | null {
   try {
     const o = JSON.parse(text ?? '');
-    const game = fromSave(c, JSON.stringify(o.game));
+    const c = caseOf(o.game?.caseId);
+    const game = c && fromSave(c, JSON.stringify(o.game));
     return game ? { game, places: o.places && typeof o.places === 'object' ? o.places : {}, guide: readGuide(o.guide, game) } : null;
   } catch { return null; }
 }
 const toolFromHash = (): Tool => { const h = location.hash.slice(1); return TOOLS.some((t) => t.id === h) ? (h as Tool) : 'desk'; };
 
 export function App() {
-  const first = useMemo(() => openSave(read('save')), []);
+  const [saves, setSaves] = useState<Record<string, Saved>>(() => {
+    // The first case used to have the only save, under a shorter name.
+    const all = cases.map((x, i) => openSave(read(`save:${x.id}`) ?? (i ? null : read('save')))).filter((x) => x !== null);
+    return Object.fromEntries(all.map((x) => [x.game.caseId, x]));
+  });
+  const [picked, setPicked] = useState<string>(() => read('last') ?? '');
   const [s, setS] = useState<GameState | null>(null);
   const live = useRef<GameState | null>(null);
-  const [places, setPlaces] = useState<Places>(first?.places ?? {});
-  const [guide, setGuide] = useState<GuideState>(first?.guide ?? { on: false, seen: [] });
+  const [places, setPlaces] = useState<Places>({});
+  const [guide, setGuide] = useState<GuideState>({ on: false, seen: [] });
   const [notesOpen, setNotesOpen] = useState(false);
   const notesButton = useRef<HTMLButtonElement>(null);
   const closeNotes = useCallback(() => { setNotesOpen(false); notesButton.current?.focus({ preventScroll: true }); }, []);
   const [full, setFull] = useState<boolean | null>(null);
-  const [profile, setProfile] = useState<Profile>(() => loadProfile(read('profile')));
+  const [profile, setProfile] = useState<Profile>(() =>
+    // Whatever was learned in any saved case counts from the start.
+    Object.values(saves).reduce((p, x) => remember(p, x.game.obs, x.game.phase === 'closed' ? x.game.caseId : undefined), loadProfile(read('profile'))));
   const [tool, setTool] = useState<Tool>(toolFromHash);
   const [focus, setFocus] = useState<string | null>(null);
   const [notes, setNotes] = useState<{ id: number; tone: string; title?: string; text: string }[]>([]);
-  const [saved, setSaved] = useState<GameState | null>(first?.game ?? null);
   const [storageOk, setStorageOk] = useState(true);
   const [levels, setLevels] = useState<Levels>(() => readLevels(read('sound')));
   const main = useRef<HTMLElement>(null);
@@ -60,13 +69,19 @@ export function App() {
   const go = useCallback((t: Tool, f?: string) => { sfx('page'); setTool(t); setFocus(f ?? null); try { history.replaceState(null, '', `#${t}`); } catch { /* the frame may forbid it */ } }, []);
   useEffect(() => { const f = () => setTool(toolFromHash()); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   useEffect(() => { main.current?.focus({ preventScroll: true }); scrollTo(0, 0); }, [tool, s?.phase, !s]);
-  useEffect(() => { if (s) setStorageOk(write('save', JSON.stringify({ game: JSON.parse(toSave(s)), places, guide }))); }, [s, places, guide]);
+  useEffect(() => { if (s) setStorageOk(write(`save:${s.caseId}`, JSON.stringify({ game: JSON.parse(toSave(s)), places, guide }))); }, [s, places, guide]);
   useEffect(() => { write('profile', JSON.stringify(profile)); }, [profile]);
   useEffect(() => { mix(levels); write('sound', JSON.stringify(levels)); }, [levels]);
   useEffect(() => { addEventListener('pointerdown', wake); addEventListener('keydown', wake); return () => { removeEventListener('pointerdown', wake); removeEventListener('keydown', wake); }; }, []);
 
-  const start = (g: GameState) => { live.current = g; setS(g); };
+  const start = (x: Saved) => {
+    live.current = x.game; setPlaces(x.places); setGuide(x.guide); setFull(null); setNotes([]); setS(x.game); write('last', x.game.caseId);
+    setProfile((p) => remember(p, x.game.obs, x.game.phase === 'closed' ? x.game.caseId : undefined));
+    setTool((t) => (t === 'desk' || caseOf(x.game.caseId)!.tools.includes(t) ? t : 'desk'));
+  };
+  const leave = (id?: string) => { const g = live.current!; setSaves((x) => ({ ...x, [g.caseId]: { game: g, places, guide } })); setPicked(id ?? g.caseId); setNotesOpen(false); live.current = null; setS(null); };
   const act = useCallback((a: Action, quiet = false): Outcome => {
+    const c = caseOf(live.current!.caseId)!;
     const o = apply(c, live.current!, a);
     const noise = cue(a, live.current!, o);
     if (noise) sfx(noise);
@@ -83,34 +98,35 @@ export function App() {
     }
     const settled = c.theories.filter((t) => theoryStatus(c, o.state, t.id) !== 'open').map((t) => t.id);
     const accepted = (o.state.lastResult ?? []).filter((r) => r.verdict === 'proven').map((r) => r.id);
-    setProfile((p) => creditCase(p, [...o.state.obs, ...settled], accepted, Date.now()));
+    setProfile((p) => remember(creditCase(p, [...o.state.obs, ...settled], accepted, Date.now()), o.state.obs, o.state.phase === 'closed' ? c.id : undefined));
     return o;
   }, []);
 
   if (!s) {
-    return <Title saved={saved} levels={levels} setLevels={setLevels}
-      onContinue={() => start(saved!)}
-      onNew={(d: Difficulty) => { setPlaces({}); const g = newGame(c, d); setGuide(newGuide(g)); start(g); go('desk'); }}
-      onImport={(t) => { const o = openSave(t); if (!o) return false; setPlaces(o.places); setGuide(o.guide); start(o.game); return true; }} />;
+    return <Title saves={saves} picked={picked} onPick={setPicked} levels={levels} setLevels={setLevels}
+      onContinue={(id) => start(saves[id])}
+      onNew={(id, d: Difficulty) => { const g = newGame(caseOf(id)!, d); start({ game: g, places: {}, guide: newGuide(g) }); go('desk'); }}
+      onImport={(t) => { const o = openSave(t); if (!o) return false; start(o); return true; }} />;
   }
-  if (s.phase === 'briefing') return <Title intro onBegin={() => { act({ type: 'accept' }); go('desk'); }} levels={levels} setLevels={setLevels} />;
+  const c = caseOf(s.caseId)!;
+  if (s.phase === 'briefing') return <Title intro={c} onBegin={() => { act({ type: 'accept' }); go('desk'); }} levels={levels} setLevels={setLevels} />;
 
   const t = clockAt(c, s.minutes);
-  const ctx: Ctx = { c, s, act, tool, go, focus, profile, setProfile, prove: (l, k) => setProfile((p) => prove(p, l, k, Date.now())), places, setPlaces, guide, setGuide, full: full ?? !guide.on, setFull, clock: `${t.day} ${t.time}` };
-  const View = { desk: Desk, case: CaseFile, people: People, bench: Bench, terminal: BenchTerminal, files: Files, board: Board, notebook: Notebook, library: Library, report: Report }[tool];
+  const ctx: Ctx = { c, cases, leave, met: [...s.obs, ...(profile.met ?? [])], s, act, tool, go, focus, profile, setProfile, prove: (l, k) => setProfile((p) => prove(p, l, k, Date.now())), places, setPlaces, guide, setGuide, full: full ?? !guide.on, setFull, clock: `${t.day} ${t.time}` };
+  const View = { desk: Desk, case: CaseFile, people: People, bench: Bench, terminal: BenchTerminal, files: Files, network: NetworkMap, office: Office, board: Board, notebook: Notebook, library: Library, report: Report }[tool];
   return (
     <Game.Provider value={ctx}>
       <header className="bar">
         <button className="home" onClick={() => go('desk')} aria-current={tool === 'desk' ? 'page' : undefined}>9 Quillon Row</button>
         <nav aria-label="Tools">
-          {TOOLS.map((x) => <button key={x.id} ref={tool === x.id ? showTab : undefined} onClick={() => go(x.id)} data-g={`tool:${x.id}`} aria-current={tool === x.id ? 'page' : undefined}>{x.name}</button>)}
+          {toolsOf(c).map((x) => <button key={x.id} ref={tool === x.id ? showTab : undefined} onClick={() => go(x.id)} data-g={`tool:${x.id}`} aria-current={tool === x.id ? 'page' : undefined}>{x.name}</button>)}
         </nav>
         <div className="barend">
           <button ref={notesButton} className="primary" aria-expanded={notesOpen} onClick={() => (notesOpen ? closeNotes() : setNotesOpen(true))}>Case notes</button>
           <span title="Synchronised clock on the wall" className="wall">{ctx.clock}</span>
           {!guide.on && !hard(s.difficulty) && <button onClick={() => setGuide({ ...guide, on: true })}>Guide me</button>}
           <SoundControls levels={levels} setLevels={setLevels} />
-          <button onClick={() => { setSaved(s); live.current = null; setS(null); }}>Leave</button>
+          <button onClick={() => leave()}>Leave</button>
         </div>
       </header>
       {!storageOk && <p className="warn" role="alert">This browser is not letting the game save. Copy the save code from the case file before you leave.</p>}

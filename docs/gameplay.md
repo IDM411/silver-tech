@@ -98,3 +98,7 @@ The theme is an original slow blues in C minor for bass, vibraphone and muted ho
 ## Not in Phase 1
 
 Skill trees, experience points, procedural variation, imported case packs and AI are later phases.
+
+## Less help as the cases go on
+
+In Case 002 a guide step for a skill that was used before says what to do and keeps the line hidden. The player tries it, and can ask to see the line. New skills are still shown in full.

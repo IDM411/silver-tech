@@ -1,0 +1,60 @@
+- id: idris
+  who: The clerk at the front desk. The computer that has the problem is theirs.
+  name: Idris Cole
+  role: Front desk clerk, Records Office
+  look: Early twenties, a pencil behind each ear. They have tidied the desk twice since you came in.
+  portrait: { skin: "#a8714e", hair: "#201a18", coat: "#4a4468", style: short }
+  greeting: Good morning. Please tell me it isn't something I did.
+  topics:
+    - { id: start, ask: When did the trouble begin?, say: "Thursday morning. It was fine all day Wednesday. Then on Thursday I switched on, opened the records website, and it said the connection was not private.", gives: [say.idris.start] }
+    - { id: closed, ask: What did you do when you saw the warning?, say: "I closed the page. Straight away. I didn't type anything.", gives: [say.idris.closed] }
+    - { id: night, ask: Is the computer left on at night?, say: "Mine isn't. I switch it off at half past five and on again at half past eight. The back office one stays on all night for the backups.", gives: [say.idris.night] }
+    - { id: thursday, ask: Where were you on Thursday night?, needs: { evidence: [e-signins] }, say: "At choir until ten, and then at home in bed. I've never signed in from home. I don't even know how to." }
+  present:
+    e-warning: { say: "Yes. That's the one. All right. I didn't close it. It was Thursday morning and there was a queue, so I clicked “go on anyway”. It asked for my name and password, the way it always does, and I typed them. Then it said “try again later”. I felt stupid, so I said nothing. I'm sorry.", gives: [say.idris.password] }
+    e-wrongname: { say: "So that page wasn't ours? Oh no. I typed my password into it. On Thursday morning, there was a queue and I clicked past the warning. It said “try again later”. I should have told somebody.", gives: [say.idris.password] }
+    e-signins: { say: "Twelve minutes past eleven at night? That wasn't me. But I know how they got in. I clicked past the warning on Thursday morning and typed my password. I should have told somebody.", gives: [say.idris.password] }
+    e-box: { say: "That was under my drawer? I've had my knees next to that for two days." }
+  shrug:
+    - I just do the front desk. Sorry.
+    - I'd be guessing, and I think I've done enough of that this week.
+- id: maud
+  who: She runs the archive. She asked us to come.
+  name: Maud Ferrier
+  role: Head archivist, Records Office
+  look: Seventy, white gloves in one pocket, a ring of iron keys. She lowers her voice for the paper's sake.
+  portrait: { skin: "#e2bd9f", hair: "#b9b4aa", coat: "#5a3f35", style: scarf }
+  greeting: Do come in. Mind the plan chest. I am told that I need a new computer, and I do not like being told.
+  topics:
+    - { id: old, ask: What have you been told about the computer?, say: "That it is worn out. A man on the telephone said so, and offered to sell me another. It is four years old. I have cardigans older than that.", gives: [say.maud.old] }
+    - { id: visitors, ask: Who has been in the building this week?, say: "Mr Harrow, who is always here. Your friend Mr Achterberg, with the printer. And on Wednesday afternoon a man who came about the foundations. I left him at the front desk for ten minutes while I looked for a plan. Idris was at lunch. It will all be in the visitors' book.", gives: [say.maud.visitors] }
+    - { id: man, ask: What was the man like?, needs: { obs: [say.maud.visitors] }, say: "Polite. Grey coat. He said that he was a consultant. When I came back with the plan he said that he had everything he needed. I thought that was odd, because I still had the plan in my hand." }
+    - { id: keep, ask: What do you keep here that somebody might want?, say: "Everything anybody ever wished they had written down. Deeds. Drains. The flood surveys. People only want them when they are about to build something, or when something has fallen over." }
+  present:
+    e-box: { say: "That is not one of ours. We label everything. We label the labels." }
+    e-visitors: { say: "Sill. Yes. I asked him how to spell it, and he said “like the thing under a door”. I ought to have asked him for a card." }
+    e-signins: { say: "The 1987 harbour wall survey. It says that the ground there will not hold. There is one copy on paper, and I shall go and lock it up this minute." }
+    c-idris-password: { say: "Idris told you that? Good. Then I shall say thank you to them, and not one word more. People who are shouted at do not tell you the next time." }
+  shrug:
+    - My dear, if it is not on paper I am not the person to ask.
+    - I shall have to look that up, and it will take me until Tuesday.
+- id: achterberg
+  who: The computer technician. You met him in the case at the newspaper. He also looks after this office.
+  name: Ruben Achterberg
+  role: Contract technician, Halyard IT Services
+  look: The same rucksack, the same four badges. He looks relieved that this time he brought his notes.
+  portrait: { skin: "#e0b48f", hair: "#5b3a24", coat: "#2f4a3f", style: short }
+  greeting: Two jobs in two weeks. I'm beginning to think you like me.
+  topics:
+    - { id: printer, ask: When were you last here?, say: "Wednesday morning. I fitted a new printer on port 5 and I was gone before eleven. I know how that sounds. I give printers a fixed address so that they stay where people can find them.", gives: [say.achter.printer] }
+    - { id: notes, ask: What should be connected here?, say: "One router, two computers, one printer. Nothing else. I keep a list for every office I look after. I'll put it in your file.", gives: [say.achter.notes] }
+    - { id: ports, ask: Does the switch keep a record?, say: "It does. It writes down when anything is plugged in or taken out. I should have switched off the ports that nobody uses. I'll send you the log.", gives: [say.achter.ports] }
+    - { id: signins, ask: Has anybody used Idris's password?, needs: { evidence: [c-idris-password] }, say: "I'll ask the company that runs the website. Give me a minute. Right. They've sent the whole week, and you'll want to look at Thursday night. I've had them lock the account.", gives: [say.achter.signins] }
+  present:
+    e-frontcfg: { say: "Dot 2? I don't have a dot 2. The router is dot 1, and it's the only thing here that should be handing out addresses. Something is answering in its place." }
+    e-arp: { say: "That isn't the router and it isn't my printer. Every network device has its own hardware address. Find the thing with that number on its label and you've found your doorman." }
+    e-box: { say: "A travel router. People take them to hotels. Plug one into an office the wrong way round and it starts giving out addresses, because that's its job. It doesn't usually copy your sign-in page, though. Somebody added that." }
+    e-ports: { say: "Port 5 at 10:22 is me. Port 7 at 14:12 isn't. I was across the river by then, up a ladder." }
+  shrug:
+    - I could guess, but I'd rather check.
+    - That's outside my notes, and I try to stay inside my notes.

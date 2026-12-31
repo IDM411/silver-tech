@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { silentWorkstation as c } from '../src/case001';
+import { silentWorkstation as c } from '../src/cases';
 import { lessons } from '../src/curriculum/curriculum';
 import { fromSave, toSave } from '../src/engine/engine';
-import { ahead, current, isDone, newGuide, readGuide, steps, type Step } from '../src/guide';
+import { ahead, current as now, guideOf, isDone, newGuide, readGuide, type GuideState, type Step } from '../src/guide';
 import { TOOLS } from '../src/ui/ctx';
 import { glossary, split } from '../src/ui/Words';
 import { defend, Player } from './play';
 
+const { steps } = guideOf(c.id);
+const current = (g: GuideState) => now(c.id, g);
 /** What a player does at each step that has no command to run. */
 const DO: Record<string, (p: Player) => void> = {
   working: (p) => p.ask('falk', 'working'), untouched: (p) => p.ask('falk', 'untouched'), register: (p) => p.ask('falk', 'register'),
@@ -29,7 +31,7 @@ const DO: Record<string, (p: Player) => void> = {
   submitreport: (p) => p.do({ type: 'submit' }),
   defend,
 };
-const play = (p: Player, t: Step) => { if (t.cmd) p.do({ type: t.shell ?? 'linux', line: t.cmd }); else if (t.link) p.tie(t.link.from, t.link.to, t.link.rel); else DO[t.id]?.(p); };
+const play = (p: Player, t: Step) => { if (t.cmd) p.do({ type: t.shell === 'winre' ? 'winre' : 'linux', line: t.cmd }); else if (t.link) p.tie(t.link.from, t.link.to, t.link.rel); else DO[t.id]?.(p); };
 
 describe('the guide', () => {
   it('has an everyday question and answer for every theory, and plain words for every finding', () => {

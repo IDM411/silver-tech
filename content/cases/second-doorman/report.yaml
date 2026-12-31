@@ -1,0 +1,113 @@
+report:
+  - id: cause
+    title: Why the front desk could not open the website
+    prompt: What stopped the front desk computer from reaching the real website?
+    ask: "What was wrong?"
+    options:
+      - { id: line, text: The line to the internet had failed, plain: "The internet was down" }
+      - { id: pc, text: The front desk computer was worn out, plain: "The front computer was broken" }
+      - { id: printer, text: The new printer had disturbed the network, plain: "The new printer caused it" }
+      - { id: rogue, text: "A second DHCP server gave it a false gateway and DNS server", plain: "A second box was giving the front computer wrong directions" }
+    answer: [rogue]
+    cite: [[e-frontcfg], [e-box], [e-fixed]]
+    returned: Show what the computer had been told, show what told it, and show that it works once that thing is gone.
+    proven: The wrong settings, the device that gave them and the repair are all shown.
+    concepts: [dhcp, addresses]
+  - id: harm
+    title: What harm was done
+    prompt: What did the false page achieve?
+    ask: "What harm did it do?"
+    options:
+      - { id: none, text: "None. The warning stopped it", plain: "None. The warning stopped it" }
+      - { id: password, text: "It captured Idris Cole's password, which was then used from outside", plain: "It caught Idris's password, and somebody used it from outside" }
+      - { id: wiped, text: Records were deleted, plain: "Records were deleted" }
+      - { id: all, text: Every password in the office was taken, plain: "Every password in the office was taken" }
+    answer: [password]
+    cite: [[c-idris-password, e-wrongname], [e-signins]]
+    returned: Say only what you can show. Cite how the password was given away, and cite the record of its being used.
+    proven: You show how it was lost and how it was used.
+    concepts: [trust, dns]
+  - id: when
+    title: When it began
+    prompt: When was the device connected?
+    ask: "When was the box plugged in?"
+    options:
+      - { id: w1022, text: "Wednesday, 10:22" }
+      - { id: w1412, text: "Wednesday, 14:12" }
+      - { id: t0829, text: "Thursday, 08:29" }
+      - { id: t2312, text: "Thursday, 23:12" }
+    answer: [w1412]
+    cite: [[e-ports], [e-box]]
+    returned: The switch lists several times. Cite the log, and cite what tells you which port to look at.
+    proven: The port is known, and so is the minute.
+    concepts: [eventlogs]
+  - id: who
+    title: Who had the opportunity
+    prompt: What does the evidence say about who connected it?
+    ask: "What can you say about who did it?"
+    options:
+      - { id: achterberg, text: Ruben Achterberg connected it with the printer, plain: "Ruben Achterberg did it when he fitted the printer" }
+      - { id: idris, text: Idris Cole connected it, plain: "Idris Cole did it" }
+      - { id: sill, text: "It is proved that a man named A. Sill connected it", plain: "A man named A. Sill did it, and that is proved" }
+      - { id: visitor, text: "A visitor who signed as A. Sill had the opportunity. His name has not been confirmed", plain: "The visitor who signed as A. Sill could have done it. We do not know whether that is his real name" }
+    answer: [visitor]
+    cite: [[e-visitors], [e-ports]]
+    returned: Put the book beside the switch log. Then say no more than the two of them say together.
+    proven: You name an opportunity, and you say what is still not known.
+  - id: remedy
+    title: What the Records Office should do
+    prompt: Which actions do you recommend?
+    ask: "What should the office do now?"
+    multi: true
+    options:
+      - { id: password, text: "Change Idris Cole's password everywhere it was used", plain: "Change Idris's password everywhere it was used" }
+      - { id: keep, text: "Keep the box unplugged and sealed as evidence", plain: "Keep the box unplugged, and store it safely as evidence" }
+      - { id: ports, text: "Switch off the unused ports on the switch", plain: "Turn off the network sockets that nobody uses" }
+      - { id: newpc, text: Replace the front desk computer, plain: "Buy a new front computer" }
+      - { id: ignore, text: "Tell staff that certificate warnings can be clicked past", plain: "Tell everybody that they can click past warnings" }
+      - { id: escort, text: "Stay with visitors, and ask to see a card", plain: "Stay with visitors, and ask to see a card" }
+      - { id: twostep, text: "Add a second step to signing in, such as a code", plain: "Add a second step to signing in, such as a code on a phone" }
+      - { id: printer, text: Take the printer off the network, plain: "Remove the new printer" }
+    answer: [password, keep, ports]
+    allowed: [escort, twostep]
+    cite: [[e-signins], [e-ports, e-box]]
+    returned: "Close the doors that were used: the password and the empty socket. Protect the evidence. Cite the record of each."
+    proven: Each action answers something that you found.
+    concepts: [trust]
+challenges:
+  - id: back
+    ask: "Ottoline Marsh has been hired by the archive this time. She opens a new file. “You say that this device gave out false addresses. Then why was the back office not affected?”"
+    plain: "Ottoline Marsh is the archive's lawyer this time. She opens a new file. “You say that this box gave wrong directions. Then why did the back office computer still work?”"
+    options:
+      - { id: luck, text: It was a matter of luck., plain: "It was luck.", reply: "“I cannot put luck in a letter,” she says." }
+      - { id: lease, text: "The back office computer is never switched off, so it kept renewing its address with the router. The front desk is switched off at night and asks everybody again each morning.", plain: "The back office computer is never switched off, so it kept the directions that it already had. The front computer is switched off at night, so it asks again every morning.", reply: "She nods slowly. “So it was only a matter of time for the other one. Thank you.”" }
+      - { id: better, text: The back office computer is a better model., plain: "The back office computer is a better one.", reply: "“They were bought on the same day,” she says, and turns the receipt round." }
+    answer: lease
+  - id: moved
+    ask: "“You unplugged this box yourselves,” she says. “How do I know that it was the one that did the harm?”"
+    plain: "“You unplugged the box yourselves,” she says. “How do I know that it was this box that did the harm?”"
+    options:
+      - { id: obvious, text: It was hidden. That makes it obvious., plain: "It was hidden, so it is obvious.", reply: "“It makes it suspicious,” she says. “I asked how you know.”" }
+      - { id: mac, text: "Before we unplugged it we recorded the hardware address that was giving the false answers. The same address is printed on this box.", plain: "Before we unplugged it, we wrote down the number of the device that gave the wrong directions. The same number is printed on this box.", reply: "She copies the number out, twice. “That is what I was hoping you would say.”" }
+      - { id: after, text: The website worked again after lunch., plain: "The website worked again later.", reply: "“Many things work again later,” she says." }
+    answer: mac
+  - id: sill
+    ask: "“Last one. May I write that Mr Sill did this?”"
+    plain: "“Last one. May I write that Mr Sill did this?”"
+    options:
+      - { id: yes, text: "Yes. His name is in the book.", plain: "Yes. His name is in the book.", reply: "“A name is in the book,” she says. “I could sign it as the Queen of Sheba.”" }
+      - { id: no, text: "No. Nobody can be blamed at all.", plain: "No. We know nothing about who did it.", reply: "“You know more than that,” she says. “Try again.”" }
+      - { id: limits, text: "Write that a visitor signed as A. Sill was alone at that desk when the port came up. We cannot yet say who he is, or prove whose hand it was.", plain: "Write that a visitor who signed as A. Sill was alone at that desk when the box was plugged in. We do not know who he really is, and nobody saw him do it.", reply: "“Good,” she says. “That sentence will still be true next year.”" }
+    answer: limits
+epilogue:
+  letter:
+    - >-
+      Maud Ferrier did not buy a new computer. She bought a lock for the plan chest and a very large box of biscuits, which
+      she put on the front desk with a card that said “For telling us.”
+    - >-
+      The 1987 survey is now in Pell's safe. It says that the harbour wall stands on made ground, and that nothing
+      heavy should ever be built behind it. Meridian began to build there in the spring.
+    - >-
+      Nobody in the city's engineering office has heard of a consultant called Sill. Pell took out the folder with one
+      word on the front, looked at it for some time, and wrote a second word underneath the first.
+  altered: Pell has read your notes. She has not mentioned them.

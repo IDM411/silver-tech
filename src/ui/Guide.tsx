@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ahead, chapters, current, isDone, reached, type Step } from '../guide';
+import { ahead, current, guideOf, isDone, reached, type Step } from '../guide';
 import { lessons } from '../curriculum/curriculum';
 import { pairs } from '../curriculum/practice';
 import { TOOLS, useGame, type Tool } from './ctx';
@@ -11,14 +11,18 @@ import { Words } from './Words';
 const glow = (names: string[]) => names.map((n) => `[data-g="${n}"]`).join(',');
 
 function Command({ t }: { t: Step }) {
-  const { act, s, tool } = useGame();
-  const kind = t.shell ?? 'linux';
-  const ready = tool === t.tool && (kind === 'linux' || s.machine.screen === 'winre');
+  const { c, act, s, tool } = useGame();
+  const [shown, setShown] = useState(!t.recall);
+  const pc = c.net?.pcs.find((p) => p.id === t.shell);
+  const ready = tool === t.tool && (pc ? s.net!.pc === pc.id : t.shell !== 'winre' || s.machine.screen === 'winre');
+  const run = () => act(pc ? { type: 'net', pc: pc.id, line: t.cmd! } : { type: t.shell === 'winre' ? 'winre' : 'linux', line: t.cmd! });
   return (
     <div className="gcmd">
-      <code>{t.cmd}</code>
-      <dl>{t.parts!.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-      <button disabled={!ready} onClick={() => act({ type: kind, line: t.cmd! })}>Run it for me</button>
+      {pc && !ready && tool === t.tool && <p className="gnote">First choose “{pc.name}” above the black window.</p>}
+      {!shown ? <><p className="gnote">{t.recall}</p><button onClick={() => setShown(true)}>Show me the line</button></> : <>
+        <code>{t.cmd}</code>
+        <dl>{t.parts!.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+        <button disabled={!ready} onClick={run}>Run it for me</button></>}
     </div>
   );
 }
@@ -89,9 +93,11 @@ function Body({ t }: { t: Step }) {
   );
 }
 export function Guide({ news }: { news: string[] }) {
-  const { guide, setGuide, go } = useGame();
+  const { c, guide, setGuide, go, cases: all, leave } = useGame();
+  const { chapters } = guideOf(c.id);
+  const next = all[all.findIndex((x) => x.id === c.id) + 1];
   const [folded, setFolded] = useState(false);
-  const t = current(guide);
+  const t = current(c.id, guide);
   const n = t ? chapters.findIndex((x) => x.steps.includes(t)) : -1;
   const ch = chapters[n];
   return (
@@ -102,7 +108,7 @@ export function Guide({ news }: { news: string[] }) {
       </div>
       {!folded && <>
         <div className="gbar" aria-hidden="true">{chapters.map((x, i) => <i key={x.title} className={i < n || !t ? 'full' : i === n ? 'now' : ''} />)}</div>
-        {t ? <Body key={t.id} t={t} /> : <><h2>You have finished the guide</h2><p>Next, practise the commands with less help each time, so that they stay with you.</p><button className="primary" onClick={() => go('library', 'practice')}>Go to practice</button><p className="gwhy"><button className="link" onClick={() => go('library', 'path')}>See the path from beginner to professional</button></p></>}
+        {t ? <Body key={t.id} t={t} /> : <><h2>You have finished the guide</h2><p>Next, practise the commands with less help each time, so that they stay with you.</p><button className="primary" onClick={() => go('library', 'practice')}>Go to practice</button>{next && <p className="gwhy"><button className="link" onClick={() => leave(next.id)}>Go on to Case {next.number}: {next.title}</button></p>}<p className="gwhy"><button className="link" onClick={() => go('library', 'path')}>See the path from beginner to professional</button></p></>}
         <div role="status">{news.map((x) => <p key={x} className="gnews">New in your notebook: <b>{x}</b></p>)}</div>
         <p className="fine"><button className="link" onClick={() => setGuide({ ...guide, on: false })}>Turn the guide off</button></p>
       </>}

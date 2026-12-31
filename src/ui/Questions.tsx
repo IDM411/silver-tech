@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { offered, theoryStatus } from '../engine/engine';
 import type { TheoryDef } from '../engine/types';
-import { current, isDone, steps, type Step } from '../guide';
+import { current, guideOf, isDone, type Step } from '../guide';
 import { useGame } from './ctx';
 import { EvidenceOptions, nameOf, theoriesByKind } from './evidence';
 import { Ask } from './Guide';
 import { tidy } from './layout';
 import { sfx } from './sound';
 import { Words } from './Words';
-
-const asked = [...new Set(steps.flatMap((t) => (t.link ? [t.link.to] : [])))];
 
 /** Brings each new card, and each answer, into view if it is not there already. */
 export function useArrive(on: string) {
@@ -43,6 +41,8 @@ function Guided({ t }: { t: Step }) {
   const { c, s, act, guide, setGuide } = useGame();
   const l = t.link!;
   const theory = c.theories.find((x) => x.id === l.to)!;
+  const { steps } = guideOf(c.id);
+  const asked = [...new Set(steps.flatMap((x) => (x.link ? [x.link.to] : [])))];
   const parts = steps.filter((x) => x.link?.to === l.to);
   const [pick, setPick] = useState<string | null>(null);
   const [slip, setSlip] = useState(false);
@@ -106,7 +106,7 @@ function Free({ t, close }: { t: TheoryDef; close: () => void }) {
 export function Questions() {
   const { c, s, guide, setFull, places, setPlaces } = useGame();
   const [mine, setMine] = useState<string | null>(null);
-  const t = guide.on ? current(guide) : undefined;
+  const t = guide.on ? current(c.id, guide) : undefined;
   const step = t?.link ? t : undefined;
   const list = c.theories.filter((x) => offered(c, s).includes(x) || theoryStatus(c, s, x.id) !== 'open');
   const settled = list.filter((x) => theoryStatus(c, s, x.id) !== 'open').length;

@@ -1,4 +1,5 @@
 import type { MachineState } from '../sim/machine';
+import type { NetDef, NetState } from '../sim/net';
 
 export type EvidenceKind = 'claim' | 'fact' | 'finding' | 'circumstantial';
 export type Relation = 'supports' | 'contradicts';
@@ -126,6 +127,19 @@ export interface CaseDef {
   campaign: string;
   date: string;
   startMinutes: number;
+  /** One sentence for the shelf of cases, and how long it takes. */
+  teaser: string;
+  length: string;
+  /** The day the case opens on. */
+  day: { weekday: string; date: number; month: string };
+  /** The tools on the desk for this case. */
+  tools: string[];
+  reportTitle: string;
+  /** First line of the custody record. */
+  received: string;
+  /** The observation that proves a repair, and turns a fault into a root cause. */
+  provedBy: string;
+  net?: NetDef;
   briefing: string[];
   objectives: { id: string; text: string; done: Needs & { any?: string[] } }[];
   loose: { id: string; text: string; needs: string[] }[];
@@ -177,6 +191,8 @@ export interface GameState {
   machine: MachineState;
   linux: { cwd: string; mounts: Record<string, { source: string; volume: string; ro: boolean }>; loop: false | 'ro' | 'rw'; lines: Line[]; history: string[] };
   winre: { cwd: string; letters: Record<string, string>; diskpart: null | { disk: boolean; volume: string | null }; lines: Line[]; history: string[]; pending: null | 'rebuildbcd' };
+  /** Only in cases with an office network. */
+  net: NetState | null;
   report: ReportDraft;
   returned: number;
   misties: number;
@@ -204,7 +220,12 @@ export type Action =
   | { type: 'firmwareExit'; save: boolean }
   | { type: 'linux'; line: string }
   | { type: 'winre'; line: string }
-  | { type: 'clear'; shell: 'linux' | 'winre' }
+  | { type: 'net'; pc: string; line: string }
+  | { type: 'browse'; pc: string }
+  | { type: 'pc'; id: string }
+  | { type: 'look'; device: string; more?: boolean }
+  | { type: 'unplugBox' }
+  | { type: 'clear'; shell: 'linux' | 'winre' | 'net' }
   | { type: 'readFile'; volume: string; path: string }
   | { type: 'pin'; theory: string }
   | { type: 'unpin'; theory: string }

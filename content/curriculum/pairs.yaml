@@ -14,3 +14,18 @@
   a: { name: UEFI, is: "How the computer starts. It belongs to the computer." }
   b: { name: GPT, is: "How the drive is divided into sections. It belongs to the drive." }
   tip: They are partners. Windows on a GPT drive needs a computer that starts with UEFI.
+- id: dhcp-dns
+  title: DHCP or DNS?
+  a: { name: DHCP, is: "Lends your computer its own address, and tells it whom to ask for directions." }
+  b: { name: DNS, is: "Tells your computer the address of somebody else, when you give it a name." }
+  tip: DHCP gives you your own address. DNS looks up other people's.
+- id: ping-nslookup
+  title: Ping or nslookup?
+  a: { name: ping, is: "Knocks on a door to see whether anybody answers." }
+  b: { name: nslookup, is: "Looks in the telephone book to see which address a name has. It does not go there." }
+  tip: If the address answers and the name leads somewhere else, the trouble is in the directions.
+- id: switch-router
+  title: Switch or router?
+  a: { name: Switch, is: "Joins the devices inside a building to each other. It has many sockets." }
+  b: { name: Router, is: "Joins the building's network to another network, such as the internet. It is the way out." }
+  tip: A switch is the corridor. A router is the front door. A small home box often does both jobs.

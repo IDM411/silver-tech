@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { apply, assess, claimStatus, coincidences, fromSave, isRootCause, newGame, theoryStatus, toSave } from '../src/engine/engine';
 import type { Difficulty } from '../src/engine/types';
 import { validateCase } from '../src/engine/validate';
-import { silentWorkstation as c } from '../src/case001';
+import { silentWorkstation as c } from '../src/cases';
 import { TOOLS } from '../src/ui/ctx';
 import { grouped } from '../src/ui/evidence';
 import { tidy } from '../src/ui/layout';

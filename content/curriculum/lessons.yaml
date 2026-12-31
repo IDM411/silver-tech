@@ -334,3 +334,224 @@
         - { text: "Restore it to how it was and carry on", note: "That is a second alteration, and this time a deliberate one." }
         - { text: "Write down what happened and when, tell whoever is in charge, and work from an image", ok: true, note: "Yes. The honest record is what saves the rest of the evidence." }
         - { text: "Say nothing unless you are asked", note: "When it comes out, everything else you touched will be doubted." }
+- id: addresses
+  title: Addresses, masks and gateways
+  unlock: [net.front.config, net.back.config]
+  prerequisites: []
+  objectives:
+    - { id: 1201-2.5, bullets: [Routers, Managed switches, Unmanaged switches, MAC address] }
+    - { id: 1201-2.6, bullets: [Private addresses, Public addresses, APIPA, Subnet mask, Gateway] }
+    - { id: 1202-1.5, bullets: [ipconfig, hostname] }
+    - { id: 1202-1.7, bullets: [IP addressing scheme, Subnet mask, Gateway] }
+  body:
+    - Every device on a network needs an address. An IPv4 address is four numbers from 0 to 255, such as 192.168.10.121.
+    - Some addresses are private. They are used inside a building and mean nothing outside it. Private addresses begin with 10, or with 172.16 to 172.31, or with 192.168. Every other ordinary address on the internet is public, and belongs to one place in the world.
+    - The subnet mask says which part of the address names the network. With 255.255.255.0, the first three numbers name the network and the last one names the device. So 192.168.10.121 and 192.168.10.50 are neighbours, and can talk directly.
+    - Anything that is not a neighbour is sent to the default gateway, which is normally the router. A switch joins the devices inside a building. A router joins one network to another. A managed switch can be configured and keeps a log. An unmanaged one only passes traffic along.
+    - "Each network device also has a hardware address, called a MAC address. It is set when the device is made, although software can change what is shown. arp -a matches IP addresses to MAC addresses for the devices nearby."
+    - "An address that begins with 169.254 is one that the computer made up for itself, because nobody answered when it asked for one. This is called APIPA. ipconfig shows all of this, and hostname shows the computer's name."
+  figure:
+    type: steps
+    caption: Where a message goes
+    rows:
+      - { name: To a neighbour, steps: [Your computer, Switch, The other device] }
+      - { name: To the internet, steps: [Your computer, Switch, Router (gateway), Internet] }
+  misconceptions:
+    - The gateway is not the website you want. It is the way out of the building.
+    - Seeing 192.168 does not tell you which building an address is in. Millions of offices and homes use the same private addresses.
+  proof: { apply: [net.front.config, net.back.config], troubleshoot: [net.arp], justify: [cause] }
+  checks:
+    - kind: explain
+      ask: What does the default gateway do?
+      options:
+        - { text: "It passes on anything meant for an address outside the local network", ok: true, note: "Yes. In a small office it is the router." }
+        - { text: It keeps a list of website names, note: "That is a DNS server. The same box may do both jobs, but they are different jobs." }
+        - { text: It gives each computer its hardware address, note: "The hardware address is set when the device is made." }
+    - kind: recognise
+      ask: "A laptop in a hotel has the address 169.254.33.7 and cannot open anything. What has happened?"
+      options:
+        - { text: "Its browser needs an update", note: "The address comes before the browser. Nothing can open without a proper one." }
+        - { text: "Nobody answered when it asked for an address, so it made one up", ok: true, note: "Yes. Look at the cable or the wireless connection, and at whatever hands out addresses." }
+        - { text: "It has a public address, so the hotel has blocked it", note: "169.254 addresses only work between neighbours. They are never used on the internet." }
+    - kind: retain
+      ask: Which of these is a private address?
+      options:
+        - { text: "10.20.30.40", ok: true, note: "Yes. Everything that begins with 10 is private." }
+        - { text: "203.0.113.40", note: "That is not in any of the three private ranges." }
+        - { text: "172.40.1.1", note: "Close. The private range stops at 172.31." }
+- id: dhcp
+  title: How a computer gets its address
+  unlock: [net.back.config, net.front.renewed]
+  prerequisites: [addresses]
+  objectives:
+    - { id: 1201-2.1, bullets: [67/68 DHCP] }
+    - { id: 1201-2.3, bullets: [DHCP servers] }
+    - { id: 1201-2.4, bullets: [DHCP leases, DHCP scope, DHCP reservations] }
+    - { id: 1201-2.6, bullets: [Static addresses, Dynamic addresses] }
+    - { id: 1202-1.7, bullets: [Static vs. dynamic] }
+  body:
+    - Most computers are lent an address automatically. The service that lends it is called DHCP. It uses ports 67 and 68.
+    - "It takes four short messages. The computer calls out to everybody (Discover). A server offers an address (Offer). The computer asks for it (Request). The server agrees (Acknowledge). The offer also carries the subnet mask, the gateway and the DNS servers."
+    - The address is lent for a fixed time, called a lease. A computer that stays on renews its lease with the same server, usually when half of the time has gone.
+    - The range that a server may lend is called its scope. A reservation always gives the same address to the same device. Servers and printers are often given a static address, which is set by hand and does not change.
+    - The computer has no way to check who is offering, and usually takes the first good offer. So a second DHCP server on the same network can hand out the wrong gateway and DNS server. It is called a rogue DHCP server. Most are accidents, such as a home router plugged into an office. Managed switches can block them with a feature called DHCP snooping.
+    - "In Windows, ipconfig /release gives the address back, and ipconfig /renew asks for one."
+  figure:
+    type: steps
+    caption: Getting an address
+    rows:
+      - { name: Normal, steps: [Discover, Offer, Request, Acknowledge] }
+  misconceptions:
+    - "Renewing is not the same as starting again. A computer that still has a lease goes back to the server that gave it."
+    - A static address is not better or worse. It is right for things that other devices must always be able to find.
+  proof: { apply: [net.front.released, net.back.config], troubleshoot: [net.page.fixed], justify: [cause] }
+  checks:
+    - kind: explain
+      ask: Why can a second DHCP server cause trouble on a network?
+      options:
+        - { text: "It uses up all the electricity in the switch", note: "Power has nothing to do with it." }
+        - { text: "Computers may take its offer, and with it the wrong gateway and DNS server", ok: true, note: "Yes. They cannot tell which server is the right one." }
+        - { text: "Two servers always make the internet faster", note: "They give out answers that do not agree. Some computers work and others do not." }
+    - kind: recognise
+      ask: "At a school, half of the computers in one room lose the internet after a teacher plugs in a home router. The others are fine. What do you check first?"
+      options:
+        - { text: "Which DHCP server each group of computers got its address from", ok: true, note: "Yes. Compare ipconfig /all on one that works and one that does not." }
+        - { text: "Whether the screens are the same size", note: "Compare what changed. The new thing is on the network." }
+        - { text: "Whether the internet company has been paid", note: "Then none of them would work." }
+    - kind: retain
+      ask: What is a DHCP lease?
+      options:
+        - { text: "A list of websites that a computer may open", note: "That would be a filter. A lease is about an address." }
+        - { text: "The cable between a computer and a switch", note: "A lease is an agreement and not a thing." }
+        - { text: "The time for which an address is lent to a device", ok: true, note: "Yes. The device renews it if it is still there." }
+- id: dns
+  title: How a name becomes an address
+  unlock: [net.lookup.good, net.lookup.bad]
+  prerequisites: [addresses]
+  objectives:
+    - { id: 1201-2.1, bullets: [53 DNS, 80 HTTP, 443 HTTPS] }
+    - { id: 1201-2.3, bullets: [DNS servers, Web servers] }
+    - { id: 1201-2.4, bullets: [DNS A records, DNS AAAA records] }
+    - { id: 1202-1.5, bullets: [nslookup] }
+    - { id: 1202-1.7, bullets: [DNS settings] }
+  body:
+    - People remember names and computers use addresses. DNS turns one into the other. It uses port 53.
+    - "An A record holds the IPv4 address of a name. An AAAA record holds its IPv6 address, which is the longer and newer kind."
+    - "Your computer asks the DNS server that it was told to use. Then the browser connects to the address that came back. Ordinary web pages use port 80, which is HTTP. Secure ones use port 443, which is HTTPS."
+    - "nslookup asks a DNS server directly. The first two lines say which server answered, and the last lines give the answer. You can name another server at the end of the line and compare what they say."
+    - Whoever controls the DNS server that you use can decide where names lead. If two computers get different answers for the same name, look at which server each of them asked. Large websites can also give different answers in different places, so a difference is a clue and not a proof.
+    - "Windows keeps recent answers for a while. ipconfig /flushdns throws them away, which is worth trying after an address has changed."
+  figure:
+    type: steps
+    caption: Opening a website
+    rows:
+      - { name: Name, steps: [Type the name, Ask the DNS server, Get an address] }
+      - { name: Page, steps: [Connect to the address, Check the certificate, Show the page] }
+  misconceptions:
+    - "“The internet is down” is often only DNS. If an address answers and a name does not, the line is working."
+    - "“Non-authoritative answer” in nslookup is not a warning. It only means that the server passed on an answer that it got from somewhere else."
+  proof: { apply: [net.lookup.good], troubleshoot: [net.lookup.bad], justify: [harm] }
+  checks:
+    - kind: explain
+      ask: What does a DNS server do?
+      options:
+        - { text: Tells a computer which address belongs to a name, ok: true, note: "Yes. It is the telephone book of the network." }
+        - { text: Lends a computer its own address, note: "That is DHCP. The two are easy to mix up." }
+        - { text: Checks a computer for viruses, note: "No. It only answers questions about names." }
+    - kind: recognise
+      ask: "At home you can ping 203.0.113.9, but no website opens by name. What is the most likely problem?"
+      options:
+        - { text: "The network cable is broken", note: "Then the ping would fail too." }
+        - { text: "Names are not being turned into addresses, so look at the DNS settings", ok: true, note: "Yes. The way out works. The telephone book does not." }
+        - { text: "Every website is down", note: "That is very unlikely, and the ping shows that the way out is working." }
+    - kind: retain
+      ask: Which port does HTTPS normally use?
+      options:
+        - { text: "53", note: "That is DNS." }
+        - { text: "80", note: "That is HTTP, without the S for secure." }
+        - { text: "443", ok: true, note: "Yes. It is one of the port numbers worth learning by heart." }
+- id: tracing
+  title: Finding where a connection fails
+  unlock: [net.out, net.trace.box]
+  prerequisites: [addresses, dns]
+  objectives:
+    - { id: 1201-5.5, bullets: [Limited connectivity, High latency] }
+    - { id: 1202-1.5, bullets: [ping, tracert] }
+  body:
+    - "When something will not open, test one step at a time. Does this computer have a proper address? Does the gateway answer? Does an address outside answer? Does the name turn into an address?"
+    - "ping sends four small messages and asks for them back. “Reply” means that something answered. “Request timed out” means that no answer came. “Destination host unreachable” means that there was no way to get there."
+    - Some devices are set not to answer a ping even when they are working. So a reply proves more than silence does.
+    - "The time in a reply is called latency. Inside a building it is usually under a millisecond. A few tens of milliseconds is normal for the internet. Hundreds will make a call or a game feel slow."
+    - "tracert lists each router on the way. The first line should be your own gateway. A star means that one stop did not answer, which is common and often harmless."
+    - "The quickest test of all is to compare. If the same thing works on another computer beside it, you know that the website and the line are good, and you can look for what is different."
+  figure:
+    type: steps
+    caption: Test from the inside out
+    rows:
+      - { name: Order, steps: [Own address, Gateway, An address outside, A name] }
+  misconceptions:
+    - A failed ping does not prove that a device is off. It may be set not to answer.
+    - "A computer can be “connected” and still not reach the internet. Limited connectivity means that it has only part of the way."
+  proof: { apply: [net.out], troubleshoot: [net.trace.box], justify: [cause] }
+  checks:
+    - kind: explain
+      ask: What does tracert show you that ping does not?
+      options:
+        - { text: Each stop on the way, ok: true, note: "Yes. Ping only tells you about the far end." }
+        - { text: The password of the network, note: "No command like this shows a password." }
+        - { text: How much disk space is left, note: "That has nothing to do with the network." }
+    - kind: recognise
+      ask: "A shop's till has no internet. It can ping its gateway, but it cannot ping any address outside. Where is the fault most likely to be?"
+      options:
+        - { text: "In the till's network cable", note: "The gateway answered, so the cable is carrying messages." }
+        - { text: "Between the gateway and the internet", ok: true, note: "Yes. Everything up to the gateway works. Look at the router and the line outside." }
+        - { text: "In the till's DNS settings", note: "You tested with addresses and not names, so DNS was not used." }
+    - kind: retain
+      ask: "A server does not answer your ping. What do you know?"
+      options:
+        - { text: "It is switched off", note: "It might be. It might also be set not to answer." }
+        - { text: "It has been attacked", note: "Silence is not evidence of that." }
+        - { text: "Only that no answer came, so test it another way", ok: true, note: "Yes. Try opening the thing that it is there to provide." }
+- id: trust
+  title: Warnings, false websites and people
+  unlock: [net.page.warning]
+  prerequisites: [dns]
+  objectives:
+    - { id: 1202-2.5, bullets: [On-path attack, Spoofing, Impersonation] }
+    - { id: 1202-2.11, bullets: [Valid certificates] }
+    - { id: 1202-4.1, bullets: [Inventory lists, Asset tags and IDs, Incident reports] }
+  body:
+    - A secure website shows a certificate. It says which name it was made for, who vouches for it, and when it runs out. The browser checks all three. If one is wrong, it shows a warning.
+    - "Sometimes the reason is innocent. The certificate may have run out last night, or the computer's clock may be wrong. You cannot tell by looking at the page. So stop, type nothing, and ask."
+    - Spoofing means pretending to be something else, such as another website or another address. An on-path attacker sits between you and the place you want to reach, and everything you send goes through them.
+    - "The padlock means that the connection is private and that the name matches the certificate. It does not mean that the people behind the website are honest."
+    - "People can be imitated too. Somebody who arrives with a confident manner and a good reason may be let in without a question. This is called impersonation. Ask for a card, ring the company on a number that you already have, and stay with visitors."
+    - "Keep a list of what you own, with a tag on each device. An unknown device stands out only if the known ones are written down. When something does happen, an incident report says what was seen, when, what was done, and what is still not known."
+  figure:
+    type: steps
+    caption: What the browser checks
+    rows:
+      - { name: Certificate, steps: [Right name?, Trusted by somebody known?, Still in date?, Then show the page] }
+  misconceptions:
+    - "A certificate warning does not mean that your computer has a virus. It means that the browser cannot tell who is on the other end."
+    - Somebody who was tricked has not done something stupid. The trick was built by a person who does it for a living.
+  proof: { apply: [net.page.warning], troubleshoot: [look.box.label], justify: [harm, remedy] }
+  checks:
+    - kind: explain
+      ask: "A browser says that a certificate was made out to a different name. What does that tell you?"
+      options:
+        - { text: The website is certainly criminal, note: "It might be a mistake by an honest company. You cannot tell yet." }
+        - { text: "The browser cannot confirm that this is the website you asked for", ok: true, note: "Yes. So do not type anything until somebody has checked." }
+        - { text: The internet line is slow, note: "Speed has nothing to do with the name on a certificate." }
+    - kind: recognise
+      ask: "Somebody in overalls arrives at a clinic and says they have come to “check the network”. Nobody was told. What is the best thing to do?"
+      options:
+        - { text: "Let them in, because they look busy", note: "That is exactly what the trick depends on." }
+        - { text: "Ring the company on a number that you already have, and wait with them", ok: true, note: "Yes. An honest visitor will not mind." }
+        - { text: "Ask them for a number to ring", note: "Then you may be ringing their friend. Use a number that you already have." }
+    - kind: retain
+      ask: Which of these is an on-path attack?
+      options:
+        - { text: "Somebody guesses a thousand passwords", note: "That is a brute-force attack." }
+        - { text: "Somebody looks over your shoulder as you type", note: "That is shoulder surfing." }
+        - { text: "Somebody makes your traffic pass through their own device", ok: true, note: "Yes. They are in the middle, and can read or change what goes past." }
