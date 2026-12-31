@@ -11,7 +11,7 @@ Needs a current Node.js release.
 ```sh
 npm install
 npm run dev        # play it locally
-npm run build      # writes one self-contained file, dist/index.html
+npm run build      # writes dist/index.html and its recordings, dist/audio/
 npm test           # engine, simulators, curriculum and full solutions
 npm run build && npx playwright install chromium && npm run e2e   # full playthrough in a browser
 ```
@@ -23,7 +23,7 @@ Set `CHROMIUM` to a browser's path to use one you already have. Set `SHOTS` to a
 - An interview room, workstation bench, network map, office computers with a Windows Command Prompt, Linux bench terminal, Windows recovery prompt, file explorer, evidence board, notebook, library and report.
 - A step-by-step guide for people with no computer knowledge. It gives one action at a time, says why, explains the result and helps less as the case goes on.
 - Plain meanings for unfamiliar words, one click away.
-- An original noir theme, sound effects and rain, each with its own volume. All of it is made in the browser, with no audio files.
+- Recorded noir music and rain, and sound effects made in the browser, each with its own volume. The recordings and their licences are listed in [`public/audio/CREDITS.md`](public/audio/CREDITS.md). Music: “Night on the Docks - Sax” Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/, and “Satin Danger” Kevin MacLeod, CC0. Rain: Kresiek The Furry, CC0.
 - In the shorter books every chapter has a story, three clues, a job at the workbench, a question and a proof. The 63 jobs are done by trying: fit parts, open and shut ports, put steps in order or type commands from a note, and see what happens.
 - A handbook with every point of the A+ topics in plain words, to look things up in.
 - Four difficulty levels in the two long cases.
@@ -31,7 +31,7 @@ Set `CHROMIUM` to a browser's path to use one you already have. Set `SHOTS` to a
 - Thirteen lessons with checks, and a competence record kept apart from story progress.
 - Automatic saving in the browser for each case, and a save code to move a case to another device.
 - One code that moves all progress to another browser.
-- An optional Discord status, off until the player turns it on. It works only in the computer version (`npm run build && npm run play`, or the files in `desktop/`), because a web page cannot reach the Discord app. It shows the game, the case and the chapter number, and never clues or answers. Each player uses their own Discord Application ID.
+- An optional Discord status, off until the player turns it on. It works only in the computer version (one program with the game inside it, built by `desktop/build.sh`, which needs Go), because a web page cannot reach the Discord app. It shows the game, the case and the chapter number, and never clues or answers. The game's Discord Application ID goes in `desktop/discord-id.txt`. While that file is empty, the game asks the player for one.
 - Everything runs without a server, an account or AI.
 
 ## What is not built

@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "play": "node desktop/play.mjs",
+    "play": "sh desktop/build.sh && desktop/out/play",
     "test": "vitest run",
     "e2e": "playwright test"
   },

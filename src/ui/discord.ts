@@ -2,12 +2,12 @@
 import { useSyncExternalStore } from 'react';
 
 export interface Shown { details: string; state: string }
-interface State { here: boolean; on: boolean; id: string; status: string }
+interface State { here: boolean; ready: boolean; on: boolean; id: string; status: string }
 const KEY = 'digital-detective:discord', began = Date.now();
 const read = (): { on: boolean; id: string } => { try { const o = JSON.parse(localStorage.getItem(KEY) ?? ''); return { on: o.on === true, id: goodId(o.id) ? o.id : '' }; } catch { return { on: false, id: '' }; } };
 export const goodId = (id: unknown): id is string => typeof id === 'string' && /^\d{17,20}$/.test(id);
 
-let state: State = { here: false, on: false, id: '', status: 'off' }, now: Shown = { details: 'At the bookshelf', state: 'Choosing a case' };
+let state: State = { here: false, ready: false, on: false, id: '', status: 'off' }, now: Shown = { details: 'At the bookshelf', state: 'Choosing a case' };
 let beat: ReturnType<typeof setInterval> | undefined, turn = 0;
 const ears = new Set<() => void>();
 const set = (s: Partial<State>) => { state = { ...state, ...s }; ears.forEach((f) => f()); };
@@ -26,14 +26,16 @@ function run() {
 /** Looks for the helper, which exists only where the game is served from this computer. */
 export async function findDiscord() {
   if (state.here || !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
-  const ok = await fetch('/discord').then((r) => r.json()).then((r) => r.helper === 'digital-detective', () => false);
-  if (!ok) return;
-  set({ here: true, ...read() }); run();
+  const r = await fetch('/discord').then((x) => x.json()).catch(() => null);
+  if (r?.helper !== 'digital-detective') return;
+  // With the game's own ID built into the helper, the player has nothing to set up.
+  const ready = r.ready === true, saved = read();
+  set({ here: true, ready, on: saved.on && (ready || !!saved.id), id: saved.id }); run();
   addEventListener('pagehide', () => { if (state.on) navigator.sendBeacon('/discord', '{"on":false}'); });
   addEventListener('pageshow', (e) => { if (e.persisted) run(); });
 }
 export function setDiscord(on: boolean, id = state.id) {
-  set({ on: on && goodId(id), id, status: on ? 'asking' : 'off' });
+  set({ on: on && (state.ready || goodId(id)), id, status: on ? 'asking' : 'off' });
   try { localStorage.setItem(KEY, JSON.stringify({ on: state.on, id })); } catch { /* it is only forgotten */ }
   if (state.on) run(); else { clearInterval(beat); void tell(false); }
 }

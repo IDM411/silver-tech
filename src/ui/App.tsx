@@ -22,7 +22,7 @@ import { CaseFile, Notebook, Report } from './Papers';
 import { People } from './People';
 import { BenchTerminal } from './Shell';
 import { Title } from './Title';
-import { SoundControls } from './Sound';
+import { SoundControls } from './SoundControls';
 import { cue, readLevels, setLevels as mix, sfx, wake, type Levels } from './sound';
 
 const KEY = 'digital-detective';

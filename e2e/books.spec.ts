@@ -72,3 +72,11 @@ test('the shelf holds sixteen books, and practice and the handbook open from it'
   await p.goto('/'); await button(p, 'Practice').click(); await shot(p, 'b-practice'); await button(p, 'Start a round').click(); await accessible(p, 'practice job'); await shot(p, 'b-practicejob'); await work(p, '1201-3.4'); await button(p, 'Next').click();
   await expect(p.getByText('Round finished.')).toBeVisible(); await expect(p.getByText('Done from memory', { exact: true })).toBeVisible();
 });
+test('the lamp follows the mouse along the shelf, and a book stays under it', async ({ page: p }) => {
+  await p.goto('/'); const shelf = p.locator('.shelf'), at = () => shelf.evaluate((e) => [e.style.getPropertyValue('--lx'), e.style.getPropertyValue('--ly')].map(parseFloat));
+  const first = await at(); expect(first[0]).toBeGreaterThan(0);
+  const b = p.getByRole('button', { name: /The Fever Ward/ }), r = (await b.boundingBox())!, s = (await shelf.boundingBox())!;
+  for (const y of [4, r.height - 4]) { await p.mouse.move(r.x + r.width / 2, r.y + y); await p.waitForTimeout(400); expect(await b.evaluate((e) => e.matches(':hover'))).toBe(true); const l = await at(); expect(Math.abs(l[0] - (r.x + r.width / 2 - s.x))).toBeLessThan(2); expect(Math.abs(l[1] - (r.y + y - s.y))).toBeLessThan(2); }
+  await expect(p.locator('#teaser')).toContainText('The Fever Ward'); await shot(p, 'b-lamp');
+  await p.getByRole('button', { name: /The Silent Workstation/ }).focus(); await p.mouse.move(1, 1); await expect(p.locator('#teaser')).toContainText('001');
+});

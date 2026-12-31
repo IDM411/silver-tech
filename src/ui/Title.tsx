@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { books, type Reading } from '../books';
 import { cases } from '../cases';
 import type { CaseDef, Difficulty } from '../engine/types';
 import type { Saved } from './App';
 import { Scene } from './Scene';
-import { SoundControls } from './Sound';
+import { SoundControls } from './SoundControls';
 import type { Levels } from './sound';
 
 const LEVELS: { id: Difficulty; name: string; text: string }[] = [
@@ -25,6 +25,18 @@ export function Title(p: Props) {
   const [over, setOver] = useState<string | null>(null);
   const [again, setAgain] = useState('');
   const [line, setLine] = useState(0);
+  const rack = useRef<HTMLDivElement>(null);
+  /** Points the lamp at a place on the shelf. The style sheet does the rest. */
+  const shine = (x: number, y: number) => {
+    const el = rack.current; if (!el) return;
+    el.style.setProperty('--lx', `${x}px`); el.style.setProperty('--ly', `${y}px`);
+    for (const b of el.querySelectorAll<HTMLElement>('.vol')) { const d = (x - b.offsetLeft - b.offsetWidth / 2) / 260; b.style.setProperty('--side', String(Math.max(-1, Math.min(1, d)))); }
+  };
+  /** Without a mouse over the shelf, the lamp stays on the chosen book. */
+  const rest = () => { const b = rack.current?.querySelector<HTMLElement>(`.vol:nth-child(${lit.current + 1})`); if (b) shine(b.offsetLeft + b.offsetWidth / 2, b.offsetTop + b.offsetHeight / 2); };
+  const lit = useRef(0);
+  useEffect(() => { if (!rack.current?.matches(':hover')) rest(); }, [over]);
+  useEffect(() => { addEventListener('resize', rest); return () => removeEventListener('resize', rest); }, []);
   useEffect(() => {
     if (!p.intro) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setLine(99); return; }
@@ -56,6 +68,7 @@ export function Title(p: Props) {
   const open = (id: string) => { if (!isCase(id)) p.onRead(id); else if (p.saves[id]) p.onContinue(id); else p.onNew(id, level); };
   // The book touched last, or else the first that is not closed.
   const c = shelf.find((x) => x.id === (over ?? p.picked)) ?? shelf.find((x) => x.state !== 'Closed') ?? shelf[0];
+  lit.current = shelf.indexOf(c);
   const begun = shelf.filter((x) => x.state !== 'New');
   const chosen = begun.find((x) => x.id === again);
   return (
@@ -64,7 +77,9 @@ export function Title(p: Props) {
       <div className="plate wide">
         <h1>The Digital Detective</h1>
         <p className="lede">Take a book from the shelf and its case begins. New to computers? Start with 001.</p>
-        <div className="shelf" role="group" aria-label="Cases" onPointerLeave={() => setOver(null)}>{shelf.map((x, i) => <button key={x.id} className={`vol v${i % 5} h${i % 3} ${x.state.toLowerCase()}`} aria-describedby="teaser" onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOver(x.id); }} onFocus={() => setOver(x.id)} onClick={() => open(x.id)}><small>{x.number}</small><b>{x.title}</b><i>{x.state}</i></button>)}</div>
+        <div className="shelf" role="group" aria-label="Cases" ref={rack} onPointerMove={(e) => { if (e.pointerType === 'mouse') { const r = e.currentTarget.getBoundingClientRect(); shine(e.clientX - r.left, e.clientY - r.top); } }} onPointerLeave={() => { setOver(null); rest(); }}>
+          {shelf.map((x, i) => <button key={x.id} className={`vol v${i % 5} h${i % 3} ${x.state.toLowerCase()}`} aria-describedby="teaser" onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOver(x.id); }} onFocus={() => setOver(x.id)} onClick={() => open(x.id)}><span className="bk"><span className="sp"><small>{x.number}</small><b>{x.title}</b><i>{x.state}</i></span></span></button>)}
+        </div>
         <p id="teaser" className="teaser"><b>{`${c.number}. ${c.title}.`}</b> {c.teaser}</p>
         <div className="row">{c.state === 'Open' && <button className="primary" onClick={() => open(c.id)}>Continue the case</button>}<button onClick={() => p.onStudy('practice')}>Practice</button><button onClick={() => p.onStudy('path')}>Your path</button><button onClick={() => p.onStudy('handbook')}>Handbook</button><SoundControls levels={p.levels} setLevels={p.setLevels} /></div>
         <details>

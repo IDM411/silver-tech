@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { jobOf, shuffle, topicOf, type Book, type Reading } from '../books';
-import { SoundControls } from './Sound';
+import { SoundControls } from './SoundControls';
 import { sfx, type Levels } from './sound';
 import { Words } from './Words';
 import { Workbench } from './Workbench';

@@ -50,4 +50,8 @@ AI may reword dialogue, explain a concept another way or draft a candidate case.
 
 ## Discord status
 
-`desktop/play.mjs` serves the built game on `127.0.0.1:4817` and passes the player's status to the Discord app over its local pipe, as Discord's own archived library does. It has no dependencies, answers only the game's own page and lets only four fields through. `src/ui/discord.ts` looks for it, and without it the switch does not appear. The status is removed when the player turns it off, closes the page or closes the helper.
+`desktop/` holds a small Go program with the built game inside it, so a player needs nothing else installed. It serves the game on `127.0.0.1:4817` and passes the player's status to the Discord app over its local pipe. It answers only the game's own page and lets only four fields through. The Application ID is public and is built in from `desktop/discord-id.txt`; while that is empty, the page asks for one. `src/ui/discord.ts` looks for the program, and without it the switch does not appear. The status is removed when the player turns it off, closes the page or closes the program. `desktop/build.sh` builds it for this computer, and `desktop/build.sh all` makes the Windows and Mac downloads, which are not signed. `go test ./...` in `desktop/` tests it against a stand-in for the Discord app.
+
+## Recordings
+
+Music and rain are MP3 files in `public/audio/`, loaded after the first click and kept beside `index.html`. If they are missing, the game is silent but works. The end of the rain is laid over its beginning, so that it repeats without a gap.

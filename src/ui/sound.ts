@@ -1,6 +1,6 @@
-/** Music, effects and rain, all made in the browser. There are no audio files. */
+/** Recorded music and rain, from public/audio, and small effects made in the browser. */
+import { useSyncExternalStore } from 'react';
 import type { Action, GameState, Outcome } from '../engine/types';
-import { BARS, BPM, pass, type Note } from './score';
 
 export type Effect = 'found' | 'page' | 'click' | 'clunk' | 'panel' | 'hum' | 'beep' | 'start' | 'key' | 'enter' | 'thread' | 'wrong' | 'right' | 'stamp' | 'gavel' | 'close';
 export interface Levels { music: number; effects: number; rain: number; mute: boolean }
@@ -24,45 +24,20 @@ export function studio(ctx: BaseAudioContext) {
   for (const b of [music, effects, rain]) b.connect(safe);
   const noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
   { const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-  // A small dark room.
-  const room = ctx.createConvolver();
-  { const n = Math.floor(ctx.sampleRate * 1.9); const b = ctx.createBuffer(2, n, ctx.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { y = 0.6 * y + 0.4 * (Math.random() * 2 - 1); d[i] = y * (1 - i / n) ** 3.2; } } room.buffer = b; }
-  const wet = ctx.createGain(); wet.gain.value = 0.35; room.connect(wet).connect(music);
-
-  const env = (to: AudioNode, t: number, peak: number, attack: number, end: number, send = 0) => {
+  const env = (to: AudioNode, t: number, peak: number, attack: number, end: number) => {
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, end);
     g.connect(to);
-    if (send) { const s = ctx.createGain(); s.gain.value = send; g.connect(s).connect(room); }
     return g;
   };
   const tone = (to: AudioNode, type: OscillatorType, f: number, t: number, end: number) => { const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); o.connect(to); o.start(t); o.stop(end + 0.05); return o; };
   const filter = (to: AudioNode, type: BiquadFilterType, f: number, q = 0.7) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(to); return b; };
   const hiss = (to: AudioNode, t: number, end: number) => { const s = ctx.createBufferSource(); s.buffer = noise; s.loop = true; s.connect(to); s.start(t, (t * 0.37) % 1.5); s.stop(end + 0.05); };
 
-  const vibes = (to: AudioNode, f: number, t: number, len: number, v: number, send = 0) => {
+  const vibes = (to: AudioNode, f: number, t: number, len: number, v: number) => {
     const end = t + Math.max(1.4, len);
-    tone(env(to, t, v * 0.2, 0.004, end, send), 'sine', f, t, end); tone(env(to, t, v * 0.045, 0.002, t + 0.35, send), 'sine', f * 4, t, t + 0.35);
+    tone(env(to, t, v * 0.2, 0.004, end), 'sine', f, t, end); tone(env(to, t, v * 0.045, 0.002, t + 0.35), 'sine', f * 4, t, t + 0.35);
   };
-  const play = (n: Note, t: number, beat: number) => {
-    const len = n.len * beat, f = hz(n.note);
-    if (n.voice === 'vibes') vibes(music, f, t, len, n.vel, 0.7);
-    if (n.voice === 'bass') {
-      const g = env(music, t, n.vel * 0.42, 0.012, t + len * 1.15);
-      const low = filter(g, 'lowpass', 620); tone(low, 'triangle', f, t, t + len * 1.15); const o = ctx.createGain(); o.gain.value = 0.32; o.connect(low); tone(o, 'triangle', f * 2, t, t + len * 1.15);
-      hiss(filter(env(music, t, n.vel * 0.035, 0.002, t + 0.04), 'bandpass', 900), t, t + 0.04);
-    }
-    if (n.voice === 'horn') {
-      // A muted trumpet: the vibrato comes in late.
-      const end = t + len + 0.12, g = ctx.createGain(), v = n.vel * 0.24;
-      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.07); g.gain.linearRampToValueAtTime(v * 0.75, t + len * 0.8); g.gain.linearRampToValueAtTime(0.0001, end);
-      g.connect(music); const s = ctx.createGain(); s.gain.value = 0.8; g.connect(s).connect(room);
-      const mute = filter(filter(g, 'lowpass', 2600), 'bandpass', 1150, 0.9);
-      const o = tone(mute, 'sawtooth', f, t, end);
-      if (len > 0.7) { const depth = ctx.createGain(); depth.gain.setValueAtTime(0, t + 0.35); depth.gain.linearRampToValueAtTime(11, t + 0.9); depth.connect(o.detune); tone(depth, 'sine', 5.1, t, end); }
-    }
-  };
-
   const knock = (t: number, f: number, v: number, len = 0.13) => { const o = tone(env(effects, t, v, 0.002, t + len), 'sine', f, t, t + len); o.frequency.exponentialRampToValueAtTime(f * 0.45, t + len); };
   const puff = (t: number, type: BiquadFilterType, f: number, v: number, attack: number, len: number, q = 0.8) => hiss(filter(env(effects, t, v, attack, t + len), type, f, q), t, t + len);
   const chime = (t: number, notes: number[], gap: number, v = 0.9) => notes.forEach((n, i) => vibes(effects, hz(n), t + i * gap, 1.5, v));
@@ -85,12 +60,7 @@ export function studio(ctx: BaseAudioContext) {
     close: (t) => { effect.stamp(t); chime(t + 0.4, [48, 55, 60, 63, 69, 74], 0.16); },
   };
 
-  const wash = (t = 0) => {
-    const b = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate); const d = b.getChannelData(0);
-    for (let i = 0, y = 0; i < d.length; i++) { y = 0.96 * y + 0.04 * (Math.random() * 2 - 1); d[i] = y * 2.4 + (Math.random() < 0.0006 ? Math.random() * 0.2 : 0); }
-    const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.connect(filter(rain, 'lowpass', 2400)); s.start(t);
-  };
-  return { music, effects, rain, play, effect, wash };
+  return { music, effects, rain, effect };
 }
 
 /* ---------- playing ---------- */
@@ -98,33 +68,66 @@ export function studio(ctx: BaseAudioContext) {
 let ctx: AudioContext | null = null;
 let kit: ReturnType<typeof studio> | null = null;
 let level: Levels = DEFAULTS;
-let timer = 0;
-let queue: Note[] = [];
-let round = 0;
-let from = 0;
-const BEAT = 60 / BPM;
 
-/** Keeps a little over two seconds of music lined up, which is enough when a browser slows its timers. */
-function fill() {
-  if (!ctx || !kit || ctx.state !== 'running') return;
-  if (from < ctx.currentTime - 1 && !queue.length) from = ctx.currentTime + 0.1;
-  for (;;) {
-    if (!queue.length) { if (from > ctx.currentTime + 2.5) return; queue = pass(round++); }
-    const t = from + queue[0].at * BEAT;
-    if (t > ctx.currentTime + 2.5) return;
-    const n = queue.shift()!;
-    if (t > ctx.currentTime - 0.05) kit.play(n, Math.max(t, ctx.currentTime), BEAT);
-    if (!queue.length) from += BARS * 4 * BEAT;
-  }
+/** The licence of the first one asks for its credit to be shown. */
+export const TUNES = [
+  { file: 'night-on-the-docks', name: 'Night on the Docks - Sax', by: 'Kevin MacLeod (incompetech.com)', licence: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/' },
+  { file: 'satin-danger', name: 'Satin Danger', by: 'Kevin MacLeod', licence: 'public domain (CC0)', terms: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+];
+const TUNE = 'digital-detective:tune';
+let tune = 0;
+try { tune = Math.max(0, TUNES.findIndex((t) => t.file === localStorage.getItem(TUNE))); } catch { /* the first one, then */ }
+let player: HTMLAudioElement | null = null, loaded = '', rainOn = false;
+const ears = new Set<() => void>(), got = new Map<string, Promise<Blob>>();
+export const useTune = () => TUNES[useSyncExternalStore((f) => { ears.add(f); return () => ears.delete(f); }, () => tune)];
+/** Fetched when first wanted, and kept. A failed one may be tried again. */
+const recording = (file: string) => { let p = got.get(file); if (!p) { p = fetch(`audio/${file}.mp3`).then((r) => { if (!r.ok) throw new Error(file); return r.blob(); }); p.catch(() => got.delete(file)); got.set(file, p); } return p; };
+const wanted = () => !!ctx && !level.mute && level.music > 0 && !document.hidden;
+
+async function playMusic() {
+  if (!wanted()) { player?.pause(); return; }
+  const file = TUNES[tune].file;
+  try {
+    if (loaded !== file) {
+      const b = await recording(file);
+      if (TUNES[tune].file !== file || loaded === file) return;
+      if (player!.src) URL.revokeObjectURL(player!.src);
+      player!.src = URL.createObjectURL(b); loaded = file;
+    }
+    if (wanted()) await player!.play();
+  } catch { /* no music, but the game goes on */ }
+}
+export function nextTune() {
+  tune = (tune + 1) % TUNES.length; ears.forEach((f) => f()); player?.pause();
+  try { localStorage.setItem(TUNE, TUNES[tune].file); } catch { /* it is only forgotten */ }
+  void playMusic();
+}
+/** Lays the end of the rain over its beginning, so that nobody hears where it starts again. */
+export function seamless(chans: Float32Array[], rate: number): Float32Array<ArrayBuffer>[] {
+  const skip = Math.floor(rate * 0.1), fade = Math.floor(rate * 3);
+  return chans.map((d) => {
+    const x = d.subarray(skip, d.length - skip), n = x.length - fade, out = new Float32Array(n);
+    out.set(x.subarray(0, n));
+    for (let i = 0; i < fade; i++) { const a = (i / fade) * (Math.PI / 2); out[i] = x[i] * Math.sin(a) + x[n + i] * Math.cos(a); }
+    return out;
+  });
+}
+async function playRain() {
+  if (rainOn || !ctx || !kit || level.mute || !level.rain) return;
+  rainOn = true;
+  try {
+    const a = await ctx.decodeAudioData(await (await recording('rain')).arrayBuffer());
+    const parts = seamless(Array.from({ length: a.numberOfChannels }, (_, i) => a.getChannelData(i)), a.sampleRate), b = ctx.createBuffer(parts.length, parts[0].length, a.sampleRate);
+    parts.forEach((d, i) => b.copyToChannel(d, i));
+    const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.connect(kit.rain); s.start();
+  } catch { rainOn = false; }
 }
 function apply() {
   if (!ctx || !kit) return;
   const t = ctx.currentTime, on = level.mute ? 0 : 1;
   // Squared, so that the slider follows the ear.
-  kit.music.gain.setTargetAtTime(on * level.music ** 2 * 1.6, t, 0.3); kit.effects.gain.setTargetAtTime(on * level.effects ** 2 * 1.4, t, 0.03); kit.rain.gain.setTargetAtTime(on * level.rain ** 2, t, 0.4);
-  const music = on && level.music > 0;
-  if (music && !timer) { from = t + 0.25; queue = []; timer = window.setInterval(fill, 400); fill(); }
-  if (!music && timer) { clearInterval(timer); timer = 0; }
+  kit.music.gain.setTargetAtTime(on * level.music ** 2 * 1.6, t, 0.3); kit.effects.gain.setTargetAtTime(on * level.effects ** 2 * 1.4, t, 0.03); kit.rain.gain.setTargetAtTime(on * level.rain ** 2 * 3, t, 0.4);
+  void playMusic(); void playRain();
 }
 export function setLevels(l: Levels) { level = l; apply(); }
 
@@ -133,12 +136,15 @@ export function wake() {
   try {
     if (!ctx) {
       if (level.mute) return;
-      ctx = new AudioContext(); kit = studio(ctx); kit.wash();
-      document.addEventListener('visibilitychange', () => { void (document.hidden ? ctx!.suspend() : ctx!.resume()); });
-      ctx.addEventListener('statechange', fill);
+      ctx = new AudioContext(); kit = studio(ctx);
+      player = new Audio(); ctx.createMediaElementSource(player).connect(kit.music);
+      player.addEventListener('ended', () => setTimeout(nextTune, 4000));
+      document.addEventListener('visibilitychange', () => { void (document.hidden ? ctx!.suspend() : ctx!.resume()); void playMusic(); });
       apply();
     }
     if (ctx.state === 'suspended' && !document.hidden) void ctx.resume();
+    // Phones let music start only during a tap, and it may have arrived after the first one.
+    if (loaded && player!.paused && !player!.ended) void playMusic();
   } catch { /* no sound available */ }
 }
 export function sfx(e: Effect) {

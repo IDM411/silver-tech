@@ -1,22 +1,23 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { apply } from '../src/engine/engine';
 import type { Action } from '../src/engine/types';
 import { silentWorkstation as c } from '../src/cases';
-import { BARS, CHORDS, HORN, pass, PASSES } from '../src/ui/score';
-import { cue, DEFAULTS, readLevels } from '../src/ui/sound';
+import { cue, DEFAULTS, readLevels, seamless, TUNES } from '../src/ui/sound';
 import { investigate, Player, writeUp } from './play';
 
-describe('the score', () => {
-  it('has sixteen full bars, and nothing starts outside them', () => {
-    expect(CHORDS).toHaveLength(BARS); for (const x of CHORDS) expect(x.bass).toHaveLength(4);
-    for (let n = 0; n < PASSES; n++) for (const x of pass(n)) { expect(x.at).toBeGreaterThanOrEqual(0); expect(x.at).toBeLessThan(BARS * 4); }
+describe('the recordings', () => {
+  it('are there, and each is credited with a licence that allows this use', () => {
+    const credits = readFileSync('public/audio/CREDITS.md', 'utf8'), files = readdirSync('public/audio').filter((f) => f.endsWith('.mp3'));
+    expect(files.sort()).toEqual([...TUNES.map((t) => `${t.file}.mp3`), 'rain.mp3'].sort());
+    for (const f of files) expect(credits.split('\n').find((l) => l.includes(f)), f).toMatch(/CC0 1\.0|CC BY 4\.0/);
+    for (const t of TUNES) expect(credits).toContain(`| ${t.name} | ${t.by}`);
   });
-  it('rests every long horn note on its chord', () => {
-    for (const [bar, , note, len] of HORN) if (len >= 1.5) expect([...CHORDS[bar].notes, CHORDS[bar].bass[0]].map((x) => x % 12), `bar ${bar + 1}`).toContain(note % 12);
+  it('rain comes round again without a jump', () => {
+    const rate = 1000, x = Float32Array.from({ length: 10000 }, (_, i) => i / 10000), [out] = seamless([x], rate);
+    expect(out).toHaveLength(6800); expect(out[0]).toBeCloseTo(x[6900], 3); expect(Math.abs(out[0] - out.at(-1)!)).toBeLessThan(0.001);
   });
-  it('never asks one horn for two notes at once', () => { for (let i = 1; i < HORN.length; i++) expect(HORN[i][0] * 4 + HORN[i][1]).toBeGreaterThanOrEqual(HORN[i - 1][0] * 4 + HORN[i - 1][1] + HORN[i - 1][3] - 0.01); });
 });
-it('has no brushes or other hiss in the music: a player found them annoying', () => { for (let n = 0; n < PASSES; n++) expect([...new Set(pass(n).map((x) => x.voice as string))].filter((v) => !['bass', 'vibes', 'horn'].includes(v))).toEqual([]); });
 describe('effects', () => {
   const on = (p: Player, a: Action) => { const b = p.s; const o = apply(c, b, a); p.s = o.state; return cue(a, b, o); };
   it('match what happened', () => {
