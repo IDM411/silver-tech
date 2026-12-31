@@ -20,9 +20,9 @@
 * The desktop's screen | “Windows files are damaged. Your documents were found.”
 * The recovery stick | It offers a repair installation.
 ? What do you choose?
-+ A repair installation, after making a copy of the files | Yes. It puts Windows right and leaves the documents alone.
-- The clean install | That erases the very thing that you are looking for.
-- Multiboot | A second system beside a broken one does not repair it.
++ A repair, after copying the files | Yes. It puts Windows right and leaves the documents alone.
+- A clean installation, as the nephew says | That erases the very thing that you are looking for.
+- A second Windows beside the first (multiboot) | A second system beside a broken one does not repair it.
 ! 3
 = Windows starts. The nephew has stopped smiling.
 
@@ -32,9 +32,9 @@
 * The lawyer's instructions | “Join our domain, then open the file.”
 * The security chip | “TPM 2.0: ready.”
 ? Why does it refuse?
-+ The Home version cannot join a domain | Yes. That needs Pro or Enterprise.
-- The security chip is missing | It is there, and it is ready.
-- It is an N version | Those only lack media features.
++ Windows Home cannot join a domain | Yes. That needs Pro or Enterprise.
+- The security chip is not ready for a domain | It is there, and it is ready.
+- It has to be updated to Windows 11 first | It is Windows 11 already.
 ! 1
 = The lawyer sends the key by hand. She does not like the nephew either.
 
@@ -57,8 +57,8 @@
 * The disc space | Plenty is free.
 ? You are allowed to do this work, and you know the password. What do you type before the command?
 + sudo | Yes. It runs one command with full powers. Use it for one thing at a time.
-- rm | That deletes a file, and there is no bin to get it back from.
-- pwd | That only tells you which folder you are in.
+- rm -f | That deletes a file, and there is no bin to get it back from.
+- chown | That would make the file yours for good. You only want to read it once.
 ! 2
 = Both copies say the same thing, word for word.
 
@@ -68,9 +68,9 @@
 * The nephew's paper | It is dated 9 May. Mrs Vantongeren had been in hospital, unable to write, since 6 May.
 * The wallpaper | Ships in full sail.
 ? Which will do you believe?
-+ The files, because she could not have written the later paper | Yes. She was in hospital on that date.
-- The paper, because it is newer | It would count, if she had been able to write it.
-- Neither, because computers cannot be trusted | Two separate computers agree, and the paper does not agree with the hospital.
++ The files. She could not have written the paper | Yes. She was in hospital on that date.
+- The paper, because it is newer and carries her name | It would count, if she had been able to write it.
+- Neither, because anybody can change a file | Two separate computers agree, and the paper does not agree with the hospital.
 ! 2
 = The house goes to the harbour poor. In the nephew's pocket the police found a card: “H. Quoin, consultant”. It had no telephone number.
 
@@ -83,8 +83,8 @@
 * Disk Cleanup | It has not been used this year.
 ? What wakes the computers?
 + A scheduled task | Yes. Task Scheduler runs something at a set time, and this one is set for three.
-- A frozen program | You would see that in Task Manager now.
-- A full drive | That makes a computer slow. It does not wake it.
+- A frozen program that restarts | You would see that in Task Manager now.
+- A network card that listens for a call | That exists, and it is called wake-on-LAN. But the tool shows you something simpler.
 ! 1
 = No ghosts, then. Only a man who likes doorways.
 
@@ -94,9 +94,9 @@
 * The inside of the computer | One drive, letter C.
 * Okker | “I never made a Q.”
 ? What is drive Q?
-+ A shared folder on another computer, joined with net use | Yes. It looks like a drive, and it lives at Meridian.
-- A hidden section of drive C | The answer gives the name of another computer.
-- A USB stick | None is plugged in, and the answer shows a network path.
++ A shared folder on another computer | Yes. It looks like a drive, and it lives at Meridian.
+- A hidden section of the drive with the letter C | The answer gives the name of another computer.
+- A USB stick that somebody left in the back | None is plugged in, and the answer shows a network path.
 ! 1
 = The “tidying” was copying the city's letters to Meridian, forty computers at a time.
 
@@ -106,9 +106,9 @@
 * The file's details | “Type: application.”
 * The clerk | “It had a little picture of a boat on it.”
 ? How could she have seen what it was?
-+ With extensions shown, its full name would have been harbour.jpg.exe | Yes. Turn hiding off, and the trick no longer works.
-- By changing the power plan | That is about electricity.
-- By turning on Ease of Access | It helps people to read the screen. It does not show endings.
++ By turning on the display of extensions | Yes. Then its full name shows: harbour.jpg.exe. The trick no longer works.
+- By opening it once on another computer | Then there would be two computers with ghosts.
+- By choosing a larger size for the pictures | A larger picture of a boat. The ending stays hidden.
 ! 1
 = It was a program dressed as a boat. She is not in trouble. Okker has changed the setting on all forty.
 
@@ -118,9 +118,9 @@
 * The old computer | “64-bit system. 16 GB of RAM. Integrated graphics.”
 * The drive | 300 GB free.
 ? What is missing?
-+ A dedicated graphics card with its own memory | Yes. VRAM is memory on a graphics card. The built-in kind has none of its own.
-- More RAM | It has exactly enough.
-- A 64-bit system | It has one.
++ A graphics card with its own memory | Yes. VRAM is memory on a graphics card. The built-in kind has none of its own.
+- More RAM, because the graphics borrow some of it | It has exactly enough.
+- A 64-bit version of the system | It has one.
 ! 2
 = With a card from the museum's computer, the map opens. The letters are all about one street: Seawall Lane.
 
@@ -142,9 +142,9 @@
 * Line 2 | “Delete the scheduled job named *”
 * The list | Forty names.
 ? What is wrong with it?
-+ The star means every job, and not only the bad one | Yes. One wrong sign, repeated forty times. Write the exact name, and test it on one computer first.
-- Forty computers are too many for a script | That is what scripts are good for.
-- It should delete drive Q instead | The job would still wake the computers at three.
++ The star means every job | Yes. One wrong sign, repeated forty times. Write the exact name, and test it on one computer first.
+- Forty computers are too many for one script | That is what scripts are good for.
+- It should remove drive Q and leave the jobs alone | The job would still wake the computers at three.
 ! 2
 = “Tidy” is what he typed in the end. The computers slept through the night, and so did he.
 
@@ -154,9 +154,9 @@
 * The city's answers | None. The letters were removed before anybody saw them.
 * The job on the computers | “Move letters containing the word: cellar.”
 ? Why was the job there?
-+ To hide the complaints of the people behind the wall | Yes. It looked for one word and moved those letters away.
-- To save space on the drives | It chose letters by a word and not by size.
-- To make a safe backup | A backup leaves the original where it is.
++ To hide what the neighbours wrote | Yes. It looked for one word, and moved the complaints of the people behind the wall away.
+- To save space on the city's forty drives | It chose letters by a word and not by size.
+- To keep a safe copy of important letters | A copy leaves the original where it is.
 ! 3
 = The mayor has read all thirty-one. She walked down Seawall Lane this morning in rubber boots.
 
@@ -169,8 +169,8 @@
 * The door | One ordinary door that swings slowly shut.
 ? What would have stopped the second person?
 + An access control vestibule | Yes. It has two doors, and lets one person through at a time.
-- A bollard | That stops cars.
-- A better lamp | Light helps you to see. It does not count people.
+- A bollard in front of the entrance | That stops cars.
+- A camera above the ordinary door | It would have shown you who it was, afterwards. It stops nobody.
 ! 3
 = Somebody walked in behind the guard. He held the door open for them, out of politeness.
 
@@ -180,9 +180,9 @@
 * The NTFS permissions | “Staff: read.” The night guard is staff.
 * The director | “I told them to protect it!”
 ? What should be changed?
-+ Take the staff group out of the NTFS permissions, and add only the director | Yes. NTFS permissions apply always, at the computer and over the network.
-- Turn off the firewall | That would open more doors.
-- Give the night guard an administrator account | That would give him far more power.
++ The NTFS permissions: only the director | Yes. Take the staff group out. NTFS permissions apply always, at the computer and over the network.
+- Only the share: take “Everyone” out of it | Better than nothing. But whoever sits at the computer itself does not pass through the share.
+- The guard: move him to the group of administrators | That would give him far more power.
 ! 2
 = Half of the city had been able to read that plan for three years.
 
@@ -193,8 +193,8 @@
 * The guard | “He was so polite. He said ‘do be so kind’.”
 ? Which tricks did the man use?
 + Impersonation and tailgating | Yes. He pretended to be somebody else, and he followed the guard through the door.
-- Phishing and whaling | Those are done with messages.
-- A brute-force attack | That means trying every password.
+- Phishing, followed by whaling | Those are done with messages.
+- Shoulder surfing and dumpster diving | That is looking over a shoulder, and looking through the rubbish. He did neither.
 ! 1
 = Do be so kind. That is twice now.
 
@@ -204,9 +204,9 @@
 * The screen | It was open when he came back. It never locks by itself.
 * The computer | All its updates are installed.
 ? Name the two things that would have helped the most.
-+ A screen that locks itself, and a password manager in place of the note | Yes. An open screen and a written password are two open doors.
-- More updates and a new mouse | All the updates are there.
-- A longer cable and a brighter lamp | Neither of them would have stopped anybody.
++ A screen lock and a password manager | Yes. An open screen and a written password are two open doors.
+- More updates and a second antivirus program | All the updates are there. The visitor used the right password.
+- A longer password, and a better place for the note | Longer, and still on paper. And the screen was open.
 ! 1
 = Nine locks on the gallery, and the key was written on yellow paper.
 
@@ -216,9 +216,9 @@
 * The painter's diary | “Copied my notes about the rotten ground onto the back.”
 * The frame | Worth more than the painting.
 ? Why was it stolen?
-+ To remove the painter's notes about the ground under the wall | Yes. Only that square is missing, and the diary says what was on it.
-- To sell it | Nobody tried to.
-- For the frame | The frame is still there.
++ To remove the painter's notes | Yes. Only that square is missing, and the diary says what was on it: the ground under the wall.
+- To sell it to a collector abroad | Nobody tried to.
+- To get the frame, which is worth more | The frame is still there.
 ! 1
 = The diary goes into Pell's safe beside the survey from 1987. Two witnesses, a hundred years apart, say the same thing.
 
@@ -242,9 +242,9 @@
 * The locked files | The number is still going up.
 * A nurse | “I can restart them all, if that helps?”
 ? You are sure that it is malware. What comes next?
-+ Take the infected computers off the network | Yes. Quarantine comes second, right after you are sure. It stops the spread.
-- Scan every computer | That comes later, once nothing can spread and the tools are up to date.
-- Tell the nurse that it is her fault | It is not. And teaching comes last, kindly.
++ Take the three off the network | Yes. Quarantine comes second, right after you are sure. It stops the spread.
+- Scan all 43 computers for the malware | That comes later, once nothing can spread and the tools are up to date.
+- Restart the three, as the nurse offers | The locked files stay locked, and the thing may start again with the computer.
 ! 2
 = The number stops at three computers.
 
@@ -254,9 +254,9 @@
 * The browser | The newest version, fully up to date.
 * The receptionist | “It showed the weather for the car park. I found it in an advertisement.”
 ? What let it in?
-+ An extension from an untrusted source | Yes. It could read and change every page, and nobody had checked it.
-- An old browser | It is fully up to date.
-- Private browsing | That only leaves no history behind.
++ An extension from an unknown source | Yes. It could read and change every page, and nobody had checked it.
+- An old browser with a known hole in it | It is fully up to date.
+- A page that she opened in a private window | Private browsing only leaves no history behind. And look at the list.
 ! 1
 = The weather in the car park, she says, was always wrong too.
 
@@ -266,9 +266,9 @@
 * The real antivirus | “No threats found. Last checked four minutes ago.”
 * The number | It is not in the hospital's list.
 ? What do you tell the doctor?
-+ Put the telephone down. It is a false alert | Yes. The real program found nothing, and real antivirus software never asks you to ring anybody.
-- Ring quickly, before the time runs out | They want you to hurry. That is how it works.
-- Pay with your own card | Never pay a window.
++ Put the telephone down | Yes. The real program found nothing, and real antivirus software never asks you to ring anybody.
+- Ring them, but do not tell them your password | They would ask to take over the computer instead.
+- Restart the computer, and ring if it comes back | It is only a web page. It may well come back, and it is still false.
 ! 2
 = He puts the telephone down. He is a little red in the face, and he will never fall for it again.
 
@@ -278,9 +278,9 @@
 * A test | One file was restored from it this morning. It opens.
 * The message | “Pay, and we promise to return everything.”
 ? What do you advise?
-+ Do not pay. Clean the computers and restore the backup | Yes. The copy is recent, it was somewhere else, and it has been tested.
-- Pay, because they promise | They are thieves. That is what their promise is worth.
-- Wait until the clock reaches zero | You already have what you need.
++ Clean the computers, restore the backup | Yes, and do not pay. The copy is recent, it was somewhere else, and it has been tested.
+- Pay, and restore the backup if they lie | They are thieves. That is what their promise is worth.
+- Wait until the clock is at zero, and then decide | You already have what you need.
 ! 2
 = By evening every file was back. In the attackers' message Achterberg found a line that somebody forgot to delete: “Test copy for H. Q.”
 
@@ -292,9 +292,9 @@
 * The map | It is moving along the harbour road, towards Meridian.
 * The backup | Everything was copied this morning.
 ? The source's name must not be read. What do you do?
-+ Wipe the phone from here, because there is a backup | Yes. You lose the phone, and nobody loses their life. Everything on it is in the backup.
-- Ring it and ask politely | A thief does not give a phone back because it rings.
-- Wait until it stops moving | By then somebody may have opened it.
++ Wipe the phone from here | Yes. You lose the phone, and nobody loses their life. Everything on it is in the backup.
+- Lock it, and ring it until somebody answers | The lock buys time. The name is still in there, and it is on its way to Meridian.
+- Follow it on the map until it stops moving | By then somebody may have opened it.
 ! 1
 = The phone is empty. Orrell drinks her tea. “Now,” she says, “let me tell you about the Harbourmaster.”
 
@@ -304,9 +304,9 @@
 * The data page | “System Service: 38 GB sent.”
 * The screen lock | A code of six numbers.
 ? What has happened?
-+ A false program from outside the shop is sending her data away | Yes. It has a dull name so that nobody will look twice.
-- She watched too many films | Films come in. This went out.
-- The battery is swollen | That does not send data.
++ A false program is sending her data out | Yes. It has a dull name so that nobody will look twice.
+- A large update came in during the night | Updates come in. This went out.
+- The battery is old and makes the phone warm | A battery does not send 38 GB.
 ! 2
 = 10 November was the day when Corin Vance borrowed her phone “to ring his mother”.
 
@@ -316,9 +316,9 @@
 * A drive | It is an ordinary spinning one, and it works.
 * The seller | “Very clean. You can see that it is empty.”
 ? Can the old files still be there?
-+ Yes. A standard format clears only the list of files | Right. The files themselves can often be brought back. They should have wiped or destroyed the drives.
-- No. Formatting destroys everything | It is like tearing out the table of contents and leaving the book.
-- No, because the paper is a certificate | The paper itself says how badly it was done.
++ Yes. Only the list of files was cleared | Right. The files themselves can often be brought back. They should have wiped or destroyed the drives.
+- No. Formatting overwrites everything on it | It is like tearing out the table of contents and leaving the book.
+- No. The paper proves that they were destroyed | The paper itself says how badly it was done.
 ! 1
 = You buy all six for the price of a good lunch.
 
@@ -328,9 +328,9 @@
 * The file that you want | It was changed on Wednesday.
 * The Tuesday copy | It is damaged and cannot be read.
 ? Can you put everything back as it was on Wednesday?
-+ Not all of it, because incremental backups need every step since the full one | Right. Tuesday is broken, so the chain is broken. One file may still be saved, because Wednesday holds what changed that day.
-- Yes. Wednesday's incremental copy holds everything | It holds only what changed since Tuesday.
-- Yes. Each incremental copy is complete | That describes a full backup.
++ Not all of it, because Tuesday is missing | Right. Incremental backups need every step since the full one. One file may still be saved, because Wednesday holds what changed that day.
+- Yes. Wednesday's copy holds everything since Sunday | That would be a differential backup. An incremental one holds only what changed since Tuesday.
+- Yes. Each incremental copy is complete in itself | That describes a full backup.
 ! 3
 = The file you want was changed on Wednesday, so Wednesday has it. It is a letter.
 
@@ -340,9 +340,9 @@
 * The answer | One line: “Speak to Mr Quoin.”
 * The date | Calloway was dismissed the next day.
 ? What does the letter show?
-+ Meridian had been warned by its own engineer | Yes. In her own words, nine times.
-- Calloway damaged the wall | She is the one who warned them.
-- Mr Quoin built the wall | It is older than all of them.
++ Its own engineer had warned Meridian | Yes. In her own words, nine times.
+- Calloway was dismissed for damaging the wall | She is the one who warned them.
+- Mr Quoin had the wall examined nine times | She warned them nine times. He is the one who was to be asked.
 ! 1
 = The first winter storm is forecast for the end of the month.
 
@@ -366,9 +366,9 @@
 * The change board | “We were never asked.”
 * The time | 23:40 on a Sunday.
 ? What is wrong with this change?
-+ It has no purpose, no risk analysis and no rollback plan, and the board never saw it | Yes. A change like that is not a change. It is somebody hiding something.
-- It was done at night | That can be right. Many maintenance windows are at night.
-- It was a standard change | Those are routine and approved in advance. Turning off an alarm is not routine.
++ It is empty, and the board never saw it | Yes. No purpose, no risk analysis, no rollback plan and no approval by the board. That is somebody hiding something.
+- It was done on a Sunday, late at night | That can be right. Many maintenance windows are at night.
+- It was an emergency, and those need no papers | Even an emergency is written down afterwards. Seven weeks later there is still nothing.
 ! 1
 = Now there is a paper with his name on it, and nothing else on it at all.
 
@@ -378,9 +378,9 @@
 * The drawer | Not locked.
 * Your notebook | An empty page headed “Chain of custody”.
 ? What do you do?
-+ Put it in a bag, write down who, when and where, and work on a copy that you make yourself | Yes. If there is a gap in the record, a lawyer will walk through it.
-- Let her copy it and take her copy | You could never show that nothing was changed.
-- Put it in your pocket and tell nobody | Then you are the gap.
++ Seal it, and write down who, when and where | Yes. Then work on a copy that you make yourself. If there is a gap in the record, a lawyer will walk through it.
+- Let her copy it while you watch, and take the copy | You could never show that nothing was changed.
+- Put it in your pocket, and write it down tonight | Between now and tonight there is a gap, and you are the gap.
 ! 1
 = 15:12. Sealed, signed and witnessed by a very unhappy assistant.
 
@@ -390,9 +390,9 @@
 * His words | “Nobody tells me anything! I read about my own wall in the newspaper!”
 * The staff | They are looking at the floor.
 ? What do you say?
-+ “I can see that this is hard. What were you told about sensor 9?” | Yes. Stay calm, show that you have heard him, and ask an open question.
-- “You should have read your own letters” | It may even be true. He will stop talking, and you will learn nothing.
-- “The SMB share shows an ACL problem, obviously” | He has no idea what that means, and he will feel stupid as well as angry.
++ “I can see that this is hard. What were you told?” | Yes. Stay calm, show that you have heard him, and ask an open question.
+- “With respect, you should have read your own letters.” | It may even be true. He will stop talking, and you will learn nothing.
+- “Your sensor's ACL blocks the SMB share, obviously.” | He has no idea what that means, and he will feel stupid as well as angry.
 ! 2
 = He sits down. “What sensor?” he says. For the first time today, somebody in this building is surprised.
 
@@ -402,9 +402,9 @@
 * Brandt | “He came to us with excellent letters. I never asked who wrote them.”
 * The letters | All on the same paper: Lintel Practice, A. Sill, J. Ambrose.
 ? Who recommended Mr Quoin to Meridian?
-+ Mr Quoin did, under three names | Yes. Lintel, Sill and Ambrose are all accounts of his.
-- Three respected engineers | They do not exist.
-- Mr Brandt | He only believed the letters.
++ Mr Quoin himself, under three names | Yes. Lintel, Sill and Ambrose are all accounts of his.
+- Three engineers from Lintel Practice | They do not exist.
+- Mr Brandt, who knew him from before | He only believed the letters.
 ! 3
 = Behind the door there was a warm desk and an open window. On the desk lay a train ticket for the night of the storm.
 
@@ -416,9 +416,9 @@
 * The switch for the room | Beside the door, dry, on your side of the water.
 * The rack | Thirty kilos. It has to go up onto the table.
 ? What do you do first?
-+ Turn off the electricity at the switch by the door | Yes. Never step into water that may be live. After that, two of you can lift it with straight backs.
-- Walk over and pull out the plug | You would be standing in the water with it.
-- Throw a towel over it | A wet towel conducts too.
++ Turn off the switch by the door | Yes. Never step into water that may be live. After that, two of you can lift it with straight backs.
+- Walk over quickly, and pull out the plug | You would be standing in the water with it.
+- Lift the machine onto the table with Brandt | It may be live, and thirty kilos are heavy. The water comes first.
 ! 2
 = Pell takes one end and Brandt takes the other. The machine goes up onto the table.
 
@@ -440,9 +440,9 @@
 * The archive | Maud, on the telephone: “There is no Report 88. There never was.”
 * Sensor 9 | Red.
 ? What do you do with its answer?
-+ Do not rely on it. The source does not exist, and the sensor says otherwise | Yes. An AI can invent things and sound certain. Check it against something real.
-- Trust it, because it sounds certain | Sounding certain is what it does best.
-- Ask it again until it agrees with you | Then you would only have the answer that you wanted.
++ Do not rely on it. Its source does not exist | Yes. And the sensor says otherwise. An AI can invent things and sound certain. Check it against something real.
+- Trust it. It has read more reports than you have | It has read false ones. And it can sound certain about anything.
+- Ask it to look again, and to be more careful this time | It would answer from the same false reports.
 ! 2
 = Somebody fed it false reports for a year. Brandt looks at the red light, and then at you. He turns the key himself.
 
@@ -452,8 +452,8 @@
 * The canvas | It fits the hole in the harbour painting, thread for thread.
 * His words | “Do be so kind as to ring my lawyer.”
 ? What ties Mr Quoin to the case?
-+ The piece of canvas in his bag | Yes. A polite phrase is a hint. A piece that fits, thread for thread, is evidence.
-- His grey coat | There are many grey coats.
-- His good manners | Pell has good manners. She was with you.
++ The canvas in his bag | Yes. A polite phrase is a hint. A piece that fits, thread for thread, is evidence.
+- His grey coat, seen three times | There are many grey coats.
+- His words: “Do be so kind” | A great many people are polite. Pell is, and she was with you.
 ! 2
 = Orrell's story filled the whole front page. Under it, very small, it said: “With thanks to 9 Quillon Row.” Pell cut it out, put it in the folder with the word LINTEL on the front, and closed it. Then she reached for an empty one.

@@ -254,3 +254,13 @@ button.link:hover:not(:disabled):not([aria-pressed=true]){background:none;text-d
 @media(max-width:900px){.crown{aspect-ratio:auto;padding:14px;display:grid;gap:14px}.crown svg,.ringname{display:none}.bough{display:flex;flex-wrap:wrap;gap:9px}.crown .leaf,.bough h3{position:static;transform:none}.crown .leaf{width:38px;height:38px;font-size:18px}.crown .leaf[aria-pressed=true]{transform:none}.bough h3{width:100%;text-align:start;font-size:17px}.bough h3 small{display:inline;margin-left:8px;font-size:15px}.leafcard{position:sticky;bottom:0;z-index:3;min-height:0}}
 @media(max-width:600px){.trophies{grid-template-columns:repeat(8,1fr);height:auto;padding:4px 4px 15px;border-width:0 8px 10px;background:#24160d}.trophies>*{border-bottom:5px solid #7a4e2c}.myrank .more{display:none}.gap i{font-size:12px;padding:0 2px}}
 @media(prefers-reduced-motion:reduce){.crown .leaf,.trophies .thing{transition:none}}
+
+/* The computer to take apart */
+.ticket{font-size:19px}.pcstage{position:relative;margin:0 -4px 10px;border-radius:8px;overflow:hidden;background:#14100d;border:1px solid #0006;box-shadow:inset 0 0 40px #000}
+.pc3d{display:block;width:100%;aspect-ratio:4/3;touch-action:pan-y;cursor:grab}
+.pcname{position:absolute;left:10px;top:10px;padding:4px 10px;background:#14100de6;color:#f3e7c2;font:600 15px/1.3 var(--sans);border-radius:4px;pointer-events:none}
+.pcviews{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px}.pcviews button{padding:5px 10px;font-size:15px;min-height:34px;background:#14100de6!important;color:#f3e7c2!important;border-color:#8d7a55!important}
+.pcsay{margin:0 0 10px;padding:10px 14px;background:#fff7;border-left:5px solid #2f6a4b;min-height:3.2em}.pcsay.bad{border-left-color:#8a2536}
+.pcscreen{margin:0 0 12px;padding:10px 14px;background:#0b1210;color:#cfe8dc;border-radius:6px;border:3px solid #2a2723}.pcscreen pre{margin:0;font:500 14px/1.45 var(--mono);white-space:pre-wrap;min-height:1.5em}.pcscreen p{margin:8px 0 0;font-size:16px;color:#f3e7c2}
+.lamp{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px}.lamp.CPU{background:#ff5a45;box-shadow:0 0 8px #ff5a45}.lamp.DRAM{background:#ffb020;box-shadow:0 0 8px #ffb020}.lamp.VGA{background:#fff;box-shadow:0 0 8px #fff}.lamp.BOOT{background:#4fe07a;box-shadow:0 0 8px #4fe07a}
+.pcrow{margin:0 0 14px}.pcrow h3{margin:0 0 6px;font-size:17px}.fitted{list-style:none;margin:0;padding:0}.fitted li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #0002}.fitted span{flex:1 1 180px}.fitted small{display:block;color:#4b4030}.manual{margin:0 0 12px}

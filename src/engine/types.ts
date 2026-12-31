@@ -189,7 +189,7 @@ export interface GameState {
   hintsUsed: string[];
   custody: { minutes: number; text: string }[];
   machine: MachineState;
-  linux: { cwd: string; mounts: Record<string, { source: string; volume: string; ro: boolean }>; loop: false | 'ro' | 'rw'; lines: Line[]; history: string[] };
+  linux: { cwd: string; mounts: Record<string, { source: string; volume: string; ro: boolean }>; loop: false | 'ro' | 'rw'; /** Attached without its partitions. */ flat?: boolean; lines: Line[]; history: string[] };
   winre: { cwd: string; letters: Record<string, string>; diskpart: null | { disk: boolean; volume: string | null }; lines: Line[]; history: string[]; pending: null | 'rebuildbcd' };
   /** Only in cases with an office network. */
   net: NetState | null;

@@ -66,7 +66,7 @@ export function reached(c: CaseDef, s: GameState, key: string): boolean {
     case 'open': return m.open;
     case 'strap': return m.strap;
     case 'usb': return m.usb;
-    case 'loop': return !!s.linux.loop;
+    case 'loop': return !!s.linux.loop && !s.linux.flat;
     case 'diskpart': return !!s.winre.diskpart;
     case 'screen': return m.screen === v;
     case 'bay': return m.bay === v;

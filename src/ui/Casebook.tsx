@@ -16,6 +16,8 @@ export function Casebook({ book, r, set, onJob, onClose, leave, levels, setLevel
   const [look, setLook] = useState(false);
   const right = useRef<HTMLDivElement>(null), left = useRef<HTMLHeadingElement>(null), moved = useRef(false);
   const options = useMemo(() => shuffle(s.options, `${book.id}${s.id}`), [book, s]);
+  // Clues keep their number in the save, but not their place on the page: the first one must not always be the proof.
+  const clues = useMemo(() => shuffle(s.clues.map((c, i) => ({ ...c, i })), `${s.title}${book.id}`), [book, s]);
   const all = r.seen.length === s.clues.length;
   // A new chapter begins at the top. Within a chapter the eye goes to the page where something changed.
   useEffect(() => { setPick(null); setWrongClue(null); setLook(false); left.current?.focus({ preventScroll: true }); scrollTo(0, 0); }, [r.at]);
@@ -32,7 +34,7 @@ export function Casebook({ book, r, set, onJob, onClose, leave, levels, setLevel
           <h1 ref={left} tabIndex={-1}>{s.title}</h1>
           <p className="tale"><Words>{s.story}</Words></p>
           <h2>What you can see</h2>
-          <ul className="clues">{s.clues.map((c, i) => <li key={c.name}>{r.seen.includes(i) ? <><b>{c.name}</b><p><Words>{c.text}</Words></p></> : <button onClick={() => { sfx('page'); set({ ...r, seen: [...r.seen, i] }); }}>Look at: {c.name.charAt(0).toLowerCase() + c.name.slice(1)}</button>}</li>)}</ul>
+          <ul className="clues">{clues.map(({ i, ...c }) => <li key={c.name}>{r.seen.includes(i) ? <><b>{c.name}</b><p><Words>{c.text}</Words></p></> : <button onClick={() => { sfx('page'); set({ ...r, seen: [...r.seen, i] }); }}>Look at: {c.name.charAt(0).toLowerCase() + c.name.slice(1)}</button>}</li>)}</ul>
         </article>
         <div className="page righty" ref={right}>
           {r.stage === 0 && <><h2 tabIndex={-1} data-focus>{all ? 'You have seen everything' : 'Look around first'}</h2><p>{all ? (job ? 'Before you decide anything, try this kind of thing with your own hands.' : 'Now put it together.') : 'Click on each thing in the list. You will need them soon.'}</p><button className="primary" disabled={!all} onClick={() => stage(job ? 1 : 2)}>{job ? 'Go to the workbench' : 'Go on'}</button></>}
@@ -43,7 +45,7 @@ export function Casebook({ book, r, set, onJob, onClose, leave, levels, setLevel
             {pick !== null && options[pick].ok && <button className="primary" onClick={() => stage(3)}>Prove it</button>}</section>}
           {r.stage === 3 && <section aria-label="Proof"><p className="qlabel">A detective needs proof</p><h2 tabIndex={-1} data-focus>Which of these shows it best?</h2>
             <p>{`You said: “${s.options.find((o) => o.ok)!.text}.”`}</p>
-            <div className="qpicks">{s.clues.map((c, i) => <button key={c.name} className={wrongClue === i ? 'wrong' : ''} onClick={() => { if (i === s.proof) { sfx('right'); set({ ...r, stage: 4 }); if (last) onClose(); } else { sfx('wrong'); setWrongClue(i); } }}><b>{c.name}</b><span>{c.text}</span></button>)}</div>
+            <div className="qpicks">{clues.map(({ i, ...c }) => <button key={c.name} className={wrongClue === i ? 'wrong' : ''} onClick={() => { if (i === s.proof) { sfx('right'); set({ ...r, stage: 4 }); if (last) onClose(); } else { sfx('wrong'); setWrongClue(i); } }}><b>{c.name}</b><span>{c.text}</span></button>)}</div>
             {wrongClue !== null && <p className="qnote" role="status">That is true, but it does not show it. Ask of each one: if this were different, would I have to change my answer?</p>}</section>}
           {r.stage === 4 && <section aria-label="Found"><p className="qlabel">{last ? 'Case closed' : 'In your notebook'}</p><h2 tabIndex={-1} data-focus>{s.clues[s.proof].name}</h2><p>{s.clues[s.proof].text}</p><p className="qnote">{s.found}</p>{last && <NewTrophy id={book.id} />}
             {last ? <button className="primary" onClick={leave}>Put the book back on the shelf</button> : <button className="primary" onClick={() => { sfx('page'); set({ ...r, at: r.at + 1, stage: 0, seen: [] }); }}>{r.at + 1 === book.scenes.length - 1 ? 'Turn to the last page' : 'Next chapter'}</button>}</section>}

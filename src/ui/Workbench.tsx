@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { reply, shuffle, type Job } from '../books';
+import { callFor } from '../sim/pc';
+import { PcBench } from './PcBench';
 import { sfx } from './sound';
 
 /** A job to do with your hands. `onDone` hears whether it worked at the first try. */
@@ -8,14 +10,15 @@ export function Workbench({ job, seed, onDone, next }: { job: Job; seed: string;
   const [misses, setMisses] = useState(0);
   const first = useRef(true);
   const work = (ok: boolean) => { sfx(ok ? 'right' : 'wrong'); if (ok) setSolved(true); else { if (!solved) first.current = false; setMisses(misses + 1); } };
+  const call = callFor(seed);
   const View = job.parts.length ? Parts : job.steps.length ? Steps : Typing;
   return (
     <section className="workbench" aria-label="Workbench">
       <p className="qlabel">Your turn at the workbench</p>
       <h2 tabIndex={-1} data-focus>{job.title}</h2>
-      <p>{job.goal}</p>
-      <View job={job} seed={seed} work={work} solved={solved} />
-      {solved && <div className="qnote" role="status"><b>It works.</b> {job.done}{first.current && <> <b>You did it without help, so its leaf lights up on your skill tree.</b></>}</div>}
+      {job.sim === 'pc' ? <PcBench call={call} work={work} solved={solved} /> : <><p>{job.goal}</p>
+      <View job={job} seed={seed} work={work} solved={solved} /></>}
+      {solved && <div className="qnote" role="status"><b>It works.</b> {job.sim && seed.startsWith('practice') ? 'You found it by looking, trying and reading what the machine said.' : job.done}{first.current && <> <b>You did it without help, so its leaf lights up on your skill tree.</b></>}</div>}
       {solved && <button className="primary" onClick={() => onDone(first.current)}>{next}</button>}
     </section>);
 }
@@ -43,14 +46,14 @@ function Parts({ job, seed, work, solved }: V) {
 }
 
 function Steps({ job, seed, work, solved }: V) {
-  const [n, setN] = useState(0);
+  const [did, setDid] = useState<number[]>([]);
   const [early, setEarly] = useState<number | null>(null);
-  const left = useMemo(() => shuffle(job.steps.map((_, i) => i), `${seed}${job.id}`), [job, seed]).filter((i) => i >= n);
+  const left = useMemo(() => shuffle(job.steps.map((_, i) => i), `${seed}${job.id}`), [job, seed]).filter((i) => !did.includes(i));
   return <>
-    <p className="fine">Which step comes next? Click it.</p>
-    {n > 0 && <ol className="did">{job.steps.slice(0, n).map((s) => <li key={s.text}><b>{s.text}</b><span>{s.then}</span></li>)}</ol>}
+    <p className="fine">Which step comes next? Click it. Sometimes more than one is right.</p>
+    {did.length > 0 && <ol className="did">{did.map((i) => job.steps[i]).map((s) => <li key={s.text}><b>{s.text}</b><span>{s.then}</span></li>)}</ol>}
     {early !== null && <p className="qnote" role="status"><b>Too early: {job.steps[early].text.replace(/[.:].*/, '').toLowerCase()}.</b> {job.steps[early].early}</p>}
-    {!solved && <div className="qpicks">{left.map((i) => <button key={i} onClick={() => { if (i !== n) { setEarly(i); work(false); return; } setEarly(null); setN(n + 1); if (n + 1 === job.steps.length) work(true); else sfx('right'); }}>{job.steps[i].text}</button>)}</div>}
+    {!solved && <div className="qpicks">{left.map((i) => <button key={i} onClick={() => { if (!job.steps[i].needs.every((k) => did.includes(k))) { setEarly(i); work(false); return; } setEarly(null); setDid([...did, i]); if (did.length + 1 === job.steps.length) work(true); else sfx('right'); }}>{job.steps[i].text}</button>)}</div>}
   </>;
 }
 
@@ -64,7 +67,7 @@ function Typing({ job, work, solved }: V) {
   const run = () => {
     const r = reply(job, t, line);
     if (!r.ok) { setNote(r.note); setStuck(stuck + 1); work(false); return; }
-    setLog([...log, { line, out: t.answer }]); setLine(''); setNote(''); setStuck(0);
+    setLog([...log, { line, out: r.answer }]); setLine(''); setNote(''); setStuck(0);
     if (n + 1 === job.tasks.length) work(true); else sfx('right');
   };
   return <>
