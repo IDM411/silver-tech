@@ -11,6 +11,8 @@ export interface EvidenceDef {
   id: string;
   title: string;
   kind: EvidenceKind;
+  /** One of the case's groups. */
+  group: string;
   source: string;
   text: string;
   /** Observations that must all have been made before the item is entered in the notebook. */
@@ -58,6 +60,8 @@ export interface CharacterDef {
   id: string;
   name: string;
   role: string;
+  /** Who they are in one or two plain sentences. */
+  who: string;
   look: string;
   portrait: { skin: string; hair: string; coat: string; style: string };
   greeting: string;
@@ -118,6 +122,9 @@ export interface CaseDef {
   loose: { id: string; text: string; needs: string[] }[];
   exhibits: { id: string; title: string; needs: string[]; note: string; rows: string[][]; gives: string[] }[];
   hints: Hint[];
+  groups: { id: string; title: string }[];
+  others: { name: string; role: string; who: string; needs?: string[] }[];
+  theoryGroups: Record<TheoryDef['kind'], string>;
   evidence: EvidenceDef[];
   theories: TheoryDef[];
   characters: CharacterDef[];

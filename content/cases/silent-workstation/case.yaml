@@ -35,6 +35,19 @@ loose:
   - id: harbourmaster
     text: Orrell went to meet a source she calls the Harbourmaster. Nothing on the drive says who that is.
     needs: [file.plan]
+# How evidence is sorted wherever it is listed.
+groups:
+  - { id: errors, title: Errors and odd settings }
+  - { id: events, title: Records of events }
+  - { id: checks, title: Tests and checks }
+  - { id: said, title: What witnesses said }
+  - { id: papers, title: Orrell's own papers }
+theoryGroups: { fault: What broke, cause: How it happened, inference: When it happened, person: Who was involved }
+# People in the story who cannot be questioned.
+others:
+  - { name: Tamsin Orrell, role: Missing reporter, who: "The computer is hers. She was last seen on Thursday evening." }
+  - { name: Pell, role: Your boss, who: "She runs the detective agency at 9 Quillon Row, and she checks your report." }
+  - { name: Lintel, role: Unknown, who: "A name on the USB stick and in the ledger. Nobody will say who they are.", needs: [fw.log, file.ledger] }
 exhibits:
   - id: register
     title: Courier door register

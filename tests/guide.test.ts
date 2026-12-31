@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { silentWorkstation as c } from '../src/case001';
 import { lessons } from '../src/curriculum/curriculum';
 import { fromSave, toSave } from '../src/engine/engine';
-import { ahead, chapters, current, isDone, newGuide, readGuide, steps, type Step } from '../src/guide';
+import { ahead, current, isDone, newGuide, readGuide, steps, type Step } from '../src/guide';
 import { TOOLS } from '../src/ui/ctx';
 import { glossary, split } from '../src/ui/Words';
-import { defend, Player, writeUp } from './play';
+import { defend, Player } from './play';
 
 /** What a player does at each step that has no command to run. */
 const DO: Record<string, (p: Player) => void> = {
@@ -22,21 +22,21 @@ const DO: Record<string, (p: Player) => void> = {
   dockclone: (p) => p.do({ type: 'move', drive: 'clone', to: 'dock' }), fit: (p) => { p.do({ type: 'move', drive: 'clone', to: 'bay' }); p.bench('plug'); },
   uefi: (p) => { p.do({ type: 'power', key: 'setup' }); p.do({ type: 'firmwareSet', set: { mode: 'uefi' } }); p.do({ type: 'firmwareExit', save: true }); }, second: (p) => p.do({ type: 'power', key: 'none' }),
   stick: (p) => { p.bench('usb'); p.do({ type: 'power', key: 'none' }); }, restored: (p) => { p.bench('usb'); p.do({ type: 'power', key: 'none' }); },
-  tiessd: (p) => p.tie('e-smart', 'ssd', 'contradicts'), tiefaults: (p) => { p.tie('e-fwboot', 'legacy'); p.tie('e-gpt', 'legacy'); p.tie('e-esp', 'bcd'); p.tie('e-deleted', 'bcd'); },
-  tieinnocent: (p) => { p.tie('e-cmos', 'battery', 'contradicts'); p.tie('e-syslog', 'update', 'contradicts'); p.tie('e-syslog', 'unplug', 'contradicts'); },
-  tieclock: (p) => { p.tie('e-clock', 'clock'); p.tie('e-fwlog', 'clock'); }, tiewho: (p) => { p.tie('e-badge', 'vance'); p.tie('e-fwlog', 'vance'); p.tie('e-fwlog', 'hand'); p.tie('e-deleted', 'hand'); },
   reportintro: (p) => p.section('faults', ['legacy', 'bcd'], ['e-fwboot', 'e-esp', 'e-restored']),
-  // Exactly the citations that the last hint names.
-  reportrest: (p) => { writeUp(p, { faults: [['legacy', 'bcd'], ['e-fwboot', 'e-esp', 'e-restored']], nature: [['hand'], ['e-fwlog', 'e-syslog']], when: [['t2336'], ['e-fwlog', 'e-clock']], who: [['vance'], ['e-badge', 'e-fwlog']], statements: [['untouched', 'left'], ['e-badge', 'e-fwlog']], orrell: [['planned'], ['e-plan', 'e-badge']], remedy: [['password', 'secure', 'preserve'], ['e-fwnopw']] }); p.do({ type: 'submit' }); },
+  // Exactly what the last hint in each step names.
+  repnature: (p) => p.section('nature', ['hand'], ['e-fwlog', 'e-syslog']), repwhen: (p) => p.section('when', ['t2336'], ['e-fwlog', 'e-clock']), repwho: (p) => p.section('who', ['vance'], ['e-badge', 'e-fwlog']),
+  repsaid: (p) => p.section('statements', ['untouched', 'left'], ['e-badge', 'e-fwlog']), reporrell: (p) => p.section('orrell', ['planned'], ['e-plan', 'e-badge']), repremedy: (p) => p.section('remedy', ['password', 'secure', 'preserve'], ['e-fwnopw']),
+  submitreport: (p) => p.do({ type: 'submit' }),
   defend,
 };
-const play = (p: Player, t: Step) => { if (t.cmd) p.do({ type: t.shell ?? 'linux', line: t.cmd }); else DO[t.id]?.(p); };
+const play = (p: Player, t: Step) => { if (t.cmd) p.do({ type: t.shell ?? 'linux', line: t.cmd }); else if (t.link) p.tie(t.link.from, t.link.to, t.link.rel); else DO[t.id]?.(p); };
 
 describe('the guide', () => {
   it('leads from the first question to a closed case, each step finished by its own action and not before', () => {
     const p = new Player('apprentice');
     for (const t of steps) {
       if (t.done) expect(isDone(c, p.s, t), `${t.id} before`).toBe(false);
+      for (const o of t.link?.options ?? []) expect(p.s.evidence, `${t.id} offers evidence that has been found`).toContain(o.id);
       play(p, t);
       if (t.done) expect(isDone(c, p.s, t), `${t.id} after`).toBe(true);
     }
@@ -45,7 +45,7 @@ describe('the guide', () => {
   it('points at real tools and lessons, explains every result and has one right answer per question', () => {
     expect(new Set(steps.map((t) => t.id)).size).toBe(steps.length);
     for (const t of steps) {
-      if (t.tool) expect(TOOLS.map((x) => x.id as string)).toContain(t.tool);
+      expect(t.do ?? t.link, t.id).toBeTruthy(); if (t.tool) expect(TOOLS.map((x) => x.id as string)).toContain(t.tool);
       if (t.lesson) expect(lessons.map((l) => l.id)).toContain(t.lesson);
       expect(!!t.done, t.id).toBe(!t.button); if (t.done) expect(t.see, t.id).toBeTruthy();
       if (t.cmd) { expect(t.parts?.length, t.id).toBeGreaterThan(0); for (const x of t.parts!) expect(x, `${t.id}: a comma split this in two`).toHaveLength(2); }
@@ -55,7 +55,7 @@ describe('the guide', () => {
   it('explains every abbreviation it uses', () => {
     const known = new Set(glossary.flatMap((g) => g.word.split(/[\s-]/)));
     const ok = new Set(['LINTEL', 'MB', 'GB', 'PASSED', 'DISKPART', 'SYSTEM', 'LOG', 'CD', 'S', 'F2']);
-    for (const t of steps) for (const w of [t.do, t.why, t.see ?? ''].join(' ').match(/\b[A-Z]{2,}\b/g) ?? []) expect(known.has(w) || ok.has(w), `${t.id}: ${w}`).toBe(true);
+    for (const t of steps) for (const w of [t.do ?? '', t.link?.idea ?? '', t.why, t.see ?? ''].join(' ').match(/\b[A-Z]{2,}\b/g) ?? []) expect(known.has(w) || ok.has(w), `${t.id}: ${w}`).toBe(true);
   });
   it('keeps its place in a save, and switches on for beginners with an older save', () => {
     const p = new Player('apprentice'); const g = { on: true, seen: ['welcome'] };
@@ -67,7 +67,17 @@ describe('the guide', () => {
     const p = new Player('apprentice'); for (const t of steps.slice(0, 7)) play(p, t);
     expect(ahead(c, p.s, newGuide(p.s))).toEqual(steps.slice(0, 7).map((t) => t.id));
   });
-  it('gives less help as it goes on', () => { const n = (i: number) => chapters[i].steps.filter((t) => t.stuck).length; expect(n(1) + n(2) + n(3)).toBe(0); expect(n(8)).toBeGreaterThan(3); });
+  it('asks for one link at a time on the board, and quotes the report and the evidence in their own words', () => {
+    const board = steps.filter((t) => t.tool === 'board' && t.done); expect(board).toHaveLength(14);
+    for (const t of board) { expect(t.link, t.id).toBeTruthy(); if (t.link!.options) expect(t.link!.options.filter((o) => o.ok).map((o) => o.id), t.id).toEqual([t.link!.from]); }
+    const words = new Set([...c.evidence.map((e) => e.title), ...c.report.flatMap((r) => [r.title, ...r.options.map((o) => o.text)])]);
+    for (const t of steps.filter((x) => x.id.startsWith('rep'))) for (const m of t.stuck!.at(-1)!.matchAll(/“([^”]+)”/g)) expect(words.has(m[1]), `${t.id}: ${m[1]}`).toBe(true);
+  });
+  it('keeps the place of a player who was part of the way through the old board steps', () => {
+    const p = new Player('apprentice'); const upTo = (id: string) => steps.slice(0, steps.findIndex((t) => t.id === id)).map((t) => t.id);
+    expect(current(readGuide({ on: true, seen: upTo('legacy1') }, p.s))!.id).toBe('legacy1');
+    expect(current(readGuide({ on: true, seen: [...upTo('legacy1'), 'tiefaults'] }, p.s))!.id).toBe('clearbattery');
+  });
 });
 describe('plain words', () => {
   it('marks the longest match once, and leaves paths and commands alone', () => {

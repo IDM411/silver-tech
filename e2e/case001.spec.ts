@@ -59,6 +59,7 @@ test('the case can be played from the briefing to the epilogue', async ({ page: 
   await tie(p, 'CMOS battery reads 3.02 V', 'The CMOS battery ran down and the firmware lost its settings.', 'It contradicts');
   await expect(p.locator('.standing')).toContainText('Vance came in at 23:28'); await expect(p.locator('.react-flow__edge')).toHaveCount(5); await shot(p, '11-board'); await accessible(p, 'board');
   // Pull a thread by hand.
+  await p.locator('.tray summary', { hasText: 'Records of events' }).click();
   await p.locator('.tray').getByRole('button', { name: 'Windows log for Thursday' }).click(); await p.locator('.tray').getByRole('button', { name: 'Orrell disabled her own machine before she left.' }).click();
   await p.locator('.react-flow__controls-fitview').click(); await p.waitForTimeout(500);
   const a = (await p.locator('.react-flow__node', { hasText: 'Windows log for Thursday' }).locator('.react-flow__handle').boundingBox())!, b = (await p.locator('.react-flow__node', { hasText: 'Orrell disabled' }).locator('.react-flow__handle').boundingBox())!;

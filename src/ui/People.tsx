@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { met } from '../engine/engine';
 import type { CharacterDef } from '../engine/types';
 import { useGame } from './ctx';
+import { EvidenceOptions } from './evidence';
 
 export function Portrait({ p }: { p: CharacterDef }) {
   const { skin, hair, coat, style } = p.portrait;
@@ -49,7 +50,7 @@ export function People() {
           <h2>Put evidence to {p.name.split(' ')[0]}</h2>
           {s.evidence.length ? <form className="row" data-g="present" onSubmit={(e) => { e.preventDefault(); if (show) act({ type: 'present', who, evidence: show }); }}>
             <label className="sr" htmlFor="show">Evidence</label>
-            <select id="show" value={show} onChange={(e) => setShow(e.target.value)}><option value="">Choose an item</option>{s.evidence.map((id) => <option key={id} value={id}>{c.evidence.find((e) => e.id === id)!.title}</option>)}</select>
+            <select id="show" value={show} onChange={(e) => setShow(e.target.value)}><option value="">Choose an item</option><EvidenceOptions c={c} s={s} /></select>
             <button disabled={!show}>Show it</button></form> : <p>You have nothing to show yet.</p>}
         </section>
       </div>

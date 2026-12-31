@@ -1,7 +1,7 @@
 /** The guided walkthrough: which step the player is on, and whether it has been done. Never changes the game. */
 import data from '../content/cases/silent-workstation/guide.yaml';
 import { theoryStatus } from './engine/engine';
-import type { CaseDef, GameState, Groups } from './engine/types';
+import type { CaseDef, GameState, Groups, Relation } from './engine/types';
 
 export interface Step {
   id: string;
@@ -9,7 +9,7 @@ export interface Step {
   tool?: string;
   /** Names in data-g attributes, separated by spaces. */
   target?: string;
-  do: string;
+  do?: string;
   why: string;
   /** Steps without this are for reading, and end with a button. */
   done?: Groups;
@@ -19,6 +19,10 @@ export interface Step {
   shell?: 'linux' | 'winre';
   parts?: [string, string][];
   stuck?: string[];
+  /** What a longer step is made of, as [name, key]. */
+  track?: [string, string][];
+  /** One link on the evidence board. */
+  link?: { from: string; to: string; rel: Relation; idea: string; q?: string; options?: { id: string; ok?: boolean; note: string }[] };
   ask?: { q: string; options: { text: string; ok?: boolean; note: string }[] };
   lesson?: string;
 }
@@ -27,14 +31,19 @@ export const steps = chapters.flatMap((c) => c.steps);
 
 export interface GuideState { on: boolean; seen: string[] }
 export const newGuide = (s: GameState): GuideState => ({ on: s.difficulty === 'apprentice', seen: [] });
+/** Steps that were split up. A save from before then keeps its place. */
+const WAS: Record<string, string[]> = {
+  tiefaults: ['legacy1', 'legacy2', 'bcd1', 'bcd2'], tieinnocent: ['clearbattery', 'clearupdate', 'clearplug'], tieclock: ['clock1', 'clock2'], tiewho: ['who1', 'who2', 'hand1', 'hand2'],
+  reportrest: ['repnature', 'repwhen', 'repwho', 'repsaid', 'reporrell', 'repremedy', 'submitreport'],
+};
 export function readGuide(x: unknown, s: GameState): GuideState {
   const g = x as GuideState | undefined;
-  return g && typeof g.on === 'boolean' && Array.isArray(g.seen) ? { on: g.on, seen: g.seen.filter((i) => steps.some((t) => t.id === i)) } : newGuide(s);
+  return g && typeof g.on === 'boolean' && Array.isArray(g.seen) ? { on: g.on, seen: g.seen.flatMap((i) => WAS[i as string] ?? [i]).filter((i) => steps.some((t) => t.id === i)) } : newGuide(s);
 }
 
 /**
  * A key is an observation, an item of evidence, a settled theory, or a fact about the bench:
- * plugged, open, strap, usb, loop, diskpart, screen:x, bay:x, dock:x, mount:x, letter:x, ran:x, saved:uefi, filled:x, phase:x.
+ * plugged, open, strap, usb, loop, diskpart, screen:x, bay:x, dock:x, mount:x, letter:x, ran:x, saved:uefi, chosen:x, cited:x:n, tie:x>y, phase:x.
  * An exclamation mark in front turns it round.
  */
 export function reached(c: CaseDef, s: GameState, key: string): boolean {
@@ -55,7 +64,9 @@ export function reached(c: CaseDef, s: GameState, key: string): boolean {
     case 'letter': return Object.values(s.winre.letters).includes(v);
     case 'ran': return [...s.linux.history, ...s.winre.history].some((l) => l.trim().toLowerCase().replace(/\s+/g, ' ').startsWith(v));
     case 'saved': return m.fw.mode === v;
-    case 'filled': return !!s.report.choices[v]?.length && !!s.report.cites[v]?.length;
+    case 'chosen': return !!s.report.choices[v]?.length;
+    case 'cited': { const [id, n] = v.split(':'); return (s.report.cites[id]?.length ?? 0) >= +n; }
+    case 'tie': { const [from, to] = v.split('>'); return s.ties.some((x) => x.from === from && x.to === to && x.verdict === 'holds'); }
     case 'phase': return s.phase === v;
   }
   return s.obs.includes(key) || s.evidence.includes(key) || (c.theories.some((t) => t.id === key) && theoryStatus(c, s, key) !== 'open');

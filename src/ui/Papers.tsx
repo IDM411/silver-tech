@@ -3,6 +3,7 @@ import { challenges, hard, MAX_CITES, objectiveDone, theoryStatus } from '../eng
 import { clockAt } from '../sim/time';
 import { lessons } from '../curriculum/curriculum';
 import { standing, useGame } from './ctx';
+import { EvidenceOptions, grouped, nameOf } from './evidence';
 import { Words } from './Words';
 
 const times = (n: number) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
@@ -43,7 +44,6 @@ export function CaseFile() {
   );
 }
 
-const KINDS = [['Findings and facts', ['finding', 'fact']], ['Circumstantial', ['circumstantial']], ['What people said', ['claim']]] as const;
 export function Notebook() {
   const { c, s, act, go } = useGame();
   const [text, setText] = useState('');
@@ -53,8 +53,8 @@ export function Notebook() {
       <div className="pages">
         <section className="paper">
           {!s.evidence.length && <p>Discoveries are written here as you make them.</p>}
-          {KINDS.map(([name, kinds]) => { const items = c.evidence.filter((e) => s.evidence.includes(e.id) && (kinds as readonly string[]).includes(e.kind)); return items.length > 0 && <div key={name}><h2>{name}</h2>{items.map((e) => { const st = standing(c, s, e); const l = lessons.find((x) => x.id === e.concept); return (
-            <article key={e.id} className="entry"><h3>{e.title} <span className={`tag ${st.tone}`}>{st.label}</span></h3><p><Words>{e.text}</Words></p><p className="fine">{e.source}. <button className="link" onClick={() => go('board', e.id)}>Use on the board</button>{l && <> <button className="link" onClick={() => go('library', l.id)}>Look up: {l.title}</button></>}</p></article>); })}</div>; })}
+          {grouped(c, s).map(({ id: g, title: name, items }) => <div key={g}><h2>{name}</h2>{items.map((e) => { const st = standing(c, s, e); const l = lessons.find((x) => x.id === e.concept); return (
+            <article key={e.id} className="entry"><h3>{nameOf(e)} <span className={`tag ${st.tone}`}>{st.label}</span></h3><p><Words>{e.text}</Words></p><p className="fine">{e.source}. <button className="link" onClick={() => go('board', e.id)}>Use on the board</button>{l && <> <button className="link" onClick={() => go('library', l.id)}>Look up: {l.title}</button></>}</p></article>); })}</div>)}
         </section>
         <section className="paper lined">
           <h2>Your own notes</h2>
@@ -88,7 +88,7 @@ export function Report() {
               {r.options.map((o) => <label key={o.id}><input type={r.multi ? 'checkbox' : 'radio'} name={r.id} checked={ch.includes(o.id)} onChange={(e) => act({ type: 'draft', section: r.id, choices: r.multi ? (e.target.checked ? [...ch, o.id] : ch.filter((x) => x !== o.id)) : [o.id] })} /><span>{o.text}</span></label>)}</fieldset>
             <div className="cites"><h3>Evidence cited</h3>
               {ci.map((id) => { const n = c.evidence.find((e) => e.id === id)!.title; return <button key={id} className="chip" aria-label={`Remove ${n}`} onClick={() => act({ type: 'draft', section: r.id, cites: ci.filter((x) => x !== id) })}>{n} ×</button>; })}
-              {ci.length < MAX_CITES && <select aria-label={`Cite evidence for ${r.title}`} value="" onChange={(e) => e.target.value && act({ type: 'draft', section: r.id, cites: [...ci, e.target.value] })}><option value="">{s.evidence.length ? 'Cite an item' : 'No evidence yet'}</option>{s.evidence.filter((id) => !ci.includes(id)).map((id) => <option key={id} value={id}>{c.evidence.find((e) => e.id === id)!.title}</option>)}</select>}
+              {ci.length < MAX_CITES && <select aria-label={`Cite evidence for ${r.title}`} value="" onChange={(e) => e.target.value && act({ type: 'draft', section: r.id, cites: [...ci, e.target.value] })}><option value="">{s.evidence.length ? 'Cite an item' : 'No evidence yet'}</option><EvidenceOptions c={c} s={s} without={ci} /></select>}
             </div>
             {res && s.difficulty !== 'master' && <p className={`margin ${res.verdict}`}><b>Pell:</b> {res.verdict === 'proven' ? r.proven : r.returned}</p>}
           </section>);

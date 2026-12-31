@@ -1,4 +1,5 @@
 - id: c-falk-working
+  group: said
   title: "“It worked perfectly when she left”"
   kind: claim
   source: Desmond Falk
@@ -7,6 +8,7 @@
   supports: [[e-syslog]]
   settled: { supported: "Falk was right about this. Windows started normally on Thursday morning, logged no disk faults and was shut down in the ordinary way at 18:02." }
 - id: c-falk-untouched
+  group: said
   title: "“Nobody has touched it since”"
   kind: claim
   source: Desmond Falk
@@ -15,6 +17,7 @@
   contradicts: [e-cycles, e-fwlog, c-falk-attempt]
   settled: { contradicted: "The machine was used after she left. Whether Falk was lying or merely did not know is a separate question." }
 - id: c-falk-attempt
+  group: said
   title: Falk pressed the power button on Friday
   kind: claim
   source: Desmond Falk
@@ -23,6 +26,7 @@
   supports: [[e-fwlog, e-cycles]]
   settled: { supported: "There is one failed start on Friday morning and he has owned up to it. Note the time the firmware gives it: 07:09. His own account says ten past eight, and the door register has him outside until 08:04." }
 - id: c-achter-update
+  group: said
   title: Firmware was updated on Wednesday
   kind: claim
   source: Ruben Achterberg
@@ -31,12 +35,14 @@
   supports: [[e-fwlog]]
   settled: { supported: "Entry 408 records the update on Wednesday at 16:12, as he said." }
 - id: c-okonjo-unplug
+  group: said
   title: Okonjo unplugged the desk strip
   kind: claim
   source: Beatriz Okonjo
   text: Okonjo unplugged the power strip under Orrell's desk to use the vacuum cleaner at about nine on Thursday, and plugged it back in.
   when: [say.okonjo.unplug]
 - id: c-okonjo-dark
+  group: said
   title: "“The computer was off when I got to her desk”"
   kind: claim
   source: Beatriz Okonjo
@@ -45,6 +51,7 @@
   supports: [[e-syslog]]
   settled: { supported: "Windows had shut down at 18:02, three hours before she reached the desk." }
 - id: c-vance-left
+  group: said
   title: "“I left at seven and went to dinner”"
   kind: claim
   source: Corin Vance
@@ -53,6 +60,7 @@
   contradicts: [e-badge]
   settled: { contradicted: "He did leave at 19:02. His badge came back at 23:28 and left again at 00:03." }
 - id: c-vance-alibi
+  group: said
   title: "“The change was made at 22:56, before I arrived”"
   kind: claim
   source: Corin Vance
@@ -62,6 +70,7 @@
   settled: { contradicted: "The clock that wrote 22:56 was an hour slow when it did so. The change was made at 23:56, with Vance in the building." }
   replies: { e-fwlog: "“The log is what he is leaning on,” Pell says. “You need something from outside the log that tells you whether its clock was right.”", e-badge: "“The register agrees with him. He came in at 23:28 and the log says 22:56. One of those clocks needs examining.”" }
 - id: c-vance-admission
+  group: said
   title: Vance admits using the stick
   kind: claim
   source: Corin Vance
@@ -70,6 +79,7 @@
   supports: [[e-fwlog]]
   settled: { supported: "His account matches the log entry by entry: Setup, Secure Boot, the stick, Setup again, boot mode, power off." }
 - id: e-symptom
+  group: errors
   title: "“No bootable device found”"
   kind: finding
   source: Workstation bench
@@ -77,18 +87,21 @@
   when: [boot.nodevice]
   concept: bootchain
 - id: e-dust
+  group: checks
   title: Unbroken dust on the case
   kind: finding
   source: Workstation bench
   text: The dust across the side panel join was unbroken before we opened it. Nobody had been inside the case recently.
   when: [seam.seen]
 - id: e-port
+  group: checks
   title: A wiped USB port
   kind: circumstantial
   source: Workstation bench
   text: The left front USB port is clean while its neighbour is full of dust. Something was plugged in there not long ago.
   when: [usb.seen]
 - id: e-psu
+  group: checks
   title: Power supply within tolerance
   kind: finding
   source: Workstation bench
@@ -96,6 +109,7 @@
   when: [psu.tested]
   concept: power
 - id: e-cmos
+  group: checks
   title: CMOS battery reads 3.02 V
   kind: finding
   source: Workstation bench
@@ -103,6 +117,7 @@
   when: [battery.tested]
   concept: power
 - id: e-fwstorage
+  group: checks
   title: Firmware can see the drive
   kind: finding
   source: Firmware setup
@@ -110,6 +125,7 @@
   when: [fw.storage]
   concept: drivehealth
 - id: e-fwboot
+  group: errors
   title: Boot mode is Legacy only
   kind: finding
   source: Firmware setup
@@ -117,6 +133,7 @@
   when: [fw.boot]
   concept: uefi
 - id: e-fwnopw
+  group: errors
   title: No firmware password
   kind: finding
   source: Firmware setup
@@ -124,6 +141,7 @@
   when: [fw.security]
   concept: uefi
 - id: e-clock
+  group: errors
   title: Firmware clock is one hour slow
   kind: finding
   source: Firmware setup
@@ -131,6 +149,7 @@
   when: [fw.main]
   concept: clock
 - id: e-fwlog
+  group: events
   title: Firmware event log
   kind: fact
   source: Firmware setup
@@ -142,6 +161,7 @@
   when: [fw.log]
   concept: clock
 - id: e-smart
+  group: checks
   title: Drive health is good
   kind: finding
   source: Bench terminal
@@ -149,6 +169,7 @@
   when: [smart.health]
   concept: drivehealth
 - id: e-cycles
+  group: events
   title: Two power-ons nobody mentioned
   kind: finding
   source: Bench terminal and Halyard report
@@ -156,6 +177,7 @@
   when: [smart.cycles, doc.monitor]
   concept: drivehealth
 - id: e-gpt
+  group: checks
   title: The disk uses GPT
   kind: finding
   source: Partition table
@@ -163,6 +185,7 @@
   when: [drive.gpt]
   concept: partitions
 - id: e-image
+  group: checks
   title: Verified image of the drive
   kind: finding
   source: Bench terminal
@@ -170,6 +193,7 @@
   when: [image.verified]
   concept: handling
 - id: e-esp
+  group: errors
   title: The boot store is missing
   kind: finding
   source: EFI system partition
@@ -177,6 +201,7 @@
   when: [esp.listed]
   concept: bootchain
 - id: e-deleted
+  group: errors
   title: A deleted boot store
   kind: finding
   source: EFI system partition
@@ -184,6 +209,7 @@
   when: [esp.deleted]
   concept: bootchain
 - id: e-bcderror
+  group: errors
   title: "A second fault: error 0xc000000f"
   kind: finding
   source: Workstation bench
@@ -191,6 +217,7 @@
   when: [boot.bcderror]
   concept: bootchain
 - id: e-ntfs
+  group: checks
   title: Orrell's files are intact
   kind: finding
   source: Windows partition
@@ -198,6 +225,7 @@
   when: [ntfs.readable]
   concept: partitions
 - id: e-syslog
+  group: events
   title: Windows log for Thursday
   kind: fact
   source: System event log
@@ -205,6 +233,7 @@
   when: [file.events]
   concept: eventlogs
 - id: e-badge
+  group: events
   title: Courier door register
   kind: fact
   source: Door controller
@@ -213,30 +242,35 @@
     from 20:01 to 22:15, Achterberg from 21:08 to 23:06. Vance left at 19:02, returned at 23:28 and left at 00:03.
   when: [doc.register]
 - id: e-switch
+  group: events
   title: Achterberg's switch session
   kind: fact
   source: Network switch log
   text: Achterberg was logged in at the basement switch from 22:41 to 23:02 and confirmed steps by hand at 22:55 and 22:58.
   when: [doc.switch]
 - id: e-draft
+  group: papers
   title: The Meridian draft and ledger
   kind: fact
   source: Orrell's documents
   text: Orrell's article says Meridian Harbour Group paid to have flood surveys altered. The ledger shows payments to a firm called Lintel Practice that has no office and no staff. Meridian is also negotiating to buy the Courier.
   when: [file.draft, file.ledger]
 - id: e-plan
+  group: papers
   title: Orrell planned to go
   kind: fact
   source: Orrell's notes
   text: Her notes for Thursday plan a 19:20 train to the coast to meet a source, with her telephone off until Saturday. She expected to work on the draft again on Monday, on this machine.
   when: [file.plan]
 - id: e-vmail
+  group: papers
   title: Vance asked about the draft
   kind: circumstantial
   source: Orrell's mail
   text: On Thursday afternoon Vance asked Orrell whether any copy of the draft existed away from her desk, and whether it could wait until Monday.
   when: [file.vmail]
 - id: e-restored
+  group: checks
   title: The clone starts
   kind: finding
   source: Workstation bench

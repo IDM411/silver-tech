@@ -3,17 +3,16 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { parse } from 'yaml';
 
-type Step = { id: string; title: string; target?: string; cmd?: string; button?: string; ask?: { options: { text: string; ok?: boolean }[] } };
+type Link = { from: string; rel: string; options?: { id: string; ok?: boolean; note: string }[] };
+type Step = { id: string; title: string; link?: Link; target?: string; cmd?: string; button?: string; ask?: { options: { text: string; ok?: boolean }[] } };
 const steps = (parse(readFileSync('content/cases/silent-workstation/guide.yaml', 'utf8')) as { steps: Step[] }[]).flatMap((c) => c.steps);
+const titles = Object.fromEntries((parse(readFileSync('content/cases/silent-workstation/evidence.yaml', 'utf8')) as { id: string; title: string }[]).map((e) => [e.id, e.title]));
+// Many computers are set to dark, and the board once turned black there.
+test.use({ colorScheme: 'dark' });
 const shot = (p: Page, n: string) => (process.env.SHOTS ? p.screenshot({ path: `${process.env.SHOTS}/${n}.png` }) : Promise.resolve());
 const accessible = async (p: Page, where: string) => {
   const r = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).exclude('.react-flow__attribution').analyze();
   expect.soft(r.violations.map((v) => `${where}: ${v.id} ${v.nodes.slice(0, 3).map((n) => `${n.target} ${n.any[0]?.message ?? ''}`).join(' | ')}`)).toEqual([]);
-};
-const tie = async (p: Page, from: string, to: RegExp, rel = 'It supports') => {
-  const f = p.locator('.tieform'); await f.getByLabel('Evidence').selectOption({ label: from });
-  const value = await f.getByLabel('Theory or claim').locator('option', { hasText: to }).getAttribute('value');
-  await f.getByLabel('Theory or claim').selectOption(value!); await f.getByRole('button', { name: rel }).click();
 };
 const section = async (p: Page, h: string, choices: string[], cites: string[]) => {
   const r = p.getByRole('region', { name: h, exact: true }); for (const x of choices) await r.getByLabel(x).check(); for (const x of cites) await r.getByRole('combobox').selectOption({ label: x });
@@ -25,21 +24,19 @@ const BY_HAND: Record<string, (p: Page) => Promise<unknown>> = {
   uefi: async (p) => { for (const g of ['setup', 'page:boot', 'mode:uefi', 'save']) await p.locator(`[data-g="${g}"]`).click(); },
   events: async (p) => { await p.locator('.crumbs').getByRole('button', { name: 'Windows' }).click(); for (const g of ['Windows', 'System32', 'winevt', 'Logs', 'System.evtx']) await p.locator(`[data-g="f:${g}"]`).click(); },
   draft: async (p) => { await p.locator('.crumbs').getByRole('button', { name: 'Windows' }).first().click(); for (const g of ['Users', 'torrell', 'Documents', 'Meridian', 'draft-7.txt', 'payments.csv']) await p.locator(`[data-g="f:${g}"]`).click(); },
-  tiessd: (p) => tie(p, 'Drive health is good', /drive has failed/, 'It contradicts'),
-  tiefaults: async (p) => { for (const e of ['Boot mode is Legacy only', 'The disk uses GPT']) await tie(p, e, /legacy boot/); for (const e of ['The boot store is missing', 'A deleted boot store']) await tie(p, e, /configuration store is missing/); },
-  tieinnocent: async (p) => { await tie(p, 'CMOS battery reads 3.02 V', /battery ran down/, 'It contradicts'); await tie(p, 'Windows log for Thursday', /firmware update broke/, 'It contradicts'); await tie(p, 'Windows log for Thursday', /strip was unplugged/, 'It contradicts'); },
-  tieclock: async (p) => { for (const e of ['Firmware clock is one hour slow', 'Firmware event log']) await tie(p, e, /clock was put back/); },
-  tiewho: async (p) => { for (const e of ['Courier door register', 'Firmware event log']) await tie(p, e, /^Vance was in/); for (const e of ['Firmware event log', 'A deleted boot store']) await tie(p, e, /on purpose/); },
   reportintro: (p) => section(p, 'Why it would not start', ['The firmware was set to legacy', 'The boot configuration store was missing'], ['Boot mode is Legacy only', 'The boot store is missing', 'The clone starts']),
-  reportrest: async (p) => {
-    await section(p, 'Accident or design', ['Somebody changed it on purpose'], ['Firmware event log', 'Windows log for Thursday']); await section(p, 'When it happened', ['Thursday, 23:36 to 23:57'], ['Firmware event log', 'Firmware clock is one hour slow']);
-    await section(p, 'Who had the opportunity', ['Corin Vance'], ['Courier door register', 'Firmware event log']); await section(p, 'What the witnesses said', ['nobody has touched it since', 'I left at seven'], ['Courier door register', 'Firmware event log']);
-    await section(p, 'Where Orrell is', ['planned journey'], ['Orrell planned to go', 'Courier door register']); await section(p, 'What the Courier should do', ['Set a firmware administrator password', 'Restore UEFI mode', 'Keep the original drive sealed'], ['No firmware password']);
-    await p.getByRole('button', { name: 'Submit the report' }).click();
+  repnature: (p) => section(p, 'Accident or design', ['Somebody changed it on purpose'], ['Firmware event log', 'Windows log for Thursday']), repwhen: (p) => section(p, 'When it happened', ['Thursday, 23:36 to 23:57'], ['Firmware event log', 'Firmware clock is one hour slow']),
+  // A wrong name first, so that the report comes back and the guide has to help.
+  repwho: (p) => section(p, 'Who had the opportunity', ['Desmond Falk'], ['Courier door register', 'Firmware event log']), repsaid: (p) => section(p, 'What the witnesses said', ['nobody has touched it since', 'I left at seven'], ['Courier door register', 'Firmware event log']),
+  reporrell: (p) => section(p, 'Where Orrell is', ['planned journey'], ['Orrell planned to go', 'Courier door register']), repremedy: (p) => section(p, 'What the Courier should do', ['Set a firmware administrator password', 'Restore UEFI mode', 'Keep the original drive sealed'], ['No firmware password']),
+  submitreport: async (p) => {
+    const g = p.locator('.guide'), submit = p.getByRole('button', { name: 'Submit the report' }); await submit.click();
+    await g.getByRole('button', { name: 'Who had the opportunity' }).click(); await expect(g).toContainText('Choose “Corin Vance”'); await accessible(p, 'sent back'); await shot(p, 'g-back');
+    await section(p, 'Who had the opportunity', ['Corin Vance'], []); await submit.click();
   },
   defend: async (p) => { for (const x of [/numbered in order/, /It records a badge\./, /same SHA-256/]) await p.getByRole('button', { name: x }).click(); },
 };
-const SCAN = ['welcome', 'plug', 'symptom', 'bootpage', 'dd', 'listesp', 'note', 'documents', 'listvol', 'tiefaults', 'reportintro'];
+const SCAN = ['welcome', 'plug', 'symptom', 'bootpage', 'dd', 'listesp', 'note', 'documents', 'listvol', 'boardintro', 'tiessd', 'legacy1', 'who1', 'reportintro'];
 
 test('a beginner can finish the case by following the guide and nothing else', async ({ page: p }) => {
   test.setTimeout(100_000);
@@ -49,10 +46,19 @@ test('a beginner can finish the case by following the guide and nothing else', a
   for (const t of steps) {
     await expect(g.getByRole('heading', { name: t.title, exact: true })).toBeVisible();
     const move = g.getByRole('button', { name: /^Go to the/ }); if (await move.count()) await move.click();
+    if (t.id === 'boardintro') expect(await p.locator('.react-flow').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
     if (SCAN.includes(t.id)) { await p.waitForTimeout(350); await accessible(p, t.id); await shot(p, `g-${t.id}`); }
     if (t.button) { await g.getByRole('button', { name: t.button.replace("'", "'") }).click(); continue; }
     if (t.cmd) await g.getByRole('button', { name: 'Run it for me' }).click();
-    else if (BY_HAND[t.id]) await BY_HAND[t.id](p);
+    else if (t.link) {
+      const good = t.link.options?.find((o) => o.ok);
+      if (good) { const bad = t.link.options!.find((o) => !o.ok)!; await g.getByRole('button', { name: titles[bad.id], exact: true }).click(); await expect(g).toContainText(bad.note); await g.getByRole('button', { name: titles[good.id], exact: true }).click(); }
+      else await g.getByRole('button', { name: 'Put both in the menus for me' }).click();
+      const [yes, no] = t.link.rel === 'supports' ? ['It supports', 'It contradicts'] : ['It contradicts', 'It supports'];
+      const form = p.locator('.tieform'); await expect(form.getByRole('button', { name: yes })).toBeInViewport();
+      if (t.id === 'legacy1') { await form.getByRole('button', { name: no }).click(); await expect(g).toContainText('try the other button'); await p.waitForTimeout(500); await accessible(p, 'link'); await shot(p, 'g-link'); await g.getByRole('button', { name: 'Which one?' }).click(); await expect(g).toContainText('Press It supports'); }
+      await form.getByRole('button', { name: yes }).click();
+    } else if (BY_HAND[t.id]) await BY_HAND[t.id](p);
     else for (const n of t.target!.split(' ')) { const el = p.locator(`[data-g="${n}"]`).first(); if (n === 'setup' && t.target !== 'setup') continue; await el.click(); }
     if (t.ask) {
       const wrong = t.ask.options.find((o) => !o.ok)!, right = t.ask.options.find((o) => o.ok)!;
@@ -62,9 +68,24 @@ test('a beginner can finish the case by following the guide and nothing else', a
     }
     await g.getByRole('button', { name: 'Next step' }).click();
   }
+  expect(await p.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches)).toBe(true);
   await expect(g.getByRole('heading', { name: 'You have finished the guide' })).toBeVisible();
   await expect(p.getByRole('heading', { name: 'Case 001 is closed' })).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test('case notes open over any screen, with who people are, what they said and what was found', async ({ page: p }) => {
+  await p.goto('/'); await p.getByRole('button', { name: 'Begin the investigation' }).click(); await p.getByRole('button', { name: 'Take the case' }).click();
+  const n = p.getByRole('dialog', { name: 'Case notes' }), open = p.getByRole('button', { name: 'Case notes', exact: true });
+  await p.getByRole('button', { name: 'Interview room' }).first().click(); await open.click();
+  await expect(n.locator('.who')).toHaveCount(6); await expect(n).toContainText("Orrell's boss"); await expect(n).not.toContainText('Lintel'); await expect(n.getByText('You have not questioned them yet.')).toHaveCount(4);
+  // It stays open, and keeps up, while the player works.
+  await p.locator('.asks button', { hasText: 'Who has touched it since?' }).click({ position: { x: 12, y: 12 } }); await expect(n).toContainText('Falk says nobody touched the workstation'); await n.getByText('Everything they said').click(); await expect(n).toContainText('this morning it was dead');
+  await accessible(p, 'case notes'); await shot(p, 'cn-people');
+  await p.getByRole('button', { name: 'Workstation bench' }).first().click(); await expect(n).toBeVisible(); await n.getByRole('button', { name: /^Evidence/ }).click(); await expect(n.getByRole('heading', { name: 'What witnesses said' })).toBeVisible();
+  await n.getByText('Falk: “Nobody has touched it since”').click(); await expect(n).toContainText('Found: Desmond Falk'); await accessible(p, 'case notes evidence'); await shot(p, 'cn-evidence');
+  await p.keyboard.press('Escape'); await expect(n).toHaveCount(0); await expect(open).toBeFocused();
+  await p.setViewportSize({ width: 375, height: 760 }); await open.click(); await p.waitForTimeout(200); await shot(p, 'cn-phone'); expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 
 test('the guide works on a phone, explains words, keeps its place and can be turned off', async ({ page: p }) => {

@@ -1,4 +1,5 @@
 - id: falk
+  who: The editor of the newspaper, and Orrell's boss. He sent us the computer.
   name: Desmond Falk
   role: Editor, the Greywater Courier
   look: Sixty, ink on one cuff, a tie loosened hours ago. He answers before you have finished asking.
@@ -23,6 +24,7 @@
     - You will have to tell me what it means before I can tell you what I think of it.
     - If it does not help me fill page one, I am not sure I can help you with it.
 - id: achterberg
+  who: The computer technician. He looks after the newspaper's machines but works for another company.
   name: Ruben Achterberg
   role: Contract technician, Halyard IT Services
   look: Thirties, rucksack still on one shoulder, a lanyard with four badges. He writes down what you say.
@@ -47,6 +49,7 @@
     - I can tell you what it is. I can't tell you why it's there.
     - That's outside what I look after. Sorry.
 - id: okonjo
+  who: The night cleaner. She was near the desk on Thursday evening.
   name: Beatriz Okonjo
   role: Night cleaner
   look: Fifties, coat buttoned, handbag on her knee with both hands on it. She has already decided that she will be blamed.
@@ -67,6 +70,7 @@
     - I do not know what that is.
     - You should ask the young man with the bag.
 - id: vance
+  who: The newspaper's business director. He looks after the money.
   name: Corin Vance
   role: Commercial director, the Greywater Courier
   look: Forty-five, good coat, telephone face down on the table. He thanks you for your time as he sits.

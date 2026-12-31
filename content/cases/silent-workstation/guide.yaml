@@ -1,5 +1,6 @@
 # The guided walkthrough. One action at a time: what to do, why, and what the result means.
-# Help fades: chapters 1 to 6 point at every control, 7 to 9 ask first and help when asked, 10 is the player's own work.
+# One step never asks for more than one idea. On the board each step is one link: the player picks the evidence, the guide
+# fills in the menus, and the player says whether it supports or contradicts. Report steps show what is still to do.
 #
 # done: every inner list needs one of its keys. See src/guide.ts for what a key can be.
 # target: controls to light up, by their data-g name. ask: a question that has to be answered before moving on.
@@ -25,7 +26,7 @@
       do: "Now click “Who has touched it since?”"
       why: Computers rarely stop by themselves. The most useful question in support work is “what changed?”
       done: [[say.falk.untouched]]
-      see: Falk says nobody touched it. Your notebook lists this as an unverified claim. That means somebody said it and nothing has proved it yet.
+      see: Falk says nobody touched it. Your notebook lists this as an unverified claim. That means somebody said it and nothing has proved it yet. If you forget who somebody is or what you have found, press “Case notes” at the top of any screen.
       ask:
         q: How should you treat what Falk told you?
         options:
@@ -382,6 +383,7 @@
       target: "f:Users f:torrell f:Documents f:Meridian f:draft-7.txt f:payments.csv"
       do: "Go back to the top. Open Users, torrell, Documents, then Meridian. Read draft-7.txt and payments.csv."
       why: If somebody did this on purpose, perhaps they wanted her story to be late.
+      track: [["draft-7.txt read", "file.draft"], ["payments.csv read", "file.ledger"]]
       done: [[e-draft]]
       see: "A powerful company has been paying a firm called Lintel. You have seen that name before, on the USB stick. This is a possible motive. A motive is not proof."
 
@@ -393,6 +395,7 @@
       target: "who:achterberg ask:achterberg.update ask:achterberg.monitor ask:achterberg.thursday ask:achterberg.switch"
       do: "Choose Ruben Achterberg. Ask when he last worked on the machine, whether he monitors it, what brought him in on Thursday night, and who can confirm that he was in the basement."
       why: He knows computers and he was in the building that night. He is an obvious suspect, so be fair and be thorough.
+      track: [["When he last worked on it", "say.achter.update"], ["Whether he monitors it", "say.achter.monitor"], ["Why he came in", "say.achter.thursday"], ["Who can confirm it", "say.achter.switch"]]
       done: [[say.achter.update], [say.achter.monitor], [say.achter.switch]]
       see: "He updated the computer on Wednesday. That sounds suspicious, but remember that Windows started normally on Thursday, after the update. Things that happen close together are not always connected."
     - id: others
@@ -401,6 +404,7 @@
       target: "who:okonjo who:vance ask:okonjo.unplug ask:okonjo.dark ask:vance.left"
       do: "Ask Beatriz Okonjo about the plug, and whether the computer was on. Then ask Corin Vance where he was on Thursday evening."
       why: You need everybody's own account before you show anybody your evidence.
+      track: [["Okonjo: the plug", "say.okonjo.unplug"], ["Okonjo: was it on?", "say.okonjo.dark"], ["Vance: Thursday evening", "say.vance.left"]]
       done: [[say.okonjo.unplug], [say.okonjo.dark], [say.vance.left]]
       see: "Okonjo pulled the plug at about nine. But Windows had been shut down since 18:02, so there was nothing running to damage. Vance says that he left at seven and did not come back that night."
     - id: documents
@@ -409,6 +413,7 @@
       target: "doc:register doc:monitor doc:switchlog"
       do: "Open all three documents in the case file. In the door register, look for who came back late on Thursday."
       why: The door, the switch and the monitor have no reason to lie. Compare them with what you were told.
+      track: [["Courier door register", "doc.register"], ["Halyard monitoring report", "doc.monitor"], ["Network switch session log", "doc.switch"]]
       done: [[doc.register], [doc.monitor], [doc.switch]]
       see: You now have what people said and what the machines wrote down.
       ask:
@@ -462,6 +467,7 @@
       do: "Under “Clone”, click “Fit in workstation”. Then connect the power lead."
       why: You want to test it in the same computer that failed.
       stuck: ["If it refuses, read the message. The power lead must be out, the panel off and the strap on before you fit a drive."]
+      track: [["Clone fitted", "bay:clone"], ["Power lead connected", "plugged"]]
       done: [["bay:clone"], [plugged, boot.bcderror]]
       see: Same computer, twin drive. Now put the faults right, one at a time.
     - id: uefi
@@ -578,72 +584,252 @@
           - { text: "The first repair did not work", note: "It did work. The message changed because the computer got further." }
           - { text: "There were two separate faults, and the first one hid the second", ok: true, note: "Exactly. When a repair changes the message, you have moved forward." }
 
-- title: Think it through
+- title: "Think it through: what broke"
   steps:
     - id: boardintro
-      title: How the evidence board works
+      title: What the evidence board is for
       tool: board
-      do: "On the board you say what your evidence means. You choose one piece of evidence and one theory, then say whether the evidence supports the theory or contradicts it. The form under the board, “Tie a thread”, is the easiest way."
-      why: You know a great deal now. A detective also has to show how each fact leads to the conclusion.
+      do: "You know what happened. Now you show how you know. A theory is an idea that may be true or false, such as “the drive has failed”. Evidence is something you found. On this board you join one piece of evidence to one theory. To look something up as you work, press “Case notes” at the top."
+      why: "Each time you say one of two things. “It supports” means the evidence helps to show that the theory is true. “It contradicts” means the evidence shows that the theory is false. I will take you through them one at a time."
       button: Let's do one together
     - id: tiessd
-      title: Rule out the easy answer
+      title: Did the drive break?
       tool: board
-      target: tieform
-      do: "In the form, choose the evidence “Drive health is good” and the theory “The solid-state drive has failed.” Then click “It contradicts”."
-      why: Say it aloud. “The drive reports that it is healthy, so it has not failed.” One cannot be true if the other is.
+      target: rel
+      link: { from: e-smart, to: ssd, rel: contradicts, idea: The drive has broken. }
+      why: This was the easy answer that Falk hoped for. You asked the drive about its health, and it was fine.
       done: [[ssd]]
-      see: The theory is crossed out. That is how you rule something out. The next ones are yours to work out.
-    - id: tiefaults
-      title: Your turn with the two faults
+      see: "The theory is crossed out, because a healthy drive cannot also be a broken one. That is all there is to it: one piece of evidence, one theory, one button."
+    - id: legacy1
+      title: Was it looking in the wrong way?
       tool: board
-      target: tieform
-      do: "Prove the two real faults: that the computer was set to legacy boot, and that the boot configuration store (the BCD file) is missing. Each one needs two pieces of evidence that support it."
-      why: Two separate findings that agree are much stronger than one.
-      stuck:
-        - "For the boot mode, what did the Boot page show, and what kind of drive did fdisk say it was? For the missing store, what did you see in the folder, and what did you see among the deleted files?"
-        - "Boot mode: “Boot mode is Legacy only” and “The disk uses GPT”. Missing store: “The boot store is missing” and “A deleted boot store”. All four support."
-      done: [[legacy], [bcd]]
-      see: "Both are established. And because your repair worked, the board now calls them root causes. A root cause is the real reason, not just a sign of it."
-    - id: tieinnocent
-      title: Was it an accident?
+      target: rel
+      link:
+        from: e-fwboot
+        to: legacy
+        rel: supports
+        idea: The computer was set to the old way of starting, and this drive needs the modern way.
+        q: Which thing that you found shows how the computer was set?
+        options:
+          - { id: e-image, note: "That shows your copy is exact. It says nothing about the settings." }
+          - { id: e-fwboot, ok: true, note: "Yes. You saw it on the Boot page." }
+          - { id: e-plan, note: "That is about where she went. Look for a setting." }
+      why: This was fault number one.
+      done: [["tie:e-fwboot>legacy", legacy]]
+      see: "Good. The board still says “Not proved yet”, and that is normal. This theory has two halves: how the computer was set, and what the drive needs. You have shown the first half."
+    - id: legacy2
+      title: What did the drive need?
       tool: board
-      target: tieform
-      do: "Three innocent explanations are left: the battery ran down, the firmware update broke it, or pulling the plug damaged it. Find something that contradicts each one."
-      why: If you skip these, somebody will ask about them, and you will have no answer.
-      stuck:
-        - "You measured one of them with a meter. For the other two, ask what Windows recorded on Thursday."
-        - "“CMOS battery reads 3.02 V” contradicts the battery theory. “Windows log for Thursday” contradicts both the update and the unplugging."
-      done: [[battery], [update], [unplug]]
-      see: The update and the plug were real events, but they had nothing to do with the fault. Detectives call that a coincidence.
-    - id: tieclock
-      title: Make sense of the clock
+      target: rel
+      link:
+        from: e-gpt
+        to: legacy
+        rel: supports
+        idea: The computer was set to the old way of starting, and this drive needs the modern way.
+        q: Which thing that you found shows that this drive needs the modern way?
+        options:
+          - { id: e-gpt, ok: true, note: "Yes. Windows on a GPT drive starts only in the modern way, UEFI." }
+          - { id: e-smart, note: "A healthy drive could be of either kind. Look for how the drive is divided." }
+          - { id: e-clock, note: "The clock has nothing to do with how a drive is started." }
+      why: Two facts that fit together are much stronger than one.
+      done: [[legacy]]
+      see: "Proved. Because your repair also worked, the board calls it a root cause. That means the real reason, and not just a sign of it."
+    - id: bcd1
+      title: Was a start-up file missing?
       tool: board
-      target: tieform
-      do: Show that the computer's clock was put back one hour on Thursday night. You need two pieces of evidence that support it.
-      why: Without this, the times in the log seem to clear the wrong person.
-      stuck:
-        - "Where did you see the clock being slow? Where did you see the times jump backwards?"
-        - "“Firmware clock is one hour slow” and “Firmware event log” both support it."
+      target: rel
+      link:
+        from: e-esp
+        to: bcd
+        rel: supports
+        idea: The BCD file, the list that tells the computer where Windows is, was gone.
+        q: Where did you first notice that the file was gone?
+        options:
+          - { id: e-syslog, note: "That shows Windows working on Thursday. It does not mention the missing file." }
+          - { id: e-fwboot, note: "That is the first fault. This is about the second one." }
+          - { id: e-esp, ok: true, note: "Yes. You listed the folder, and BCD was not in it." }
+      why: "This was fault number two. The board calls the BCD file the “boot configuration store”. It is the same thing."
+      done: [["tie:e-esp>bcd", bcd]]
+      see: That is one look at it. Now find a second one that agrees.
+    - id: bcd2
+      title: Was it ever there?
+      tool: board
+      target: rel
+      link:
+        from: e-deleted
+        to: bcd
+        rel: supports
+        idea: The BCD file, the list that tells the computer where Windows is, was gone.
+        q: What else shows that the file had been there and was removed?
+        options:
+          - { id: e-deleted, ok: true, note: "Yes. You found _CD among the deleted files. That is BCD without its first letter." }
+          - { id: e-image, note: "That shows your copy is exact. It does not say what is in it." }
+          - { id: e-badge, note: "That shows who was in the building. You will use it later." }
+      why: One finding could be a mistake. Two that agree are hard to argue with.
+      done: [[bcd]]
+      see: Both faults are proved. Next you will clear away the innocent explanations.
+    - id: clearbattery
+      title: Was it the battery?
+      tool: board
+      target: rel
+      link:
+        from: e-cmos
+        to: battery
+        rel: contradicts
+        idea: The small battery ran flat, and the computer forgot its settings.
+        q: Which thing that you found shows that the battery was not flat?
+        options:
+          - { id: e-fwnopw, note: "That is about a password. Look for a measurement." }
+          - { id: e-cmos, ok: true, note: "Yes. You measured it, and it was as good as new." }
+          - { id: e-esp, note: "That is about a missing file. You tested the battery itself." }
+      why: "If you skip the innocent explanations, somebody will ask about them. Remember that you are showing this one is false."
+      done: [[battery]]
+      see: Crossed out. A flat battery was a fair idea, and your measurement ended it.
+    - id: clearupdate
+      title: Was it Wednesday's update?
+      tool: board
+      target: rel
+      link:
+        from: e-syslog
+        to: update
+        rel: contradicts
+        idea: The technician's update on Wednesday broke the computer.
+        q: "The update was on Wednesday. Which record shows the computer working after it?"
+        options:
+          - { id: e-syslog, ok: true, note: "Yes. Windows started normally on Thursday morning, after the update." }
+          - { id: e-switch, note: "That is about the basement on Thursday night." }
+          - { id: e-gpt, note: "That is about how the drive is divided. Look for a record with days and times." }
+      why: Two things that happen close together are not always connected.
+      done: [[update]]
+      see: The update was real, but the computer worked after it. Detectives call that a coincidence.
+    - id: clearplug
+      title: Was it the pulled plug?
+      tool: board
+      target: rel
+      link:
+        from: e-syslog
+        to: unplug
+        rel: contradicts
+        idea: The cleaner pulled the plug while the computer was running, and that damaged it.
+        q: "The cleaner pulled the plug at about nine. Which record shows that the computer was already off?"
+        options:
+          - { id: e-badge, note: "That shows when she was in the building. It does not say whether the computer was on." }
+          - { id: e-cmos, note: "That is about the small battery." }
+          - { id: e-syslog, ok: true, note: "Yes, the same record again. It shows a normal shutdown at 18:02, three hours earlier." }
+      why: One good record can answer more than one question.
+      done: [[unplug]]
+      see: That is every innocent explanation gone. So it was not an accident. The next part is about who, and when.
+
+- title: "Think it through: who and when"
+  steps:
+    - id: clock1
+      title: Can you trust the clock?
+      tool: board
+      target: rel
+      link:
+        from: e-clock
+        to: clock
+        rel: supports
+        idea: Somebody's visit on Thursday night put the computer's clock back by one hour.
+        q: Which thing that you found shows that the clock is wrong?
+        options:
+          - { id: e-cmos, note: "A good battery keeps the clock running. It does not tell you whether the time is right." }
+          - { id: e-clock, ok: true, note: "Yes. You compared it with the wall clock." }
+          - { id: e-image, note: "That is about your copy of the drive." }
+      why: You want to know who was there when it happened. First you need the right time.
+      done: [["tie:e-clock>clock", clock]]
+      see: So the clock is wrong today. Next, show when it went wrong.
+    - id: clock2
+      title: When did the clock jump?
+      tool: board
+      target: rel
+      link:
+        from: e-fwlog
+        to: clock
+        rel: supports
+        idea: Somebody's visit on Thursday night put the computer's clock back by one hour.
+        q: Which record shows the time jumping backwards on Thursday night?
+        options:
+          - { id: e-badge, note: "The door's clock is correct, so its times never jump." }
+          - { id: e-syslog, note: "Windows was already shut down by then." }
+          - { id: e-fwlog, ok: true, note: "Yes. The line for 23:37 is followed by a line for 22:55." }
+      why: "This is the computer's own diary, the one you opened in Setup."
       done: [[clock]]
-      see: "Here is the whole story. Windows sets a computer's clock to local time. Linux, another system, normally sets it to UTC, the world's standard time. Greywater is one hour ahead of UTC. The stick ran Linux, so it put the clock back an hour. Every line from 414 onwards really happened one hour later than it says."
+      see: "Here is why it happened. Windows sets a computer's clock to local time. Linux, another system, uses the world's standard time, called UTC. Here that is one hour behind. The USB stick ran Linux, so it moved the clock back an hour. Every line after that is really one hour later than it says."
       ask:
-        q: "The log says that the boot mode was changed at 22:56. When was it really changed?"
+        q: "The diary says that the setting was changed at 22:56. When was it really changed?"
         options:
           - { text: "21:56", note: "The clock was slow, so the real time is later than what it wrote." }
-          - { text: "22:56", note: "That is what the slow clock wrote. Correct it by one hour." }
+          - { text: "22:56", note: "That is what the slow clock wrote. Add one hour." }
           - { text: "23:56", ok: true, note: "Yes. Now look at who was in the building at that time." }
-    - id: tiewho
-      title: Who was there, and was it on purpose?
+    - id: who1
+      title: Who was in the building?
       tool: board
-      target: tieform
-      do: "Two theories are left to prove. One says that somebody made these changes on purpose. The other says who was in the building when it happened. Each needs two pieces of evidence."
-      why: "You have the corrected time. The door register tells you whose badge was inside."
-      stuck:
-        - "Look for one record of the machine and one record of the door. For “on purpose”, use the diary of what was done, and the file that was removed."
-        - "Vance: “Courier door register” and “Firmware event log” support it. On purpose: “Firmware event log” and “A deleted boot store” support it."
-      done: [[vance], [hand]]
-      see: "That is your case. Be careful with the last step, though. The door recorded a badge. It did not see whose hands were on the keyboard. A good report says exactly what is proved and no more."
+      target: rel
+      link:
+        from: e-badge
+        to: vance
+        rel: supports
+        idea: Vance was in the building when it was done, and nobody else was.
+        q: Which record shows who was inside at 23:56?
+        options:
+          - { id: e-badge, ok: true, note: "Yes. Vance's badge came in at 23:28 and left at 00:03. Everybody else had gone." }
+          - { id: e-draft, note: "That may be a reason to do it. It does not show who was there." }
+          - { id: e-deleted, note: "That shows what was done, not who was there." }
+      why: You have the real time. Now you need the door.
+      done: [["tie:e-badge>vance", vance]]
+      see: That is the door. Now join it to the time that the change was made.
+    - id: who2
+      title: When was the change made?
+      tool: board
+      target: rel
+      link:
+        from: e-fwlog
+        to: vance
+        rel: supports
+        idea: Vance was in the building when it was done, and nobody else was.
+        q: Which record shows when the settings were changed?
+        options:
+          - { id: e-smart, note: "That is about the drive's health." }
+          - { id: e-fwlog, ok: true, note: "Yes. With the clock corrected, it runs from 23:36 to 23:56." }
+          - { id: e-plan, note: "That shows where Orrell went." }
+      why: One record says who was inside. The other says when it happened. Together they leave one name.
+      done: [[vance]]
+      see: "Be careful here. The door recorded a badge. It did not see whose hands were on the keyboard. A good detective says exactly what is proved, and no more."
+    - id: hand1
+      title: Was it done on purpose?
+      tool: board
+      target: rel
+      link:
+        from: e-fwlog
+        to: hand
+        rel: supports
+        idea: Somebody sat at the keyboard and did this on purpose.
+        q: Which record lists the steps that somebody took that night?
+        options:
+          - { id: e-gpt, note: "That is about how the drive is divided." }
+          - { id: e-symptom, note: "That is the result. Look for the actions." }
+          - { id: e-fwlog, ok: true, note: "Yes. Setup was opened, a USB stick was started, and a setting was changed." }
+      why: Computers do not open their own settings late at night.
+      done: [["tie:e-fwlog>hand", hand]]
+      see: One more, and the case is complete.
+    - id: hand2
+      title: What was removed?
+      tool: board
+      target: rel
+      link:
+        from: e-deleted
+        to: hand
+        rel: supports
+        idea: Somebody sat at the keyboard and did this on purpose.
+        q: Which finding shows that exactly the right file was removed?
+        options:
+          - { id: e-deleted, ok: true, note: "Yes. Of all the files on the drive, the one that Windows needs to start was deleted." }
+          - { id: e-ntfs, note: "That shows her own files were left alone." }
+          - { id: e-cmos, note: "That is about the battery." }
+      why: An accident does not pick out one important file.
+      done: [[hand]]
+      see: That is your whole case, and you have shown how you know each part of it. Now you write it down.
 
 - title: Write it up
   steps:
@@ -651,22 +837,92 @@
       title: How the report works
       tool: report
       target: "sect:faults"
-      do: "Each section asks a question. Choose your answer, then cite the evidence that proves it, using “Cite an item”. Start with the first section, “Why it would not start”."
-      why: To cite means to point at your proof. A right answer without proof is sent back, because in real work nobody can act on a guess.
+      do: "The report has seven short sections. In each one you do two things: tick your answer, then add your proof from the “Cite an item” menu. To cite means to point at your proof. Start with “Why it would not start”. Tick the two faults that you repaired."
+      why: An answer without proof is sent back, because nobody can act on a guess.
+      track: [["Answer ticked", "chosen:faults"], ["Three pieces of proof added", "cited:faults:3"]]
       stuck:
-        - "Think of the two faults that you repaired. Then cite what showed each one, and what happened after the repair."
-        - "The two faults are the legacy boot mode and the missing configuration store. Cite “Boot mode is Legacy only”, “The boot store is missing” and “The clone starts”."
-      done: [["filled:faults"]]
-      see: That is one section written. If something is wrong, Pell will tell you which section to look at again. You can submit as often as you like.
-    - id: reportrest
-      title: Finish it in your own words
+        - "For proof, choose what showed you each fault, and what happened after you repaired them."
+        - "Tick “The firmware was set to legacy boot on a GPT disk” and “The boot configuration store was missing”. Cite “Boot mode is Legacy only”, “The boot store is missing” and “The clone starts”."
+      done: [["chosen:faults"], ["cited:faults:3"]]
+      see: That is one section written. The other six work in the same way.
+    - id: repnature
+      title: "Section 2: accident or not?"
+      tool: report
+      target: "sect:nature"
+      do: "Go to “Accident or design”. Did it break by itself, or did somebody do it?"
+      why: You already worked this out on the board.
+      track: [["Answer chosen", "chosen:nature"], ["Two pieces of proof added", "cited:nature:2"]]
+      stuck:
+        - "Cite the diary of what was done that night, and the record that shows the computer working before it."
+        - "Choose “Somebody changed it on purpose”. Cite “Firmware event log” and “Windows log for Thursday”."
+      done: [["chosen:nature"], ["cited:nature:2"]]
+      see: Section two is written.
+    - id: repwhen
+      title: "Section 3: when?"
+      tool: report
+      target: "sect:when"
+      do: "Go to “When it happened”. Choose the real time, not the time that the slow clock wrote."
+      why: "The question says “by a clock you trust”. That is the hint."
+      track: [["Answer chosen", "chosen:when"], ["Two pieces of proof added", "cited:when:2"]]
+      stuck:
+        - "The slow clock wrote 22:55 to 22:57 for the end of the visit. Add one hour. Cite the diary, and what showed you that the clock was wrong."
+        - "Choose “Thursday, 23:36 to 23:57”. Cite “Firmware event log” and “Firmware clock is one hour slow”."
+      done: [["chosen:when"], ["cited:when:2"]]
+      see: Section three is written.
+    - id: repwho
+      title: "Section 4: who?"
+      tool: report
+      target: "sect:who"
+      do: "Go to “Who had the opportunity”. Opportunity means being in the right place at the right time. Who was in the building?"
+      why: You need one record for the door and one for the computer.
+      track: [["Answer chosen", "chosen:who"], ["Two pieces of proof added", "cited:who:2"]]
+      stuck:
+        - "Whose badge was inside at 23:56? Cite the door, and the diary that gives the time."
+        - "Choose “Corin Vance”. Cite “Courier door register” and “Firmware event log”."
+      done: [["chosen:who"], ["cited:who:2"]]
+      see: Section four is written.
+    - id: repsaid
+      title: "Section 5: who said something untrue?"
+      tool: report
+      target: "sect:statements"
+      do: "Go to “What the witnesses said”. Tick the two statements that your records show to be untrue."
+      why: Somebody can say an untrue thing without lying. You are only showing that it does not match the records.
+      track: [["Answer ticked", "chosen:statements"], ["Two pieces of proof added", "cited:statements:2"]]
+      stuck:
+        - "One person said that nobody had touched the computer. Another said that he went home for the night. Cite the door, and the computer's diary."
+        - "Tick “Falk: nobody has touched it since” and “Vance: I left at seven and went to dinner, and came in on Friday”. Cite “Courier door register” and “Firmware event log”."
+      done: [["chosen:statements"], ["cited:statements:2"]]
+      see: Section five is written.
+    - id: reporrell
+      title: "Section 6: where is she?"
+      tool: report
+      target: "sect:orrell"
+      do: "Go to “Where Orrell is”. Say what her own note tells you, and nothing more."
+      why: You know what she planned. You do not know that she arrived safely.
+      track: [["Answer chosen", "chosen:orrell"], ["Two pieces of proof added", "cited:orrell:2"]]
+      stuck:
+        - "Cite something she wrote, and a record that shows her leaving."
+        - "Choose “She left on a planned journey, and her safe arrival is not yet confirmed”. Cite “Orrell planned to go” and “Courier door register”."
+      done: [["chosen:orrell"], ["cited:orrell:2"]]
+      see: Section six is written. One to go.
+    - id: repremedy
+      title: "Section 7: how to stop it happening again"
+      tool: report
+      target: "sect:remedy"
+      do: "Go to “What the Courier should do”. Tick the three actions that fix what went wrong or protect the evidence."
+      why: Good advice closes the door that was actually used.
+      track: [["Answer ticked", "chosen:remedy"], ["One piece of proof added", "cited:remedy:1"]]
+      stuck:
+        - "Anybody could change the settings, because there was no password. The start-up mode was wrong. And the original drive is evidence."
+        - "Tick “Set a firmware administrator password, and stop the machine starting from USB”, “Restore UEFI mode and turn Secure Boot back on” and “Keep the original drive sealed, and return the machine to service on a clone”. Cite “No firmware password”."
+      done: [["chosen:remedy"], ["cited:remedy:1"]]
+      see: Every section is written. Now hand it in.
+    - id: submitreport
+      title: Hand it in
       tool: report
       target: submit
-      do: Fill in the other sections in the same way, then submit the report. If a section comes back, read the note under it.
-      why: You have found everything you need. This is where you show that you understood it.
-      stuck:
-        - "For each section, ask which record would convince a stranger. For times, cite the log and something that shows the clock was wrong. For who, cite the door and the log. For the witnesses, cite the record that their words cannot live with. For Orrell, cite something she wrote and something she did."
-        - "Accident or design: the firmware event log and the Windows log. When: the firmware event log and the slow clock. Who: the door register and the firmware event log. Witnesses: the door register and the firmware event log. Orrell: her plan and the door register. What to do: the missing firmware password. Remember to use the corrected time."
+      do: "Click “Submit the report” at the bottom of the page. If a section comes back, it will be listed here with what it needs."
+      why: You can hand it in as many times as you like. Being sent back is normal.
       done: [["phase:defence", "phase:closed"]]
       see: Your report was accepted. Now a lawyer is going to test it.
     - id: defend
@@ -676,4 +932,4 @@
       why: A finding that cannot survive a question is not finished.
       stuck: ["Avoid answers that go further than the evidence, and answers that wave the question away. The careful one usually gives a fact and its limit."]
       done: [["phase:closed"]]
-      see: "Case closed. You read a fault, tested the innocent explanations, protected the evidence, repaired a copy and proved who had the opportunity. The library has two short questions on each subject. Try them while it is fresh."
+      see: "Case closed. You read a fault, tested the innocent explanations, protected the evidence, repaired a copy and showed who had the opportunity. The library has two short questions on each subject. Try them while it is fresh."

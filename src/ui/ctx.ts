@@ -32,6 +32,9 @@ export interface Ctx {
   clock: string;
   guide: GuideState;
   setGuide: (g: GuideState) => void;
+  /** What the guide has put in the board's two menus. */
+  fill: { from: string; to: string } | null;
+  setFill: (f: { from: string; to: string } | null) => void;
 }
 export const Game = createContext<Ctx>(null!);
 export const useGame = () => useContext(Game);

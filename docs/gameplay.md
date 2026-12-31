@@ -28,6 +28,7 @@ Steps 2 to 6 can happen in any order.
 | Interview room | Question witnesses and confront them with evidence |
 | Evidence board | Pin theories and tie evidence as supporting or contradicting |
 | Notebook | Review automatic discoveries and write private notes |
+| Case notes | Open from any screen as a small pop-up: who each person is, what they said, when they came and went, and all the evidence |
 | Library | Read lessons and take checks |
 | Report | State conclusions, cite evidence and answer a challenge |
 
@@ -42,9 +43,11 @@ The network laboratory, packet analyser and security operations centre arrive wi
 | Technical finding | A test showed it |
 | Circumstantial | It fits a theory but proves nothing alone |
 | Contradicted claim | The player tied a record against it |
-| Hypothesis | A theory on the board |
+| Not proved yet | A theory on the board |
 | Coincidence | The player showed that a real event had no bearing |
 | Root cause | A technical theory confirmed by a successful repair |
+
+Evidence is sorted by what it is about wherever it is listed: errors and odd settings, records of events, tests and checks, what witnesses said, and Orrell's own papers. Theories are sorted into what broke, how, when and who.
 
 ## Consequences
 
@@ -68,7 +71,8 @@ The guide is a panel beside every tool. It exists because the first player, a be
 - Each step has one action, the reason for it, and an explanation of the result.
 - The control to use is lit up. Commands are explained word by word, and can be typed or run from the panel.
 - Short questions check that the player can say what a result means before moving on.
-- Help fades. Early steps point at the control. Steps on the evidence board and the report ask first, and give a hint and then the exact evidence when asked.
+- One step never asks for more than one idea. On the evidence board each step is a single link: the player picks the evidence from three, the guide fills in the menus, and the player decides whether it supports or contradicts the theory. An earlier version asked for four links at once, and the first player got lost there.
+- Longer steps show a list of what is done and what is left. The report is written one section at a time, and sections that come back are listed with what they need.
 - The guide only reads the state of the game, so a player can wander off, turn it off or come back at any time.
 
 ## Sound

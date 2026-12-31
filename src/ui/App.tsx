@@ -11,6 +11,7 @@ import { Game, TOOLS, type Ctx, type Places, type Tool } from './ctx';
 import { Desk } from './Desk';
 import { Files } from './Files';
 import { Guide } from './Guide';
+import { CaseNotes } from './Notes';
 import { Library } from './Library';
 import { CaseFile, Notebook, Report } from './Papers';
 import { People } from './People';
@@ -42,6 +43,10 @@ export function App() {
   const live = useRef<GameState | null>(null);
   const [places, setPlaces] = useState<Places>(first?.places ?? {});
   const [guide, setGuide] = useState<GuideState>(first?.guide ?? { on: false, seen: [] });
+  const [notesOpen, setNotesOpen] = useState(false);
+  const notesButton = useRef<HTMLButtonElement>(null);
+  const closeNotes = useCallback(() => { setNotesOpen(false); notesButton.current?.focus({ preventScroll: true }); }, []);
+  const [fill, setFill] = useState<Ctx['fill']>(null);
   const [profile, setProfile] = useState<Profile>(() => loadProfile(read('profile')));
   const [tool, setTool] = useState<Tool>(toolFromHash);
   const [focus, setFocus] = useState<string | null>(null);
@@ -91,7 +96,7 @@ export function App() {
   if (s.phase === 'briefing') return <Title intro onBegin={() => { act({ type: 'accept' }); go('desk'); }} levels={levels} setLevels={setLevels} />;
 
   const t = clockAt(c, s.minutes);
-  const ctx: Ctx = { c, s, act, tool, go, focus, profile, prove: (l, k) => setProfile((p) => prove(p, l, k, Date.now())), places, setPlaces, guide, setGuide, clock: `${t.day} ${t.time}` };
+  const ctx: Ctx = { c, s, act, tool, go, focus, profile, prove: (l, k) => setProfile((p) => prove(p, l, k, Date.now())), places, setPlaces, guide, setGuide, fill, setFill, clock: `${t.day} ${t.time}` };
   const View = { desk: Desk, case: CaseFile, people: People, bench: Bench, terminal: BenchTerminal, files: Files, board: Board, notebook: Notebook, library: Library, report: Report }[tool];
   return (
     <Game.Provider value={ctx}>
@@ -101,6 +106,7 @@ export function App() {
           {TOOLS.map((x) => <button key={x.id} ref={tool === x.id ? showTab : undefined} onClick={() => go(x.id)} data-g={`tool:${x.id}`} aria-current={tool === x.id ? 'page' : undefined}>{x.name}</button>)}
         </nav>
         <div className="barend">
+          <button ref={notesButton} className="primary" aria-expanded={notesOpen} onClick={() => (notesOpen ? closeNotes() : setNotesOpen(true))}>Case notes</button>
           <span title="Synchronised clock on the wall" className="wall">{ctx.clock}</span>
           {!guide.on && !hard(s.difficulty) && <button onClick={() => setGuide({ ...guide, on: true })}>Guide me</button>}
           <SoundControls levels={levels} setLevels={setLevels} />
@@ -112,6 +118,7 @@ export function App() {
         {guide.on && <Guide news={notes.filter((x) => x.tone === 'found').map((x) => x.text)} />}
         <main ref={main} tabIndex={-1} className={`tool ${tool}`}><View /></main>
       </div>
+      {notesOpen && <CaseNotes close={closeNotes} />}
       <div className={`slips ${guide.on ? 'aloft' : ''}`} role="status" aria-live="polite">
         {notes.filter((x) => !guide.on || x.tone !== 'found').map((x) => (
           <div key={x.id} className={`slip ${x.tone}`}>
