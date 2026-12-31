@@ -4,8 +4,8 @@ import type { Difficulty, GameState } from '../engine/types';
 import { Scene } from './Scene';
 
 const LEVELS: { id: Difficulty; name: string; text: string }[] = [
-  { id: 'apprentice', name: 'Apprentice Detective', text: 'Pell suggests a next step, explains tools and comments on every thread.' },
-  { id: 'investigator', name: 'Investigator', text: 'Hints when you ask for them.' },
+  { id: 'apprentice', name: 'Apprentice Detective', text: 'New to computers? Start here. A guide stays with you, gives you one step at a time and explains every word.' },
+  { id: 'investigator', name: 'Investigator', text: 'For players who know some computing. Hints when you ask for them, and the guide can be switched on.' },
   { id: 'consulting', name: 'Consulting Detective', text: 'No hints. Curt feedback. Reports need more evidence.' },
   { id: 'master', name: 'Master Detective', text: 'As Consulting, but theories are not suggested and a returned report does not say where it fails.' },
 ];
@@ -68,7 +68,7 @@ export function Title(p: Props) {
           <button onClick={() => { let t = ''; try { t = new TextDecoder().decode(Uint8Array.from(atob(code.trim()), (x) => x.charCodeAt(0))); } catch { /* reported below */ } if (!p.onImport(t)) setBad(true); }}>Load</button>
           {bad && <p role="alert">That code is damaged or belongs to another version.</p>}
         </details>
-        <p className="fine">About 45 to 60 minutes. Progress is saved in this browser. <button className="link" onClick={() => p.setSound(!p.sound)} aria-pressed={p.sound}>{p.sound ? 'Turn the rain off' : 'Turn the rain on'}</button></p>
+        <p className="fine">About an hour, or longer with the guide. You can stop at any time. Progress is saved in this browser. <button className="link" onClick={() => p.setSound(!p.sound)} aria-pressed={p.sound}>{p.sound ? 'Turn the rain off' : 'Turn the rain on'}</button></p>
       </div>
     </main>
   );

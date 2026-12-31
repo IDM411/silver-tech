@@ -73,7 +73,7 @@ function Canvas() {
           {pending && <div className="ask" role="dialog" aria-label="What does this thread mean?"><p><b>{nameOf(pending.from)}</b></p><div className="row"><button autoFocus onClick={() => tie(pending.from, pending.to, 'supports')}>supports</button><button onClick={() => tie(pending.from, pending.to, 'contradicts')}>contradicts</button><button className="link" onClick={() => setPending(null)}>Cancel</button></div><p><b>{nameOf(pending.to)}</b></p></div>}
         </div>
       </div>
-      <section className="tieform">
+      <section className="tieform" data-g="tieform">
         <h2>Tie a thread</h2>
         <div className="row">
           <label>Evidence<select value={from} onChange={(e) => setFrom(e.target.value)}><option value="">Choose</option>{s.evidence.map((id) => <option key={id} value={id}>{nameOf(id)}</option>)}</select></label>

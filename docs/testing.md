@@ -15,6 +15,7 @@ A case ships only when a program can solve it from the evidence, and cannot solv
 | Progress is lost | A save is written, reloaded and compared, and an old or damaged save is refused safely |
 | Curriculum claims are false | Matrix states are recalculated from content and compared with what the game displays |
 | Some people cannot play | An automated accessibility scan runs on every tool, and the case is completed by keyboard |
+| A beginner gets stuck | Every guide step is checked to be unfinished before its own action and finished after it. A browser test completes the case using the guide's instructions |
 | It breaks in a real browser | A browser test plays the full case on desktop and checks the layout on a phone |
 
 ## What automated checks cannot settle

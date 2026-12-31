@@ -3,17 +3,18 @@ import { challenges, hard, MAX_CITES, objectiveDone, theoryStatus } from '../eng
 import { clockAt } from '../sim/time';
 import { lessons } from '../curriculum/curriculum';
 import { standing, useGame } from './ctx';
+import { Words } from './Words';
 
 const times = (n: number) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
 
 export function CaseFile() {
-  const { c, s, act, go, places } = useGame();
+  const { c, s, act, go, places, guide } = useGame();
   const [open, setOpen] = useState('');
   const [copied, setCopied] = useState('');
   const docs = c.exhibits.filter((x) => x.needs.every((n) => s.obs.includes(n)));
   const doc = docs.find((d) => d.id === open);
   const loose = c.loose.filter((l) => l.needs.every((n) => s.obs.includes(n)));
-  const code = () => { const b = new TextEncoder().encode(JSON.stringify({ game: s, places })); let t = ''; b.forEach((x) => { t += String.fromCharCode(x); }); return btoa(t); };
+  const code = () => { const b = new TextEncoder().encode(JSON.stringify({ game: s, places, guide })); let t = ''; b.forEach((x) => { t += String.fromCharCode(x); }); return btoa(t); };
   return (
     <div className="split casefile">
       <article className="paper">
@@ -26,7 +27,7 @@ export function CaseFile() {
       <aside>
         <h2>Documents received</h2>
         {!docs.length && <p>Nothing yet. Witnesses can send records if you ask the right question.</p>}
-        <div className="col">{docs.map((d) => <button key={d.id} aria-pressed={open === d.id} onClick={() => { setOpen(d.id); act({ type: 'exhibit', id: d.id }); }}>{d.title}</button>)}</div>
+        <div className="col">{docs.map((d) => <button key={d.id} data-g={`doc:${d.id}`} aria-pressed={open === d.id} onClick={() => { setOpen(d.id); act({ type: 'exhibit', id: d.id }); }}>{d.title}</button>)}</div>
         {doc && <div className="paper doc"><h3>{doc.title}</h3><p>{doc.note}</p><div className="scroll"><table><thead><tr>{doc.rows[0].map((h) => <th key={h}>{h}</th>)}</tr></thead><tbody>{doc.rows.slice(1).map((r, i) => <tr key={i}>{r.map((x, j) => <td key={j}>{x}</td>)}</tr>)}</tbody></table></div></div>}
         <h2>Unresolved</h2>
         {loose.length ? <ul className="plain">{loose.map((l) => <li key={l.id}>{l.text}</li>)}</ul> : <p>No loose threads so far.</p>}
@@ -53,7 +54,7 @@ export function Notebook() {
         <section className="paper">
           {!s.evidence.length && <p>Discoveries are written here as you make them.</p>}
           {KINDS.map(([name, kinds]) => { const items = c.evidence.filter((e) => s.evidence.includes(e.id) && (kinds as readonly string[]).includes(e.kind)); return items.length > 0 && <div key={name}><h2>{name}</h2>{items.map((e) => { const st = standing(c, s, e); const l = lessons.find((x) => x.id === e.concept); return (
-            <article key={e.id} className="entry"><h3>{e.title} <span className={`tag ${st.tone}`}>{st.label}</span></h3><p>{e.text}</p><p className="fine">{e.source}. <button className="link" onClick={() => go('board', e.id)}>Use on the board</button>{l && <> <button className="link" onClick={() => go('library', l.id)}>Look up: {l.title}</button></>}</p></article>); })}</div>; })}
+            <article key={e.id} className="entry"><h3>{e.title} <span className={`tag ${st.tone}`}>{st.label}</span></h3><p><Words>{e.text}</Words></p><p className="fine">{e.source}. <button className="link" onClick={() => go('board', e.id)}>Use on the board</button>{l && <> <button className="link" onClick={() => go('library', l.id)}>Look up: {l.title}</button></>}</p></article>); })}</div>; })}
         </section>
         <section className="paper lined">
           <h2>Your own notes</h2>
@@ -81,7 +82,7 @@ export function Report() {
         const ci = s.report.cites[r.id] ?? [];
         const res = s.lastResult?.find((x) => x.id === r.id);
         return (
-          <section key={r.id} className="paper sect" aria-labelledby={`r-${r.id}`}>
+          <section key={r.id} data-g={`sect:${r.id}`} className="paper sect" aria-labelledby={`r-${r.id}`}>
             <h2 id={`r-${r.id}`}>{r.title}</h2>
             <fieldset><legend>{r.prompt}{r.multi && ' Choose all that apply.'}</legend>
               {r.options.map((o) => <label key={o.id}><input type={r.multi ? 'checkbox' : 'radio'} name={r.id} checked={ch.includes(o.id)} onChange={(e) => act({ type: 'draft', section: r.id, choices: r.multi ? (e.target.checked ? [...ch, o.id] : ch.filter((x) => x !== o.id)) : [o.id] })} /><span>{o.text}</span></label>)}</fieldset>
@@ -92,7 +93,7 @@ export function Report() {
             {res && s.difficulty !== 'master' && <p className={`margin ${res.verdict}`}><b>Pell:</b> {res.verdict === 'proven' ? r.proven : r.returned}</p>}
           </section>);
       })}
-      <div className="row"><button className="primary" onClick={() => { act({ type: 'submit' }); scrollTo(0, 0); }}>Submit the report</button>
+      <div className="row"><button className="primary" data-g="submit" onClick={() => { act({ type: 'submit' }); scrollTo(0, 0); }}>Submit the report</button>
         <span>{missing ? `${missing} ${missing === 1 ? 'section is' : 'sections are'} still blank.` : 'Every section has an answer.'}</span></div>
       {s.returned > 0 && <p>Returned {times(s.returned)}. <button className="link" onClick={() => go('board')}>Go back to the board</button></p>}
     </div>

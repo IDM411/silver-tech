@@ -1,0 +1,49 @@
+# Plain meanings for words a beginner may not know. The longest match wins, and capitals matter only for names in capitals.
+- { word: firmware event log, plain: "A diary kept by the computer's built-in program. It notes changes to settings and what the computer was started from." }
+- { word: event log, plain: "A diary that a computer keeps by itself, with a time next to each thing that happened." }
+- { word: firmware, plain: "A small program built into the computer's main board. It runs first and starts Windows. People often call it “the BIOS”." }
+- { word: Setup, plain: "The settings screen of the computer's built-in program. It opens before Windows does.", exact: true }
+- { word: boot mode, plain: "How the computer looks for the system to start: UEFI (modern) or Legacy (old)." }
+- { word: bootable, plain: "Able to start a computer." }
+- { word: boot configuration store, plain: "The BCD file. A list that tells the starting program where Windows is." }
+- { word: Boot Configuration Data, plain: "The BCD file. A list that tells the starting program where Windows is." }
+- { word: boot store, plain: "The BCD file. A list that tells the starting program where Windows is." }
+- { word: BCD, plain: "Short for Boot Configuration Data. A list that tells the starting program where Windows is.", exact: true }
+- { word: boot, plain: "To start up a computer." }
+- { word: UEFI, plain: "The modern kind of built-in program. It starts Windows from a small partition made for that.", exact: true }
+- { word: BIOS, plain: "The older kind of built-in program. Many people still use the name for any computer's start-up settings.", exact: true }
+- { word: legacy boot, plain: "The old way of starting. The computer looks at the very beginning of the drive for start-up code." }
+- { word: legacy, plain: "Here it means the old way of starting a computer, kept for old systems." }
+- { word: Secure Boot, plain: "A safety check. The computer only starts programs that carry a trusted signature." }
+- { word: EFI system partition, plain: "A small hidden section of the drive that holds the files that start Windows." }
+- { word: partition, plain: "A section of a drive, like a room in a house." }
+- { word: volume, plain: "Another word for a section of a drive that can hold files." }
+- { word: GPT, plain: "The modern way of dividing a drive into sections. Windows on a GPT drive starts through UEFI.", exact: true }
+- { word: MBR, plain: "The old way of dividing a drive into sections. It goes with legacy boot.", exact: true }
+- { word: FAT32, plain: "A simple way of arranging files. Start-up partitions and many USB sticks use it.", exact: true }
+- { word: FAT, plain: "A simple way of arranging files. Start-up partitions and many USB sticks use it.", exact: true }
+- { word: NTFS, plain: "The way Windows arranges files on its main drive.", exact: true }
+- { word: solid-state drive, plain: "A drive with no moving parts. It keeps your files when the power is off." }
+- { word: SSD, plain: "Short for solid-state drive. It keeps your files when the power is off and has no moving parts.", exact: true }
+- { word: SATA, plain: "A kind of cable and socket that connects a drive to the main board.", exact: true }
+- { word: SMART, plain: "A health record that a drive keeps about itself.", exact: true }
+- { word: sector, plain: "A tiny patch of a drive. Bad ones are a sign that the drive is wearing out." }
+- { word: CMOS battery, plain: "The coin-sized battery on the main board. It keeps the clock running while the computer is unplugged." }
+- { word: CMOS, plain: "The small memory that keeps the clock and settings. A coin-sized battery keeps it alive.", exact: true }
+- { word: motherboard, plain: "The main board. Every other part plugs into it." }
+- { word: processor, plain: "The part that does the thinking. It is also called the CPU." }
+- { word: power supply, plain: "The box that turns mains electricity into the low voltages the parts need." }
+- { word: write blocker, plain: "A device that lets you read a drive and stops anything from being written to it." }
+- { word: image, plain: "An exact copy of a whole drive, kept in one file. It is not a picture." }
+- { word: clone, plain: "A second drive with exactly the same contents as the first." }
+- { word: hash, plain: "A fingerprint for data. If anything changes, the fingerprint changes." }
+- { word: SHA-256, plain: "A method for making a fingerprint of data. Two matching results mean two identical copies.", exact: true }
+- { word: mount, plain: "To open a partition so that its files can be seen in a folder." }
+- { word: terminal, plain: "A window where you type commands instead of clicking." }
+- { word: Linux, plain: "Another operating system, like Windows. Technicians often run it from a USB stick." }
+- { word: UTC, plain: "The world's standard time. Local time is counted from it.", exact: true }
+- { word: USB, plain: "The common socket for sticks, keyboards and mice.", exact: true }
+- { word: root cause, plain: "The real reason for a fault, and not just a sign of it." }
+- { word: custody record, plain: "A list of who handled the evidence, when, and what they did." }
+- { word: network switch, plain: "A box that joins the computers in a building together." }
+- { word: administrator password, plain: "A password that stops other people from changing important settings." }

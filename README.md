@@ -21,6 +21,8 @@ Set `CHROMIUM` to a browser's path to use one you already have. Set `SHOTS` to a
 ## What works now
 
 - An interview room, workstation bench, Linux bench terminal, Windows recovery prompt, file explorer, evidence board, notebook, library and report.
+- A step-by-step guide for people with no computer knowledge. It gives one action at a time, says why, explains the result and helps less as the case goes on.
+- Plain meanings for unfamiliar words, one click away.
 - Four difficulty levels.
 - Eight lessons with checks, and a competence record kept apart from story progress.
 - Automatic saving in the browser, and a save code to move a case to another device.

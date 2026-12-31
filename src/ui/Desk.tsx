@@ -8,7 +8,7 @@ const SPOTS: Record<Exclude<Tool, 'desk'>, [number, number, number, number]> = {
   bench: [58.6, 47.2, 11, 30.5], report: [76.4, 61.5, 13.5, 19.5], case: [11.5, 75, 18, 21], notebook: [60.5, 81, 16, 17], files: [33.5, 85, 17.5, 13.5],
 };
 export function Desk() {
-  const { c, s, go, act } = useGame();
+  const { c, s, go, act, guide } = useGame();
   const hint = nextHint(c, s);
   const open = c.objectives.filter((o) => !objectiveDone(c, s, o));
   const asked = hint && s.hintsUsed.includes(hint.id);
@@ -18,7 +18,7 @@ export function Desk() {
       <div className="room">
         <Scene />
         {TOOLS.map((t) => { const [l, y, w, h] = SPOTS[t.id as keyof typeof SPOTS]; return (
-          <button key={t.id} className={`spot s-${t.id}`} style={{ left: `${l}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }} onClick={() => go(t.id)}>
+          <button key={t.id} className={`spot s-${t.id}`} data-g={`tool:${t.id}`} style={{ left: `${l}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }} onClick={() => go(t.id)}>
             <span><b>{t.name}</b><small>{t.hint}</small></span>
           </button>); })}
       </div>
@@ -29,7 +29,7 @@ export function Desk() {
             : <p>{s.phase === 'closed' ? 'The file is on the shelf, with one thread left hanging.' : 'Your report has been accepted and now has to be defended.'} <button className="link" onClick={() => go('report')}>Open the report</button></p>}
         </div>
         <div className="pell">
-          {s.phase === 'active' && !hard(s.difficulty) && hint && (s.difficulty === 'apprentice' || asked ? (
+          {s.phase === 'active' && !hard(s.difficulty) && !guide.on && hint && (s.difficulty === 'apprentice' || asked ? (
             <><h2>A word from Pell</h2><p>{hint.text}</p>
               {asked ? <p className="nudge">{hint.nudge}</p> : <button onClick={() => act({ type: 'hint', id: hint.id })}>Tell me more</button>}{' '}
               <button onClick={() => go(hint.tool as Tool)}>Go to {TOOLS.find((t) => t.id === hint.tool)!.name.toLowerCase()}</button></>

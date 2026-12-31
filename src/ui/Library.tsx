@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { lessons, matrix, PROOFS, reviewState, unlocked, type Check, type Lesson } from '../curriculum/curriculum';
 import { useGame } from './ctx';
+import { glossary, Words } from './Words';
 
 function Question({ q, lesson, title }: { q: Check; lesson: string; title: string }) {
   const { prove, profile } = useGame();
@@ -22,7 +23,7 @@ function Figure({ l }: { l: Lesson }) {
 export function Library() {
   const { s, focus, profile } = useGame();
   const [id, setId] = useState(focus && lessons.some((l) => l.id === focus) ? focus : lessons.find((l) => unlocked(l, s.obs))?.id ?? '');
-  const [view, setView] = useState<'read' | 'record' | 'matrix'>('read');
+  const [view, setView] = useState<'read' | 'words' | 'record' | 'matrix'>('read');
   const l = lessons.find((x) => x.id === id);
   const now = Date.now();
   const rows = matrix();
@@ -30,18 +31,19 @@ export function Library() {
   return (
     <div className="library">
       <h1>Library</h1>
-      <div className="row" role="group" aria-label="Library sections"><button aria-pressed={view === 'read'} onClick={() => setView('read')}>Books</button><button aria-pressed={view === 'record'} onClick={() => setView('record')}>Your competence</button><button aria-pressed={view === 'matrix'} onClick={() => setView('matrix')}>A+ objectives</button></div>
+      <div className="row" role="group" aria-label="Library sections"><button aria-pressed={view === 'read'} onClick={() => setView('read')}>Books</button><button aria-pressed={view === 'words'} onClick={() => setView('words')}>Plain words</button><button aria-pressed={view === 'record'} onClick={() => setView('record')}>Your competence</button><button aria-pressed={view === 'matrix'} onClick={() => setView('matrix')}>A+ objectives</button></div>
       {view === 'read' && <div className="split lib">
         <nav aria-label="Books" className="spines">{lessons.map((x, i) => { const u = unlocked(x, s.obs); return <button key={x.id} className={`spine b${i % 4}`} disabled={!u} aria-pressed={id === x.id} onClick={() => setId(x.id)}><b>{x.title}</b>{!u && <small>You have not needed this yet</small>}{reviewState(profile, x.id, now) === 'due' && <small>Review is due</small>}</button>; })}</nav>
         {l && unlocked(l, s.obs) ? <article className="paper lesson" key={l.id}><h2>{l.title}</h2>
           {l.prerequisites.length > 0 && <p className="fine">Builds on {l.prerequisites.map((p) => lessons.find((x) => x.id === p)!.title).join(' and ')}.</p>}
-          {l.body.map((b, i) => <p key={i}>{b}</p>)}<Figure l={l} />
+          {l.body.map((b, i) => <p key={i}><Words>{b}</Words></p>)}<Figure l={l} />
           <h3>Easy to get wrong</h3><ul>{l.misconceptions.map((m) => <li key={m}>{m}</li>)}</ul>
           <Question q={l.checks[0]} lesson={l.id} title="In plain terms" /><Question q={l.checks[1]} lesson={l.id} title="Somewhere else" />
           {(() => { const r = reviewState(profile, l.id, now); return r === 'due' || r === 'done' ? <Question q={l.checks[2]} lesson={l.id} title="What has stayed with you" /> : <p className="fine">{r === 'waiting' ? 'A third question opens a day after you answered these two.' : 'Answer both questions, and a third will open a day later.'}</p>; })()}
           <p className="fine">Serves part of A+ {l.objectives.map((o) => `220-${o.id.replace('-', ' ')}`).join(', ')}.</p>
         </article> : <p>Books open as the investigation gives you a reason to read them.</p>}
       </div>}
+      {view === 'words' && <div className="paper"><h2>Plain words</h2><p>Short meanings for the words you will meet. Anywhere in the game, click a word with a dotted line to see its meaning on the spot.</p><dl className="how">{[...glossary].sort((a, b) => a.word.localeCompare(b.word)).map((g) => <div key={g.word}><dt>{g.word}</dt><dd>{g.plain}</dd></div>)}</dl></div>}
       {view === 'record' && <div className="paper"><h2>What you have shown you can do</h2><p>Each mark is earned by doing the thing it names. This record is kept in this browser, apart from any one case.</p>
         <div className="scroll"><table className="record"><thead><tr><th>Subject</th>{PROOFS.map((p) => <th key={p.id} title={p.how}>{p.name}</th>)}</tr></thead><tbody>{lessons.map((x) => <tr key={x.id}><th scope="row" className="name">{x.title}</th>{PROOFS.map((p) => <td key={p.id}>{profile.proofs[x.id]?.[p.id] ? <span className="yes">Shown</span> : <span className="no">Not yet</span>}</td>)}</tr>)}</tbody></table></div>
         <dl className="how">{PROOFS.map((p) => <div key={p.id}><dt>{p.name}</dt><dd>{p.how}</dd></div>)}</dl></div>}

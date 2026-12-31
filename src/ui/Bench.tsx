@@ -3,6 +3,7 @@ import type { DriveId, Firmware } from '../sim/machine';
 import { clockAt } from '../sim/time';
 import { useGame } from './ctx';
 import { Shell } from './Shell';
+import { Words } from './Words';
 
 const HIT: Record<string, [number, number, number, number]> = {
   seam: [392, 60, 14, 420], usbport: [34, 128, 34, 74], cpu: [150, 110, 84, 84], ram: [252, 96, 44, 112], battery: [130, 226, 40, 40], cable: [212, 262, 74, 44], drive: [270, 306, 112, 66], psu: [96, 396, 190, 76],
@@ -31,7 +32,7 @@ function Tower({ part, pick }: { part: string; pick: (id: string) => void }) {
       </g> : <g><path d="M396 34v452" stroke="#c9c4b2" strokeWidth="4" opacity=".7" /><circle cx="386" cy="60" r="5" fill="#8b938f" /><circle cx="386" cy="462" r="5" fill="#8b938f" /><rect x="110" y="410" width="126" height="44" fill="#e9dcc0" /><text x="120" y="429" fontSize="12" fill="#222">COURIER-WS14</text><text x="120" y="445" fontSize="11" fill="#555">Corvane T40</text></g>}
       {m.plugged && <path d="M410 440c26 0 14 40 30 40" stroke="#111" strokeWidth="8" fill="none" />}
       {c.parts.filter((p) => p.outside || m.open).map((p) => { const [x, y, w, h] = HIT[p.id]; return (
-        <g key={p.id} className={`hit ${part === p.id ? 'on' : ''}`} role="button" tabIndex={0} aria-label={p.name} aria-pressed={part === p.id} onClick={() => pick(p.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(p.id); } }}>
+        <g key={p.id} data-g={`part:${p.id}`} className={`hit ${part === p.id ? 'on' : ''}`} role="button" tabIndex={0} aria-label={p.name} aria-pressed={part === p.id} onClick={() => pick(p.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(p.id); } }}>
           <rect x={x} y={y} width={w} height={h} rx="5" /><title>{p.name}</title></g>); })}
     </svg>
   );
@@ -47,11 +48,11 @@ function Setup() {
   const see = (p: string) => { setPage(p); act({ type: 'firmware', page: p }); };
   const set = (x: Partial<Firmware>) => act({ type: 'firmwareSet', set: x });
   const pick = (label: string, value: string, options: [string, string, Partial<Firmware>][], locked?: string) => (
-    <div className="field"><span id={`f-${label}`}>{label}</span><div role="group" aria-labelledby={`f-${label}`}>{options.map(([v, name, x]) => <button key={v} disabled={!!locked && v !== value} aria-pressed={v === value} onClick={() => set(x)}>{name}</button>)}</div>{locked && <small>{locked}</small>}</div>
+    <div className="field"><span id={`f-${label}`}>{label}</span><div role="group" aria-labelledby={`f-${label}`}>{options.map(([v, name, x]) => <button key={v} data-g={`mode:${v}`} disabled={!!locked && v !== value} aria-pressed={v === value} onClick={() => set(x)}>{name}</button>)}</div>{locked && <small>{locked}</small>}</div>
   );
   return (
     <div className="setup">
-      <div className="setuptabs" role="group" aria-label="Setup pages">{PAGES.map(([id, n]) => <button key={id} aria-pressed={page === id} onClick={() => see(id)}>{n}</button>)}</div>
+      <div className="setuptabs" role="group" aria-label="Setup pages">{PAGES.map(([id, n]) => <button key={id} data-g={`page:${id}`} aria-pressed={page === id} onClick={() => see(id)}>{n}</button>)}</div>
       <div className="setupbody" tabIndex={0} role="region" aria-label="Setup page">
         {!page && <p>Corvane T40 Setup. Choose a page.</p>}
         {page === 'main' && <><dl><dt>Model</dt><dd>Corvane T40</dd><dt>Firmware</dt><dd>1.17</dd><dt>Memory</dt><dd>16384 MB DDR4</dd><dt>Processor temperature</dt><dd>34 °C</dd><dt>System date</dt><dd>{slow.day} {slow.date} 2026</dd><dt>System time</dt><dd>{slow.time}</dd></dl><p className="aside">The clock on our wall reads {clock.split(' ')[1]}. It is kept right by a time server.</p></>}
@@ -66,7 +67,7 @@ function Setup() {
           {m.log.map((l, i) => { const t = clockAt(c, l.minutes - 60); return <tr key={i} className="ours"><td>{418 + i}</td><td>{t.day} {t.date} {t.time}</td><td>{l.text} (our bench)</td></tr>; })}
         </tbody></table></div>}
       </div>
-      <div className="setupend"><button onClick={() => act({ type: 'firmwareExit', save: true })}>Save and power off</button><button onClick={() => act({ type: 'firmwareExit', save: false })}>Discard and power off</button></div>
+      <div className="setupend"><button data-g="save" onClick={() => act({ type: 'firmwareExit', save: true })}>Save and power off</button><button data-g="discard" onClick={() => act({ type: 'firmwareExit', save: false })}>Discard and power off</button></div>
     </div>
   );
 }
@@ -92,9 +93,9 @@ function Drive({ d }: { d: DriveId }) {
       <h3>{d === 'original' ? 'Original drive' : m.clone.written ? 'Clone' : 'Spare drive, blank'}</h3>
       <p>{where === 'bay' ? 'In the workstation' : where === 'dock' ? `In the bench dock as ${d === 'original' ? '/dev/sdb' : '/dev/sdc'}${d === 'original' ? (dock!.blocker ? ', through the write blocker' : ', with no write blocker') : ''}` : 'On the shelf'}{d === 'original' && m.original.altered ? '. Altered since we received it' : ''}</p>
       <div className="row">
-        {where !== 'bay' && <button onClick={() => move('bay')}>Fit in workstation</button>}
-        {where !== 'dock' && d === 'original' && <><button onClick={() => move('dock', true)}>Dock through write blocker</button><button onClick={() => move('dock', false)}>Dock directly</button></>}
-        {where !== 'dock' && d === 'clone' && <button onClick={() => move('dock')}>Dock at the bench</button>}
+        {where !== 'bay' && <button data-g={d === 'clone' ? 'fit-clone' : undefined} onClick={() => move('bay')}>Fit in workstation</button>}
+        {where !== 'dock' && d === 'original' && <><button data-g="dock-blocker" onClick={() => move('dock', true)}>Dock through write blocker</button><button onClick={() => move('dock', false)}>Dock directly</button></>}
+        {where !== 'dock' && d === 'clone' && <button data-g="dock-clone" onClick={() => move('dock')}>Dock at the bench</button>}
         {where !== 'shelf' && <button onClick={() => move('shelf')}>{where === 'bay' ? 'Take out' : 'Undock'}</button>}
       </div>
     </div>
@@ -114,24 +115,24 @@ export function Bench() {
       <div className="benchgrid">
         <section className="machine">
           <div className="row switches">
-            <button aria-pressed={m.plugged} onClick={() => bench(m.plugged ? 'unplug' : 'plug')}>{m.plugged ? 'Disconnect power lead' : 'Connect power lead'}</button>
-            <button aria-pressed={m.strap} onClick={() => bench('strap')}>{m.strap ? 'Take off wrist strap' : 'Wear wrist strap'}</button>
-            <button aria-pressed={m.open} onClick={() => bench(m.open ? 'close' : 'open')}>{m.open ? 'Replace side panel' : 'Remove side panel'}</button>
+            <button data-g="plug" aria-pressed={m.plugged} onClick={() => bench(m.plugged ? 'unplug' : 'plug')}>{m.plugged ? 'Disconnect power lead' : 'Connect power lead'}</button>
+            <button data-g="strap" aria-pressed={m.strap} onClick={() => bench('strap')}>{m.strap ? 'Take off wrist strap' : 'Wear wrist strap'}</button>
+            <button data-g="panel" aria-pressed={m.open} onClick={() => bench(m.open ? 'close' : 'open')}>{m.open ? 'Replace side panel' : 'Remove side panel'}</button>
           </div>
           <Tower part={part} pick={pick} />
           <div className="partnote" aria-live="polite">
-            {p ? <><h2>{p.name}</h2><p>{p.id === 'drive' && m.bay !== 'original' ? (m.bay ? 'The spare drive, carrying a copy of the original.' : 'The bay is empty.') : p.look}</p>
-              {p.test && (s.obs.includes(`tested.${p.id}`) ? <p className="result">{p.test.result}</p> : <button onClick={() => act({ type: 'test', part: p.id })}>{p.test.label}</button>)}</>
+            {p ? <><h2>{p.name}</h2><p>{p.id === 'drive' && m.bay !== 'original' ? (m.bay ? 'The spare drive, carrying a copy of the original.' : 'The bay is empty.') : <Words>{p.look}</Words>}</p>
+              {p.test && (s.obs.includes(`tested.${p.id}`) ? <p className="result">{p.test.result}</p> : <button data-g={`test:${p.id}`} onClick={() => act({ type: 'test', part: p.id })}>{p.test.label}</button>)}</>
               : <p>{m.open ? 'Choose a part to look at it.' : 'Look over the outside first. The seam and the front ports are worth a glance.'}</p>}
           </div>
         </section>
         <section className="monitorcol">
           <div className="monitor"><Monitor /></div>
           <div className="row switches">
-            <button className="primary" onClick={() => act({ type: 'power', key: 'none' })}>{m.screen === 'off' ? 'Power on' : 'Restart'}</button>
-            <button onClick={() => act({ type: 'power', key: 'setup' })}>Power on into Setup (F2)</button>
+            <button data-g="power" className="primary" onClick={() => act({ type: 'power', key: 'none' })}>{m.screen === 'off' ? 'Power on' : 'Restart'}</button>
+            <button data-g="setup" onClick={() => act({ type: 'power', key: 'setup' })}>Power on into Setup (F2)</button>
             <button disabled={m.screen === 'off'} onClick={() => bench('powerOff')}>Power off</button>
-            <button aria-pressed={m.usb} onClick={() => bench('usb')}>{m.usb ? 'Pull out recovery stick' : 'Insert recovery stick'}</button>
+            <button data-g="usb" aria-pressed={m.usb} onClick={() => bench('usb')}>{m.usb ? 'Pull out recovery stick' : 'Insert recovery stick'}</button>
           </div>
           <div className="drives"><Drive d="original" /><Drive d="clone" /></div>
           {m.dock.length > 0 && <p>A drive is docked. <button className="link" onClick={() => go('terminal')}>Go to the bench terminal</button></p>}

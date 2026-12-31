@@ -1,0 +1,679 @@
+# The guided walkthrough. One action at a time: what to do, why, and what the result means.
+# Help fades: chapters 1 to 6 point at every control, 7 to 9 ask first and help when asked, 10 is the player's own work.
+#
+# done: every inner list needs one of its keys. See src/guide.ts for what a key can be.
+# target: controls to light up, by their data-g name. ask: a question that has to be answered before moving on.
+- title: Meet the case
+  steps:
+    - id: welcome
+      title: You need no computer knowledge
+      do: This panel stays with you. It gives you one thing to do at a time, and afterwards it explains what you saw. Words with a dotted line can be clicked for a plain meaning.
+      why: You are a new detective. A reporter called Tamsin Orrell is missing, and her computer will not start. You have to find out why, and you have to be able to prove it.
+      button: I'm ready
+    - id: working
+      title: Ask the first question
+      tool: people
+      target: "ask:falk.working"
+      do: "Desmond Falk is the editor who sent us the computer. Click the question “When did the workstation last work?”"
+      why: Every repair begins the same way. Before you touch anything, find out what the person saw and when it last worked.
+      done: [[say.falk.working]]
+      see: So it worked on Thursday and was dead on Friday. Something changed in between. That gap is what you are investigating.
+    - id: untouched
+      title: Ask what changed
+      tool: people
+      target: "ask:falk.untouched"
+      do: "Now click “Who has touched it since?”"
+      why: Computers rarely stop by themselves. The most useful question in support work is “what changed?”
+      done: [[say.falk.untouched]]
+      see: Falk says nobody touched it. Your notebook lists this as an unverified claim. That means somebody said it and nothing has proved it yet.
+      ask:
+        q: How should you treat what Falk told you?
+        options:
+          - { text: "It is true, because he is the editor", note: "People can be honest and still be wrong. He may simply not know." }
+          - { text: "It is something to check against the machine", ok: true, note: "Yes. Write it down, then see whether the machine agrees." }
+          - { text: "It is a lie, because he looks nervous", note: "You have no evidence for that either. Check first." }
+    - id: register
+      title: Ask who could get in
+      tool: people
+      target: "ask:falk.register"
+      do: "Click “Who can get into the building at night?”"
+      why: If somebody did do this, they had to be in the building.
+      done: [[say.falk.register]]
+      see: The door keeps a record of every badge. Falk has sent it over, and it is waiting in your case file. You will need it later.
+
+- title: See the fault yourself
+  steps:
+    - id: look
+      title: What you are looking at
+      tool: bench
+      do: "On one side is the computer's case, the metal box that holds all the parts. On the other is its screen. The buttons near each one are the things you can do to it. The dashed outlines are places you can click for a closer look."
+      why: You do not need to know what the parts are called. You will meet them one at a time.
+      button: Got it
+    - id: plug
+      title: Give it power
+      tool: bench
+      target: plug
+      do: "Click “Connect power lead”, above the computer."
+      why: The computer arrived unplugged. It cannot do anything without electricity.
+      done: [[plugged, boot.nodevice]]
+      see: The lead is in. The computer is still off, but now it can be switched on.
+    - id: symptom
+      title: Switch it on
+      tool: bench
+      target: power
+      do: "Click “Power on” under the screen, then read the words that appear."
+      why: Never rely on somebody else's description of a fault. See it happen, and read the exact words.
+      done: [[boot.nodevice]]
+      see: "The screen says “No bootable device found”. To boot means to start up. The computer looked for a drive that holds Windows, the system it runs, and found nothing it could start. So the box itself has power and is thinking. It just cannot find what comes next."
+      ask:
+        q: What does this message prove?
+        options:
+          - { text: "The drive is broken", note: "It might be. But a healthy drive gives the same message if the computer looks in the wrong place." }
+          - { text: "The power supply is broken", note: "Then you would see no message at all. The screen lit up and showed text." }
+          - { text: "The computer found nothing it could start from, and we do not know why yet", ok: true, note: "Yes. A message tells you what happened. Finding out why is your job." }
+
+- title: Ask the machine
+  steps:
+    - id: setup
+      title: Open the computer's own settings
+      tool: bench
+      target: setup
+      do: "Click “Power on into Setup (F2)”. The screen will turn blue."
+      why: "Every computer has a small program built into its main board, called firmware. It runs before Windows and decides where to look for it. Setup is its settings screen, and it works even when Windows does not. On a real computer you press a key such as F2 as it starts."
+      done: [["screen:setup", fw.storage, fw.boot, fw.main]]
+      see: This is Setup. The row of buttons at the top opens its pages. You will look at five of them, and looking changes nothing.
+      lesson: uefi
+    - id: storage
+      title: Is the drive there?
+      tool: bench
+      target: "page:storage setup"
+      do: "Click “Storage” at the top of the blue screen."
+      why: The message said that nothing was found. So first ask whether the computer can see its drive at all. The drive is the part that keeps everything when the power is off.
+      done: [[fw.storage]]
+      see: "It lists “Halden S4 500GB”. That is the drive, and it answered when it was called."
+      ask:
+        q: The computer can see the drive, yet it says there is nothing to start from. What is the best next thought?
+        options:
+          - { text: "The drive must be unplugged inside", note: "An unplugged drive would be shown as “Not detected”." }
+          - { text: "The drive is there, so perhaps the computer is looking at it in the wrong way", ok: true, note: "Yes. Something is wrong between seeing the drive and starting from it." }
+          - { text: "We should buy a new drive", note: "Never replace a part on a guess. This one is answering." }
+    - id: bootpage
+      title: How does it look for Windows?
+      tool: bench
+      target: "page:boot setup"
+      do: "Click “Boot”. Read which boot mode is lit up, then compare it with the factory defaults written underneath. Do not change anything yet."
+      why: "There are two ways for a computer to look for its system. Legacy is the old way. UEFI is the modern way. They look in different places on the drive."
+      done: [[fw.boot]]
+      see: "It is set to Legacy, but the factory setting is UEFI. Think of a postman who has been told to use the old street numbers. The house is there, and he still cannot find it."
+      ask:
+        q: What makes this setting suspicious?
+        options:
+          - { text: "It is different from the factory setting, so something or somebody changed it", ok: true, note: "Yes. This may be your first fault. Later you will prove it by changing it back." }
+          - { text: "Legacy means that the computer is old", note: "It is only the name of a mode. This is a modern computer that has been told to behave like an old one." }
+          - { text: "Nothing. Settings are often random", note: "Settings stay as they were left. A setting that is not the default was changed at some point." }
+    - id: mainpage
+      title: Check its clock
+      tool: bench
+      target: "page:main setup"
+      do: "Click “Main” and find “System time”. Compare it with the time on our wall clock, written below it."
+      why: The computer stamps a time on everything it records. If its clock is wrong, its records are wrong too.
+      done: [[fw.main]]
+      see: The computer's clock is slow by exactly one hour. Our wall clock is known to be right.
+      ask:
+        q: Why should a detective care about a slow clock?
+        options:
+          - { text: "It stops Windows from starting", note: "An error of one hour does not stop a computer from starting." }
+          - { text: "It means the battery is flat", note: "A good idea to test, and you will. But a flat battery resets the clock to a date years ago. It does not lose exactly one hour." }
+          - { text: "Times the computer has written down may be an hour out", ok: true, note: "Yes. Keep this in mind for the next page." }
+    - id: logpage
+      title: Read its diary
+      tool: bench
+      target: "page:log setup"
+      do: "Click “Event log”. Each line is something that happened, numbered in order. Find lines 411 to 416, on Thursday night."
+      why: A log is a diary that a computer keeps by itself. It does not know that anybody will read it.
+      done: [[fw.log]]
+      see: "Somebody opened Setup late on Thursday, started the computer from a USB stick named LINTEL, and changed the boot mode from UEFI to Legacy. So the machine was touched after all."
+      ask:
+        q: "Line 413 says 23:37. Line 414 comes after it, but says 22:55. What happened?"
+        options:
+          - { text: "The lines are in the wrong order", note: "The numbers only ever count upwards, so the order can be trusted. It is the times that cannot." }
+          - { text: "The clock was moved back between those two lines", ok: true, note: "Yes. The order is right and the clock changed. That fits the slow clock you just saw." }
+          - { text: "Somebody travelled back in time", note: "Tempting, but look at what the clock did." }
+      lesson: clock
+    - id: securitypage
+      title: Could anybody have done it?
+      tool: bench
+      target: "page:security setup"
+      do: "Click “Security” and look for the administrator password."
+      why: You have seen that a setting was changed. Now find out whether anything would have stopped a stranger from changing it.
+      done: [[fw.security]]
+      see: No password is set. Anyone who could reach the keyboard could change how this computer starts. At the end you will recommend a fix for that.
+    - id: leave
+      title: Leave without changing anything
+      tool: bench
+      target: discard
+      do: "Click “Discard and power off”."
+      why: Look first and change later. If you change something now, nobody can tell what you found from what you did.
+      done: [["!screen:setup"]]
+      see: "You now have two clues: a setting that was changed, and a diary that says when. Next you will look at the parts themselves."
+
+- title: Look inside safely
+  steps:
+    - id: unplug
+      title: Unplug it first
+      tool: bench
+      target: plug
+      do: "Click “Disconnect power lead”."
+      why: A computer that is switched off still has electricity in some of its parts. Always unplug it before you open it.
+      done: [["!plugged", drive.docked]]
+      see: Now it is safe to open.
+      lesson: power
+    - id: strap
+      title: Protect the parts from you
+      tool: bench
+      target: strap
+      do: "Click “Wear wrist strap”."
+      why: Your body can carry static electricity, the same thing that gives you a small shock from a door handle. A spark too weak to feel can still ruin a chip. The strap carries it away safely.
+      done: [[strap, drive.docked]]
+      see: You are connected to ground, so you can touch the parts.
+    - id: open
+      title: Open the case
+      tool: bench
+      target: panel
+      do: "Click “Remove side panel”."
+      why: The parts are behind it. Later you will need to take the drive out.
+      done: [[open, case.opened]]
+      see: "These are the insides. The big green sheet is the main board, which everything plugs into. The round fan cools the processor, the part that does the thinking. The metal block marked “original” at the lower right is the drive."
+    - id: battery
+      title: Test the battery idea
+      tool: bench
+      target: "part:battery test:battery"
+      do: "Click the small round battery on the green board, marked 3V. Then click “Measure its voltage”."
+      why: "A flat battery is an innocent reason for lost settings and a wrong clock. A good detective tests the innocent reasons too."
+      done: [[battery.tested]]
+      see: The meter reads 3.02 volts, and a new one is about 3. The battery is fine, so it did not cause this. Ruling something out is progress.
+    - id: dock
+      title: Take out the drive, carefully
+      tool: bench
+      target: dock-blocker
+      do: "Scroll down to “Original drive” and click “Dock through write blocker”. This takes the drive out and connects it to our own computer."
+      why: "A computer writes small changes to any drive it is connected to. This drive is evidence, so it must stay exactly as it is. A write blocker is a one-way door: we can read the drive, and nothing can be written to it."
+      done: [[drive.docked]]
+      see: The drive is connected to our bench computer. It has the name /dev/sdb there. You will use that name in a moment.
+      lesson: handling
+
+- title: Make a safe copy
+  steps:
+    - id: terminal
+      title: What a terminal is
+      tool: terminal
+      do: "This black window is a terminal. Instead of clicking buttons, you type a line and press Enter, and the computer answers in text. You will be given every line. You can type it yourself, which is how you learn it, or have it run for you."
+      why: Technicians use terminals because one short line can do what no button does. This one is a simulation, so you cannot harm your own computer.
+      button: Show me the first one
+    - id: smart
+      title: Ask the drive how it feels
+      tool: terminal
+      target: shell
+      do: Type this line in the box at the bottom of the black window and press Enter.
+      cmd: smartctl -a /dev/sdb
+      parts:
+        - [smartctl, asks a drive for its own health record]
+        - ["-a", "means “all of it”"]
+        - [/dev/sdb, is the drive you just connected]
+      why: Falk would like us to say that it simply broke. Drives keep a record of their own faults, so ask it.
+      done: [[smart.health]]
+      see: "A lot of text came back. Most of it can be ignored. Look for the word PASSED, and for the lines about reallocated and pending sectors, which should end in 0. A sector is a small patch of the drive, and bad ones are how a dying drive shows itself. This one has none."
+      ask:
+        q: What have you learned?
+        options:
+          - { text: "The drive is healthy, so “it simply broke” does not fit", ok: true, note: "Yes. That was the easy answer, and it is wrong." }
+          - { text: "The drive is dying", note: "Look for the numbers next to the bad sectors. They are all zero." }
+          - { text: "Nothing, because the text was too long", note: "Long output is normal. The skill is knowing the two or three lines that matter." }
+      lesson: drivehealth
+    - id: fdisk
+      title: See how the drive is divided
+      tool: terminal
+      target: shell
+      do: Run this line next.
+      cmd: fdisk -l /dev/sdb
+      parts:
+        - [fdisk, shows how a drive is divided up]
+        - ["-l", "means “list”. It only looks"]
+        - [/dev/sdb, is the same drive as before]
+      why: A drive is split into sections called partitions, like rooms in a house. You need to know which room holds what.
+      done: [[drive.gpt]]
+      see: "Two things matter. First, “Disklabel type: gpt”. GPT is the modern way to divide a drive, and Windows set up like this can only start through UEFI. Second, the small “EFI System” partition. It holds the files that start Windows."
+      ask:
+        q: The drive needs UEFI. What was the computer set to?
+        options:
+          - { text: "UEFI", note: "Look back at the Boot page. The lit button was the other one." }
+          - { text: "Legacy", ok: true, note: "Yes, so they do not match. That is fault number one, and it explains the message you saw." }
+      lesson: partitions
+    - id: dd
+      title: Copy the whole drive
+      tool: terminal
+      target: shell
+      do: Make an exact copy of the drive in one file.
+      cmd: dd if=/dev/sdb of=orrell.img bs=4M
+      parts:
+        - [dd, "copies everything, even the empty parts and deleted files"]
+        - [if=/dev/sdb, "is the input, where to copy from"]
+        - [of=orrell.img, "is the output, the file to create"]
+        - [bs=4M, copies in large blocks so that it is quicker]
+      why: From now on you work on a copy. If you make a mistake, the evidence is still safe.
+      done: [[image.made]]
+      see: The file orrell.img now holds every byte of the drive. Technicians call this an image. It has nothing to do with pictures.
+    - id: hash
+      title: Prove the copy is exact
+      tool: terminal
+      target: shell
+      do: Compare the copy with the original.
+      cmd: sha256sum /dev/sdb orrell.img
+      parts:
+        - [sha256sum, works out a fingerprint of whatever you give it]
+        - [/dev/sdb, is the original]
+        - [orrell.img, is your copy]
+      why: "Somebody will ask how you know that the copy is the same. A fingerprint like this is called a hash. If even one letter on the drive were different, the whole hash would be different."
+      done: [[image.verified]]
+      see: Two long codes, and they are the same. So your copy is perfect, and anything you find in it was on the original.
+
+- title: Find what is missing
+  steps:
+    - id: loop
+      title: Open the copy like a drive
+      tool: terminal
+      target: shell
+      do: Tell the computer to treat your copy as if it were a real drive.
+      cmd: losetup -rPf --show orrell.img
+      parts:
+        - [losetup, makes a file behave like a drive]
+        - ["-r", "means read only, so it cannot be changed"]
+        - ["-P", finds the partitions inside it]
+        - ["-f --show", picks a free name and tells you what it is]
+      why: At the moment the copy is one huge file. This lets you see the partitions inside.
+      done: [[loop]]
+      see: It answered /dev/loop0. That is the name of your copy now. Its first partition is /dev/loop0p1 and its third is /dev/loop0p3.
+    - id: mountesp
+      title: Open the start-up partition
+      tool: terminal
+      target: shell
+      do: Open the small partition that starts Windows.
+      cmd: mount -o ro /dev/loop0p1 /mnt/esp
+      parts:
+        - [mount, "opens a partition so that you can look at its files"]
+        - ["-o ro", "means read only"]
+        - [/dev/loop0p1, is the first partition of your copy]
+        - [/mnt/esp, is the folder where its files will appear]
+      why: You know the first fault. But you should always check whether there is a second one behind it.
+      done: [["mount:esp", esp.listed]]
+      see: No answer. In a terminal, silence usually means that it worked.
+    - id: listesp
+      title: Look at the start-up files
+      tool: terminal
+      target: shell
+      do: List the files in the Windows start-up folder.
+      cmd: ls -l /mnt/esp/EFI/Microsoft/Boot
+      parts:
+        - [ls, lists what is in a folder]
+        - ["-l", adds the size and date of each file]
+        - [/mnt/esp/EFI/Microsoft/Boot, is the folder to look in]
+      why: "To start, Windows needs two things here. One is bootmgfw.efi, the program that starts it. The other is a file named exactly BCD, a list that tells that program where Windows is."
+      done: [[esp.listed]]
+      see: "Read the names one at a time. You are looking for two of them: bootmgfw.efi, the program that starts Windows, and a file named exactly BCD, the list that tells it where Windows is."
+      ask:
+        q: Which one is missing?
+        options:
+          - { text: "bootmgfw.efi, the starting program", note: "It is there. Look again at the list." }
+          - { text: "BCD, the list that says where Windows is", ok: true, note: "Yes. BCD.LOG is there, but that is a different file. BCD itself is gone. This is a second fault." }
+          - { text: "Nothing is missing", note: "Check for a file named BCD, with nothing after it." }
+      lesson: bootchain
+    - id: deleted
+      title: Was it ever there?
+      tool: terminal
+      target: shell
+      do: Ask for the names of files that were deleted.
+      cmd: fls -r -d -l /dev/loop0p1
+      parts:
+        - [fls, lists the names that a partition remembers]
+        - ["-r", looks in every folder]
+        - ["-d", shows only deleted files]
+        - ["-l", adds dates and sizes]
+      why: Deleting a file does not wipe it straight away. The computer only marks its space as free, and often its name can still be read.
+      done: [[esp.deleted]]
+      see: "There it is: _CD. This kind of partition rubs out the first letter of a name when the file is deleted, so BCD becomes _CD. The file existed on Thursday morning, and it was deleted after that."
+    - id: mountwin
+      title: Open her files
+      tool: terminal
+      target: shell
+      do: Open the large partition, which holds Windows and Orrell's own files.
+      cmd: mount -o ro /dev/loop0p3 /mnt/windows
+      parts:
+        - [mount -o ro, "opens it for reading only, as before"]
+        - [/dev/loop0p3, is the third partition of your copy]
+        - [/mnt/windows, is where its files will appear]
+      why: Is her work still there? And what did Windows itself record on Thursday?
+      done: [[mounted.windows, ntfs.readable]]
+      see: It opened. The computer would not start, but her files are safe. The two are not the same thing.
+    - id: note
+      title: Read her last note
+      tool: files
+      target: "f:Users f:torrell f:Desktop f:thursday.txt"
+      do: "In the file explorer, click Users, then torrell, then Desktop, then thursday.txt."
+      why: She is missing. What she wrote before she left matters more than what people say about it.
+      done: [[file.plan]]
+      see: She planned a trip to meet somebody and expected to be back at this computer on Monday.
+      ask:
+        q: Does this sound like someone who would break her own computer?
+        options:
+          - { text: "Yes, she was running away", note: "She wrote that she would finish the story on this machine on Monday." }
+          - { text: "No, she planned to use it again on Monday", ok: true, note: "Yes. It does not prove that she is safe, though. Say only what the note shows." }
+    - id: events
+      title: Read what Windows recorded
+      tool: files
+      target: "f:Windows f:System32 f:winevt f:Logs f:System.evtx"
+      do: "Click “Windows” in the line above the file list to go back to the top. Then open the folders Windows, System32, winevt and Logs, and click System.evtx."
+      why: Windows keeps a diary too. This one shows whether it was working properly on Thursday.
+      done: [[file.events]]
+      see: Windows started normally on Thursday morning, had no faults, and was shut down properly at 18:02. After that there is nothing. So whatever ran on Thursday night was not Windows. It was the USB stick.
+      lesson: eventlogs
+    - id: draft
+      title: Look for a reason
+      tool: files
+      target: "f:Users f:torrell f:Documents f:Meridian f:draft-7.txt f:payments.csv"
+      do: "Go back to the top. Open Users, torrell, Documents, then Meridian. Read draft-7.txt and payments.csv."
+      why: If somebody did this on purpose, perhaps they wanted her story to be late.
+      done: [[e-draft]]
+      see: "A powerful company has been paying a firm called Lintel. You have seen that name before, on the USB stick. This is a possible motive. A motive is not proof."
+
+- title: Question the witnesses
+  steps:
+    - id: achterberg
+      title: The computer technician
+      tool: people
+      target: "who:achterberg ask:achterberg.update ask:achterberg.monitor ask:achterberg.thursday ask:achterberg.switch"
+      do: "Choose Ruben Achterberg. Ask when he last worked on the machine, whether he monitors it, what brought him in on Thursday night, and who can confirm that he was in the basement."
+      why: He knows computers and he was in the building that night. He is an obvious suspect, so be fair and be thorough.
+      done: [[say.achter.update], [say.achter.monitor], [say.achter.switch]]
+      see: "He updated the computer on Wednesday. That sounds suspicious, but remember that Windows started normally on Thursday, after the update. Things that happen close together are not always connected."
+    - id: others
+      title: The cleaner and the director
+      tool: people
+      target: "who:okonjo who:vance ask:okonjo.unplug ask:okonjo.dark ask:vance.left"
+      do: "Ask Beatriz Okonjo about the plug, and whether the computer was on. Then ask Corin Vance where he was on Thursday evening."
+      why: You need everybody's own account before you show anybody your evidence.
+      done: [[say.okonjo.unplug], [say.okonjo.dark], [say.vance.left]]
+      see: "Okonjo pulled the plug at about nine. But Windows had been shut down since 18:02, so there was nothing running to damage. Vance says that he left at seven and did not come back that night."
+    - id: documents
+      title: Check the stories against the records
+      tool: case
+      target: "doc:register doc:monitor doc:switchlog"
+      do: "Open all three documents in the case file. In the door register, look for who came back late on Thursday."
+      why: The door, the switch and the monitor have no reason to lie. Compare them with what you were told.
+      done: [[doc.register], [doc.monitor], [doc.switch]]
+      see: You now have what people said and what the machines wrote down.
+      ask:
+        q: Whose story does not match the door register?
+        options:
+          - { text: "Okonjo's", note: "She said she finished at a quarter past ten, and the door agrees." }
+          - { text: "Achterberg's", note: "He said from just after nine until just after eleven. The door agrees." }
+          - { text: "Vance's", ok: true, note: "Yes. He said he left at seven for the night. His badge came back at 23:28 and left at 00:03." }
+    - id: confront
+      title: Show somebody the evidence
+      tool: people
+      target: "who:falk present"
+      do: "Go back to Desmond Falk. Under “Put evidence to Desmond”, choose “Firmware event log” and click “Show it”."
+      why: The log has a failed start on Friday at 07:09, when nobody was supposed to have touched the machine. People often remember more when they see a record.
+      done: [[say.falk.attempt]]
+      see: He did press the button, at about ten past eight. The computer wrote 07:09. That is the same hour's difference, and this time it comes from a person and not from the machine.
+
+- title: Prove it by repairing a copy
+  steps:
+    - id: plan
+      title: Why repair a copy?
+      tool: bench
+      do: "You think there are two faults: the wrong boot mode and the missing BCD file. A diagnosis is only a guess until the repair works. So you will put your copy on a spare drive, repair that, and see whether it starts."
+      why: Repairing writes to a drive. The original is evidence, so it stays untouched.
+      button: Let's try it
+    - id: dockclone
+      title: Connect the spare drive
+      tool: bench
+      target: dock-clone
+      do: "Find “Spare drive, blank” and click “Dock at the bench”."
+      why: It has to be connected to our computer before you can copy anything onto it.
+      done: [["dock:clone", clone.written]]
+      see: It is connected, and its name is /dev/sdc. The original is still /dev/sdb. Be careful with that last letter.
+    - id: clone
+      title: Fill the spare with your copy
+      tool: terminal
+      target: shell
+      do: Write your copy onto the spare drive.
+      cmd: dd if=orrell.img of=/dev/sdc bs=4M
+      parts:
+        - [dd, is the copying command you used before]
+        - [if=orrell.img, "copies from your image this time"]
+        - [of=/dev/sdc, "copies to the spare drive"]
+      why: "This is the same command in the other direction. Always read the “of=” part twice, because whatever is there gets overwritten."
+      done: [[clone.written]]
+      see: The spare is now a clone, an exact twin of the original with the same two faults.
+    - id: fit
+      title: Put the clone in the computer
+      tool: bench
+      target: "fit-clone plug"
+      do: "Under “Clone”, click “Fit in workstation”. Then connect the power lead."
+      why: You want to test it in the same computer that failed.
+      stuck: ["If it refuses, read the message. The power lead must be out, the panel off and the strap on before you fit a drive."]
+      done: [["bay:clone"], [plugged, boot.bcderror]]
+      see: Same computer, twin drive. Now put the faults right, one at a time.
+    - id: uefi
+      title: Repair fault one
+      tool: bench
+      target: "page:boot mode:uefi save setup"
+      do: "Power on into Setup (F2) and open the Boot page. Change the boot mode to UEFI, then click “Save and power off”."
+      why: You found that this drive needs UEFI, and that somebody had set the computer to Legacy.
+      done: [["saved:uefi"]]
+      see: The first fault is repaired. Do you think it will start now?
+    - id: second
+      title: Test after one change
+      tool: bench
+      target: power
+      do: "Click “Power on” and read the screen."
+      why: Change one thing, then test. If you change two things at once, you never learn which one mattered.
+      done: [[boot.bcderror]]
+      see: "A different message, and that is good news. The computer now finds the starting program. The program then looks for the BCD file, and the BCD file is missing. The first fault was hiding the second one."
+    - id: stick
+      title: Start the repair tools
+      tool: bench
+      target: "usb power"
+      do: "Click “Insert recovery stick”, then “Restart”."
+      why: Windows cannot repair itself while it cannot start. The stick carries a tiny version of Windows with repair tools on it.
+      done: [["screen:winre", bcd.rebuilt]]
+      see: You are at another terminal. This one is from Windows, and its commands are different from the ones on our bench.
+    - id: diskpart
+      title: Open the partition tool
+      tool: bench
+      target: shell
+      do: Run this line on the computer's screen.
+      cmd: diskpart
+      shell: winre
+      parts: [[diskpart, "is the Windows tool for drives and partitions"]]
+      why: Windows hides the small start-up partition. You need to give it a letter, such as S, before you can repair it.
+      done: [[diskpart, "letter:esp", bcd.rebuilt]]
+      see: "The line now begins with DISKPART. You are inside the tool, and it has its own commands."
+    - id: listvol
+      title: Find the start-up partition
+      tool: bench
+      target: shell
+      do: Ask for a list of partitions. Diskpart calls them volumes.
+      cmd: list volume
+      shell: winre
+      parts: [[list volume, "shows every volume with its number, size and type"]]
+      why: You need its number.
+      done: [["ran:list vol", "letter:esp", bcd.rebuilt]]
+      see: "Look for the small one: 100 MB, FAT32, named SYSTEM. FAT32 is the simple format that every start-up partition uses."
+      ask:
+        q: What is its number?
+        options:
+          - { text: "Volume 0", note: "That one is 464 GB. It holds Windows itself." }
+          - { text: "Volume 1", ok: true, note: "Yes. 100 MB, FAT32, SYSTEM." }
+          - { text: "Volume 2", note: "That one is the recovery partition. It is NTFS." }
+    - id: selvol
+      title: Choose it
+      tool: bench
+      target: shell
+      do: Select that volume.
+      cmd: select volume 1
+      shell: winre
+      parts: [[select volume 1, "makes the next command apply to volume 1"]]
+      why: Diskpart works on whichever volume is selected.
+      done: [["ran:select volume 1", "ran:sel vol 1", "letter:esp", bcd.rebuilt]]
+      see: It is selected.
+    - id: assign
+      title: Give it a letter
+      tool: bench
+      target: shell
+      do: Name it S, for “system”.
+      cmd: assign letter=S
+      shell: winre
+      parts: [[assign letter=S, "lets you reach the volume as S:"]]
+      why: Windows needs a letter before it can put files there.
+      done: [["letter:esp", bcd.rebuilt]]
+      see: "The start-up partition is now S:."
+    - id: exitdp
+      title: Leave the tool
+      tool: bench
+      target: shell
+      do: Go back to the normal prompt.
+      cmd: exit
+      shell: winre
+      parts: [[exit, leaves diskpart]]
+      why: The repair command does not work inside diskpart.
+      done: [["!diskpart", bcd.rebuilt]]
+      see: The line begins with X:\ again.
+    - id: bcdboot
+      title: Repair fault two
+      tool: bench
+      target: shell
+      do: Build a new BCD file.
+      cmd: 'bcdboot C:\Windows /s S: /f UEFI'
+      shell: winre
+      parts:
+        - [bcdboot, puts fresh start-up files in place and builds a new BCD]
+        - ['C:\Windows', is where Windows itself is]
+        - ["/s S:", is the start-up partition to repair]
+        - [/f UEFI, asks for the modern kind of start-up files]
+      why: This replaces the missing list that says where Windows is.
+      done: [[bcd.rebuilt]]
+      see: "“Boot files successfully created.” That is what the tool claims. You still have to test it."
+    - id: restored
+      title: The real test
+      tool: bench
+      target: "usb power"
+      do: "Click “Pull out recovery stick”, then “Restart” or “Power on”."
+      why: If the stick stays in, the computer will start from it again.
+      done: [[boot.restored]]
+      see: Windows has started. You found two faults, repaired each one and proved both. That is real troubleshooting, and you did it without touching the evidence.
+      ask:
+        q: Why did it take two repairs?
+        options:
+          - { text: "The first repair did not work", note: "It did work. The message changed because the computer got further." }
+          - { text: "There were two separate faults, and the first one hid the second", ok: true, note: "Exactly. When a repair changes the message, you have moved forward." }
+
+- title: Think it through
+  steps:
+    - id: boardintro
+      title: How the evidence board works
+      tool: board
+      do: "On the board you say what your evidence means. You choose one piece of evidence and one theory, then say whether the evidence supports the theory or contradicts it. The form under the board, “Tie a thread”, is the easiest way."
+      why: You know a great deal now. A detective also has to show how each fact leads to the conclusion.
+      button: Let's do one together
+    - id: tiessd
+      title: Rule out the easy answer
+      tool: board
+      target: tieform
+      do: "In the form, choose the evidence “Drive health is good” and the theory “The solid-state drive has failed.” Then click “It contradicts”."
+      why: Say it aloud. “The drive reports that it is healthy, so it has not failed.” One cannot be true if the other is.
+      done: [[ssd]]
+      see: The theory is crossed out. That is how you rule something out. The next ones are yours to work out.
+    - id: tiefaults
+      title: Your turn with the two faults
+      tool: board
+      target: tieform
+      do: "Prove the two real faults: that the computer was set to legacy boot, and that the boot configuration store (the BCD file) is missing. Each one needs two pieces of evidence that support it."
+      why: Two separate findings that agree are much stronger than one.
+      stuck:
+        - "For the boot mode, what did the Boot page show, and what kind of drive did fdisk say it was? For the missing store, what did you see in the folder, and what did you see among the deleted files?"
+        - "Boot mode: “Boot mode is Legacy only” and “The disk uses GPT”. Missing store: “The boot store is missing” and “A deleted boot store”. All four support."
+      done: [[legacy], [bcd]]
+      see: "Both are established. And because your repair worked, the board now calls them root causes. A root cause is the real reason, not just a sign of it."
+    - id: tieinnocent
+      title: Was it an accident?
+      tool: board
+      target: tieform
+      do: "Three innocent explanations are left: the battery ran down, the firmware update broke it, or pulling the plug damaged it. Find something that contradicts each one."
+      why: If you skip these, somebody will ask about them, and you will have no answer.
+      stuck:
+        - "You measured one of them with a meter. For the other two, ask what Windows recorded on Thursday."
+        - "“CMOS battery reads 3.02 V” contradicts the battery theory. “Windows log for Thursday” contradicts both the update and the unplugging."
+      done: [[battery], [update], [unplug]]
+      see: The update and the plug were real events, but they had nothing to do with the fault. Detectives call that a coincidence.
+    - id: tieclock
+      title: Make sense of the clock
+      tool: board
+      target: tieform
+      do: Show that the computer's clock was put back one hour on Thursday night. You need two pieces of evidence that support it.
+      why: Without this, the times in the log seem to clear the wrong person.
+      stuck:
+        - "Where did you see the clock being slow? Where did you see the times jump backwards?"
+        - "“Firmware clock is one hour slow” and “Firmware event log” both support it."
+      done: [[clock]]
+      see: "Here is the whole story. Windows sets a computer's clock to local time. Linux, another system, normally sets it to UTC, the world's standard time. Greywater is one hour ahead of UTC. The stick ran Linux, so it put the clock back an hour. Every line from 414 onwards really happened one hour later than it says."
+      ask:
+        q: "The log says that the boot mode was changed at 22:56. When was it really changed?"
+        options:
+          - { text: "21:56", note: "The clock was slow, so the real time is later than what it wrote." }
+          - { text: "22:56", note: "That is what the slow clock wrote. Correct it by one hour." }
+          - { text: "23:56", ok: true, note: "Yes. Now look at who was in the building at that time." }
+    - id: tiewho
+      title: Who was there, and was it on purpose?
+      tool: board
+      target: tieform
+      do: "Two theories are left to prove. One says that somebody made these changes on purpose. The other says who was in the building when it happened. Each needs two pieces of evidence."
+      why: "You have the corrected time. The door register tells you whose badge was inside."
+      stuck:
+        - "Look for one record of the machine and one record of the door. For “on purpose”, use the diary of what was done, and the file that was removed."
+        - "Vance: “Courier door register” and “Firmware event log” support it. On purpose: “Firmware event log” and “A deleted boot store” support it."
+      done: [[vance], [hand]]
+      see: "That is your case. Be careful with the last step, though. The door recorded a badge. It did not see whose hands were on the keyboard. A good report says exactly what is proved and no more."
+
+- title: Write it up
+  steps:
+    - id: reportintro
+      title: How the report works
+      tool: report
+      target: "sect:faults"
+      do: "Each section asks a question. Choose your answer, then cite the evidence that proves it, using “Cite an item”. Start with the first section, “Why it would not start”."
+      why: To cite means to point at your proof. A right answer without proof is sent back, because in real work nobody can act on a guess.
+      stuck:
+        - "Think of the two faults that you repaired. Then cite what showed each one, and what happened after the repair."
+        - "The two faults are the legacy boot mode and the missing configuration store. Cite “Boot mode is Legacy only”, “The boot store is missing” and “The clone starts”."
+      done: [["filled:faults"]]
+      see: That is one section written. If something is wrong, Pell will tell you which section to look at again. You can submit as often as you like.
+    - id: reportrest
+      title: Finish it in your own words
+      tool: report
+      target: submit
+      do: Fill in the other sections in the same way, then submit the report. If a section comes back, read the note under it.
+      why: You have found everything you need. This is where you show that you understood it.
+      stuck:
+        - "For each section, ask which record would convince a stranger. For times, cite the log and something that shows the clock was wrong. For who, cite the door and the log. For the witnesses, cite the record that their words cannot live with. For Orrell, cite something she wrote and something she did."
+        - "Accident or design: the firmware event log and the Windows log. When: the firmware event log and the slow clock. Who: the door register and the firmware event log. Witnesses: the door register and the firmware event log. Orrell: her plan and the door register. What to do: the missing firmware password. Remember to use the corrected time."
+      done: [["phase:defence", "phase:closed"]]
+      see: Your report was accepted. Now a lawyer is going to test it.
+    - id: defend
+      title: Defend your findings
+      tool: report
+      do: Read each question and choose the answer that claims exactly what your evidence shows.
+      why: A finding that cannot survive a question is not finished.
+      stuck: ["Avoid answers that go further than the evidence, and answers that wave the question away. The careful one usually gives a fact and its limit."]
+      done: [["phase:closed"]]
+      see: "Case closed. You read a fault, tested the innocent explanations, protected the evidence, repaired a copy and proved who had the opportunity. The library has two short questions on each subject. Try them while it is fresh."

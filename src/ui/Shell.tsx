@@ -31,7 +31,7 @@ export function Shell({ kind }: { kind: 'linux' | 'winre' }) {
       </div>
       <form onSubmit={(e) => { e.preventDefault(); run(); }}>
         <label htmlFor={`in-${kind}`}>{prompt}<span className="sr"> command</span></label>
-        <input id={`in-${kind}`} ref={input} value={line} onChange={(e) => setLine(e.target.value)} onKeyDown={key} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
+        <input id={`in-${kind}`} data-g="shell" ref={input} value={line} onChange={(e) => setLine(e.target.value)} onKeyDown={key} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
         <button>Run</button>
       </form>
     </div>
@@ -51,7 +51,7 @@ const SUGGEST: { when: (o: string[], m: ReturnType<typeof useGame>['s']) => bool
   { when: (o, s) => s.machine.dock.some((d) => d.drive === 'clone') && !o.includes('clone.written'), cmd: 'dd if=orrell.img of=/dev/sdc bs=4M', why: 'Write the image to the spare drive.' },
 ];
 export function BenchTerminal() {
-  const { s, act, go } = useGame();
+  const { s, act, go, guide } = useGame();
   const docked = s.machine.dock.length > 0;
   const tips = SUGGEST.filter((x) => x.when(s.obs, s)).slice(0, 2);
   return (
@@ -66,7 +66,7 @@ export function BenchTerminal() {
           <li><b>orrell.img</b> {s.machine.image.made ? 'Image taken' : 'Not taken yet'}</li>
         </ul>
         {!docked && !s.machine.image.made && <p>There is nothing to examine until a drive is docked. <button className="link" onClick={() => go('bench')}>Go to the workstation bench</button></p>}
-        {s.difficulty === 'apprentice' && docked && tips.length > 0 && <><h2>Pell suggests</h2>
+        {s.difficulty === 'apprentice' && !guide.on && docked && tips.length > 0 && <><h2>Pell suggests</h2>
           {tips.map((t) => <div key={t.cmd} className="tip"><p>{t.why}</p><button className="cmd" onClick={() => act({ type: 'linux', line: t.cmd })}><code>{t.cmd}</code></button></div>)}</>}
         <details open={s.difficulty !== 'apprentice'}><summary>Commands on this bench</summary>
           <dl className="cmds">{Object.entries(LINUX_COMMANDS).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></details>

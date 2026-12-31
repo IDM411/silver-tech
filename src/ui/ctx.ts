@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 import { claimStatus, coincidences } from '../engine/engine';
 import type { Action, CaseDef, EvidenceDef, GameState, Outcome } from '../engine/types';
+import type { GuideState } from '../guide';
 import type { Profile, Proof } from '../curriculum/curriculum';
 
 export type Tool = 'desk' | 'case' | 'people' | 'bench' | 'terminal' | 'files' | 'board' | 'notebook' | 'library' | 'report';
@@ -29,6 +30,8 @@ export interface Ctx {
   places: Places;
   setPlaces: (p: Places) => void;
   clock: string;
+  guide: GuideState;
+  setGuide: (g: GuideState) => void;
 }
 export const Game = createContext<Ctx>(null!);
 export const useGame = () => useContext(Game);

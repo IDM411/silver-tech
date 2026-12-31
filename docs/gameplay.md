@@ -56,10 +56,20 @@ The network laboratory, packet analyser and security operations centre arrive wi
 
 | Level | Help given |
 | --- | --- |
-| Apprentice Detective | Next steps, hints, suggested commands and full feedback |
-| Investigator | Hints on request and full feedback |
+| Apprentice Detective | The step-by-step guide, for people with no computer knowledge, and full feedback |
+| Investigator | Hints on request and full feedback. The guide can be switched on |
 | Consulting Detective | No hints, brief feedback, more evidence required for each finding |
 | Master Detective | As Consulting, with no list of theories suggested by the evidence and no named weak section |
+
+## The guide
+
+The guide is a panel beside every tool. It exists because the first player, a beginner, got stuck at the workstation bench: the only help was on the desk.
+
+- Each step has one action, the reason for it, and an explanation of the result.
+- The control to use is lit up. Commands are explained word by word, and can be typed or run from the panel.
+- Short questions check that the player can say what a result means before moving on.
+- Help fades. Early steps point at the control. Steps on the evidence board and the report ask first, and give a hint and then the exact evidence when asked.
+- The guide only reads the state of the game, so a player can wander off, turn it off or come back at any time.
 
 ## Not in Phase 1
 

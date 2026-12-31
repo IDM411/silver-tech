@@ -34,7 +34,7 @@ export function People() {
   return (
     <div className="people">
       <h1>Interview room</h1>
-      <div className="faces" role="group" aria-label="Witnesses">{c.characters.map((x) => <button key={x.id} aria-pressed={x.id === who} onClick={() => { setWho(x.id); setShow(''); }}><Portrait p={x} /><span>{x.name}<small>{x.role}</small></span></button>)}</div>
+      <div className="faces" role="group" aria-label="Witnesses">{c.characters.map((x) => <button key={x.id} data-g={`who:${x.id}`} aria-pressed={x.id === who} onClick={() => { setWho(x.id); setShow(''); }}><Portrait p={x} /><span>{x.name}<small>{x.role}</small></span></button>)}</div>
       <div className="talkgrid">
         <section className="paper transcript">
           <p className="look">{p.look}</p>
@@ -45,9 +45,9 @@ export function People() {
         </section>
         <section className="asks">
           <h2>Ask</h2>
-          {p.topics.filter((t) => met(c, s, t.needs)).map((t) => <button key={t.id} className={s.asked.includes(`${who}.${t.id}`) ? 'was' : ''} onClick={() => act({ type: 'ask', who, topic: t.id })}>{t.ask}</button>)}
+          {p.topics.filter((t) => met(c, s, t.needs)).map((t) => <button key={t.id} data-g={s.asked.includes(`${who}.${t.id}`) ? undefined : `ask:${who}.${t.id}`} className={s.asked.includes(`${who}.${t.id}`) ? 'was' : ''} onClick={() => act({ type: 'ask', who, topic: t.id })}>{t.ask}</button>)}
           <h2>Put evidence to {p.name.split(' ')[0]}</h2>
-          {s.evidence.length ? <form className="row" onSubmit={(e) => { e.preventDefault(); if (show) act({ type: 'present', who, evidence: show }); }}>
+          {s.evidence.length ? <form className="row" data-g="present" onSubmit={(e) => { e.preventDefault(); if (show) act({ type: 'present', who, evidence: show }); }}>
             <label className="sr" htmlFor="show">Evidence</label>
             <select id="show" value={show} onChange={(e) => setShow(e.target.value)}><option value="">Choose an item</option>{s.evidence.map((id) => <option key={id} value={id}>{c.evidence.find((e) => e.id === id)!.title}</option>)}</select>
             <button disabled={!show}>Show it</button></form> : <p>You have nothing to show yet.</p>}

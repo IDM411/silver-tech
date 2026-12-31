@@ -38,7 +38,7 @@ export function Files() {
         <div className="row" role="group" aria-label="Mounted partitions">{mounts.map((x) => <button key={x.volume} aria-pressed={x.volume === vol} onClick={() => { setVol(x.volume); setDir('/'); setFile(''); }}>{NAMES[x.volume]}</button>)}</div>
         {m && <><nav className="crumbs" aria-label="Folder"><button className="link" onClick={() => setDir('/')}>{NAMES[vol]}</button>{crumbs.map((p, i) => <span key={i}> / <button className="link" onClick={() => into('/' + crumbs.slice(0, i + 1).join('/'))}>{p}</button></span>)}</nav>
           <ul className="listing">
-            {items.map((e) => { const p = `${dir === '/' ? '' : dir}/${e.name}`; return <li key={e.name}><button aria-pressed={file === p} onClick={() => { if (e.dir) into(p); else { setFile(p); act({ type: 'readFile', volume: vol, path: p }); } }}><span className={e.dir ? 'fold' : 'sheet'} aria-hidden="true" /><span>{e.name}</span><small>{e.dir ? 'Folder' : e.time}</small></button></li>; })}
+            {items.map((e) => { const p = `${dir === '/' ? '' : dir}/${e.name}`; return <li key={e.name}><button data-g={`f:${e.name}`} aria-pressed={file === p} onClick={() => { if (e.dir) into(p); else { setFile(p); act({ type: 'readFile', volume: vol, path: p }); } }}><span className={e.dir ? 'fold' : 'sheet'} aria-hidden="true" /><span>{e.name}</span><small>{e.dir ? 'Folder' : e.time}</small></button></li>; })}
           </ul></>}
       </section>
       <article className="paper">{open ? <View key={open.path} f={open} /> : <p>Choose a file to read it. Start with what she wrote, then see what Windows recorded.</p>}</article>
