@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ahead, chapters, current, isDone, type Step } from '../guide';
 import { lessons } from '../curriculum/curriculum';
 import { TOOLS, useGame, type Tool } from './ctx';
+import { sfx } from './sound';
 import { Words } from './Words';
 
 /** Lights up the controls that a step is about. */
@@ -23,7 +24,7 @@ function Ask({ t, onRight }: { t: Step; onRight: () => void }) {
   const [pick, setPick] = useState<number | null>(null);
   return (
     <div className="gask"><p><b>{t.ask!.q}</b></p>
-      {t.ask!.options.map((o, i) => <div key={i}><button aria-pressed={pick === i} className={pick === i ? (o.ok ? 'right' : 'wrong') : ''} onClick={() => { setPick(i); if (o.ok) onRight(); }}>{o.text}</button>{pick === i && <p className="gnote" role="status">{o.note}</p>}</div>)}
+      {t.ask!.options.map((o, i) => <div key={i}><button aria-pressed={pick === i} className={pick === i ? (o.ok ? 'right' : 'wrong') : ''} onClick={() => { setPick(i); sfx(o.ok ? 'right' : 'wrong'); if (o.ok) onRight(); }}>{o.text}</button>{pick === i && <p className="gnote" role="status">{o.note}</p>}</div>)}
     </div>
   );
 }

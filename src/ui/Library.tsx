@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { lessons, matrix, PROOFS, reviewState, unlocked, type Check, type Lesson } from '../curriculum/curriculum';
 import { useGame } from './ctx';
+import { sfx } from './sound';
 import { glossary, Words } from './Words';
 
 function Question({ q, lesson, title }: { q: Check; lesson: string; title: string }) {
@@ -9,7 +10,7 @@ function Question({ q, lesson, title }: { q: Check; lesson: string; title: strin
   const done = !!profile.proofs[lesson]?.[q.kind];
   return (
     <div className="question"><h3>{title}{done && <span className="tag green">Answered</span>}</h3><p>{q.ask}</p>
-      {q.options.map((o, i) => <div key={i}><button aria-pressed={pick === i} className={pick === i ? (o.ok ? 'right' : 'wrong') : ''} onClick={() => { setPick(i); if (o.ok) prove(lesson, q.kind); }}>{o.text}</button>{pick === i && <p className="note" role="status">{o.note}</p>}</div>)}
+      {q.options.map((o, i) => <div key={i}><button aria-pressed={pick === i} className={pick === i ? (o.ok ? 'right' : 'wrong') : ''} onClick={() => { setPick(i); sfx(o.ok ? 'right' : 'wrong'); if (o.ok) prove(lesson, q.kind); }}>{o.text}</button>{pick === i && <p className="note" role="status">{o.note}</p>}</div>)}
     </div>
   );
 }

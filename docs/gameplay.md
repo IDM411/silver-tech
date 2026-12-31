@@ -71,6 +71,10 @@ The guide is a panel beside every tool. It exists because the first player, a be
 - Help fades. Early steps point at the control. Steps on the evidence board and the report ask first, and give a hint and then the exact evidence when asked.
 - The guide only reads the state of the game, so a player can wander off, turn it off or come back at any time.
 
+## Sound
+
+The theme is an original slow blues in C minor for bass, brushes, vibraphone and muted horn. It lasts about three minutes before it repeats. Effects mark what happened: a chime for new evidence, a plucked string for a thread that holds, a gavel when the report reaches counsel. No information is given by sound alone. Music, effects and rain have separate volumes, and one button turns everything off.
+
 ## Not in Phase 1
 
 Skill trees, experience points, procedural variation, imported case packs and AI are later phases.

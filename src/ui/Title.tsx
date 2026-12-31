@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { silentWorkstation as c } from '../case001';
 import type { Difficulty, GameState } from '../engine/types';
 import { Scene } from './Scene';
+import { SoundControls } from './Sound';
+import type { Levels } from './sound';
 
 const LEVELS: { id: Difficulty; name: string; text: string }[] = [
   { id: 'apprentice', name: 'Apprentice Detective', text: 'New to computers? Start here. A guide stays with you, gives you one step at a time and explains every word.' },
@@ -9,7 +11,7 @@ const LEVELS: { id: Difficulty; name: string; text: string }[] = [
   { id: 'consulting', name: 'Consulting Detective', text: 'No hints. Curt feedback. Reports need more evidence.' },
   { id: 'master', name: 'Master Detective', text: 'As Consulting, but theories are not suggested and a returned report does not say where it fails.' },
 ];
-type Props = { sound: boolean; setSound: (b: boolean) => void } & (
+type Props = { levels: Levels; setLevels: (l: Levels) => void } & (
   | { intro: true; onBegin: () => void; saved?: undefined }
   | { intro?: undefined; saved: GameState | null; onContinue: () => void; onNew: (d: Difficulty) => void; onImport: (t: string) => boolean });
 
@@ -68,7 +70,8 @@ export function Title(p: Props) {
           <button onClick={() => { let t = ''; try { t = new TextDecoder().decode(Uint8Array.from(atob(code.trim()), (x) => x.charCodeAt(0))); } catch { /* reported below */ } if (!p.onImport(t)) setBad(true); }}>Load</button>
           {bad && <p role="alert">That code is damaged or belongs to another version.</p>}
         </details>
-        <p className="fine">About an hour, or longer with the guide. You can stop at any time. Progress is saved in this browser. <button className="link" onClick={() => p.setSound(!p.sound)} aria-pressed={p.sound}>{p.sound ? 'Turn the rain off' : 'Turn the rain on'}</button></p>
+        <p className="fine">About an hour, or longer with the guide. You can stop at any time. Progress is saved in this browser.</p>
+        <SoundControls levels={p.levels} setLevels={p.setLevels} />
       </div>
     </main>
   );

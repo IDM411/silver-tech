@@ -16,7 +16,8 @@ import { CaseFile, Notebook, Report } from './Papers';
 import { People } from './People';
 import { BenchTerminal } from './Shell';
 import { Title } from './Title';
-import { rain } from './sound';
+import { SoundControls } from './Sound';
+import { cue, readLevels, setLevels as mix, sfx, wake, type Levels } from './sound';
 
 const KEY = 'digital-detective';
 const read = (k: string) => { try { return localStorage.getItem(`${KEY}:${k}`); } catch { return null; } };
@@ -47,20 +48,23 @@ export function App() {
   const [notes, setNotes] = useState<{ id: number; tone: string; title?: string; text: string }[]>([]);
   const [saved, setSaved] = useState<GameState | null>(first?.game ?? null);
   const [storageOk, setStorageOk] = useState(true);
-  const [sound, setSound] = useState(false);
+  const [levels, setLevels] = useState<Levels>(() => readLevels(read('sound')));
   const main = useRef<HTMLElement>(null);
   const n = useRef(0);
 
-  const go = useCallback((t: Tool, f?: string) => { setTool(t); setFocus(f ?? null); try { history.replaceState(null, '', `#${t}`); } catch { /* the frame may forbid it */ } }, []);
+  const go = useCallback((t: Tool, f?: string) => { sfx('page'); setTool(t); setFocus(f ?? null); try { history.replaceState(null, '', `#${t}`); } catch { /* the frame may forbid it */ } }, []);
   useEffect(() => { const f = () => setTool(toolFromHash()); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   useEffect(() => { main.current?.focus({ preventScroll: true }); scrollTo(0, 0); }, [tool, s?.phase, !s]);
   useEffect(() => { if (s) setStorageOk(write('save', JSON.stringify({ game: JSON.parse(toSave(s)), places, guide }))); }, [s, places, guide]);
   useEffect(() => { write('profile', JSON.stringify(profile)); }, [profile]);
-  useEffect(() => rain(sound), [sound]);
+  useEffect(() => { mix(levels); write('sound', JSON.stringify(levels)); }, [levels]);
+  useEffect(() => { addEventListener('pointerdown', wake); addEventListener('keydown', wake); return () => { removeEventListener('pointerdown', wake); removeEventListener('keydown', wake); }; }, []);
 
   const start = (g: GameState) => { live.current = g; setS(g); };
   const act = useCallback((a: Action): Outcome => {
     const o = apply(c, live.current!, a);
+    const noise = cue(a, live.current!, o);
+    if (noise) sfx(noise);
     live.current = o.state;
     setS(o.state);
     const fresh = [
@@ -79,12 +83,12 @@ export function App() {
   }, []);
 
   if (!s) {
-    return <Title saved={saved} sound={sound} setSound={setSound}
+    return <Title saved={saved} levels={levels} setLevels={setLevels}
       onContinue={() => start(saved!)}
       onNew={(d: Difficulty) => { setPlaces({}); const g = newGame(c, d); setGuide(newGuide(g)); start(g); go('desk'); }}
       onImport={(t) => { const o = openSave(t); if (!o) return false; setPlaces(o.places); setGuide(o.guide); start(o.game); return true; }} />;
   }
-  if (s.phase === 'briefing') return <Title intro onBegin={() => { act({ type: 'accept' }); go('desk'); }} sound={sound} setSound={setSound} />;
+  if (s.phase === 'briefing') return <Title intro onBegin={() => { act({ type: 'accept' }); go('desk'); }} levels={levels} setLevels={setLevels} />;
 
   const t = clockAt(c, s.minutes);
   const ctx: Ctx = { c, s, act, tool, go, focus, profile, prove: (l, k) => setProfile((p) => prove(p, l, k, Date.now())), places, setPlaces, guide, setGuide, clock: `${t.day} ${t.time}` };
@@ -99,7 +103,7 @@ export function App() {
         <div className="barend">
           <span title="Synchronised clock on the wall" className="wall">{ctx.clock}</span>
           {!guide.on && !hard(s.difficulty) && <button onClick={() => setGuide({ ...guide, on: true })}>Guide me</button>}
-          <button onClick={() => setSound(!sound)} aria-pressed={sound}>{sound ? 'Rain on' : 'Rain off'}</button>
+          <SoundControls levels={levels} setLevels={setLevels} />
           <button onClick={() => { setSaved(s); live.current = null; setS(null); }}>Leave</button>
         </div>
       </header>

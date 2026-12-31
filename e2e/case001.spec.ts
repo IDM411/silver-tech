@@ -118,3 +118,22 @@ test('lets clicks through the evidence slips to the controls beneath', async ({ 
   });
   expect(body).toBe(false); expect(close).toBe(true);
 });
+
+test('plays music after the first click, and the player can quieten it', async ({ page: p }) => {
+  // Listens at the point where sound leaves the page.
+  await p.addInitScript(() => {
+    const real = AudioNode.prototype.connect as (...a: unknown[]) => unknown;
+    AudioNode.prototype.connect = function (this: AudioNode, to: AudioNode, ...rest: number[]) {
+      if (to instanceof AudioDestinationNode && this.context instanceof AudioContext) { const a = this.context.createAnalyser(); a.fftSize = 32768; real.call(this, a); (window as any).ear = a; }
+      return real.call(this, to, ...rest);
+    } as never;
+  });
+  const loud = () => p.evaluate(() => { const a = (window as any).ear as AnalyserNode | undefined; if (!a) return -1; const d = new Float32Array(a.fftSize); a.getFloatTimeDomainData(d); return Math.sqrt(d.reduce((x, y) => x + y * y, 0) / d.length); });
+  await p.goto('/'); expect(await loud()).toBe(-1);
+  await p.getByRole('button', { name: 'Begin the investigation' }).click(); await press(p, 'Take the case');
+  await expect.poll(loud, { timeout: 8000 }).toBeGreaterThan(0.004);
+  await press(p, 'Sound'); await accessible(p, 'sound settings'); await shot(p, 'snd'); const music = p.getByRole('slider', { name: /Music/ }); await music.focus(); await p.keyboard.press('Home'); await expect(music).toHaveValue('0');
+  await press(p, 'Turn all sound off'); await expect.poll(loud, { timeout: 8000 }).toBeLessThan(0.0005);
+  await p.keyboard.press('Escape'); await expect(p.getByRole('group', { name: 'Sound settings' })).toHaveCount(0);
+  await p.reload(); await press(p, 'Continue the case'); await expect(p.getByRole('button', { name: 'Sound off' })).toBeVisible(); await p.waitForTimeout(300); expect(await loud()).toBe(-1);
+});

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { completeLinux, LINUX_COMMANDS } from '../sim/linux';
 import { winrePrompt } from '../sim/winre';
 import { useGame } from './ctx';
+import { sfx } from './sound';
 
 export function Shell({ kind }: { kind: 'linux' | 'winre' }) {
   const { c, s, act } = useGame();
@@ -15,6 +16,7 @@ export function Shell({ kind }: { kind: 'linux' | 'winre' }) {
   const prompt = kind === 'winre' ? winrePrompt(s) : `${s.linux.cwd === '/cases/001' ? '~' : s.linux.cwd}$`;
   const run = () => { act({ type: kind, line }); setLine(''); setAt(null); };
   const key = (e: KeyboardEvent) => {
+    if ((e.key.length === 1 || e.key === 'Backspace') && !e.ctrlKey && !e.metaKey) sfx('key');
     const h = sh.history;
     if (e.key === 'ArrowUp' && h.length) { e.preventDefault(); const i = Math.max(0, (at ?? h.length) - 1); setAt(i); setLine(h[i]); }
     if (e.key === 'ArrowDown' && at !== null) { e.preventDefault(); const i = at + 1; if (i >= h.length) { setAt(null); setLine(''); } else { setAt(i); setLine(h[i]); } }
