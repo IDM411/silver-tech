@@ -3,7 +3,7 @@ import { bookOf, books, opened, readReading, type Reading } from '../books';
 import { caseOf, cases } from '../cases';
 import { apply, fromSave, hard, newGame, theoryStatus, toSave } from '../engine/engine';
 import type { Action, Difficulty, GameState, Outcome } from '../engine/types';
-import { creditCase, loadProfile, prove, type Profile } from '../curriculum/curriculum';
+import { creditCase, openProfile, prove, type Profile } from '../curriculum/curriculum';
 import { firstJob, remember, settle } from '../curriculum/practice';
 import { rankOf } from '../curriculum/ranks';
 import { newGuide, readGuide, type GuideState } from '../guide';
@@ -78,9 +78,13 @@ export function App() {
   const notesButton = useRef<HTMLButtonElement>(null);
   const closeNotes = useCallback(() => { setNotesOpen(false); notesButton.current?.focus({ preventScroll: true }); }, []);
   const [full, setFull] = useState<boolean | null>(null);
+  const [record] = useState(() => openProfile(read('profile'), read('profile-copy')));
+  const [mended, setMended] = useState(!!record.damaged);
+  // Each good start leaves a copy. A damaged record is put aside, not overwritten.
+  useEffect(() => { if (record.damaged) write('profile-damaged', record.damaged); else if (read('profile')) write('profile-copy', JSON.stringify(record.profile)); }, [record]);
   const [profile, setProfile] = useState<Profile>(() =>
     // Whatever was learned in any saved case counts from the start.
-    settle(Object.values(saves).reduce((p, x) => remember(p, x.game.obs, x.game.phase === 'closed' ? x.game.caseId : undefined), loadProfile(read('profile')))));
+    settle(Object.values(saves).reduce((p, x) => remember(p, x.game.obs, x.game.phase === 'closed' ? x.game.caseId : undefined), record.profile)));
   const [tool, setTool] = useState<Tool>(toolFromHash);
   const [focus, setFocus] = useState<string | null>(null);
   const [notes, setNotes] = useState<{ id: number; tone: string; title?: string; text: string }[]>([]);
@@ -142,7 +146,7 @@ export function App() {
   const [promoted, setPromoted] = useState(false);
   useEffect(() => { if (rank <= hadRank.current) return; hadRank.current = rank; setPromoted(true); sfx('close'); }, [rank]);
   useEffect(() => { if (!promoted) return; const t = setTimeout(() => setPromoted(false), 12000); return () => clearTimeout(t); }, [promoted, rank]);
-  return <>{screen()}{promoted && <div className="promoted" role="status"><Badge at={rank} /><div><b>{`You are now ${/^[AEIOU]/.test(rankOf(profile).name) ? 'an' : 'a'} ${rankOf(profile).name}`}</b><span>{toNext(profile)}</span></div><button aria-label="Close this message" onClick={() => setPromoted(false)}>×</button></div>}</>;
+  return <>{screen()}{mended && <div className="promoted" role="alert"><div><b>Your practice record was damaged</b><span>{record.restored ? 'The game went back to the copy from an earlier start, so the latest practice may be missing.' : 'There was no copy to go back to, so practice begins again. Your place in each book is not affected.'} The damaged record is kept in this browser.</span></div><button aria-label="Close this message" onClick={() => setMended(false)}>×</button></div>}{promoted && <div className="promoted" role="status"><Badge at={rank} /><div><b>{`You are now ${/^[AEIOU]/.test(rankOf(profile).name) ? 'an' : 'a'} ${rankOf(profile).name}`}</b><span>{toNext(profile)}</span></div><button aria-label="Close this message" onClick={() => setPromoted(false)}>×</button></div>}</>;
 
   function screen() {
   if (!s && reading) {

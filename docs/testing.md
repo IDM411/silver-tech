@@ -25,3 +25,9 @@ A case ships only when a program can solve it from the evidence, and cannot solv
 - Whether the mystery is enjoyable or the 45 to 60 minute target is right. That needs people to play it.
 - Expert review. The brief asks for expert-reviewed solutions. The reference solution is written down for a reviewer, but no outside expert has signed it off.
 - Whether players remember what they learned. That needs review results over days.
+
+## Guessing in the shorter books
+
+Every choice has at least three options. A test plays “always the longest” and “always the shortest” against all jobs and all story questions. Neither may win 45 per cent of either group, or finish a single workbench job. The clue that proves an answer may not favour one place on the page. In a job with steps, any order that would work in real life is accepted.
+
+A damaged practice record is put aside as `profile-damaged`, and the copy from the last good start takes its place. The player is told.

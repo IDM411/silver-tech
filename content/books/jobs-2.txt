@@ -11,35 +11,41 @@
 @ The drive inside the Windows computer
 + NTFS | Permissions, encryption and very large files. This is what Windows is used to.
 - FAT32 | No permissions at all. Anybody may read anything.
+- exFAT | It works. It keeps no list of who may open what.
 @ An old computer whose Windows gets no more updates (end of life)
 + Move to a system that is still looked after | New holes are being mended again.
-- Leave it. It still runs | It does. The next hole that is found will stay open for ever.
+- Leave it as it is, because it still runs | It does. The next hole that is found will stay open for ever.
+- Put a new antivirus on it, and carry on | It catches some things. The hole in the system itself stays open.
 = One stick, three systems. Now you know why a stick is sometimes “empty” on somebody else's computer.
 
 ## 1202-1.2 | Install Windows
-> Here is a new computer with an empty drive. Install the system. The order is not there to annoy you: each step needs the one before it.
-1 Check that the computer meets the requirements | 64-bit, enough memory, and a TPM. Good. | x You are half finished, and only now you find out that it was never going to run.
-2 Copy everything that must not be lost | This one is empty. You asked anyway, and that is the habit that counts. | x Stop. Whatever was on the drive would be gone.
-3 Start from the USB stick | “Press any key.” | x The computer cannot install anything. It does not know where from.
-4 Choose GPT for the drive, and make the partitions | Modern, for big drives and for UEFI. | x The installer is not running yet.
-5 Format it, and install | The bar creeps along. Make tea. | x There is no partition to put it on.
-6 Install drivers and updates | Now the sound works, and the known holes are closed. | x There is no Windows yet that could take them.
+> Here is a new computer with an empty drive. Install the system. Some steps need another one first. If you are too early, you will see why.
+1 Check that the computer meets the requirements | 64-bit, enough memory, and a TPM. Good. | any time
+2 Copy everything that must not be lost | This one is empty. You asked anyway, and that is the habit that counts. | any time
+3 Start from the USB stick | “Press any key.” | after 1 2 | x Wait. Will Windows run on it at all, and is there anything on the drive that somebody still needs?
+4 Choose GPT for the drive, and make the partitions | Modern, for big drives and for UEFI. | after 3 | x The installer is not running yet.
+5 Format it, and install | The bar creeps along. Make tea. | after 4 | x There is no partition to put it on.
+6 Install drivers and updates | Now the sound works, and the known holes are closed. | after 5 | x There is no Windows yet that could take them.
 = A complete installation, from an empty drive. You can try this at home on an old computer, once nothing on it matters.
 
 ## 1202-1.3 | Which Windows?
 > A shop, a law firm and an old laptop. Choose the version for each, and see what it can do.
 @ A law firm with 30 computers, all run from one server
-+ Pro | It joins the domain, and one rule reaches all thirty.
++ Pro, joined to the server's domain | It joins the domain, and one rule reaches all thirty.
 - Home | “Cannot join a domain.” You run up and down the stairs thirty times.
+- Home, with a strong password on each | Thirty strong passwords, and thirty computers that still know nothing of the server.
 @ It must be possible to encrypt whole drives with BitLocker
-+ Pro | It is there. Turn it on.
++ Pro, with BitLocker turned on | It is there. Turn it on.
 - Home | The full BitLocker settings are missing.
+- Home, with a paid antivirus | It finds viruses. The drive can still be read by whoever takes it out.
 @ Helping somebody by taking over their computer through Remote Desktop
-+ The computer being helped has Pro | You are in.
-- The computer being helped has Home | It can call others, but nobody can call it.
++ Pro on the computer that is being helped | You are in.
+- Home on the computer that is being helped | It can call others, but nobody can call it.
+- Pro on the helper's computer only | You can call. At the other end nobody can answer.
 @ An old laptop without a TPM, for Windows 11
-+ Check first, and look for the TPM in the UEFI settings | It was only turned off! Now it is ready.
-- Just start the upgrade | “This PC can't run Windows 11.”
++ Look for the TPM in the UEFI settings | It was only turned off! Now it is ready.
+- Start the upgrade, and see what happens | “This PC can't run Windows 11.”
+- Buy a new laptop with a TPM | It works, for 700. In the old one it was only turned off.
 = Home is for home. Pro joins a company, encrypts and can be reached from afar.
 
 ## 1202-1.4 | Which tool for which trouble?
@@ -47,18 +53,23 @@
 @ “A program has frozen”
 + Task Manager | You see it: “Not responding”. You end it. Peace.
 - Disk Management (diskmgmt.msc) | You see your drives. The program is still frozen.
+- Event Viewer (eventvwr.msc) | It has written down that the program froze. It is still frozen.
 @ “It turned off last night. Why?”
 + Event Viewer (eventvwr.msc) | 02:14, unexpected loss of power. The computer keeps a diary.
 - Task Manager | It shows only now. Last night is gone.
+- Performance Monitor (perfmon.msc) | A fine curve, from this minute on. Nobody asked it to draw last night.
 @ “The sound has stopped since the update”
 + Device Manager (devmgmt.msc) | A yellow triangle beside the sound card. Roll the driver back, and there is music.
 - Disk Cleanup (cleanmgr.exe) | 3 GB of rubbish are gone. It is a clean, silent computer.
+- Services (services.msc) | The sound service is running. It has no sound card to play on.
 @ “The new drive does not show up”
 + Disk Management (diskmgmt.msc) | There it is: “Not allocated”. Give it a partition and a letter.
 - System Information (msinfo32.exe) | It shows the drive very precisely. But you cannot do anything with it here.
+- Disk Cleanup (cleanmgr.exe) | It offers only drives that have a letter. The new one has none yet.
 @ “Something starts by itself every night”
 + Task Scheduler (taskschd.msc) | A job set for three o'clock. There you are.
 - Registry Editor (regedit.exe) | 100,000 entries, and one wrong move breaks Windows. Not now.
+- Task Manager, the list for the start | What starts when you sign in is here. There is nothing with a clock beside it.
 = You do not need to know all the tools. Ask what you want to see: now, yesterday, a part, a drive or a clock.
 
 ## 1202-1.5 | Talk to Windows
@@ -71,10 +82,12 @@ h nslookup (name) | Asks for the address behind a name
 h netstat | Lists open connections
 h sfc /scannow | Checks and mends the files of Windows itself
 h gpupdate /force | Fetches the company's rules again
-$ First: does this computer have an address? | ipconfig( /all)? | ipconfig | IPv4 Address . . . : 192.168.7.50 \n Default Gateway . : 192.168.7.1
-$ It has. Does the way out, 192.168.7.1, answer? | ping 192\.168\.7\.1 | ping 192.168.7.1 | Reply from 192.168.7.1: bytes=32 time<1ms \n Reply from 192.168.7.1: bytes=32 time<1ms
-$ It does. Does something out in the world answer? Try 203.0.113.9 | (ping|tracert) 203\.0\.113\.9 | ping 203.0.113.9 | Reply from 203.0.113.9: bytes=32 time=18ms
-$ So the line works. Then what about names? Ask for bloom.example | nslookup bloom\.example | nslookup bloom.example | DNS request timed out. \n Server: UnKnown
+$ First: does this computer have an address? | ipconfig | ipconfig | Windows IP Configuration \n Ethernet adapter Ethernet: \n IPv4 Address. . . . . . . . . . . : 192.168.7.50 \n Subnet Mask . . . . . . . . . . . : 255.255.255.0 \n Default Gateway . . . . . . . . . : 192.168.7.1
+& ipconfig /all | Windows IP Configuration \n Ethernet adapter Ethernet: \n Physical Address. . . . . . . . . : 3C-52-A1-0B-77-1E \n DHCP Enabled. . . . . . . . . . . : Yes \n IPv4 Address. . . . . . . . . . . : 192.168.7.50(Preferred) \n Subnet Mask . . . . . . . . . . . : 255.255.255.0 \n Default Gateway . . . . . . . . . : 192.168.7.1 \n DHCP Server . . . . . . . . . . . : 192.168.7.1 \n DNS Servers . . . . . . . . . . . : 192.168.7.1
+$ It has. Does the way out, 192.168.7.1, answer? | ping 192\.168\.7\.1 | ping 192.168.7.1 | Pinging 192.168.7.1 with 32 bytes of data: \n Reply from 192.168.7.1: bytes=32 time<1ms TTL=64 \n Reply from 192.168.7.1: bytes=32 time<1ms TTL=64 \n Reply from 192.168.7.1: bytes=32 time<1ms TTL=64 \n Reply from 192.168.7.1: bytes=32 time<1ms TTL=64
+$ It does. Does something out in the world answer? Try 203.0.113.9 | ping 203\.0\.113\.9 | ping 203.0.113.9 | Pinging 203.0.113.9 with 32 bytes of data: \n Reply from 203.0.113.9: bytes=32 time=18ms TTL=54 \n Reply from 203.0.113.9: bytes=32 time=17ms TTL=54 \n Reply from 203.0.113.9: bytes=32 time=18ms TTL=54 \n Reply from 203.0.113.9: bytes=32 time=18ms TTL=54
+& tracert( -d)? 203\.0\.113\.9 | Tracing route to 203.0.113.9 over a maximum of 30 hops \n 1    <1 ms    <1 ms    <1 ms  192.168.7.1 \n 2     9 ms     8 ms     9 ms  198.51.100.1 \n 3    18 ms    17 ms    18 ms  203.0.113.9 \n Trace complete.
+$ So the line works. Then what about names? Ask for bloom.example | nslookup bloom\.example | nslookup bloom.example | DNS request timed out. \n timeout was 2 seconds. \n Server:  UnKnown \n Address:  192.168.7.1 \n *** Request to UnKnown timed-out
 = Everything works except names. The DNS server is not answering. You went outwards one step at a time, and the first silence told you what was wrong.
 
 ## 1202-1.6 | Set up a computer for somebody
@@ -82,53 +95,67 @@ $ So the line works. Then what about names? Ask for bloom.example | nslookup blo
 @ “The writing is too small, and I hear badly”
 + Ease of Access (Accessibility) | Bigger letters, and words under the speech.
 - Personalisation | A beautiful new background, with small letters on it.
+- Display: a lower resolution | Everything is bigger and blurred, and he hears no better.
 @ “It turns itself off when I shut the lid”
-+ Power Options: choose what closing the lid does | Lid down, music goes on.
-- Programs and Features | A list of his programs. The lid is not one of them.
++ Power Options: closing the lid | Lid down, music goes on.
+- Power Options: turn off the screen later | He may read for an hour now. The lid still ends the music.
+- Sound: choose another loudspeaker | It plays more beautifully, until he shuts the lid.
 @ “My grandson sent me a picture, and I do not know if it really is one”
-+ File Explorer Options: show the extensions | “boat.jpg.exe”. That is not a picture.
-- Indexing Options | Now he finds the dangerous file even faster.
++ File Explorer: show extensions | “boat.jpg.exe”. That is not a picture.
+- File Explorer: show large icons | A larger picture of a boat. The ending is still hidden.
+- Indexing: search inside files | Now he finds the dangerous file even faster.
 @ “The old game has to go”
-+ Programs and Features (Apps): uninstall | Gone, with all its bits and pieces.
++ Apps: find the game in the list, and uninstall it | Gone, with all its bits and pieces.
 - Drag the icon into the bin | The icon is gone. The game is still there.
+- Delete its folder in Program Files | The folder is gone. Its entries stay behind, and each start brings an error.
 = Four small things, and now it is his computer. A great deal of support work looks just like this.
 
 ## 1202-1.7 | Join three places
 > Noor's laptop is used in the office, at home and in the café. In each place it should behave differently. Set it up, and I shall play the stranger at the next table.
 @ In the café
-+ Public network | I look for you and see nothing.
-- Private network | Hello, Noor! What a lot of shared folders you have.
++ Set it to a public network, sharing off | I look for you and see nothing.
+- Set it to a private network | Hello, Noor! What a lot of shared folders you have.
+- Private, with a long Wi-Fi password | The password is on the wall of the café. Hello, Noor!
 @ In the office: the shared folder with the plans
 + Map a network drive, letter P | She clicks on P. There are the plans.
-- Mail the plans around | Nine versions of the plan. Which is the right one?
+- Mail the plans to everybody | Nine versions of the plan. Which is the right one?
+- Copy the plans to her desktop on Mondays | By Wednesday she is drawing on an old plan.
 @ In the office: the printer in the corridor
 + Add it as a shared printer | It hums in the corridor.
 - Plug it into her laptop | She goes home, and nobody else can print.
+- Print to a PDF file, and carry it across | It works. She walks the corridor eleven times a day.
 @ From home to the office
-+ VPN | A tunnel. From outside you can see only that there is one.
-- Share the folder with the whole internet | I am already inside. I am not alone.
++ VPN into the office network | A tunnel. From outside you can see only that there is one.
+- Open the shared folder to the internet | I am already inside. I am not alone.
+- Mail the files home | Now they lie in two places, and one of them is nobody's responsibility.
 @ On a mobile connection that costs money for each GB
 + Mark it as metered | Windows waits with its big updates until she is home.
-- Leave it | 4 GB of updates, on the train.
+- Leave it, and open fewer web pages | 4 GB of updates, on the train.
+- Turn off all updates for good | No surprise bill. No protection either.
 = Same laptop, four sets of manners. I found nothing in the café, and went home.
 
 ## 1202-1.8 | Find your way around a Mac
 > A designer's Mac needs looking after, and you have only ever used Windows. Do not worry. The same things have other names.
 @ A program has frozen. On Windows you would use Task Manager
-+ Force Quit | A short list, one click, and gone.
++ Force Quit, from the Apple menu | A short list, one click, and gone.
 - Mission Control | All the windows float about nicely. The program is still frozen.
+- Close its window | The window does not react. And on a Mac a program often runs on when its window is closed.
 @ Backups that run by themselves
-+ Time Machine | You turn it back to Tuesday, and the lost drawing is there.
++ Time Machine, on a drive of its own | You turn it back to Tuesday, and the lost drawing is there.
 - iCloud alone | It keeps things the same everywhere. If you delete something here, it is deleted there too.
+- Copy the drawings to a second folder each week | The same drive, and only when somebody remembers.
 @ Encrypting the whole drive
 + FileVault | If somebody steals it, they have a lovely paperweight.
 - Keychain | That keeps passwords. The drawings are still open.
+- A long password for the screen saver | It guards the screen. The drive itself is still not encrypted.
 @ Finding a file quickly
 + Spotlight | You type three letters, and there it is.
 - Look through all the folders in Finder | You find it. It is evening by then.
+- Open Mission Control | It shows the windows that are open. The file is not.
 @ Installing a program that comes as a .dmg
-+ Open it, and drag the program into Applications | Done. Now throw the .dmg away.
-- Run it from the .dmg each time | It works, until the .dmg is closed. Then it is gone.
++ Open it, drag the program into Applications | Done. Now throw the .dmg away.
+- Open it, and run the program from there each time | It works, until the .dmg is closed. Then it is gone.
+- Drag the .dmg itself into Applications | The box is in the cupboard, still packed.
 = Task Manager became Force Quit, and BitLocker became FileVault. You knew more than you thought.
 
 ## 1202-1.9 | Talk to Linux
@@ -143,139 +170,172 @@ h chown (person) (file) | Changes whose file it is
 h sudo (command) | Runs one command with full powers
 h df -h | How full are the drives?
 h rm (file) | Deletes it for good. There is no bin
-$ First look around: what is in here? | ls( -l| -la| -al)? | ls | letters.txt  plan.txt
+$ First look around: what is in here? | ls | ls | letters.txt  plan.txt
+& ls -(l|la|al) | total 8 \n -rw------- 1 root  root  2104 letters.txt \n -rw-r--r-- 1 maud  maud   311 plan.txt
 $ Read letters.txt | cat letters\.txt | cat letters.txt | cat: letters.txt: Permission denied
-$ Who may read it? Look with all the details | ls -(l|la|al)( letters\.txt)? | ls -l | -rw------- 1 root  root  2104 letters.txt \n -rw-r--r-- 1 maud  maud   311 plan.txt
+$ Who may read it? Look with all the details | ls -(l|la|al) | ls -l | total 8 \n -rw------- 1 root  root  2104 letters.txt \n -rw-r--r-- 1 maud  maud   311 plan.txt
+& ls -(l|la|al) letters\.txt | -rw------- 1 root  root  2104 letters.txt
 $ It belongs to root, and only root may read it. Look for the word wall in it, with full powers | sudo grep "?wall"? letters\.txt | sudo grep wall letters.txt | 3 Nov: the wall has moved again. \n 9 Nov: they told me not to write about the wall.
 = Look, try, read the answer, use a little more power for one line. You did not change the file or its owner, and in an investigation that is just right.
 
 ## 1202-1.10 | Will it fit, and may it come in?
 > An architect wants a new drawing program. She has already clicked “Buy”. Check before you install it.
 @ It needs a 64-bit system. Hers is 32-bit
-+ Say so, and plan a 64-bit system first | Annoying today, right tomorrow.
-- Install it anyway | “This app can't run on your PC.”
++ Say so, and plan a 64-bit system | Annoying today, right tomorrow.
+- Install it in compatibility mode | “This app can't run on your PC.”
+- Add memory, and try again | “This app can't run on your PC.” A 32-bit system cannot run it, however much memory there is.
 @ It needs 4 GB of memory on the graphics card
 + Fit a graphics card with its own memory | The house turns smoothly.
 - Use the graphics built into the processor | The house turns, one picture every two seconds.
+- Add 4 GB of ordinary memory | The computer is pleased. The graphics card still has none of its own.
 @ Where to get it
 + From the maker, and compare the hash | The numbers match. It is really theirs.
-- From “free-downloads-4-you” | It comes with three friends that you did not invite.
+- From the first result of a search | It looked like the maker's page. It comes with three friends that you did not invite.
+- From a colleague's USB stick | An old version. Where did it come from? Nobody knows any more.
 @ Before all forty desks get it
-+ Try it on one desk, and ask what it does to the network, the work and the licences | It fills the network at noon. Good that it was only one.
-- Put it on all forty | At noon the whole office stops.
++ Try it on one desk, and look what it does | It fills the network at noon, and it needs a licence for each desk. Good that it was only one.
+- Put it on all forty tonight, while nobody works | At noon the whole office stops.
+- Ask the maker whether it is safe | “Of course.” They do not know your network.
 = It runs, it is genuine, and it upsets nobody. Those three are worth checking every time.
 
 ## 1202-1.11 | An office in the cloud
 > A small choir of 25 people wants mail, a calendar and shared music sheets. Set it all up, and somebody will leave the choir at the end.
 @ Mail with their own name, choir.example
-+ Set up the domain with the cloud service | Letters come to anna@choir.example.
++ Add the domain to the cloud service | Letters come to anna@choir.example.
 - 25 free addresses, all different | It works. Nobody remembers who is singer_1974.
+- One mailbox for all, info@choir.example | 25 people read, answer and delete one another's letters.
 @ The music sheets
 + A shared folder that synchronises | A new sheet, and 25 people have it.
-- Mail them round | “Which one is the latest?”
+- Mail each new sheet to everybody | “Which one is the latest?”
+- A shared folder on Anna's laptop | When Anna is out, so is the music.
 @ Who may use it
 + Assign a licence to each member | 25 paid, 25 used.
-- One account for all, with one password | One person changes the password by mistake. Silence.
+- One account for all | One person changes the password by mistake. Silence.
+- Buy 25 licences and leave it at that | 25 paid, and nobody can sign in. A licence works only when it has been assigned.
 @ Rehearsals online
 + Video conference with a shared screen | Everybody sees the same bar.
-- Only chat | It is hard to sing in a chat.
+- A group chat with pictures | It is hard to sing in a chat.
+- A telephone conference | They hear one another. “Which bar are we in?”
 @ Paul leaves the choir
-+ Take back his licence and close his account | The sheets stay. His place is free for somebody else.
-- Do nothing | Two years later Paul can still read everything.
++ Take back his licence, close his account | The sheets stay. His place is free for somebody else.
+- Do nothing. He was always reliable | Two years later Paul can still read everything.
+- Delete all the files that he ever made | Half of the music was his.
 = Mail, files, licences, meetings, and a clean goodbye. A company with 25 people needs just the same.
 
 ## 1202-2.1 | Protect a museum
 > Tonight I am the thief. You have one day to protect the museum. Choose, and I shall come in the evening and tell you how it went.
 @ The street in front
 + Bollards | My van stops in front of a post.
-- A sign that says “Please don't” | I drove through the sign.
+- A camera that films the street | You have a lovely film of my van driving through your door.
+- Bright lamps along the front | Thank you. I could see where I was driving.
 @ The main door
 + An access control vestibule | I followed a guard closely. The second door did not open for both of us.
-- One door that shuts slowly | “After you!” said the guard. Such a nice man.
+- One strong door with a card reader | “After you!” said the guard. Such a nice man.
+- A desk with a visitors' book | I signed. It was not my name.
 @ Signing in to the alarm
 + A password and a code from an app | I had the password. I did not have the phone.
-- Only a password | I had the password.
+- Only a password, but a very long one | I had the password.
 - A password and a second password | I had both. They were on the same piece of paper.
 @ What each guard may do
-+ Only what the job needs (least privilege) | I tricked one guard. He could only turn on the lights.
-- Everybody may do everything | I tricked one guard. He opened everything for me.
++ Only what his own job needs | I tricked one guard. He could only turn on the lights. This is called least privilege.
+- Everything | I tricked one guard. He opened everything for me.
+- Whatever he has asked for over the years | He has been here for ten years, and no longer needs most of it. I needed one thing.
 @ At night in the hall
 + Motion sensors and cameras | I had not taken three steps.
-- Nothing, because the door is good | I came through the window.
+- Nothing more | I came through the window.
+- A guard who walks round at ten and at two | I came at eleven.
 = I went home with nothing. Several simple walls, one behind the other, beat one very thick one.
 
 ## 1202-2.2 | Who may open what?
 > A school has a shared folder with marks in it. Teachers may read and write, pupils must not see it at all. Set it up, and I shall try it as a pupil.
 @ My account as a pupil
-+ Standard user | I tried to install a game. It asked for an administrator.
++ Standard user, one for each pupil | I tried to install a game. It asked for an administrator.
 - Administrator | Thank you! I am now the head of the school.
+- A guest account for the whole class | Somebody did something. Who? We were all “guest”.
 @ The permissions on the folder (NTFS)
-+ Teachers may change it, and pupils are not on the list | “Access denied.” Hm.
++ Teachers may change it, pupils are not listed | “Access denied.” Hm.
 - Everyone may read it | Tom has a 5 in mathematics. Everybody knows by now.
+- The folder is hidden, and nobody knows its name | I turned on “show hidden items”. It took a minute.
 @ When a program wants more power (UAC)
 + Ask each time | A window: “Do you want to allow this?” I had not started anything. No.
-- Never ask | It did not ask. It is everywhere now.
+- Never ask, because the questions annoy people | It did not ask. It is everywhere now.
+- Ask, and keep the password on a note beside it | It asked. I read the note.
 @ If the laptop is stolen
-+ BitLocker on the whole drive | They took out the drive. It is full of noise.
++ BitLocker encryption | They took out the drive. It is full of noise.
 - Only the Windows password | They took out the drive and read everything on another computer.
+- A password that is changed each month | A fresh password. The drive does not ask for it when it sits in my computer.
 @ Signing in for the teachers
 + Windows Hello: PIN, finger or face | Quick, and I cannot look over their shoulder for a password.
-- One password for all teachers | Whose was it? Nobody knows.
+- One long shared password | Whose was it? Nobody knows.
+- A new password for each of them every week | It is on a note under every keyboard. I looked under two.
 = I am still a pupil, and I still do not know Tom's marks.
 
 ## 1202-2.3 | Lock the Wi-Fi
 > A dentist has Wi-Fi with patients' files behind it. I am sitting in the car park with an antenna. Choose, and I shall tell you what I hear.
 @ The protection
 + WPA3 | Noise. I recorded all of it and can do nothing with it.
-- WPA2 with TKIP | That is old and broken. Give me an afternoon.
-- None at all | I am reading along. Mrs Berg has a hole in her tooth.
+- WPA2 with TKIP | That is outdated. TKIP has known weaknesses and was retired long ago. I record, and I have time.
+- None, but the network's name is hidden | I hear the name each time a laptop joins. And I am reading along: Mrs Berg has a hole in her tooth.
 @ How the staff sign in
-+ Each with their own name, checked by a RADIUS server | One left the practice yesterday. Her sign-in left too.
++ Each with their own name, checked by RADIUS | One left the practice yesterday. Her sign-in left too.
 - One password for all, for six years now | A former trainee told me what it is. She was not even angry.
+- One password for all, changed every January | A trainee left in March. She could read along until Christmas.
 @ Patients in the waiting room
-+ A guest network of their own | I can surf. I cannot see a single file.
-- The same network as the staff | Is this the X-ray machine?
++ A guest network, kept apart from the rest | I can surf. I cannot see a single file.
+- The staff's network | Is this the X-ray machine?
+- The staff's network, with a polite notice | I read the notice. Then I read the files.
 @ Small network boxes and who may manage them
-+ TACACS+, which checks each administrator's every command | Somebody had only the right to look. So had I.
-- The password from the factory | It is in the manual. The manual is on the internet.
++ TACACS+, where each administrator signs in | It checks every command. Somebody had only the right to look. So had I.
+- The password that came from the factory | It is in the manual. The manual is on the internet.
+- One administrator's password, shared by six people | Who changed this? “admin” did. That could be any of the six.
 = I packed up my antenna. It was cold, too.
 
 ## 1202-2.4 | What has got in?
 > Five computers, five visitors. Look at how each one behaves, and choose what to do.
 @ All files end in “.locked”, and somebody wants money
-+ Take it off the network, clean it, restore the backup | Everything is back. No money was paid.
-- Pay | They thank you. Then they ask for more.
++ Take it off the network, restore the backup | Everything is cleaned, and everything is back. No money was paid.
+- Pay, because the files are needed today | They thank you. Then they ask for more.
+- Give all the files their old names back | The names are back. Inside there is only noise.
 @ The fan roars all night, although nobody is working
 + Look for a cryptominer, and remove it | Somebody was earning money with your electricity. Now it is quiet.
-- Clean the fan | A clean fan, roaring.
+- Clean the fan and renew the paste | A clean fan, roaring.
+- Turn the computer off at night | Now it works for somebody else during the day.
 @ Passwords are stolen, although nobody told them to anybody
-+ Look for a keylogger, and change the passwords from another computer | It wrote down every key. Now it writes nothing.
-- Change the passwords on the same computer | It wrote down the new ones as well.
++ Look for a keylogger, change them elsewhere | It wrote down every key. Now it writes nothing.
+- Change them all at once, on this computer | It wrote down the new ones as well.
+- Make them twice as long, on this computer | It wrote them down. It does not get tired.
 @ The antivirus finds nothing, but the computer lies about itself
-+ Start from a clean stick and scan from there. Perhaps it is a rootkit | From outside it cannot hide. There it is.
-- Scan again from the inside | It answers the question itself: “All is well!”
++ Start from a clean stick and scan from there | Perhaps it is a rootkit. From outside it cannot hide, and there it is.
+- Scan again with the same antivirus, all night | It answers the question itself: “All is well!”
+- Trust the scan. It looked at every file | It looked where it was allowed to look.
 @ Forty laptops, and nobody can watch them all
-+ EDR on all of them | One laptop does something odd at 03:00. It is cut off before you wake up.
-- An antivirus from 2019, without updates | It knows everything that was dangerous in 2019.
++ EDR on all, watched from one place | One laptop does something odd at 03:00. It is cut off before you wake up.
+- An antivirus that each user looks after | Eleven are up to date. One of the others was enough.
+- A letter to all staff | At 03:00 nobody was awake to find it odd.
 = Do you see it? You did not need the names first. You looked at what it did, and the name came after.
 
 ## 1202-2.5 | Would you have fallen for it?
 > Now I shall try to trick you, five times. Decide what you do each time. In here, falling for it costs nothing.
 @ A letter: “Your account will be closed in 1 hour! Click here.”
-+ Open the real page yourself, and look there | All is well with your account. That was phishing.
-- Click quickly | Thank you for your password. The hurry was the trick.
++ Open the real page yourself | All is well with your account. That was phishing.
+- Click, but look closely at the page first | It is an exact copy. I am careful, too. Thank you for your password.
+- Answer, and ask whether the letter is genuine | “Yes, quite genuine,” I wrote back.
 @ A telephone call: “This is the help desk. Please read me the code that you have just received.”
-+ Hang up, and ring the help desk's real number | They never rang you. That was vishing.
-- Read out the code | Now I am you.
++ Hang up, and ring the real number | You looked it up yourself. They never rang you. That was vishing.
+- Read out the code, but not the password | Now I am you.
+- Ask for the caller's name and number first | I gave you both. They were mine.
 @ A square code on the parking meter, with a sticker slightly askew
 + Do not scan it, and pay another way | My sticker was on top of the real one. That is quishing.
-- Scan it and type in the card | Thank you. Your car has no ticket, either.
+- Scan it, and check that the page has a padlock | It has one. A padlock says that nobody listens on the way. It does not say who is at the other end.
+- Scan it, and pay only a small amount | A small amount, and all the numbers on your card. Thank you.
 @ A free Wi-Fi named “Hotel-Guest”, twice in the list
 + Ask at the desk which one is real | One of them was mine. That is called an evil twin.
 - Take the stronger one | Mine is the stronger one. I am sitting beside you.
+- Take the one that does not ask for a password | That was mine. I like to make things easy.
 @ A shop's search box. You type a piece of database language into it
-+ The shop treats it as ordinary words | “No results.” Well built.
-- The shop hands it to the database just as it is | All its customers are on my screen. That is SQL injection.
++ It treats it as ordinary words | “No results.” Well built.
+- It hands it on to the database as it is | All its customers are on my screen. That is SQL injection.
+- It hands it on, and hides every error message | I see no errors. The database still does what I say.
 = You know now how it feels from both sides. The trick is almost always hurry, fear or kindness.
 
 ## 1202-2.6 | Remove malware
@@ -295,56 +355,69 @@ $ It belongs to root, and only root may read it. Look for the word wall in it, w
 ## 1202-2.7 | Harden a computer
 > Here is a new computer for the front desk, where a hundred people walk past each day. Set it up, and I shall walk past.
 @ The password
-+ A long one, not used anywhere else, kept in a password manager | I tried for a week.
-- Summer2024! | That was the ninth thing I tried.
++ A long one, used only here, kept in a manager | I tried for a week.
+- Summer2024! It has a capital, a number and a sign | That was the ninth thing I tried.
+- A long one, the same as for her private mail | Her private mail was stolen in spring. I began with that one.
 @ When she goes to fetch coffee
-+ It locks itself after a few minutes, and she locks it when she gets up | A picture of a mountain. Very pretty, no use to me.
-- It stays open | I read her letters while she chose a biscuit.
++ It locks itself, and she locks it as well | A picture of a mountain. Very pretty, no use to me.
+- It stays open. She is only away for a minute | I read her letters while she chose a biscuit.
+- The screen turns dark after five minutes | I moved the mouse. Everything was there.
 @ Wrong passwords
-+ Locked after five attempts | Attempt six: “Account locked.”
-- As many as you like | My program tries a thousand a minute. It never gets tired.
++ Locked after five of them, for a while | Attempt six: “Account locked.”
+- No limit, but a list | You have a lovely list of my attempts. The last one worked.
+- No limit, because people make mistakes | My program tries a thousand a minute. It never gets tired.
 @ I leave a USB stick lying about, with “Salaries” on it
 + AutoRun is off, and she hands it in | Ah. Nobody plugged it in.
-- AutoRun is on | She was curious. My program started by itself.
+- AutoRun is on, and she hands it in after a look | She was curious. My program started by itself.
+- AutoRun is off, and she looks who has lost it | A file called “Salaries.xlsx.exe”. She opened it herself.
 @ The administrator's account from the factory
-+ Renamed or turned off, with a new password | “admin, admin” does not work here.
-- Left as it was | “admin, admin.” Good morning!
++ Turned off, or renamed with a new password | “admin, admin” does not work here.
+- Left as it was. Nobody knows about it | “admin, admin.” Good morning!
+- Renamed to “boss”, with the old password | The name took me a minute. The password is in the manual.
 = A hundred people walked past, and I was one of them. You did not notice me, and I got nothing.
 
 ## 1202-2.8 | Get a phone ready to be stolen
 > A photographer travels a great deal. Sooner or later her phone will be stolen. Get it ready today, and then I shall steal it.
 @ The screen lock
 + A long PIN and a fingerprint | I have a phone that says “Try again in 5 minutes”.
-- Swipe | I swiped. It is open.
+- A pattern, drawn with one finger | I held it against the light. Her finger had drawn it for me.
+- The PIN 1234, easy to remember | I remembered it, too.
 @ Wrong attempts
 + Erase it after ten wrong ones | After nine I became nervous.
 - No limit | I have time.
+- After each ten, a wait of one minute | I have time. And a train journey.
 @ Find it from afar
-+ Locator and remote wipe on | I was sitting on the bus, and suddenly it was empty.
-- Off | She does not know where I am. I do.
++ Locator on, remote wipe on, tested once | I was sitting on the bus, and suddenly it was empty.
+- Both off, to save the battery | She does not know where I am. I do.
+- Locator on, remote wipe off | She watched me on the map while I read her letters.
 @ Her pictures
 + Backed up every night | She lost a phone, and not a single picture.
-- Only on the phone | I am sorry about her daughter's wedding.
+- On the phone, and on its memory card | I am sorry about her daughter's wedding.
+- Copied whenever she thinks of it | She last thought of it in June. I am sorry about her daughter's wedding.
 @ Updates
-+ They install by themselves | The hole that I know was closed last week.
++ They install by themselves, all of them, at night | The hole that I know was closed last week.
 - “Remind me later”, for a year now | I came in through the hole.
+- By themselves, but only for the apps | The apps were new. I came in through the system.
 = I sold it for the price of the glass. She set up a new one in an hour, and everything was there.
 
 ## 1202-2.9 | Get rid of old drives
 > Three drives have to leave the building. I shall fetch them out of the skip and try to read them. Choose what you do with each.
 @ A working drive that a school may use again
-+ Overwrite all of it (erase, wipe) | Zeros. Only zeros. The school can have it.
-- Delete the files and empty the bin | It was all there. Emptying the bin only throws away the list.
-- Quick format | A new list of contents, and the old book.
++ Overwrite all of it | Zeros. Only zeros. The school can have it.
+- Delete the files, empty the bin | It was all there. Emptying the bin only throws away the list.
+- Do a quick format | A new list of contents, and the old book.
 @ A broken spinning drive with patients' files
 + Shred it, drill it or degauss it | A handful of shavings. No.
-- Throw it away, it is broken | I mended it. It took me an afternoon.
+- Throw it away, because it is broken | I mended it. It took me an afternoon.
+- Remove its label | Now I did not know whose files I was reading. For a minute.
 @ A solid-state drive that must be destroyed
-+ Shred it | Crumbs.
++ Put it through the shredder, down to crumbs | Crumbs.
 - Degauss it with a strong magnet | It has no magnetism in it. The magnet did not hurt it at all.
+- Drill one hole through the middle | You missed two of the chips. They still have a lot to say.
 @ A company fetches them and does it for you
 + Ask for a certificate of destruction | A paper with the numbers of the drives, the date and a signature.
-- Believe the driver | He was very nice. That was me.
+- Let the driver sign that he has taken them | He signed. That was me.
+- Look at the company's page on the internet | A very good page. I wrote it myself.
 = The skip was a disappointment. A drive is only empty when somebody has really written over it or broken it.
 
 ## 1202-2.10 | A router fresh from the box
@@ -352,129 +425,163 @@ $ It belongs to root, and only root may read it. Look for the word wall in it, w
 @ The administrator's password
 + Changed at once | I tried the one from the manual. No.
 - Left as it is | It is printed in the manual, page 4.
+- Changed to the name of the shop | That was my second try.
 @ Its own software (firmware)
-+ Updated first | The old hole is closed.
-- Later | I know this version. It has a hole.
++ Updated first, before anything else | The old hole is closed.
+- Next month, with everything else | I know this version. It has a hole.
+- Never, because it works | It works. It works for me as well.
 @ UPnP, which lets devices open doors by themselves
-+ Off | A cheap camera asked for an open door, and it got none.
-- On | The camera opened a door for itself. Then it opened one for me.
++ Turned off | A cheap camera asked for an open door, and it got none.
+- Left on, because it is practical | The camera opened a door for itself. Then it opened one for me.
+- Left on, and the camera gets a password | The camera is polite now. It still opens the door by itself.
 @ Managing it from the internet
-+ Off | I cannot even find the sign-in page.
-- On | A sign-in page. I have all night.
++ Turned off | I cannot even find the sign-in page.
+- Turned on, on a port with an unusual number | It took my program four seconds longer. Now I have all night.
+- Turned on, so that help can come quickly | I came quickly.
 @ Visitors
 + A guest network | They have internet, and nothing else.
-- “The password is on the fridge” | I had a look at the fridge.
+- The normal password, on a card by the door | I read the card. Now I am where your files are.
+- An open network without any password | The whole street is in your network. So am I.
 @ A shop's server that has to be reached from outside
 + In a screened subnet, away from the rest | I got into the server. From there it goes no further.
-- In the middle of the home network | From the server it was two steps to your photographs.
+- In the home network, with a strong password | The password held. I came in through a hole in the shop's program, and from there it was two steps to your photographs.
+- In the home network | You left nothing for me to do.
 = Ten minutes of work at the start. That keeps more people out than anything you could buy.
 
 ## 1202-2.11 | Make a browser safe
 > A new browser for somebody who does their banking on it. Set it up, and click on something.
 @ Where the browser comes from
 + From the maker's own page | The hash matches. It is genuine.
-- From an advertisement above the real result | It looks just the same. It also reads along.
+- From the first line of the search, an advertisement | It looks just the same. It also reads along.
+- From a page that collects many free programs | It is genuine. The three others in the same parcel are not.
 @ Small additions (extensions)
-+ Only a few, from the official shop, that you really need | A password manager and a blocker for advertisements. That will do.
-- “Free Smileys”, which may read and change every page | It has read the bank's page. Smiley.
++ Only the few that you need | A password manager and a blocker for advertisements, both from the official shop. That will do.
+- Any that have five stars | Stars can be bought. This one may read and change every page, and it has read the bank's.
+- As many as possible, for more safety | Each one can read what you read. That makes eleven.
 @ The bank's page shows a warning about its certificate
 + Stop, and do not type anything | The address was spelt with one wrong letter.
-- “Continue anyway” | You have just told a stranger your PIN.
+- Continue, because the page looks right | You have just told a stranger your PIN.
+- Continue in a private window | A private window forgets things on your side. The stranger has not forgotten your PIN.
 @ Pop-up windows
-+ Blocked | Quiet.
-- Allowed | YOU HAVE WON! So has everybody else.
++ Blocked, except on pages that you choose | Quiet.
+- Allowed. You can close them | YOU HAVE WON! So has everybody else.
+- Allowed, but only for pages with a padlock | A padlock does not make anybody polite.
 @ On somebody else's computer
 + A private window, and sign out at the end | The next person sees nothing in the history.
-- As you do at home | “Welcome back!” it says to the next person.
+- As at home, and close the window at the end | “Welcome back!” it says to the next person.
+- As at home, and turn off the screen | “Welcome back!” it says to the next person.
 = A genuine browser, few extra things, and respect for one warning. That protects a bank account better than fear does.
 
 ## 1202-3.1 | Windows is ill
 > Five computers with Windows trouble. Treat each one, and see whether it gets up again.
 @ A blue screen since a new driver yesterday
-+ Start in safe mode, and roll the driver back | It starts. What was new was to blame.
-- Install Windows again | It starts too, after four hours. The driver would have taken four minutes.
++ Start in safe mode, roll the driver back | It starts. What was new was to blame.
+- Install Windows again, to be quite certain | It starts too, after four hours. The driver would have taken four minutes.
+- Run sfc /scannow, and wait | The files of Windows are all well. The driver is not one of them.
 @ “No operating system found”
 + Take out the USB stick, and check the start order | It was trying to start from the stick, which has holiday photographs on it.
-- Buy a new drive | A new, empty drive. “No operating system found.”
+- Buy a new drive, and put it in | A new, empty drive. “No operating system found.”
+- Install Windows again on this drive | There was a healthy Windows on it. It was only looking in the wrong place.
 @ One program always crashes, and all the others work
 + Update it or repair it | It works. Look for the fault where it happens.
 - Add more memory | More memory, and the same crash.
+- Install Windows again | A whole morning, and it works. An update of one program would have done it.
 @ “Low memory”, with sixty tabs open
-+ Close some, and see in Task Manager what uses the most | There is room again. If it happens every day, add memory.
-- Defragment the drive | The drive is tidier. The memory is still full.
++ Close some, and see what uses the most | There is room again. If it happens every day, add memory.
+- Defragment the drive, and then restart | The drive is tidier. The memory is still full.
+- Delete old photographs to make space | There is more space on the drive. The memory is still full.
 @ Its clock is wrong each morning, and sign-in fails
-+ Set the time to come from a time server, and check the coin battery | The clocks agree, and the sign-in works. Servers do not trust wrong clocks.
-- Change the password | A new password, and the clock is still wrong.
++ Take the time from a server, check the coin battery | The clocks agree, and the sign-in works. Servers do not trust wrong clocks.
+- Change the password, and try to sign in again | A new password, and the clock is still wrong.
+- Set the clock by hand, each morning at nine | It works at nine. Tomorrow you may come again.
 = What is new? Where does it happen, and where does it not? Those questions did more than any tool.
 
 ## 1202-3.2 | The phone will not obey
 > Four phones that are not broken, only confused. Begin with the smallest thing that could help.
 @ An app closes as soon as you open it
-+ Close it completely, update it, and install it again if you must | It opens. Nothing else was lost.
-- Reset the phone to how it left the factory | The app works. It is the only one left.
++ Close it completely, then update it | It opens. If it had not, you would have installed it again. Nothing else was lost.
+- Reset the phone to its first day | The app works. It is the only one left.
+- Buy a phone with more memory | It opens there. After the update it would have opened here.
 @ The battery is empty by noon since last week
-+ See in the settings which app uses the most | A torch app, 61 per cent. A torch!
++ See in the settings which app uses it | A torch app, 61 per cent. A torch!
 - Buy a new battery at once | A new battery, and empty by noon.
+- Charge it at noon as well | It lasts until evening. Something in there is still eating.
 @ The headphones will not connect
-+ Turn Bluetooth off and on, forget the headphones, and pair them again | Music.
-- Update the maps | You know the way now, in silence.
++ Forget the headphones, and pair them again | Music.
+- Reset all the settings of the phone | The headphones are back. The Wi-Fi passwords are gone.
+- Turn the sound up as far as it goes | Very loud, from the phone itself.
 @ The picture does not turn
 + Turn off the rotation lock | It turns. Somebody had touched it by mistake.
-- Shake it | It is dizzy.
+- Have the screen replaced | It is dizzy.
+- Restart it, and hold it on its side | It starts. It still does not turn: the lock survived the restart.
 = Restart, update, one app, one setting. Resetting everything is the last thing you do, and hardly ever needed.
 
 ## 1202-3.3 | Is there something on this phone?
 > A friend gives you her phone: “It is behaving strangely.” Look at it calmly.
 @ It installs apps from outside the shop
 + Turn that off (unknown sources) | The door through which it came is shut.
-- Leave it, it is practical | On Thursday the next one arrives.
+- Leave it on, because it is practical | On Thursday the next one arrives.
+- Leave it on, and install an antivirus | On Thursday the next one arrives. Your antivirus hears of it on Friday.
 @ One app, “Battery Doctor”, sends a great deal of data at night
-+ Remove it, and change the passwords from another device | Peace at night. It was never a doctor.
-- Pay for the full version, without advertisements | It thanks you, and goes on sending.
++ Remove it, change the passwords elsewhere | Peace at night. It was never a doctor.
+- Pay for the version without advertisements | It thanks you, and goes on sending.
+- Forbid it mobile data, and keep it | It waits until she is at home, and uses the Wi-Fi.
 @ “Developer mode” is on, and she is not a developer
 + Turn it off, and ask who turned it on | “My cousin wanted to show me something.” Aha.
-- Ignore it | That is a side door which stands ajar.
+- Leave it on. It does no harm by itself | That is a side door which stands ajar.
+- Leave it on, and restart the phone | It starts, with the side door ajar.
 @ The phone has been opened up (rooted, or jailbroken)
-+ Put the original system back, and restore her files | It gets its protection and its updates back.
-- Install an antivirus on top | The visitor has more rights than your antivirus.
++ Put back the original system, then her files | It gets its protection and its updates back.
+- Put an antivirus on top, and scan it each night | The visitor has more rights than your antivirus.
+- Hide it, so that her bank's app works again | The app works again. Now it types her PIN on a phone that somebody else may rule.
 = One door, one false doctor, one cousin. You did not guess: you looked at the data, the sources and the settings.
 
 ## 1202-3.4 | Real or false?
 > Five things happen on a computer. Some are dangerous, and some only pretend to be. Decide what you do.
 @ A loud window in the browser: “VIRUS! Ring this number!”
-+ Close the browser, and look in your real antivirus | “No threats.” The noise was the whole trick.
-- Ring the number | A very friendly man would like to take over your computer.
++ Close the browser, ask your real antivirus | “No threats.” The noise was the whole trick.
+- Ring the number, but do not pay anything | A very friendly man would like to take over your computer.
+- Click on “Scan now” in the window | You have just fetched what it was pretending to find.
 @ Your searches suddenly go to a page that you do not know
-+ Look for a strange extension, remove it, and reset the search page | Your old search is back.
-- Buy a faster computer | It gets to the wrong page faster.
++ Remove the strange extension, reset the page | Then you put your old search page back. It stays.
+- Clear the history and the cookies | Very tidy. The next search goes to the wrong page again.
+- Use a different search page from now on | It is still there, and it reads along.
 @ Files have new names, and you did not change them
 + Take it off the network at once | It got as far as the letter C. The rest is safe.
-- Give them back their old names, one by one | It is quicker than you are.
+- Give the files their old names back, one by one | It is quicker than you are.
+- Start a full scan, and watch what it finds | It is at the letter D. The other thing is at the letter M, and in the shared folder.
 @ The computer can no longer update its protection
-+ Treat it as infected: cut it off, and scan it from a clean stick | Something did not want to be found.
-- Wait until tomorrow | Tomorrow it cannot do it either.
++ Take it off the network, scan it from a clean stick | Something did not want to be found.
+- Wait until tomorrow, because servers can be busy | Tomorrow it cannot do it either.
+- Turn the protection off and on again | It is on. It still cannot fetch anything.
 @ Friends get strange letters from you
-+ Change the password, sign out everywhere, and turn on a second proof | It stops. Now tell your friends.
-- Write to them: “Please ignore” | They ignore that one, too.
++ Change the password, sign out everywhere | It stops. Turn on a second proof as well, and tell your friends.
+- Write: “Please ignore” | They ignore that one, too.
+- Delete the strange letters from the outbox | You cannot see them any more. Your friends can.
 = The loud one was harmless, and the quiet ones were not. That is often so.
 
 ## 1202-4.1 | Write a ticket somebody can use
 > A call: “Nothing works!!” You will be on holiday tomorrow, and a colleague will read your ticket. Write it, and see what the colleague does.
 @ Who and what
-+ Name, department, telephone, and the number on the computer | She finds the desk at once.
-- “The woman upstairs” | There are four floors upstairs.
++ Name, department, telephone, computer number | She finds the desk at once.
+- Name and first name, both spelt correctly | There are three of her in the building, and no telephone number.
+- “The woman from accounts, upstairs on the left” | There are four floors upstairs.
 @ What is wrong
 + “Since 9:10 no web page opens. Mail works. Only this computer.” | She already has an idea.
-- “Nothing works!!” | She begins at the beginning.
+- “Nothing works!!” Those were her own words | She begins at the beginning.
+- “The network is broken again, as last week” | That was a guess. Your colleague looks at the network for an hour. It is well.
 @ How urgent is it?
-+ High: she pays the salaries, and they are due today | It is looked at first.
-- Low | The salaries come next week. People talk about you on your holiday.
++ High: she pays the salaries, due today | It is looked at first.
+- Low: it is only one computer out of eighty | The salaries come next week. People talk about you on your holiday.
+- Critical: she was very upset on the telephone | Six people are woken. One computer. They are upset now as well.
 @ What you did
 + “New cable: no change. DNS set again: works.” | Next time it takes a minute.
-- “Fixed.” | How? Nobody knows, and it is back.
+- “Fixed. It was only a small thing.” | How? Nobody knows, and it is back.
+- “I tried everything that one usually tries.” | Your colleague tries all of it again.
 @ And at the end
 + An article about it in the knowledge base | Three others find it and need no ticket at all.
-- Nothing | Three new tickets.
+- Nothing. It is repaired, after all | Three new tickets.
+- A letter about it to the whole company | 400 people delete it. In November somebody has the same trouble.
 = Your colleague understood everything, and you were left in peace on your holiday.
 
 ## 1202-4.2 | Change something without breaking the hospital
@@ -491,79 +598,93 @@ $ It belongs to root, and only root may read it. Look for the word wall in it, w
 ## 1202-4.3 | Survive a fire
 > You look after a baker's recipes, his orders and his accounts. Set up his backup. On Friday I shall burn down the bakery. Only on paper.
 @ How many copies, and where
-+ Three copies, on two kinds of storage, one of them somewhere else | The bakery burns. The copy at his sister's does not.
-- One copy, on the shelf beside the computer | They burnt together.
++ Three copies, two kinds of storage, one elsewhere | The bakery burns. The copy at his sister's does not.
+- Two copies, both on the shelf beside the computer | They burnt together.
+- One copy, at his sister's, made in spring | It did not burn. It does not know anything about the summer either.
 @ Which kind
-+ A full one each Sunday, and only what is new each day (incremental) | Quick every evening, and nothing is missing.
-- A full one every evening | It works. It takes until midnight, and he gets up at two.
++ Full on Sunday, only what is new each day | Quick every evening, and nothing is missing.
+- A full one every evening, however long it takes | It works. It takes until midnight, and he gets up at two.
 - A full one on the first of the month, and that is all | It is the 28th. He has lost four weeks.
 @ How do you know that it works?
 + Restore something from it regularly | One file came back in March. So he knew it would.
-- A green tick in the program | The tick was green for a year. The copy was empty.
+- Look for the green tick in the program | The tick was green for a year. The copy was empty.
+- See how large the copy is | It was large. It was also locked, and nobody had the key.
 @ How long to keep them
-+ In turns: daily, weekly and monthly (grandfather, father, son) | The mistake in the recipe happened in May. May is still there.
-- Always write over the same one | The mistake is in the copy, too.
++ In turns: daily, weekly and monthly | The mistake in the recipe happened in May. May is still there.
+- Always over the same one | The mistake is in the copy, too.
+- The last seven days, one after another | The mistake in the recipe happened in May. It is June now, and all seven have it.
 = On Monday he was baking in his cousin's kitchen, with all his recipes. That is what a backup is for.
 
 ## 1202-4.4 | Work without hurting anything
-> You are going to change memory in a computer. The computer can hurt you, and you can hurt it. If you are too early, you will see how.
-1 Switch it off and pull out the plug | Dark and quiet. | x There is still current in it.
-2 Take off rings, chains and the scarf | Nothing dangles, and nothing conducts. | x It is still plugged in. First things first.
-3 Wear an ESD strap and join it to the metal of the case | The spark that you cannot feel now flows away harmlessly. | x The ring on your finger would touch the board first.
-4 Lay the old part on an ESD mat | Safe, and still good. | x You have just touched memory with your bare hand. A tiny click. It may be dead.
-5 Put in the new part, holding it by its edges | Click. | x The old one is still in there.
-6 Close it, plug it in and start it | It counts more memory than before. | x There is nothing new in it yet.
+> You are going to change memory in a computer. The computer can hurt you, and you can hurt it. Some steps need another one first. If you are too early, you will see why.
+1 Switch it off and pull out the plug | Dark and quiet. | any time
+2 Take off rings, chains and the scarf | Nothing dangles, and nothing conducts. | any time
+3 Wear an ESD strap and join it to the metal of the case | The spark that you cannot feel now flows away harmlessly. | after 1 2 | x Not yet. First the plug and the jewellery: you never join yourself to a machine that may be live.
+4 Take out the old part and lay it on an ESD mat | Safe, and still good. | after 1 2 3 | x You have just touched memory with your bare hand. A tiny click. It may be dead.
+5 Put in the new part, holding it by its edges | Click. | after 4 | x The old one is still in there.
+6 Close it, plug it in and start it | It counts more memory than before. | after 5 | x There is nothing new in it yet.
 = Nobody hurt and nothing broken. Static kills parts without a sound, and that is why technicians wear a strap.
 
 ## 1202-4.5 | Look after the server room
 > A tiny room with three servers. In summer they fall over, and in storms as well. Repair the room, and not the servers.
 @ 34 degrees at noon
-+ Cooling, and space for the air to flow | 21 degrees. Nobody falls over.
-- A warm blanket against the draught | 41 degrees.
++ Cooling, and space for the air | 21 degrees. Nobody falls over.
+- Open the window towards the street | 31 degrees, and pollen in all the fans.
+- Turn up the fans inside the servers | They blow the same warm air round faster.
 @ Air so dry that everything crackles
 + Bring the humidity to about half | No more sparks from door handles.
-- A bucket of water beside the servers | A little more moisture, and rather more risk.
+- Put a bowl of water on top of the servers | A little more moisture, and rather more risk.
+- Dry the air further, because water is dangerous | Now it crackles at every step. Very dry air makes static.
 @ The light flickers, and the power fails for some minutes
 + A battery unit (UPS) | A short beep. The servers did not notice.
-- A surge suppressor alone | It stops the big jump. When there is nothing, it has nothing.
+- A strip that stops sudden jumps (surge suppressor) | It stops the big jump. When there is nothing, it has nothing.
+- A second cable to the same socket | Two cables, and nothing in either of them.
 @ Lightning nearby
 + A surge suppressor, or a UPS that has one | It gave its life for the servers. It cost little.
-- A longer extension lead | The lightning was grateful for the way in.
+- An extension lead with a switch | It was switched off. Lightning jumps further than that.
+- A battery unit without surge protection | It keeps them running nicely until the jump comes through.
 @ Old batteries and toner
-+ To the proper collection place, as the safety data sheet says | No fire in the bin.
-- Into the bin with them | A fire in the bin.
++ To the collection place, as the data sheet says | No fire in the bin.
+- Into the bin, well wrapped in a plastic bag | A fire in the bin.
+- Into a box in the cellar, until there are more | One of them has begun to leak. The box is hot.
 @ Dust in the machines
-+ Compressed air, outside, or a vacuum made for it | You can see what it was once more.
-- The vacuum from home | It sucks, and it crackles. That was static.
++ Compressed air, used outside | You can see what it was once more.
+- The vacuum from home, on its lowest setting | It sucks, and it crackles. That was static.
+- A damp cloth | Clean, wet, and short of one server.
 = Air, water, electricity and rubbish. The servers were never ill. The room was.
 
 ## 1202-4.6 | The first hour
-> On a colleague's computer you see something that you should not have seen, something forbidden. What you do in the next hour decides whether it can count as evidence.
-1 Stop, and do not touch anything else | It looks as it did when you found it. | x You are already changing things. Every click leaves a trace.
-2 Tell the person who is responsible, and nobody else | Your manager comes, and says nothing to anybody. | x You are still clicking about.
-3 Call the police, if the rules or the law say so | “Leave everything as it is. We are coming.” | x The company does not know anything about it yet.
-4 Keep the drive safe, and work only on a copy | The original lies in a bag, sealed. | x Who told you to? First ask those who are responsible.
-5 Write down each hand it passes through (chain of custody) | “14:20, from me to Inspector Weel.” No gap. | x There is nothing to hand over yet.
+> On a colleague's computer you see something that you should not have seen, something forbidden. What you do in the next hour decides whether it can count as evidence. Some steps need another one first.
+1 Stop, and leave everything as it is, switched on | It looks as it did when you found it. | any time
+2 Tell the person who is responsible, and nobody else | Your manager comes, and says nothing to anybody. | after 1 | x You are still clicking about. Every click leaves a trace.
+3 Call the police, if the rules or the law say so | “Leave everything as it is. We are coming.” | after 2 | x The company does not know anything about it yet.
+4 Begin a list: what it is, where it was, who has it, and when (chain of custody) | “14:20, one laptop, third floor, found by me.” The first line stands before anybody has moved it. | after 2 | x Who told you to handle this? First tell the person who is responsible.
+5 Seal the drive in a bag, and write down each hand it passes through | “14:40, from me to Inspector Weel.” No gap. | after 3 4 | x You would be moving it before the first line of the list is written, and before you know whether the police want it untouched.
+6 Look into it only on a copy | The original stays sealed. Whatever you do, it does not change. | after 5 | x The original is not safe yet.
 = Months later a lawyer asks: “How do we know that nobody changed it?” You put your list on the table.
 
 ## 1202-4.7 | A difficult caller
 > The telephone rings. A man is shouting. You say something, and he answers. Choose your words, and listen to what they do.
 @ “This is the THIRD time I have rung!”
-+ “I am sorry. You have had to tell this three times. Please tell me once more, and I shall stay with it.” | A pause. “Well. All right.”
-- “Calm down, please.” | He does not calm down.
-- “That was not me.” | True. He does not care.
++ “I am sorry. Tell me once more, and I shall stay with it.” | A pause. “Well. All right.”
+- “Please calm down first. After that I can try to help you.” | He does not calm down.
+- “That was not me. My colleagues took your other calls.” | True. He does not care.
 @ He explains, for a long time
-+ Listen, let him finish, and write it down | “... and since then the printer is gone.” There it was, in the last sentence.
-- Interrupt, because you already know | You were wrong, and he noticed.
++ Listen, and write it down | “... and since then the printer is gone.” There it was, in the last sentence.
+- Interrupt politely | You were wrong, and he noticed.
+- Listen, and answer two letters meanwhile | He can hear the keyboard. “Am I disturbing you?”
 @ You explain what is wrong
-+ “Your computer has lost its connection to the printer.” | “Ah,” he says.
-- “The SMB mapping is stale.” | Silence. Then: “Are you making fun of me?”
++ “Your computer has lost the printer.” | “Ah,” he says.
+- “The SMB mapping to the print server is stale.” | Silence. Then: “Are you making fun of me?”
+- “It is rather complicated. Leave it to me.” | “So you do not know,” he says.
 @ It will take a while
 + “I need twenty minutes. I shall ring you at three.” | He makes coffee.
-- “It will not be long.” | He rings after four minutes, and after eight.
+- “It will not be long. Please stay where you are.” | He rings after four minutes, and after eight.
+- “I shall see what I can do, and come back to you.” | When? He rings after ten minutes to ask.
 @ At three o'clock
-+ Ring him, even if you are not finished | “You really did ring!” He is almost shy.
-- Ring when it is done | At four. He has already complained.
++ Ring him, whether you are finished or not | “You really did ring!” He is almost shy.
+- Ring him when it is repaired | At four. He has already complained.
+- Send him a letter with the ticket's number | He reads the number. He wanted to hear a voice.
 = He thanked you, and he meant it. You repaired a printer, and somebody's bad day.
 
 ## 1202-4.8 | Let the computer do the boring part
@@ -582,30 +703,38 @@ $ It is well. Now all of them | tidy\.bat all | tidy.bat ALL | 40 of 40 computer
 > Four people need help, and all of them are far away. Choose how you reach them, and I shall listen in on the line.
 @ A Windows server in the office, and you are at home
 + First VPN, and then Remote Desktop | A tunnel, and noise in it. I heard nothing.
-- Remote Desktop, open to the internet | I found the door too. I am trying passwords.
+- Remote Desktop, open to the internet, with a password | I found the door too. I am trying passwords.
+- Remote Desktop, on a port with an unusual number | My program looks at all the numbers. It took a minute longer.
 @ A Linux server without a picture, only text
 + SSH | Encrypted. I heard only noise.
 - Telnet | I wrote down your password.
+- Telnet, with a very long password | I wrote down all of it. Long passwords are only more to write.
 @ An aunt who wants to watch while you help
-+ A screen-sharing program that she has to allow | She sees each of your clicks, and she can stop it.
-- “Tell me your password, I shall do it on my own” | Now she thinks that this is normal. I shall ring her tomorrow.
++ A screen-sharing program that she must allow | She sees each of your clicks, and she can stop it.
+- “Tell me your password, and I shall do it alone” | Now she thinks that this is normal. I shall ring her tomorrow.
+- SSH, because it is encrypted | A black window with white letters. She sees nothing of what you do.
 @ 300 computers that must all get updates
 + Management software (RMM) | 300, over lunch.
-- Remote Desktop, one after another | You will be finished in March.
+- Remote Desktop, one computer after another | You will be finished in March.
+- A letter: “Please update your computer today” | 112 did. You do not know which ones.
 = Four ways, and not one word of it for me. Whoever works from afar has to think of the line.
 
 ## 1202-4.10 | Work with an AI
 > You have an AI helper at work. It is quick, friendly and not always right. Use it four times, and see what comes of it.
 @ It gives you a command that it has never been able to try
-+ Look it up in the maker's instructions, and test it somewhere safe | One word was invented. Good that you looked.
-- Run it on the server. It sounds so sure | It was very sure. The server is empty.
++ Look it up at the maker's, and test it | One word was invented. Good that you looked.
+- Run it on the server, because it sounds so sure | It was very sure. The server is empty.
+- Ask it whether it is certain, and then run it | “Yes, quite certain.” The server is empty.
 @ You want help with a letter that has a customer's name and illness in it
-+ Leave out the private things, or use the tool that the company has approved | A good letter, and nobody's secret is outside.
++ Leave out everything that is private | A good letter, and nobody's secret is outside. For more than that, use only the tool that the company has approved.
 - Paste in the whole letter | Now it lies on somebody else's computer, and you cannot fetch it back.
+- Paste it in, and ask it to keep the secret | It promises. The letter now lies on somebody else's computer.
 @ It sorts letters from people who want a job, and always prefers the same kind of person
 + Check it for bias, and let people decide | It had learnt from old letters, and their old mistakes with them.
-- It is a machine, so it is fair | It repeats the past, and very quickly.
+- Let it decide. A machine has no favourites | It repeats the past, and very quickly.
+- Tell it to be fair, and let it go on | It says that it is fair now. The list looks the same.
 @ You hand in a text that it wrote
-+ Say so, as the rules ask, and check every fact | “Thank you for telling me.” Two facts were wrong, and you found them.
-- Hand it in as your own | “What is your source here?” You do not know. It does not exist either.
++ Say so, and check every fact yourself | “Thank you for telling me.” Two facts were wrong, and you found them.
+- Hand it in as your own, after a quick look | “What is your source here?” You do not know. It does not exist either.
+- Say so, and hand it in as it is | Honest of you. Two of the facts were wrong.
 = It is a quick helper who has never seen the world. You are the one who checks.

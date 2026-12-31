@@ -38,10 +38,11 @@ export function shuffle<T>(list: T[], key: string): T[] {
   return out;
 }
 /** What the computer says to a typed line. */
-export function reply(job: Job, task: Task, typed: string): { ok: boolean; note: string } {
+export function reply(job: Job, task: Task, typed: string): { ok: boolean; note: string; answer: string[] } {
   const line = typed.trim().replace(/\s+/g, ' ');
-  if (new RegExp(`^(${task.accept})$`, 'i').test(line)) return { ok: true, note: '' };
+  const hit = [task, ...task.also].find((t) => new RegExp(`^(${t.accept})$`, 'i').test(line));
+  if (hit) return { ok: true, note: '', answer: hit.answer };
   const word = line.split(' ')[0].toLowerCase(), like = job.note.filter((n) => n.line.split(' ')[0].toLowerCase() === word);
-  if (!like.length) return { ok: false, note: `The computer does not know “${word}”. Look at the note for the commands.` };
-  return { ok: false, note: `“${word}” is a real command, but this line does not do what you need now. On the note: ${like.map((n) => `${n.line} (${n.does.charAt(0).toLowerCase()}${n.does.slice(1)})`).join('; ')}.` };
+  if (!like.length) return { ok: false, answer: [], note: `The computer does not know “${word}”. Look at the note for the commands.` };
+  return { ok: false, answer: [], note: `“${word}” is a real command, but this line does not do what you need now. On the note: ${like.map((n) => `${n.line} (${n.does.charAt(0).toLowerCase()}${n.does.slice(1)})`).join('; ')}.` };
 }

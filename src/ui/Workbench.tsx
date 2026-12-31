@@ -43,14 +43,14 @@ function Parts({ job, seed, work, solved }: V) {
 }
 
 function Steps({ job, seed, work, solved }: V) {
-  const [n, setN] = useState(0);
+  const [did, setDid] = useState<number[]>([]);
   const [early, setEarly] = useState<number | null>(null);
-  const left = useMemo(() => shuffle(job.steps.map((_, i) => i), `${seed}${job.id}`), [job, seed]).filter((i) => i >= n);
+  const left = useMemo(() => shuffle(job.steps.map((_, i) => i), `${seed}${job.id}`), [job, seed]).filter((i) => !did.includes(i));
   return <>
-    <p className="fine">Which step comes next? Click it.</p>
-    {n > 0 && <ol className="did">{job.steps.slice(0, n).map((s) => <li key={s.text}><b>{s.text}</b><span>{s.then}</span></li>)}</ol>}
+    <p className="fine">Which step comes next? Click it. Sometimes more than one is right.</p>
+    {did.length > 0 && <ol className="did">{did.map((i) => job.steps[i]).map((s) => <li key={s.text}><b>{s.text}</b><span>{s.then}</span></li>)}</ol>}
     {early !== null && <p className="qnote" role="status"><b>Too early: {job.steps[early].text.replace(/[.:].*/, '').toLowerCase()}.</b> {job.steps[early].early}</p>}
-    {!solved && <div className="qpicks">{left.map((i) => <button key={i} onClick={() => { if (i !== n) { setEarly(i); work(false); return; } setEarly(null); setN(n + 1); if (n + 1 === job.steps.length) work(true); else sfx('right'); }}>{job.steps[i].text}</button>)}</div>}
+    {!solved && <div className="qpicks">{left.map((i) => <button key={i} onClick={() => { if (!job.steps[i].needs.every((k) => did.includes(k))) { setEarly(i); work(false); return; } setEarly(null); setDid([...did, i]); if (did.length + 1 === job.steps.length) work(true); else sfx('right'); }}>{job.steps[i].text}</button>)}</div>}
   </>;
 }
 
@@ -64,7 +64,7 @@ function Typing({ job, work, solved }: V) {
   const run = () => {
     const r = reply(job, t, line);
     if (!r.ok) { setNote(r.note); setStuck(stuck + 1); work(false); return; }
-    setLog([...log, { line, out: t.answer }]); setLine(''); setNote(''); setStuck(0);
+    setLog([...log, { line, out: r.answer }]); setLine(''); setNote(''); setStuck(0);
     if (n + 1 === job.tasks.length) work(true); else sfx('right');
   };
   return <>
