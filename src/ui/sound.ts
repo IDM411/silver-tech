@@ -72,7 +72,7 @@ export function studio(ctx: BaseAudioContext) {
     click: (t) => { puff(t, 'bandpass', 2600, 0.5, 0.001, 0.022); knock(t, 420, 0.24, 0.03); },
     clunk: (t) => { knock(t, 170, 0.5); puff(t, 'bandpass', 1500, 0.24, 0.001, 0.05); puff(t + 0.09, 'bandpass', 2700, 0.17, 0.001, 0.025); },
     panel: (t) => { knock(t, 240, 0.35); puff(t, 'bandpass', 1900, 0.3, 0.001, 0.05); knock(t + 0.14, 200, 0.25); },
-    hum: (t) => { effect.click(t); const o = tone(filter(env(effects, t + 0.05, 0.16, 0.5, t + 1.7), 'lowpass', 420), 'sawtooth', 96, t + 0.05, t + 1.7); },
+    hum: (t) => { effect.click(t); tone(filter(env(effects, t + 0.05, 0.16, 0.5, t + 1.7), 'lowpass', 420), 'sawtooth', 96, t + 0.05, t + 1.7); },
     beep: (t) => { effect.hum(t); for (const x of [0.75, 1.0]) tone(env(effects, t + x, 0.06, 0.005, t + x + 0.17), 'square', 440, t + x, t + x + 0.17); },
     start: (t) => { effect.hum(t); chime(t + 0.8, [60, 67, 72, 76], 0.14); },
     key: (t) => { puff(t, 'bandpass', 2300 + Math.random() * 1200, 0.4, 0.001, 0.02); knock(t, 260, 0.16, 0.025); },
