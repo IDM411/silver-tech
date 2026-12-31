@@ -163,90 +163,15 @@
 = They know that the wall is failing. An adviser to Meridian, a very polite Mr Quoin, rang to thank Pell for “finding our lost weather camera”. Nobody had told him that it was found.
 
 #= 005 | The Switchboard | The telephone exchange still runs the city's messages, and some of them arrive before they are sent.
-
-## 1201-2.1 | Which door is open?
-> The old exchange passes mail and files between city offices. Its chief operator, Rosalind Tew, is sure that somebody is reading along. She gives you a list of what the machines listen to.
-* The list of open doors | 25, 143, 443 and 23.
-* A note beside 23 | “Remote control for the old message desk. Used by the night shift.”
-* A note beside 443 | “Web pages, encrypted.”
-? Which open door worries you the most?
-+ 23, Telnet | Yes. It gives control of a machine and hides nothing, not even the password. SSH on port 22 does the same job safely.
-- 443, HTTPS | That one is encrypted.
-- 25, SMTP | That is how mail servers pass mail along. It is expected here.
-! 2
-= Anybody on the line could have read the night shift's password.
-
-## 1201-2.3 | Who keeps the diaries?
-> Tew wants to know who used the message desk last night. The desk's own diary has been wiped clean. “But every machine here sends a copy of its diary somewhere,” she says. “I never remember where.”
-* The server room plan | Rack 1: mail. Rack 2: syslog. Rack 3: web pages. Rack 4: printing.
-* The message desk | Its diary begins at 04:00 today. Everything before that is gone.
-* The clock on the wall | It agrees with the time server.
-? Where do you look for the missing pages?
-+ On the syslog server | Yes. It collects the diaries of many machines, so wiping one machine is not enough.
-- On the web server | It hands out web pages.
-- On the print server, in rack 4 | It looks after printing.
-! 1
-= The copy survived: “02:14, user NIGHT, signed in from Meridian Harbour, second floor.”
-
+# This case has rules of its own. Its text is in content/cases/switchboard, and only the chapters are named here.
+## 1201-2.5 | The new cabinet
+## 1201-2.6 | A number that means something
 ## 1201-2.4 | A letter that was not from the mayor
-> A message told the exchange to “stop all warnings about the harbour until further notice”. It says that it comes from the mayor's office. The mayor's office knows nothing about it.
-* The hidden lines of the message | “SPF: fail. DKIM: none. Sent from mail.lintel-practice.example.”
-* The signature | A very good copy of the mayor's name.
-* The time | 09:00, just when the office opens.
-? What shows that the message is forged?
-+ Its server may not send mail for the city | Yes. SPF is the list of servers that may. This one is not on it.
-- The mayor's name is not spelled the usual way | It is a very good copy. A forger can spell.
-- It arrived too early | Mail can be written the evening before. Look at who carried it.
-! 1
-= Lintel wrote it. For the first time we have their name on a lie.
-
-## 1201-2.5 | The box with one cable
-> High on a pole outside the exchange hangs a camera. It works, although nobody can find its power cable.
-* The camera | One thin network cable goes in. There is nothing else.
-* The cupboard inside | The cable ends at a switch marked “PoE, 802.3at”.
-* The pole | No electricity meter and no solar panel.
-? How does the camera get its power?
-+ Through the network cable | Yes. One cable carries both data and electricity.
-- From a battery inside | There is no sign of one. And why would it need that special switch?
-- From the Wi-Fi signal of the exchange | A radio signal cannot run a camera, and there is a cable.
-! 2
-= The camera belongs to the exchange. It saw a grey coat at 02:10.
-
-## 1201-2.6 | A number that means nothing
-> The night desk computer cannot reach anything this morning. Tew has written down its address, in case it helps.
-* The note | “169.254.18.4”
-* The other desks | They all have addresses that begin with 10.4.
-* The network cable | It lies on the floor beside the desk.
-? What does the address tell you?
-+ It got no answer when it asked for an address | Yes. So it made one up. That is an APIPA address. The cable on the floor explains why.
-- It has a public address out on the internet | 169.254 is never used on the internet.
-- Somebody set it by hand, to hide the computer | Nobody has to choose that number. Windows does it by itself.
-! 1
-= The cable was pulled out in a hurry. There is a grey thread on the plug.
-
+## 1201-2.3 | Who keeps the diaries?
+## 1201-2.1 | Doors with numbers
 ## 1202-1.7 | The café across the road
-> One clerk, Noor Haddad, works from the café across the road at lunchtime. The next day her shared folders were copied by a stranger.
-* Her laptop's network page | “Café-Guest: private network. File sharing on.”
-* The café | Twenty strangers use the same Wi-Fi.
-* Her account | A strong password, not used anywhere else.
-? What should be changed on her laptop?
-+ Mark the café's network as public | Yes. On a public network the computer hides itself and shares nothing.
-- Join the café to the city's domain | You cannot do that to somebody else's café.
-- Set a new subnet mask | The connection works. The problem is that it is too open.
-! 1
-= The copied folder was named “Tides and warnings”.
-
-## end | The voice on the line
-> Tew plays you a recording from 02:14. A calm, polite voice asks the night desk to connect him.
-* The recording | “This is the mayor's office. Do be so kind as to connect me to the message desk.”
-* Your own memory | The same phrase, “do be so kind”, from the man who rang about the lost weather camera.
-* The visitors' list | Nobody signed in after midnight.
-? How sure can you be about who it was?
-+ It may be Mr Quoin. This does not prove it | Yes. It is a reason to look closer. It is not enough to accuse him.
-- It was certainly Mr Quoin, because of the phrase | Many people are polite. You need more than a phrase.
-- It was somebody in the mayor's office | The mayor's office knows nothing about it.
-! 2
-= Tew has put the harbour warnings back. Somebody will notice that. Pell hopes they do.
+## deed | A very polite voice
+## end | The house on the breakwater
 
 #= 006 | The Painted Screen | The Meridian company shows the city a beautiful film of its new harbour. One frame of it is true.
 

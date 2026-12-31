@@ -3,7 +3,7 @@ import { bookOf, books, chapterOf, handbook, jobOf, jobs, opened, readReading, r
 import { objectives, newProfile } from '../src/curriculum/curriculum';
 import { due, firstJob, help, known, allDrills, practise, strength } from '../src/curriculum/practice';
 
-const ids = objectives.map((o) => o.id).sort(), /* Case 007 has rules of its own and is tested in clockmaker.test.ts. */ plain = books.filter((b) => b.number !== '007'), scenes = plain.flatMap((b) => b.scenes.map((s) => ({ ...s, where: `${b.number} ${s.id}` })));
+const ids = objectives.map((o) => o.id).sort(), /* Cases 005 and 007 have rules of their own. */ plain = books.filter((b) => !['005', '007'].includes(b.number)), scenes = plain.flatMap((b) => b.scenes.map((s) => ({ ...s, where: `${b.number} ${s.id}` })));
 describe('the shorter books', () => {
   it('give every A+ topic one chapter, one job and a page in the handbook', () => {
     expect(ids).toHaveLength(63);

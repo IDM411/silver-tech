@@ -32,6 +32,12 @@ The computer on the bench follows rules, so it can be tested like one. For each 
 
 The browser test plays all eight chapters. It also opens a save from before the case was rebuilt, reloads in the middle, and works without 3D.
 
+## Case 005
+
+The network is tested in the same way, with eight faults: each is found, proved and mended by a script, and every other cause is refused. Addresses follow the real rules for subnets, so any address that would work is accepted, not only the one on the card. The browser test plays all eight chapters, moves cables by dragging, by clicking and by touch, and opens a save from before the rebuild.
+
+`tests/standards.test.ts` holds what every long case has to keep. See [standards](standards.md).
+
 ## Guessing in the shorter books
 
 Every choice has at least three options. A test plays “always the longest” and “always the shortest” against all jobs and all story questions. Neither may win 45 per cent of either group, or finish a single workbench job. The clue that proves an answer may not favour one place on the page. In a job with steps, any order that would work in real life is accepted.

@@ -1,29 +1,16 @@
 /** The rules of Case 007, The Clockmaker's Engine. The computer is in sim/pc.ts, and the words are in content/cases/clockmakers-engine. */
 import caseData from '../content/cases/clockmakers-engine/case.yaml';
-import type { Reading } from './books';
+import { longCase, type Data, type More as Common, type Result as R, type Step as S0 } from './longcase';
 import { act, arr, COST, FAULTS, GROUPS, left, mended, other, PARTS, pieces, replay, runs, seen, SLOTS, CABLES, slotOf, telling, wants, whole, type CableId, type Do, type Fault, type Group, type PartId, type Pc, type SlotId } from './sim/pc';
 
-export interface Option { text: string; ok?: boolean; note: string }
-export interface Chapter { id: string; help: 'full' | 'some' | 'asked' | 'none'; story: string[]; goal: string; method?: string[]; hints?: string[]; asks?: { ask: string; options: Option[] }[]; found: string; foundSpoiled?: string; foundMarch?: string; pro: string; last?: string[] }
-export interface Finding { id: string; from: number; title: string; text: string }
-export interface Person { id: string; name: string; role: string; asks: { ask: string; say: string }[]; show: Record<string, string>; turns?: string[]; else: string }
-export interface Section { id: string; ask: string; options: Option[]; need: { any: string[]; why: string }[]; fits: string[] }
-const data = caseData as { chapters: Chapter[]; manual: [string, string][]; evidence: Finding[]; people: Person[]; report: Section[]; practises: Record<string, string[]> };
-export const { chapters, manual, evidence: findings, people, report, practises } = data;
+const data = caseData as Data & { manual: [string, string][] };
+export const { manual, practises } = data;
 export const ID = 'book-007';
 export const BUILD = 0, FIRST = 1, SECOND = 2, POWER = 3, DISCS = 4, RESCUE = 5, DEED = 6, LATER = 7;
 
-/** Everything about the case that the plain reading does not hold. It is kept in the same save, under `more`. */
-export interface More {
-  v: 1; seed: number; pc: Pc;
-  /** What was done in this chapter, and what could be noticed each time. */
-  did: Do[]; saw: string[]; minutes: number;
-  hints: number; /** Reports sent back in this chapter. */ sent: number; asked: number;
-  ev: string[]; /** Questions put to people, and things shown to them. */ said: string[];
-  /** How each finished chapter went. */ marks: Record<number, { alone: boolean; minutes: number; /** Reports that came back. */ sent?: number }>;
-  bare: PartId[]; spoiled: boolean; saved: Pc['copy']; /** Strange computers tried in the last chapter. */ round: number;
-}
-export type Step = { act: 'pc'; a: Do } | { act: 'log' } | { act: 'read' } | { act: 'hint' } | { act: 'say'; key: string; ev?: string } | { act: 'back' } | { act: 'again' };
+export interface More extends Common<Pc, Do> { bare: PartId[]; spoiled: boolean; saved: Pc['copy'] }
+export type Step = S0<Do> | { act: 'log' } | { act: 'read' };
+export type Result = R<More>;
 
 /** The faults that the last chapter can give. None of them was the answer to an earlier chapter. */
 export const NEW: Fault[] = ['eps8', 'fan', 'atx24', 'video', 'paste', 'card'];
@@ -43,24 +30,10 @@ export function bench(at: number, m: Pick<More, 'seed' | 'round' | 'spoiled'>): 
   if (at === RESCUE) { const { bay2: _, ...rest } = strong.in; return { ...strong, in: rest, life: 150, data: { hddA: 'all', hddB: m.spoiled ? 'all' : 'march' }, spoiled: m.spoiled, mat: [...strong.mat, 'hddN', 'hddM', 'hddS'] }; }
   return pieces;
 }
-/** What is known at the start of a chapter if the earlier ones were never played in this form. */
-const known = (at: number, m: More) => { const want = findings.filter((e) => e.from < at && !(at > e.from && m.marks[e.from])).map((e) => e.id); return [...new Set([...m.ev, ...want])]; };
-export function begin(at: number, was?: More, seed = Math.floor(Math.random() * 9973)): More {
-  const m: More = was ?? { v: 1, seed, pc: pieces, did: [], saw: [], minutes: 0, hints: 0, sent: 0, asked: 0, ev: [], said: [], marks: {}, bare: [], spoiled: false, saved: 'none', round: 0 };
-  return { ...m, pc: bench(at, m), did: [], saw: [], minutes: 0, hints: 0, sent: 0, asked: 0, ev: known(at, m) };
-}
-
 const wordsFor: Record<string, string> = { log: 'You read the engine’s own log. ', read: 'You read the end of disc 2 through a small adapter that cannot write. ' };
-export interface Result { m: More; say: string; bad?: boolean; bare?: boolean; got?: string[] }
 /** One thing that the player does. `at` is the chapter. */
 export function step(at: number, m: More, s: Step): Result {
-  const gain = (ids: string[], x: More, say: string, more: Partial<Result> = {}): Result => { const got = ids.filter((id) => !x.ev.includes(id)); return { m: { ...x, ev: [...x.ev, ...got] }, say, got, ...more }; };
-  const text = (id: string) => findings.find((e) => e.id === id)!.text;
-  if (s.act === 'hint') return { m: { ...m, hints: Math.min(m.hints + 1, chapters[at].hints?.length ?? 0) }, say: '' };
-  if (s.act === 'say') return gain(s.ev ? [s.ev] : [], { ...m, said: m.said.includes(s.key) ? m.said : [...m.said, s.key] }, '');
-  // The machine as it stood at the start of the chapter. Used when somebody has lost the thread.
-  if (s.act === 'back') return { m: { ...m, pc: { ...bench(at, m), spoiled: m.spoiled }, did: [], saw: [], /* A second evening is a help. */ sent: m.sent + (at === RESCUE ? 1 : 0) }, say: 'Everything is as you found it.' };
-  if (s.act === 'again') return { m: begin(at, { ...m, round: m.round + 1 }), say: '' };
+  if (s.act === 'hint' || s.act === 'say' || s.act === 'back' || s.act === 'again') return common(at, m, s);
   if (s.act === 'log') return !m.pc.on ? { m, say: 'It has to be running before you can read its log.', bad: true } : gain(['log'], { ...m, minutes: m.minutes + 5 }, wordsFor.log + text('log'));
   if (s.act === 'read') {
     if (m.pc.cables.includes('sata2')) return { m, say: 'Unplug disc 2 from the engine first. The adapter has to be the only thing on it.', bad: true };
@@ -138,17 +111,6 @@ export function told(a: Do): string {
     case 'cable': return `You used this plug: ${CABLES[a.cable].name}.`; case 'health': return `You read the health record of ${PARTS[a.disc].name}.`;
   }
 }
-/** The observations that can serve as proof, newest last. The same thing seen twice is listed once. */
-export function notes(at: number, m: More): { i: number; did: string; saw: string }[] {
-  const f = faultOf(at, m); if (!f) return [];
-  const out: { i: number; did: string; saw: string }[] = [];
-  for (const i of telling(f.among, f.base, m.did)) {
-    // The setting matters as much as the result, so it is told beside it.
-    const x = { i, did: `${told(m.did[i])}${setting(f, m, i)}`, saw: m.saw[i].split('|')[0] };
-    if (!out.some((o) => o.did === x.did && o.saw === x.saw)) out.push(x);
-  }
-  return out;
-}
 function setting(f: { truth: Fault; base: Pc }, m: More, i: number): string {
   if (m.did[i].do !== 'power' && m.did[i].do !== 'chart') return '';
   let p = FAULTS[f.truth].make(f.base); for (const a of m.did.slice(0, i)) p = act(p, a).pc;
@@ -159,49 +121,12 @@ function setting(f: { truth: Fault; base: Pc }, m: More, i: number): string {
   if (FAULTS[f.truth].make(f.base) && m.did.slice(0, i).some((a) => a.do === 'socket')) bits.push('the other socket in the wall');
   return bits.length ? ` With ${bits.join(', ')}.` : '';
 }
-export interface Verdict { ok: boolean; note: string }
-/** Judges a diagnosis by what was seen, and explains it with the player's own observations. */
-export function judge(at: number, m: More, cause: Fault, chosen: number[]): Verdict {
-  const f = faultOf(at, m)!;
-  if (cause !== f.truth) {
-    const as = replay(FAULTS[cause].make(f.base), m.did), i = m.did.findIndex((_, k) => as[k] !== m.saw[k]);
-    if (i < 0) return { ok: false, note: 'It could have been that. But nothing that you have seen shows it. Go back to the bench and test it.' };
-    return { ok: false, note: `Then something would not fit. ${told(m.did[i])} You saw: “${m.saw[i].split('|')[0]}” If your cause were right, it would have been: “${as[i].split('|')[0]}”` };
-  }
-  if (!chosen.length) return { ok: false, note: 'That may be so. But a report needs at least one thing that you saw with your own eyes.' };
-  const still = left(f.among, f.base, m.did, m.saw, chosen).filter((x) => x !== f.truth);
-  if (still.length) return { ok: false, note: `Your cause fits. But so ${still.length === 1 ? 'does another one' : 'do others'}: ${still.map((x) => FAULTS[x].name.charAt(0).toLowerCase() + FAULTS[x].name.slice(1)).join('; ')}. Add an observation that rules ${still.length === 1 ? 'it' : 'them'} out, or go back and make one.` };
-  return { ok: true, note: FAULTS[f.truth].was };
-}
-/** For the end of a chapter: the causes that it was not, each with the first thing that gave it away. */
-export function ruledOut(at: number, m: More): { name: string; how: string }[] {
-  const f = faultOf(at, m)!;
-  return f.among.filter((x) => x !== f.truth).map((x) => { const as = replay(FAULTS[x].make(f.base), m.did), i = m.did.findIndex((_, k) => as[k] !== m.saw[k]); return { name: FAULTS[x].name, how: i < 0 ? 'Nothing that you saw rules it out.' : `${told(m.did[i])} It would have been: “${as[i].split('|')[0]}”` }; });
-}
-/** Judges one part of the last report. */
-export function judgeSection(s: Section, pick: number, chosen: string[]): Verdict {
-  const o = s.options[pick]; if (!o.ok) return { ok: false, note: o.note };
-  const odd = chosen.find((e) => !s.fits.includes(e)); if (odd) return { ok: false, note: `Your answer holds. But “${findings.find((e) => e.id === odd)!.title}” does not show it. Take it out: one weak piece makes people doubt the rest.` };
-  const gap = s.need.find((n) => !n.any.some((e) => chosen.includes(e))); if (gap) return { ok: false, note: `Your answer holds, but the evidence has a gap. ${gap.why}` };
-  return { ok: true, note: 'This part stands.' };
-}
-
-/** Closes a chapter and says how it went. `alone` means without hints and with a report that was right the first time. */
-export function finish(at: number, m: More): More {
-  const alone = chapters[at].help !== 'full' && chapters[at].help !== 'some' && !m.hints && !m.sent && !m.asked;
-  return { ...m, marks: { ...m.marks, [at]: { alone, minutes: m.minutes, sent: m.sent } }, ...(at === RESCUE ? { ev: [...new Set([...m.ev, 'chart'])], saved: m.pc.copy } : {}) };
-}
+const rules = longCase<Pc, Do, Fault, More>({
+  id: ID, data, faults: FAULTS, replay, left, telling, faultOf, bench, told, setting, extra: { bare: [], spoiled: false, saved: 'none' },
+  closing: (at, m) => (at === RESCUE ? { ev: [...new Set([...m.ev, 'chart'])], saved: m.pc.copy } : {}),
+  // A second evening is a help.
+  undone: (at, m) => ({ pc: { ...bench(at, m), spoiled: m.spoiled }, sent: m.sent + (at === RESCUE ? 1 : 0) }),
+  valid: ({ pc: p, bare }) => typeof p.in === 'object' && [p.loose, p.cables, p.dead, p.deadSlot, p.mat, p.bare, bare].every(Array.isArray) && Object.values(p.in).every((id) => id! in PARTS) && p.mat.every((id) => id in PARTS),
+});
+export const { chapters, findings, people, report, begin, gain, text, common, notes, judge, ruledOut, judgeSection, finish, openReading } = rules;
 export const foundIn = (at: number, m: More) => { const c = chapters[at]; return (at === DISCS && m.spoiled && c.foundSpoiled) || (at === RESCUE && m.saved === 'march' && c.foundMarch) || c.found; };
-
-/* ---------- saves ---------- */
-
-const ok = (x: unknown): x is More => {
-  const m = x as More, list = (l: unknown) => Array.isArray(l);
-  return !!m && m.v === 1 && Number.isInteger(m.seed) && m.seed >= 0 && Number.isInteger(m.round) && m.round >= 0 && [m.did, m.saw, m.ev, m.said, m.bare].every(list) && m.did.length === m.saw.length && !!m.pc && typeof m.pc.in === 'object' && [m.pc.loose, m.pc.cables, m.pc.dead, m.pc.deadSlot, m.pc.mat, m.pc.bare].every(list) && Object.values(m.pc.in).every((id) => id! in PARTS) && m.pc.mat.every((id) => id in PARTS) && typeof m.marks === 'object' && [m.minutes, m.hints, m.sent, m.asked].every(Number.isFinite);
-};
-/** Opens a save. One from before the case was rebuilt keeps its chapter, or stays closed. `rebuilt` says that this happened. */
-export function openReading(r: Reading): { r: Reading; m: More; rebuilt: boolean } {
-  if (ok(r.more)) return { r, m: r.more, rebuilt: false };
-  const at = r.closed ? 0 : r.at, began = r.closed || r.at > 0 || r.stage > 0 || r.seen.length > 0;
-  return { r: { at, stage: 0, seen: [], closed: r.closed }, m: begin(at), rebuilt: began };
-}

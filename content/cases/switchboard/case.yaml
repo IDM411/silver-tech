@@ -1,0 +1,234 @@
+# Case 005. Eight chapters. The network itself is in src/sim/lan.ts, and the rules of the case are in src/switchboard.ts.
+# help: full (one step at a time), some (the method stays in view), asked (hints on request), none.
+chapters:
+  - id: 1201-2.5
+    help: full
+    story:
+      - The old telephone exchange still carries the city’s messages. Mail, notices and the harbour warnings all pass through one cabinet on the ground floor.
+      - Its chief operator, Rosalind Tew, has bought a new cabinet. The movers screwed it to the wall, laid the cables to its feet, and went home.
+      - "“They said that anybody could do the rest,” she says. “I should like to see anybody.”"
+    goal: Put the right boxes into the cabinet, plug in every cable, and see that it all works.
+    found: Every cable has a home. The fibre box turns light into electricity, the router leads out of the house, and the switch joins everything inside it. The camera and the access point get their power through the same cable that carries their data.
+    pro: A technician labels both ends of every cable before the cabinet is shut. In a larger house the wall sockets end at a patch panel, and short cables lead from there to the switch, so that nobody has to pull at the long ones. Before you hang many cameras on one switch, add up what they need. A switch has a limit for all its ports together.
+  - id: 1201-2.6
+    help: some
+    story:
+      - A week later Tew rings at seven in the morning. The night desk cannot open a single page. The day desk beside it works.
+      - "She has written down its address, in case it helps: 169.254.18.4. “It is a very odd number,” she says. “The others all begin with 10.4.0.”"
+    goal: Find out why the night desk is cut off, mend it, and open a page on it.
+    method:
+      - See the trouble for yourself. Try to open a page.
+      - Look at the address that the desk has. It tells you how far the desk got.
+      - Compare it with a desk that works. What is different?
+      - Then look at the cabinet, and follow the cable of the night desk.
+      - Change one thing at a time, and try the page again after each.
+    hints:
+      - Read the address of both desks. The day desk has one from the Ledger, and the night desk made one up by itself. A computer does that when it asks for an address and hears nothing.
+      - So the cable works, or it could not even ask. Look at the lamps of the cabinet and at the names of the ports.
+      - Port 2 belongs to the camera network. Pull the night desk’s plug out, and put it into a port of the office network. Then open a page.
+    found: The number that begins with 169.254 was the clue. The desk could speak, but in that network nobody answered. And on the plug hangs a grey woollen thread, so somebody has had this cable in their hand.
+    pro: You could also have told the switch that port 2 belongs to the office from now on. Both repairs work, and nobody has to get up for the second one. But write it down. A cabinet that does not match its labels costs the next person an evening.
+  - id: 1201-2.4
+    help: asked
+    story:
+      - "“While you are here,” says Tew. That is how the longest days begin."
+      - A machine that everybody calls the Ledger gives out the addresses in this house, and it also keeps the list of names for the whole city. Nobody has looked at its rules since the exchange had eight desks. It has twelve now.
+      - And there is a letter. “Stop all warnings about the harbour until further notice.” It came from the mayor. The mayor has never seen it.
+    goal: Read the hidden lines of the letter. Then set the Ledger so that one whole morning goes by without a complaint.
+    hints:
+      - Let a morning go by, and read every complaint. Each one belongs to one line of the rules.
+      - Twelve computers need twelve addresses. The numbers of the router (1) and the Ledger (5) must not be among them, and the printer has to keep one number for ever.
+      - A mail record (MX) names the machine that takes in letters, and it holds a name and never a number. The list of machines that may send letters for the city is called SPF.
+      - This works, and so do other settings. Give out 100 to 199. Reserve a number for the printer. Send mail to mail.city.example. Allow only the city’s own mail server to send.
+    asks:
+      - ask: The signature on the letter was perfect. How did your new list catch it?
+        options:
+          - { text: "It looked at which machine handed the letter over", ok: true, note: "Yes. SPF is a list of machines. A forger can copy a signature, but not the place that a letter comes from." }
+          - { text: "It compared the signature with a real one", note: "The copy was perfect, and SPF never looks at the text. The seal on the text is called DKIM, and this letter had none." }
+          - { text: "It asked the mayor’s office whether they had written it", note: "Nobody was asked. The list is public, and every mail server can read it by itself." }
+          - { text: "It saw that the sender’s password was wrong", note: "No password is needed to hand a letter to a mail server. That is why such lists were invented." }
+    found: Everybody has an address, the printer stays where it is, and a letter that claims to be from the city must come from the city’s own machine. This one came from the practice of a Mr Lintel.
+    pro: "SPF is one lock out of three. SPF says which machines may send. DKIM puts a seal on each letter, so that nobody can change it on the way. DMARC tells the others what to do when a letter fails both, and it makes sure that the name the reader sees is the name that was checked. Professionals set all three."
+  - id: 1201-2.3
+    help: asked
+    story:
+      - The harbour warnings are gone. Somebody signed in to the message desk last night and deleted them, and then wiped its diary clean.
+      - "“But every machine here does one job, and some of them keep an eye on the others,” says Tew. “I never remember which is which.”"
+    goal: Find out from the machines what happened last night. Mind the clocks.
+    hints:
+      - Each machine offers one service. Which of them would keep a second copy of the message desk’s diary?
+      - The diary names an address. The machine that gives out addresses also writes down who got them.
+      - The camera saw somebody. But compare its clock with the time server before you believe it. Then let the camera ask the time server too.
+    asks:
+      - ask: The camera’s picture says 02:10. When was it really taken?
+        options:
+          - { text: "At 02:17, because its clock was seven minutes slow", ok: true, note: "Yes. A slow clock shows too little, so the real time was later." }
+          - { text: "At 02:03, because its clock was seven minutes slow", note: "Other way round. When a slow clock shows 02:10, the real time is already past that." }
+          - { text: "At 02:10, because a camera cannot be wrong", note: "The picture is right, and the clock under it is not. It had never asked the time server." }
+          - { text: "Nobody can say, because the clock was wrong", note: "You can. You know how wrong it was, and a slow clock is wrong by the same amount from one hour to the next." }
+    found: The message desk was wiped, but the syslog server had a copy. With one clock for everything, the night has an order. An address at 02:06, a sign-in at 02:14, the deletion at 02:16, and a grey coat at 02:17.
+    pro: This is why every machine in a house asks one time server, and why diaries are sent to another machine at once. Whoever breaks in will wipe the diary that is in front of them. The copy next door is what catches them.
+  - id: 1201-2.1
+    help: asked
+    story:
+      - The night shift may sign in to the message desk from home, on quiet nights. It has done so for years.
+      - "“A machine has thousands of doors with numbers on them,” says Tew. “Ours go through the router. I was told to leave them alone, as nobody knows what they are for.”"
+    goal: Find out which doors stand open to the world. Shut what nobody needs, and make the rest safe. Everybody who works here must still be able to work.
+    hints:
+      - Knock at the doors from outside first, and then listen on the line while the night shift signs in.
+      - The sign-in can be read by anybody on the way. The message desk knows a second way that does the same job with encryption, and it uses another door.
+      - Letters come in by door 25, and the notices are read at door 443. The night shift needs the door of whatever the message desk listens with. Nobody needs any other from outside.
+      - Let the message desk use SSH. Open door 22. Shut 23, 445 and 3389. Then let an evening go by.
+    asks:
+      - ask: Letters travel by TCP. A question about the time travels by UDP. Why not the same way?
+        options:
+          - { text: "TCP makes sure that every piece arrives, and UDP just sends", ok: true, note: "Yes. A letter with a missing line is no good. A lost question about the time is simply asked again, and that is quicker." }
+          - { text: "UDP is encrypted, and TCP is not", note: "Neither of them hides anything. That is the job of what travels inside, such as SSH or HTTPS." }
+          - { text: "TCP is for cables, and UDP is for wireless", note: "Both travel over anything." }
+          - { text: "UDP is only the older name for TCP", note: "They are two different ways, and both are in use every second." }
+    found: The night shift’s password could be read on the line, like a postcard. The door is shut now, and the same work is done through another one that nobody can listen at.
+    pro: You did not shut a door because its number looked dangerous. You asked who needs it. Every open door needs a reason and a name beside it. A mail server that people write their own letters through would need door 587 as well, and a careful house lets nobody work from home without a VPN.
+  - id: 1202-1.7
+    help: asked
+    story:
+      - One clerk, Noor Haddad, spends the lunch hour in the café across the road, with a laptop. The folder “Tides and warnings” was on it.
+      - Yesterday a stranger copied it there. “My password is excellent,” says Noor, and it is.
+    goal: Set the laptop so that nobody in the café can see it, while Noor can open the folder that is kept at the exchange.
+    hints:
+      - Sit down at the next table and look, as the stranger did. Then read who has opened the folder.
+      - Windows asks once whether a network is private or public. On a public one it hides, and it shares nothing.
+      - "The folder should live at the exchange. Its path is on the note: two backslashes, the name of the computer, one backslash, the name of the folder. From the café there is no way there without a tunnel, the VPN."
+    asks:
+      - ask: The laptop has a strong password. Why could a stranger copy the folder all the same?
+        options:
+          - { text: "It was shared with everybody, on a network that it trusted", ok: true, note: "Yes. The door stood open. Nobody has to guess a password for an open door." }
+          - { text: "The café’s Wi-Fi sends every password to everybody", note: "The password was never sent, and it was never needed." }
+          - { text: "A strong password gets weak in a public place", note: "It is as strong there as at home. It simply was not asked for." }
+          - { text: "Everybody on one Wi-Fi can read all files of everybody else", note: "Only what is shared. And on a public network, Windows shares nothing until somebody tells it to." }
+    found: On a public network the laptop hides itself. The tides are kept at the exchange now, and Noor reaches them through a tunnel.
+    pro: Turning the sharing off would have been right as well, and it is what a careful company does on every laptop. In a company with a domain the rules come from a server, and nobody has to remember them at lunch. A network that costs money by the megabyte, such as a telephone’s, can also be marked as metered. Then Windows holds back its large updates.
+  - id: deed
+    help: none
+    story:
+      - Somebody was in this house at two in the morning, and the machines have said what they know.
+      - Three people work with the message desk. They are all quite sure that nobody was here.
+    goal: Hear all three. Read the papers. Then write a report that says what you can show, and stops there.
+    found: Somebody sat down in the cabinet room with a computer of their own, used a real password, deleted the warnings and left by the back door at 02:17.
+    pro: You put four machines side by side, and corrected one clock, before you believed any of them. And you did not write down a name, although you have one in mind. A polite phrase is a reason to look closer. It is not a proof.
+  - id: end
+    help: none
+    story:
+      - The harbour pilots have a small house on the breakwater, with a cabinet like this one. One of their desks opens no pages, and Tew gave them your name.
+      - The numbers are different here, and a card in the cabinet door lists them. Nobody helps you this time, and you have not seen this fault before.
+    goal: Find the fault, mend it, open a page on the night desk, and write down what it was and how you know.
+    found: You came to a strange network with a fault that nobody had shown you, and you left it running.
+    pro: Look at the address first. It tells you how far the computer got. Then go outward one step at a time, from its own cable to the switch, the router, the world and at last the names. Somewhere the answers stop, and the fault sits there.
+    last:
+      - Tew has put the harbour warnings back, and she reads them out every evening herself.
+      - Somebody will notice that. Pell hopes that they do.
+
+# What can be found out, and where. `from` is the chapter.
+evidence:
+  - { id: thread, from: 1, title: A grey thread, text: "It was caught on the night desk’s plug, in the cabinet. The plug sat in the wrong port. Nobody at the exchange wears grey wool." }
+  - { id: letter, from: 2, title: The hidden lines of the mayor’s letter, text: "It was handed over by mail.lintel-practice.example, 198.51.100.77. The city’s own mail server is 203.0.113.10." }
+  - { id: wiped, from: 3, title: The message desk’s own diary, text: "It begins today at 02:16. Everything before that has been deleted." }
+  - { id: syslog, from: 3, title: The copy on the syslog server, text: "“02:14 user NIGHT signed in from 10.4.0.107. 02:16 messages deleted: 31. 02:16 diary deleted.”" }
+  - { id: lease, from: 3, title: The Ledger’s list of addresses, text: "“10.4.0.107, given at 02:06 to MERIDIAN-2F-07.” The list belongs to this house alone, and no computer of the exchange has that name." }
+  - { id: aaa, from: 3, title: The record of the sign-in server, text: "“02:14 NIGHT, password correct, first attempt.” There were no wrong attempts all night." }
+  - { id: camera, from: 3, title: A picture from the back door, text: "A person in a grey coat, seen from behind. The clock in the picture says 02:10." }
+  - { id: clock, from: 3, title: The camera’s clock, text: "It was seven minutes slow, compared with the time server. It had never been set." }
+  - { id: opened, from: 5, title: Who opened Noor’s folder, text: "“Café-Guest, yesterday, 12:31. ‘Tides and warnings’, 214 files, copied to MERIDIAN-2F-07.”" }
+  - { id: recording, from: 6, title: A recording from 01:50, text: "The exchange records its calls. A calm voice says: “This is the mayor’s office. Do be so kind as to open the back door for our technician.” It gives no name." }
+  - { id: visitors, from: 6, title: The visitors’ book, text: "The last line is from ten in the evening. After that nobody has signed." }
+  - { id: rule, from: 6, title: A rule on the wall, text: "“Messages can be deleted only at the exchange. From home you may read and write.”" }
+  - { id: roster, from: 6, title: The night’s roster, text: "“Night shift: E. Vane, alone. Works at the exchange tonight, not from home.”" }
+  - { id: words, from: 6, title: What Vane says in the end, text: "“I let him in. He was from the mayor’s office, he said, and he was so polite. He wanted a cable for ten minutes. I made tea.”" }
+
+people:
+  - id: tew
+    name: Rosalind Tew
+    role: Chief operator
+    asks:
+      - { ask: Who can delete the warnings?, say: "“The night shift and I. And only here in the house, not from home. I wrote that rule myself.”" }
+      - { ask: Who knows the password?, say: "“Emeric Vane and I know it. And, as you showed me, anybody who has listened on the line.”" }
+      - { ask: Is the back door locked at night?, say: "“From outside, always. Somebody inside would have to open it.”" }
+    show:
+      letter: "“And I nearly obeyed it. I had my hand on the switch.”"
+      recording: "“Do be so kind. Nobody at the city hall has ever been so kind.”"
+      lease: "“Meridian? That is a company at the harbour. We have no such computer.”"
+    else: "“You will have to tell me what that means, detective.”"
+  - id: haddad
+    name: Noor Haddad
+    role: Clerk
+    asks:
+      - { ask: Were you here that night?, say: "“At two in the morning? I was asleep. My bicycle was in the yard all night, and that is why people ask.”" }
+      - { ask: What was in your folder?, say: "“The height of the tide for every day, and who has to be warned.”" }
+      - { ask: Whom did you see in the café?, say: "“Twenty people with laptops. One of them held the door for me. A grey coat, I think. Half the city has one.”" }
+    show:
+      opened: "“Half past twelve. I was fetching my soup.”"
+      camera: "“That could be anybody. I would not swear to it.”"
+      lease: "“That is the name of the computer that copied my folder.”"
+    else: "“I only look after the tides.”"
+  - id: vane
+    name: Emeric Vane
+    role: Night operator
+    asks:
+      - { ask: What happened that night?, say: "“Nothing. I sat at the night desk from ten to six, and nobody came.”" }
+      - { ask: Did your desk work all night?, say: "“Yes. Well. It lost its connection around two. It does that.”" }
+      - { ask: Did you sign in at 02:14?, say: "“I must have. It was my name, was it not?”" }
+    show:
+      lease: "“That is not my desk. My desk is 101.” Vane is silent for a while. “I let him in. The mayor’s office had rung, and he was so polite. He wanted a cable for ten minutes, and I made tea.”"
+      thread: "Vane looks at the thread for a long time. “I let him in. He said that he was from the mayor’s office. He pulled out my plug and put in his own, and I thought that he had put it back.”"
+      clock: "“Then the camera has him going, and not coming.” A long breath. “I let him in. He was from the mayor’s office, he said, and he was so polite.”"
+      camera: "“Ten past two? I was at my desk, and I saw nobody come in at ten past two.”"
+      syslog: "“It says NIGHT. That is me. So it was me, I suppose.”"
+      visitors: "“There. Nobody signed.”"
+      recording: "“Yes, somebody rang. People ring.”"
+    turns: [lease, thread, clock]
+    else: "“I just look after the desk.”"
+
+report:
+  - id: how
+    ask: How did somebody get into the message desk?
+    options:
+      - { text: "At the exchange, with a computer of their own and the real password", ok: true, note: "" }
+      - { text: "From the internet, through the open door 23", note: "The door was a danger. But the address of the sign-in belongs to this house, and from outside nobody can delete a message." }
+      - { text: "By trying passwords at the message desk, one after the other, until one of them worked", note: "Then the sign-in server would have counted wrong attempts. There were none." }
+      - { text: "At the night desk, where Emeric Vane had left the screen open", note: "The night desk has the address 10.4.0.101. The sign-in came from 107." }
+      - { text: "From Noor’s laptop in the café", note: "Her folder was copied in the café. The message desk was used from an address in this house." }
+    need:
+      - { any: [syslog], why: "What shows where the sign-in came from?" }
+      - { any: [lease], why: "What shows that this address was a strange computer, and that it was in the house?" }
+      - { any: [aaa], why: "What shows that the password was known, and not guessed?" }
+    fits: [syslog, lease, aaa, thread, words, rule, wiped]
+  - id: when
+    ask: What does the camera at the back door show?
+    options:
+      - { text: "Somebody leaving at 02:17, after the warnings had been deleted", ok: true, note: "" }
+      - { text: "Somebody arriving at 02:10, a few minutes before the sign-in", note: "That is what the picture says. But is its clock right?" }
+      - { text: "Somebody arriving at 02:03, in time to be given an address at 02:06", note: "It sounds good. But a slow clock shows too little. You have to add the seven minutes." }
+      - { text: "Nothing that can be used, because its clock was wrong", note: "You know by how much it was wrong. So it can be used." }
+    need:
+      - { any: [camera], why: "What shows the person?" }
+      - { any: [clock], why: "What shows the real time of the picture?" }
+      - { any: [syslog], why: "What shows when the warnings were deleted?" }
+    fits: [camera, clock, syslog, words, wiped]
+  - id: far
+    ask: One of these sentences goes further than your evidence. Which one do you strike out?
+    options:
+      - { text: "The polite voice on the telephone was Mr Quoin", ok: true, note: "" }
+      - { text: "The mayor’s letter was not sent by the city", note: "The hidden lines name the machine that handed it over, and it is not the city’s. It may stay." }
+      - { text: "The harbour warnings were deleted at 02:16", note: "The copy on the syslog server gives the minute. It may stay." }
+      - { text: "The password of the night shift could be read on the line", note: "You read it yourself. It may stay." }
+    need:
+      - { any: [recording], why: "What do you know about that voice?" }
+    fits: [recording]
+
+# Lines of the official objectives that a player works with on the bench. Something that is only mentioned is not listed. tools/matrix.ts reads this.
+practises:
+  1201-2.1: [22, 23, 25, 443, 445, 3389]
+  1201-2.3: [DHCP, Syslog, "Authentication, Authorization, and Accounting (AAA)", Network Time Protocol (NTP)]
+  1201-2.4: [Mail exchanger (MX), Text (TXT), Sender Policy Framework (SPF), Reservations, Scope, Exclusions, Virtual LAN (VLAN)]
+  1201-2.5: [Routers, Managed, Unmanaged, Access points, Firewall, Switch, Injectors, Optical network terminal (ONT)]
+  1201-2.6: [Private addresses, Automatic Private IP Addressing (APIPA), Static, Dynamic, Subnet mask, Gateway]
+  1202-1.7: [File servers, Mapped drives, Configuration, Virtual private network (VPN), Public network vs. private network, File Explorer navigation–network paths]

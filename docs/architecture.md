@@ -48,6 +48,10 @@ AI may reword dialogue, explain a concept another way or draft a candidate case.
 
 `src/booktext.ts` reads the text files in `content/books/`, and `src/books.ts` offers the result. `src/ui/Casebook.tsx` shows an open book and `src/ui/Workbench.tsx` its jobs, of three kinds: parts to choose, steps to order and commands to type. A book needs no `GameState`. Its place is saved as `book:<id>`, and finished jobs go into the profile, where practice finds them.
 
+## Long cases around a machine
+
+Cases 005 and 007 are books whose jobs run on a simulated machine. `src/sim/pc.ts` and `src/sim/lan.ts` hold the machines and know no story. `src/sim/faults.ts` replays what the player did on a machine with each other fault, and so works out which causes an observation leaves open. `src/longcase.ts` holds chapters, hints, evidence, reports and saves for all of them. `src/ui/Engine.tsx` is the shared screen, and each case brings its bench. [Standards](standards.md) says how to add one.
+
 ## Skill tree and ranks
 
 `content/curriculum/tree.yaml` places every skill, and a test checks that each has exactly one place. `src/curriculum/ranks.ts` works out leaves and ranks from the profile, and keeps them apart: leaves come from skills, ranks from closed cases. The profile keeps lists that only grow: `solo` (skills ever done without help), `kept` (still known a day later), `elsewhere` (done without help somewhere new) and `clean` (cases with no report sent back). `slips` holds wrong ideas until they are mended. `settle` fills the first two from older records, and `keepRank` stores the rank that older records had earned. The new fields are optional, so an older record opens as it is.

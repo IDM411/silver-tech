@@ -14,8 +14,9 @@ import { Casebook } from './Casebook';
 import { Game, TOOLS, toolsOf, type Ctx, type Places, type Tool } from './ctx';
 import { Desk } from './Desk';
 import { findDiscord, playing } from './discord';
-import { begin, ID as ENGINE } from '../clockmaker';
-import { Engine } from './Engine';
+import { Engine, type Play } from './Engine';
+import { switchboard } from './NetBench';
+import { clockmaker } from './PcBench';
 import { Files } from './Files';
 import { Guide } from './Guide';
 import { CaseNotes } from './Notes';
@@ -62,6 +63,8 @@ function replaceAll(text: string, sure: boolean): 'ask' | 'done' | null {
   } catch { return null; }
 }
 
+/** Cases around a machine that reacts. The other books are read page by page. */
+const LONG: Record<string, Play> = { [clockmaker.id]: clockmaker, [switchboard.id]: switchboard };
 export function App() {
   const [saves, setSaves] = useState<Record<string, Saved>>(() => {
     // The first case used to have the only save, under a shorter name.
@@ -153,7 +156,7 @@ export function App() {
   function screen() {
   if (!s && reading) {
     const b = bookOf(reading)!;
-    if (b.id === ENGINE) return <Engine book={b} r={readings[reading]} set={(r) => turn(b.id, r)} levels={levels} setLevels={setLevels}
+    if (LONG[b.id]) return <Engine key={b.id} play={LONG[b.id]} book={b} r={readings[reading]} set={(r) => turn(b.id, r)} levels={levels} setLevels={setLevels}
       onJob={(o, alone, elsewhere) => setProfile((p) => { const q = firstJob(p, o, Date.now(), alone); return alone && elsewhere ? newPlace(q, o) : q; })} onSlip={(x) => setProfile((p) => slip(p, x))}
       onClose={(clean) => setProfile((p) => { const q = remember(p, [], b.id); return clean && !q.clean?.includes(b.id) ? { ...q, clean: [...(q.clean ?? []), b.id] } : q; })}
       leave={() => { setPicked(b.id); setReading(null); scrollTo(0, 0); }} />;
@@ -170,7 +173,7 @@ export function App() {
   }
   if (!s) {
     return <Title profile={profile} saves={saves} picked={picked} readings={readings}
-      onRead={(id, again) => { const r = readings[id]; if (!r || again) turn(id, { ...opened(), closed: !!r?.closed, ...(id === ENGINE ? { more: begin(0) } : {}) }); write('last', id); sfx('page'); setPicked(id); setReading(id); }} onStudy={(f) => { sfx('page'); setStudy(f); scrollTo(0, 0); }} levels={levels} setLevels={setLevels}
+      onRead={(id, again) => { const r = readings[id]; if (!r || again) turn(id, { ...opened(), closed: !!r?.closed, ...(LONG[id] ? { more: LONG[id].begin(0) } : {}) }); write('last', id); sfx('page'); setPicked(id); setReading(id); }} onStudy={(f) => { sfx('page'); setStudy(f); scrollTo(0, 0); }} levels={levels} setLevels={setLevels}
       onContinue={(id) => start(saves[id])}
       onNew={(id, d: Difficulty) => { const g = newGame(caseOf(id)!, d); start({ game: g, places: {}, guide: newGuide(g) }); go('desk'); }}
       everything={everything}
