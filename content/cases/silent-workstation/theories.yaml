@@ -6,8 +6,8 @@
   contradicts: [e-smart, e-fwstorage, e-ntfs]
   fits: [e-symptom]
   replies:
-    e-symptom: "\"It fits,\" Pell says. \"So would a dozen other faults. 'No bootable device' tells you the firmware found nothing to start. It does not tell you why.\""
-    e-syslog: "\"That tells you the drive was well on Thursday. You were asked about today.\""
+    e-symptom: "“It fits,” Pell says. “So would a dozen other faults. 'No bootable device' tells you the firmware found nothing to start. It does not tell you why.”"
+    e-syslog: "“That tells you the drive was well on Thursday. You were asked about today.”"
   settledText: The drive answers, reports itself healthy and gives up its files. It has not failed.
   concept: drivehealth
 - id: legacy
@@ -37,7 +37,7 @@
   contradicts: [e-cmos, e-clock]
   fits: [e-fwboot]
   replies:
-    e-clock: "\"A slow clock does make one think of the battery,\" Pell says. \"But look at the size of the error. Does a dying clock lose exactly one hour and keep the date?\""
+    e-clock: "“A slow clock does make one think of the battery,” Pell says. “But look at the size of the error. Does a dying clock lose exactly one hour and keep the date?”"
     e-fwboot: "It fits at first glance. But settings that are lost return to the factory defaults, and you have seen what the defaults are."
   settledText: The battery is sound. A clock that has lost power returns to a factory date. It does not lose exactly one hour. And lost settings would have returned to UEFI, which is the default.
   concept: power
@@ -70,8 +70,8 @@
   supports: [[e-fwlog], [e-deleted, e-port, e-cycles, c-vance-admission]]
   fits: [e-dust, e-vmail]
   replies:
-    e-dust: "\"It shows that nobody opened the case,\" Pell says. \"That suits a person at the keyboard. It also suits nobody at all.\""
-    e-symptom: "\"The machine would say the same thing if it had done this to itself.\""
+    e-dust: "“It shows that nobody opened the case,” Pell says. “That suits a person at the keyboard. It also suits nobody at all.”"
+    e-symptom: "“The machine would say the same thing if it had done this to itself.”"
   settledText: Setup was entered twice in one night, with a USB system started in between, and a single file was removed from the partition that matters. Faults do not work in that order.
   concept: eventlogs
 - id: clock
@@ -82,8 +82,8 @@
   atLeast: 2
   supports: [[e-clock, e-fwlog, c-falk-attempt]]
   replies:
-    e-cmos: "\"The battery keeps the clock going. It does not tell you whether the clock was right.\""
-    e-badge: "\"The register keeps good time. You need something that happened on both clocks.\""
+    e-cmos: "“The battery keeps the clock going. It does not tell you whether the clock was right.”"
+    e-badge: "“The register keeps good time. You need something that happened on both clocks.”"
   settledText: >-
     The log runs forwards until the stick is started and then drops back an hour, and it has been an hour slow
     ever since. Linux keeps the hardware clock in UTC, while Windows keeps it in local time, and Greywater is
@@ -106,7 +106,7 @@
   truth: false
   contradicts: [e-badge, e-switch]
   needsTheories: [clock]
-  needsText: "\"That may well clear him,\" Pell says. \"But the log has an entry at 22:56, and at 22:56 he was in the building. Settle what that time is worth and then come back to him.\""
+  needsText: "“That may well clear him,” Pell says. “But the log has an entry at 22:56, and at 22:56 he was in the building. Settle what that time is worth and then come back to him.”"
   fits: [e-fwnopw, c-achter-update]
   settledText: The session began at 23:36, half an hour after he left. The entry that seemed to catch him was written by a clock that was an hour slow. While that clock appears to put him at the desk, the switch has him typing in the basement.
 - id: falk
@@ -124,7 +124,7 @@
   truth: true
   supports: [[e-badge], [e-fwlog]]
   needsTheories: [clock]
-  needsText: "\"One of these entries is before he came in,\" Pell says, with a finger on 22:56. \"Until you can account for that, his lawyer will read it aloud.\""
+  needsText: "“One of these entries is before he came in,” Pell says, with a finger on 22:56. “Until you can account for that, his lawyer will read it aloud.”"
   fits: [e-vmail, e-port]
   replies: { e-vmail: "It shows that he was interested in the draft. Interest is not presence." }
   settledText: Corrected, the session runs from 23:36 to 23:56. Vance came in at 23:28 and left at 00:03. By then everybody else had gone home.

@@ -1,0 +1,41 @@
+# Architecture
+
+Phase 1 is a browser game with no server. A pure, deterministic case engine reads a case pack written as data, and every tool on the desk is a view onto that one engine.
+
+## The layers
+
+| Layer | What it owns | What it must never do |
+| --- | --- | --- |
+| Case pack (YAML) | Characters, dialogue, evidence, theories, files, logs, report rules | Contain code |
+| Case engine (TypeScript) | State, evidence discovery, deductions, report assessment | Know anything about a specific case or about React |
+| Simulators (TypeScript) | Workstation firmware and boot, Linux bench shell, Windows recovery shell | Emit results the simulated machine could not produce |
+| Curriculum (YAML + TypeScript) | Objectives, lessons, checks, competence record | Read the story |
+| Interface (React) | The desk and its tools | Decide whether an answer is right |
+
+## How a move works
+
+1. The interface sends an action, such as `run command` or `present evidence`.
+2. The engine returns a new state and a list of observations, such as `esp.listed`.
+3. Any evidence whose conditions are now met enters the notebook.
+4. The state is saved in the browser.
+
+The same actions in the same order always give the same state. That makes saves small, bugs repeatable and whole playthroughs testable without a browser.
+
+## Decisions
+
+| Decision | Reason |
+| --- | --- |
+| React, TypeScript and Vite, as suggested in the brief | Strong typing for case data and a fast local build |
+| React Flow for the evidence board | Dragging, linking, panning and touch already work. A list view gives the same functions by keyboard |
+| Our own terminal view instead of Xterm.js | Phase 1 needs line input and text output only. Plain page text works with screen readers, phones and copy and paste. Xterm.js becomes worthwhile when full-screen programs such as editors are simulated |
+| Hand-written CSS instead of Tailwind | The desk is an illustrated scene, so shared utility classes save little |
+| No FastAPI service yet | Nothing in Phase 1 needs a server. The first real need is accounts or syncing mastery with the Engineering Academy |
+| Saves in the browser, with a copyable save code | Local-first and offline. The save carries a version number so later releases can migrate it |
+
+## Adding a server later
+
+The engine’s state is plain JSON, so a server only stores and returns it. FastAPI with SQLite would hold saves, competence records and case packs. PostgreSQL replaces SQLite when several people share one installation.
+
+## Optional AI, Phase 6
+
+AI may reword dialogue, explain a concept another way or draft a candidate case. It never decides whether a finding is correct. A drafted case has to pass the same validator as a hand-written one.

@@ -99,8 +99,8 @@ export const challenges = (c: CaseDef, s: GameState) =>
 /* ---------- actions ---------- */
 
 const GENERIC = {
-  supports: '"I can see both cards," Pell says. "I cannot see what the first tells me about the second. Say it aloud as one sentence. If the sentence needs a guess in the middle, the thread will not hold."',
-  contradicts: '"Could both of these be true at once?" Pell asks. "If they could, one does not rule out the other."',
+  supports: '“I can see both cards,” Pell says. “I cannot see what the first tells me about the second. Say it aloud as one sentence. If the sentence needs a guess in the middle, the thread will not hold.”',
+  contradicts: '“Could both of these be true at once?” Pell asks. “If they could, one does not rule out the other.”',
 };
 
 export function apply(c: CaseDef, prev: GameState, a: Action): Outcome {
@@ -164,7 +164,7 @@ export function apply(c: CaseDef, prev: GameState, a: Action): Outcome {
       if (!p.outside && !m.open) { say('The side panel is still on.'); break; }
       if (a.type === 'inspect') { see(...(p.gives ?? []), `part.${p.id}`); spend(1); break; }
       if (!p.test) break;
-      if (!p.outside && !m.strap) { say('"Wrist strap," Pell says. "You cannot feel the discharge that kills a chip."', 'bad'); break; }
+      if (!p.outside && !m.strap) { say('“Wrist strap,” Pell says. “You cannot feel the discharge that kills a chip.”', 'bad'); break; }
       if (p.test.powered === 'on' && !m.plugged) { say('This test needs mains power at the supply. Connect the power lead first.'); break; }
       if (p.test.powered === 'off' && m.plugged) { say('Disconnect the power lead before you touch this.', 'bad'); break; }
       see(...p.test.gives, `tested.${p.id}`); spend(3);
@@ -177,7 +177,7 @@ export function apply(c: CaseDef, prev: GameState, a: Action): Outcome {
         case 'unplug': m.plugged = false; m.screen = 'off'; m.edit = null; break;
         case 'strap': m.strap = !m.strap; break;
         case 'open':
-          if (m.plugged) { say('"Power lead first," Pell says. "A machine that is off can still be live."', 'bad'); break; }
+          if (m.plugged) { say('“Power lead first,” Pell says. “A machine that is off can still be live.”', 'bad'); break; }
           m.open = true; if (!s.obs.includes('case.opened')) record('Side panel removed at the bench. Seal and dust photographed first.');
           see('case.opened'); spend(2);
           break;
@@ -221,7 +221,7 @@ export function apply(c: CaseDef, prev: GameState, a: Action): Outcome {
       if (where === 'bay' || a.to === 'bay') {
         if (m.plugged) { say('Disconnect the power lead before you change a drive.', 'bad'); break; }
         if (!m.open) { say('The side panel is still on.'); break; }
-        if (!m.strap) { say('"Wrist strap," Pell says, without looking up.', 'bad'); break; }
+        if (!m.strap) { say('“Wrist strap,” Pell says, without looking up.', 'bad'); break; }
         if (a.to === 'bay' && m.bay) { say('The bay already holds a drive. Take that one out first.'); break; }
       }
       if (where === 'dock') {
@@ -242,7 +242,7 @@ export function apply(c: CaseDef, prev: GameState, a: Action): Outcome {
           if (!a.blocker) {
             m.original.altered = true;
             record('Original drive connected with no write blocker. The bench mounted it and changed file system records.');
-            say('The bench does what desktops do: it mounts the new drive and writes to it. "That was the original," Pell says. "It is no longer exactly what we were given. Write down what you did and when."', 'bad');
+            say('The bench does what desktops do: it mounts the new drive and writes to it. “That was the original,” Pell says. “It is no longer exactly what we were given. Write down what you did and when.”', 'bad');
           } else record('Original drive connected through the write blocker.');
         }
       }
@@ -311,8 +311,8 @@ export function apply(c: CaseDef, prev: GameState, a: Action): Outcome {
       if (r.some((x) => x.verdict === 'blank')) { say('The report still has a blank section.'); break; }
       s.lastResult = r;
       spend(10);
-      if (r.every((x) => x.verdict === 'proven')) { s.phase = 'defence'; say('Pell reads it twice and initials the last page. "Now see whether it survives a lawyer."', 'good'); }
-      else { s.returned++; say(s.difficulty === 'master' ? '"Somewhere in here a conclusion outruns its evidence," Pell says, and hands it back.' : 'Pell hands the report back with pencil in the margin.', 'bad'); }
+      if (r.every((x) => x.verdict === 'proven')) { s.phase = 'defence'; say('Pell reads it twice and initials the last page. “Now see whether it survives a lawyer.”', 'good'); }
+      else { s.returned++; say(s.difficulty === 'master' ? '“Somewhere in here a conclusion outruns its evidence,” Pell says, and hands it back.' : 'Pell hands the report back with pencil in the margin.', 'bad'); }
       break;
     }
     case 'defend': {

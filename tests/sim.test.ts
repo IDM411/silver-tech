@@ -61,6 +61,7 @@ describe('bench shell', () => {
 describe('recovery console', () => {
   it('rebuilds with bcdboot, with or without a letter for the system partition', () => {
     const a = inWinre('uefi'); expect(a.re('bcdboot C:\\Windows')).toContain('successfully created'); expect(a.s.machine.clone.bcd).toBe(true);
+    const n = inWinre('uefi'); expect(n.re('bcdboot C:\\Windows /f UEFI')).toContain('/f needs /s'); expect(n.s.machine.clone.bcd).toBe(false);
     const b = inWinre('uefi'); expect(b.re('bcdboot C:\\Windows /s S: /f UEFI')).toContain('Failure'); expect(b.s.machine.clone.bcd).toBe(false);
   });
   it('does not repair UEFI start-up from a legacy session unless told to', () => {

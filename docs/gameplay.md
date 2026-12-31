@@ -1,0 +1,66 @@
+# Gameplay specification
+
+The player wins by proving a conclusion, not by picking it. A right answer without evidence is sent back.
+
+This page avoids the solution to Case 001, so it is safe to read before playing.
+
+## The loop
+
+1. Take the briefing.
+2. Question witnesses and record what they claim.
+3. Examine the machine, its firmware and its drive.
+4. Read a library entry when something is unfamiliar.
+5. Pin theories to the board and tie evidence to them.
+6. Test a repair on a copy of the drive.
+7. Submit the report and defend it.
+
+Steps 2 to 6 can happen in any order.
+
+## The desk
+
+| Tool | What the player does there |
+| --- | --- |
+| Case files | Read the briefing, objectives and unresolved threads |
+| Workstation bench | Open the case, test parts, change firmware settings, fit drives, power on |
+| Bench terminal | Attach, image, verify, mount and examine the drive with Linux commands |
+| Recovery console | Repair the boot files with Windows commands |
+| File explorer | Read recovered documents, messages and event logs |
+| Interview room | Question witnesses and confront them with evidence |
+| Evidence board | Pin theories and tie evidence as supporting or contradicting |
+| Notebook | Review automatic discoveries and write private notes |
+| Library | Read lessons and take checks |
+| Report | State conclusions, cite evidence and answer a challenge |
+
+The network laboratory, packet analyser and security operations centre arrive with the cases that need them. They do not appear on the desk as empty rooms.
+
+## Kinds of evidence
+
+| Kind | How it arises |
+| --- | --- |
+| Unverified claim | Someone said it |
+| Established fact | A record shows it |
+| Technical finding | A test showed it |
+| Circumstantial | It fits a theory but proves nothing alone |
+| Contradicted claim | The player tied a record against it |
+| Hypothesis | A theory on the board |
+| Coincidence | The player showed that a real event had no bearing |
+| Root cause | A technical theory confirmed by a successful repair |
+
+## Consequences
+
+- A wrong tie on the board gets a reply that explains the weakness without naming the answer.
+- Writing to the original drive spoils its hash. The case can still be solved, but the report has to answer for it.
+- An unsupported report comes back with the weak section named.
+
+## Difficulty
+
+| Level | Help given |
+| --- | --- |
+| Apprentice Detective | Next steps, hints, suggested commands and full feedback |
+| Investigator | Hints on request and full feedback |
+| Consulting Detective | No hints, brief feedback, more evidence required for each finding |
+| Master Detective | As Consulting, with no list of theories suggested by the evidence and no named weak section |
+
+## Not in Phase 1
+
+Skill trees, experience points, procedural variation, imported case packs and AI are later phases.

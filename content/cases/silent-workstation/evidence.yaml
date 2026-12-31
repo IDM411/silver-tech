@@ -60,7 +60,7 @@
   when: [say.vance.alibi]
   contradicts: [e-clock, c-falk-attempt]
   settled: { contradicted: "The clock that wrote 22:56 was an hour slow when it did so. The change was made at 23:56, with Vance in the building." }
-  replies: { e-fwlog: "\"The log is what he is leaning on,\" Pell says. \"You need something from outside the log that tells you whether its clock was right.\"", e-badge: "\"The register agrees with him. He came in at 23:28 and the log says 22:56. One of those clocks needs examining.\"" }
+  replies: { e-fwlog: "“The log is what he is leaning on,” Pell says. “You need something from outside the log that tells you whether its clock was right.”", e-badge: "“The register agrees with him. He came in at 23:28 and the log says 22:56. One of those clocks needs examining.”" }
 - id: c-vance-admission
   title: Vance admits using the stick
   kind: claim

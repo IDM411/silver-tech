@@ -3,6 +3,7 @@ import { apply, assess, claimStatus, coincidences, fromSave, isRootCause, newGam
 import type { Difficulty } from '../src/engine/types';
 import { validateCase } from '../src/engine/validate';
 import { silentWorkstation as c } from '../src/case001';
+import { TOOLS } from '../src/ui/ctx';
 import { board, cloneAndRepair, confront, defend, dockOriginal, GOOD, image, interviews, investigate, openUp, Player, readImage, symptomAndFirmware, writeUp } from './play';
 
 const LEVELS: Difficulty[] = ['apprentice', 'investigator', 'consulting', 'master'];
@@ -14,6 +15,8 @@ describe('case pack', () => {
     expect(validateCase(b)).toHaveLength(3);
   });
 });
+
+it('sends every hint to a tool that exists', () => c.hints.forEach((h) => expect(TOOLS.map((t) => t.id as string)).toContain(h.tool)));
 
 describe('solving the case', () => {
   it.each(LEVELS)('can be proven at %s level', (d) => {

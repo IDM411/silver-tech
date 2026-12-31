@@ -18,7 +18,7 @@
       - { name: UEFI, steps: [Firmware, EFI system partition, bootmgfw.efi, Windows] }
       - { name: Legacy, steps: [Firmware, First sector of the disk, Boot code, Windows] }
   misconceptions:
-    - "\"No bootable device\" does not mean that no disk was found. It means nothing was found that this firmware can start in its present mode."
+    - "“No bootable device” does not mean that no disk was found. It means nothing was found that this firmware can start in its present mode."
     - Turning Secure Boot off does not switch the board to legacy mode. They are separate settings.
   proof: { apply: [fw.boot], troubleshoot: [boot.restored], justify: [faults, remedy] }
   checks:

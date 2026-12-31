@@ -162,9 +162,10 @@ export function runWinre(c: CaseDef, s: GameState, raw: string): ShellResult {
       const opt = (k: string) => { const i = rest.findIndex((a) => a.toLowerCase() === k); return i < 0 ? null : (rest[i + 1] ?? ''); };
       const sv = opt('/s'); const fw = (opt('/f') ?? (m.winreMode === 'uefi' ? 'UEFI' : 'BIOS')).toUpperCase();
       if (!['UEFI', 'BIOS', 'ALL'].includes(fw)) return out(WINRE_COMMANDS.bcdboot);
+      if (sv === null && opt('/f') !== null) return out('/f needs /s as well. Name the system partition with /s, for example: bcdboot C:\\Windows /s S: /f UEFI');
       if (sv !== null && w.letters[letter(sv)] !== 'esp') return out('Failure when attempting to copy boot files.');
-      if (fw === 'BIOS') return out(sv === null ? 'Failure when attempting to copy boot files.' : 'Boot files successfully created.');
       if (sv === null && m.winreMode === 'legacy') return out('Failure when attempting to copy boot files.');
+      if (fw === 'BIOS') return out('Boot files successfully created.');
       rebuilt();
       return out('Boot files successfully created.');
     }

@@ -124,7 +124,7 @@ parts:
     name: System drive
     look: A Halden S4 solid-state drive, 500 GB, serial HS4K22107731. It has no moving parts, so silence means nothing.
 hints:
-  - { id: h-talk, unless: [say.falk.working], tool: interview, text: Start with the man who sent the machine., nudge: "Ask Falk when the workstation last worked and who has touched it since." }
+  - { id: h-talk, unless: [say.falk.working], tool: people, text: Start with the man who sent the machine., nudge: "Ask Falk when the workstation last worked and who has touched it since." }
   - { id: h-symptom, unless: [boot.nodevice], tool: bench, text: See the fault for yourself before you explain it., nudge: Connect the power lead at the bench and press the power button. Read the exact words on the screen. }
   - { id: h-setup, unless: [fw.storage, fw.boot, fw.main, fw.log], tool: bench, text: The firmware knows things that Windows never sees., nudge: "Enter Setup instead of starting normally. Visit every page, and compare its clock with the clock on our wall." }
   - { id: h-dock, unless: [drive.docked], tool: bench, text: The drive may still be readable even though the machine is not., nudge: "Disconnect power, wear the strap, open the case, take out the original drive and dock it through the write blocker." }
@@ -133,7 +133,7 @@ hints:
   - { id: h-mount, unless: [mounted.windows, esp.listed], tool: terminal, text: Look at the partitions that fdisk listed. One of them exists only to start the machine., nudge: "losetup -rPf --show orrell.img, then mount -o ro /dev/loop0p1 /mnt/esp and mount -o ro /dev/loop0p3 /mnt/windows. List /mnt/esp/EFI/Microsoft/Boot and ask what is missing." }
   - { id: h-deleted, unless: [esp.deleted], tool: terminal, text: "If a file is missing, ask the file system whether it was ever there.", nudge: "fls -r -d -l /dev/loop0p1 lists entries that were deleted." }
   - { id: h-files, unless: [file.events, file.plan, file.ledger], tool: files, text: "Her own files are intact. Read them, and read what Windows recorded on Thursday.", nudge: "Open the System event log, her notes and the Meridian folder in the file explorer." }
-  - { id: h-people, unless: [doc.register, say.vance.left, say.achter.update], tool: interview, text: Three other people were near that desk in two days., nudge: "Ask Falk who has access. Then question Achterberg, Okonjo and Vance." }
+  - { id: h-people, unless: [doc.register, say.vance.left, say.achter.update], tool: people, text: Three other people were near that desk in two days., nudge: "Ask Falk who has access. Then question Achterberg, Okonjo and Vance." }
   - { id: h-repair, unless: [boot.restored], tool: bench, text: A diagnosis is a guess until a repair proves it., nudge: "Dock the spare drive, write the image to it with dd if=orrell.img of=/dev/sdc bs=4M, and fit it in the workstation. Set boot mode to UEFI. Start from the recovery stick and rebuild the boot files with bcdboot." }
   - { id: h-clock, unless: [clock], tool: board, text: Read the firmware log by entry number and then by time. They disagree., nudge: "Three things measure the same error: the clock on the Main page, the order of the log, and the time Falk says he pressed the button. Pin the theory about the clock and tie two of them to it." }
   - { id: h-vance, unless: [vance], needs: [clock], tool: board, text: Correct the times and lay them over the door register., nudge: Pin the theory about Vance and tie the register and the firmware log to it. }
