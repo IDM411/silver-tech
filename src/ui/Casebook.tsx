@@ -22,7 +22,7 @@ export function Casebook({ book, r, set, onJob, onClose, leave, levels, setLevel
   const stage = (n: number) => { sfx('page'); set({ ...r, stage: n }); };
   return (
     <div className="reading">
-      <header className="bar"><button className="home" onClick={leave}>Back to the shelf</button><span className="booktitle">{`${book.number}. ${book.title}`}</span>
+      <header className="bar"><button className="home" onClick={leave}>Back to the shelf</button><span className="booktitle gilt">{`${book.number}. ${book.title}`}</span>
         <div className="barend">{job && <button aria-expanded={look} onClick={() => setLook(!look)}>Handbook</button>}<SoundControls levels={levels} setLevels={setLevels} /></div></header>
       {look && job && <aside className="lookup paper" aria-label="Handbook"><div className="row"><h2>Look it up</h2><button onClick={() => setLook(false)}>Close the handbook</button></div><p className="fine">You do not have to learn this. Open a heading when you meet a word that you do not know.</p><Handbook topic={s.id} /></aside>}
       <main className="spread">

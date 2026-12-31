@@ -93,7 +93,7 @@ The player talks to one person at a time. Each answer opens under its question, 
 
 ## Sound
 
-Two recorded pieces take turns: a slow one for saxophone and electric piano, and a darker one for vibraphone. Neither has drums, because the first player found brushed drums very annoying. The player can switch between them in the Sound panel, which also credits them. The rain is a recording too. Effects mark what happened: a chime for new evidence, a plucked string for a thread that holds, a gavel when the report reaches counsel. No information is given by sound alone. Music, effects and rain have separate volumes, and one button turns everything off.
+Two recorded pieces take turns: a slow one for saxophone and electric piano, and a darker one for vibraphone. Neither has drums, because the first player found brushed drums very annoying. The player can switch between them in the Sound panel, which also credits them. The rain is a recording too. A soft wooden tap answers the mouse on the bookshelf. Effects mark what happened: a chime for new evidence, a plucked string for a thread that holds, a gavel when the report reaches counsel. No information is given by sound alone. Music, effects and rain have separate volumes, and one button turns everything off.
 
 ## Not in Phase 1
 

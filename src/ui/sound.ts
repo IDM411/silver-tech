@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from 'react';
 import type { Action, GameState, Outcome } from '../engine/types';
 
-export type Effect = 'found' | 'page' | 'click' | 'clunk' | 'panel' | 'hum' | 'beep' | 'start' | 'key' | 'enter' | 'thread' | 'wrong' | 'right' | 'stamp' | 'gavel' | 'close';
+export type Effect = 'found' | 'page' | 'click' | 'clunk' | 'panel' | 'hum' | 'beep' | 'start' | 'key' | 'enter' | 'thread' | 'wrong' | 'right' | 'stamp' | 'gavel' | 'close' | 'book';
 export interface Levels { music: number; effects: number; rain: number; mute: boolean }
 export const DEFAULTS: Levels = { music: 0.6, effects: 0.65, rain: 0.35, mute: false };
 export function readLevels(text: string | null): Levels {
@@ -57,6 +57,8 @@ export function studio(ctx: BaseAudioContext) {
     right: (t) => chime(t, [72, 79], 0.1, 0.7),
     stamp: (t) => { knock(t, 120, 0.7, 0.2); puff(t, 'lowpass', 1300, 0.4, 0.001, 0.07); },
     gavel: (t) => { for (const x of [0, 0.32]) { knock(t + x, 310, 0.42, 0.09); puff(t + x, 'bandpass', 1300, 0.3, 0.001, 0.04); } },
+    // A book nudged on a wooden shelf: a soft, short tap, a little different each time.
+    book: (t) => { const f = 190 + Math.random() * 50; knock(t, f, 0.3, 0.07); knock(t + 0.045, f * 1.5, 0.1, 0.04); },
     close: (t) => { effect.stamp(t); chime(t + 0.4, [48, 55, 60, 63, 69, 74], 0.16); },
   };
 

@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { books, type Reading } from '../books';
 import { cases } from '../cases';
 import type { CaseDef, Difficulty } from '../engine/types';
 import type { Saved } from './App';
 import { Scene } from './Scene';
 import { SoundControls } from './SoundControls';
-import type { Levels } from './sound';
+import { sfx, type Levels } from './sound';
 
 const LEVELS: { id: Difficulty; name: string; text: string }[] = [
   { id: 'apprentice', name: 'Apprentice Detective', text: 'New to computers? Start here. A guide stays with you, gives you one step at a time and explains every word.' },
@@ -33,10 +33,21 @@ export function Title(p: Props) {
     for (const b of el.querySelectorAll<HTMLElement>('.vol')) { const d = (x - b.offsetLeft - b.offsetWidth / 2) / 260; b.style.setProperty('--side', String(Math.max(-1, Math.min(1, d)))); }
   };
   /** Without a mouse over the shelf, the lamp stays on the chosen book. */
-  const rest = () => { const b = rack.current?.querySelector<HTMLElement>(`.vol:nth-child(${lit.current + 1})`); if (b) shine(b.offsetLeft + b.offsetWidth / 2, b.offsetTop + b.offsetHeight / 2); };
+  const rest = () => { const b = rack.current?.querySelectorAll<HTMLElement>('.vol')[lit.current]; if (b) shine(b.offsetLeft + b.offsetWidth / 2, b.offsetTop + b.offsetHeight / 2); };
+  /** All books are seen by one eye, in front of the middle of the shelf. So each shows its top, and the side that faces the middle. */
+  const arrange = () => {
+    const el = rack.current; if (!el) return;
+    const mid = el.clientWidth / 2;
+    for (const b of el.querySelectorAll<HTMLElement>('.vol')) {
+      const d = mid - b.offsetLeft;
+      b.style.setProperty('--eye', `${d}px`); b.style.setProperty('--near', String(100 - Math.round(Math.abs(d - b.offsetWidth / 2) / 10)));
+      b.toggleAttribute('data-right', d < b.offsetWidth / 2);
+    }
+    rest();
+  };
   const lit = useRef(0);
   useEffect(() => { if (!rack.current?.matches(':hover')) rest(); }, [over]);
-  useEffect(() => { addEventListener('resize', rest); return () => removeEventListener('resize', rest); }, []);
+  useLayoutEffect(() => { arrange(); addEventListener('resize', arrange); return () => removeEventListener('resize', arrange); }, []);
   useEffect(() => {
     if (!p.intro) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setLine(99); return; }
@@ -78,7 +89,7 @@ export function Title(p: Props) {
         <h1>The Digital Detective</h1>
         <p className="lede">Take a book from the shelf and its case begins. New to computers? Start with 001.</p>
         <div className="shelf" role="group" aria-label="Cases" ref={rack} onPointerMove={(e) => { if (e.pointerType === 'mouse') { const r = e.currentTarget.getBoundingClientRect(); shine(e.clientX - r.left, e.clientY - r.top); } }} onPointerLeave={() => { setOver(null); rest(); }}>
-          {shelf.map((x, i) => <button key={x.id} className={`vol v${i % 5} h${i % 3} ${x.state.toLowerCase()}`} aria-describedby="teaser" onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOver(x.id); }} onFocus={() => setOver(x.id)} onClick={() => open(x.id)}><span className="bk"><span className="sp"><small>{x.number}</small><b>{x.title}</b><i>{x.state}</i></span></span></button>)}
+          {[0, 4, 8, 12].map((k) => <div className="half" key={k}>{shelf.slice(k, k + 4).map((x, n) => { const i = k + n; return <button key={x.id} className={`vol v${i % 5} h${i % 3} ${x.title.length > 14 ? 'thick' : 'thin'} ${x.state.toLowerCase()}`} aria-describedby="teaser" onPointerEnter={(e) => { if (e.pointerType === 'mouse') { setOver(x.id); sfx('book'); } }} onFocus={() => setOver(x.id)} onClick={() => open(x.id)}><span className="bk"><span className="sp"><small>{x.number}</small><b>{x.title}</b><i>{x.state}</i></span></span></button>; })}</div>)}
         </div>
         <p id="teaser" className="teaser"><b>{`${c.number}. ${c.title}.`}</b> {c.teaser}</p>
         <div className="row">{c.state === 'Open' && <button className="primary" onClick={() => open(c.id)}>Continue the case</button>}<button onClick={() => p.onStudy('practice')}>Practice</button><button onClick={() => p.onStudy('path')}>Your path</button><button onClick={() => p.onStudy('handbook')}>Handbook</button><SoundControls levels={p.levels} setLevels={p.setLevels} /></div>
