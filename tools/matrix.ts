@@ -1,0 +1,64 @@
+/** The curriculum matrix. Plans come from content/curriculum/coverage.yaml, and everything about the game is worked out from its own files, so nobody can claim cover by hand. Not part of the game itself. */
+import coverageData from '../content/curriculum/coverage.yaml';
+import { chapterOf, jobOf, type Job } from '../src/books';
+import { caseLessons, lessons, objectives } from '../src/curriculum/curriculum';
+import { drills } from '../src/curriculum/practice';
+
+export interface Plan { id: string; points: number; book: string[]; concepts: string; needs: string[]; misconception: string; target: string }
+export const plans = coverageData as Plan[];
+
+export const STATES = ['Not covered', 'Introduced', 'Practised in part', 'Independently assessed', 'Validated'] as const;
+export type State = (typeof STATES)[number];
+/** Objectives with an unaided assessment in a setting not seen before, and objectives whose content a qualified person and test players have checked. Name the evidence. Both are empty because neither exists yet. */
+export const ASSESSED: Record<string, string> = {};
+export const VALIDATED: Record<string, string> = {};
+
+const kind = (j: Job) => (j.tasks.length ? 'typed lines, fixed replies' : j.steps.length ? 'steps in order' : 'choices with written results');
+
+export function row(p: Plan) {
+  const o = objectives.find((x) => x.id === p.id)!;
+  // Only lessons whose technique is carried out in a long case count as practice. Reading and answering questions do not.
+  const used = lessons.filter((l) => l.proof.apply.length + l.proof.troubleshoot.length > 0 && l.objectives.some((x) => x.id === p.id));
+  const practised = new Set(used.flatMap((l) => l.objectives.filter((x) => x.id === p.id).flatMap((x) => x.bullets))).size;
+  const long = Object.keys(caseLessons).filter((c) => used.some((l) => caseLessons[c].includes(l.id)));
+  const recalled = drills.filter((d) => used.some((l) => l.id === d.lesson)).length;
+  const chapter = chapterOf(p.id), job = jobOf(p.id);
+  const state: State = VALIDATED[p.id] ? 'Validated' : ASSESSED[p.id] ? 'Independently assessed' : practised ? 'Practised in part' : chapter && job ? 'Introduced' : 'Not covered';
+  return { plan: p, title: o.title, number: o.number, exam: o.exam, state, practised, long, recalled, book: chapter?.book.id, bookTitle: chapter?.book.title, job: job?.title, mechanic: job ? kind(job) : 'none' };
+}
+export const rows = () => plans.map(row);
+export const pages = (b: string) => { const [v, c, p] = b.split(':'); return `Vol. ${v}, ch. ${c}, pp. ${p}`; };
+
+const LONG: Record<string, string> = { 'silent-workstation': '001', 'second-doorman': '002' };
+export function page(): string {
+  const all = rows(), n = (s: State) => all.filter((r) => r.state === s).length;
+  const table = (exam: string) => all.filter((r) => r.exam === exam).map((r) =>
+    `| ${r.number} | ${r.title} | ${r.plan.concepts} | ${r.plan.book.map(pages).join('; ')} | ${r.plan.needs.join(', ') || 'none'} | ${[...r.long.map((c) => LONG[c]), r.book].join(', ')} | ${r.job}: ${r.mechanic}${r.long.length ? '; simulation in the long case' : ''} | ${r.practised} of ${r.plan.points} | ${r.recalled ? `${r.recalled} practice jobs` : 'none'} | **${r.state}** | Not reviewed | ${r.plan.target} |`).join('\n');
+  const head = '| No. | Objective | What must be learnt | Reference book | Learn first | Cases | Exercise today | Points used in a simulation, at most | Recalled without help | State | Technical review | Planned mechanic (not built) |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |';
+  return `# The curriculum matrix
+
+This page is written by \`npm test -- -u\` from \`content/curriculum/coverage.yaml\` and the game's own files. Do not edit it by hand.
+
+Exam version: CompTIA A+ 220-1201 and 220-1202 (V15), objectives document version 4.0. Reference book: *CompTIA A+ Complete Study Guide*, Sixth Edition (Docter and Buhagiar, 2025), by printed page. The book's text is not in this repository.
+
+| State | What it takes | Objectives |
+| --- | --- | --- |
+| Not covered | Nothing in the game | ${n('Not covered')} |
+| Introduced | Explained, and tried by choosing, ordering or typing a line with a fixed reply | ${n('Introduced')} |
+| Practised in part | Some of its points are carried out in a system that reacts, in Case 001 or 002 | ${n('Practised in part')} |
+| Independently assessed | Solved without help in a setting not seen before | ${n('Independently assessed')} |
+| Validated | Also checked by a qualified person and by test players | ${n('Validated')} |
+
+A dialogue, a tooltip or a multiple-choice answer never raises an objective above “Introduced”. The number of points is the number of lines under the objective in the official list, group headings included. “Points used” counts every point that a long case's lesson names, so it is an upper limit.
+
+## Core 1 (220-1201)
+
+${head}
+${table('220-1201')}
+
+## Core 2 (220-1202)
+
+${head}
+${table('220-1202')}
+`;
+}

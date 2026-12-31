@@ -1,0 +1,446 @@
+# The curriculum matrix: what each CompTIA A+ objective needs, where the reference book treats it, and how the game should teach it.
+# States, cases and exercises are NOT written here. src/curriculum/coverage.ts works them out from the game's own files.
+# book: volume:chapter:printed pages of CompTIA A+ Complete Study Guide, Sixth Edition (Docter and Buhagiar, 2025). References only. Never put its text here.
+# points: number of lines under the objective in the official list (document version 4.0), group headings included.
+# target: the mechanic that is planned. It is a plan, not a feature.
+- id: 1201-1.1
+  points: 11
+  book: ["1:4:202-244"]
+  concepts: "laptop memory, drives, wireless cards and antenna leads, batteries, privacy hardware"
+  needs: [1202-4.4]
+  misconception: "A swollen battery can be used until a new one arrives."
+  target: "Take a laptop apart and rebuild it in 3D"
+- id: 1201-1.2
+  points: 14
+  book: ["1:4:244-249"]
+  concepts: "USB-C, Lightning, NFC, Bluetooth, tethering, docks and port replicators"
+  needs: []
+  misconception: "Everything that fits a USB-C socket can carry a picture."
+  target: "Connect a desk by hand and see which ports each cable really feeds"
+- id: 1201-1.3
+  points: 27
+  book: ["1:10:563-638"]
+  concepts: "radios on and off, SIM and eSIM, pairing, location, device management, mail and sync"
+  needs: [1201-2.2]
+  misconception: "A phone with full bars must have working data."
+  target: "A simulated phone with working settings"
+- id: 1201-2.1
+  points: 16
+  book: ["1:7:392-402"]
+  concepts: "ports as numbered doors, TCP and UDP, what the common ports are for"
+  needs: [1201-2.6]
+  misconception: "A port number is a socket on the back of a machine."
+  target: "A configurable firewall in front of real services"
+- id: 1201-2.2
+  points: 14
+  book: ["1:9:489-511"]
+  concepts: "bands, channels, width, 802.11 generations, Bluetooth, NFC, RFID"
+  needs: []
+  misconception: "The fastest band is always the best band."
+  target: "A floor plan with movable access points and a live signal map"
+- id: 1201-2.3
+  points: 19
+  book: ["1:8:439-480"]
+  concepts: "DNS, DHCP, file, print, mail, log, web, sign-in and time servers, IoT, legacy systems"
+  needs: [1201-2.1]
+  misconception: "A server is a special kind of machine."
+  target: "Stop and start services and watch who is hurt"
+- id: 1201-2.4
+  points: 17
+  book: ["1:7:423-429", "1:8:439-465"]
+  concepts: "DNS records, mail protection records, DHCP scopes and leases, VLAN, VPN"
+  needs: [1201-2.3, 1201-2.6]
+  misconception: "SPF, DKIM and DMARC are three names for one thing."
+  target: "A configurable DNS zone and DHCP scope"
+- id: 1201-2.5
+  points: 16
+  book: ["1:6:348-381"]
+  concepts: "routers, switches, access points, patch panels, firewalls, PoE, modems, network cards"
+  needs: []
+  misconception: "A switch and a router do the same job."
+  target: "Patch a small rack and watch the lights"
+- id: 1201-2.6
+  points: 10
+  book: ["1:7:403-422"]
+  concepts: "private and public addresses, APIPA, static and dynamic, IPv4 and IPv6, mask, gateway"
+  needs: [1201-2.5]
+  misconception: "An address that begins 169.254 means that the internet is down."
+  target: "A configurable home network with real subnet rules"
+- id: 1201-2.7
+  points: 14
+  book: ["1:6:326-333", "1:9:514-526"]
+  concepts: "LAN, WAN, PAN, MAN, SAN, WLAN; satellite, fibre, cable, DSL, cellular, WISP"
+  needs: []
+  misconception: "Speed is the only difference between connections."
+  target: "Choose and test a line for a real site, with delay and limits"
+- id: 1201-2.8
+  points: 8
+  book: ["1:12:735-756"]
+  concepts: "crimper, stripper, tester, toner probe, punchdown tool, loopback plug, tap, Wi-Fi analyser"
+  needs: [1201-3.2]
+  misconception: "A cable that lights the lamp must be good."
+  target: "Make, test and trace cables by hand"
+- id: 1201-3.1
+  points: 14
+  book: ["1:3:144-157"]
+  concepts: "IPS, TN, VA, OLED, mini-LED, touch, inverter, density, refresh, resolution, gamut"
+  needs: []
+  misconception: "More pixels always look better."
+  target: "Compare panels side by side under changing conditions"
+- id: 1201-3.2
+  points: 41
+  book: ["1:3:162-184", "1:6:353-371"]
+  concepts: "copper and fibre cable, T568A and B, USB, Thunderbolt, HDMI, DisplayPort, SATA, adapters"
+  needs: []
+  misconception: "If a plug fits, the cable does the job."
+  target: "A drawer of cables that only work where they really would"
+- id: 1201-3.3
+  points: 6
+  book: ["1:1:50-61"]
+  concepts: "DIMM and SODIMM, DDR generations, ECC, channels"
+  needs: [1201-3.5, 1202-4.4]
+  misconception: "Any memory stick fits any slot of the same length."
+  target: "Seat memory in a board that reacts to every mistake"
+- id: 1201-3.4
+  points: 20
+  book: ["1:2:94-119"]
+  concepts: "disks and SSDs, SATA, NVMe, PCIe, SAS, M.2 and mSATA, RAID 0, 1, 5, 6, 10"
+  needs: []
+  misconception: "RAID is a backup."
+  target: "Build an array, pull a drive, watch it survive or not"
+- id: 1201-3.5
+  points: 44
+  book: ["1:1:6-50", "1:1:61-71", "1:2:81-93"]
+  concepts: "board sizes and sockets, power and data headers, firmware settings, CPU, cooling, cards"
+  needs: [1202-4.4]
+  misconception: "Any processor fits any board."
+  target: "Assemble a computer in 3D and configure its firmware"
+- id: 1201-3.6
+  points: 7
+  book: ["1:2:119-132"]
+  concepts: "input and output voltage, 20+4 and CPU plugs, wattage, modular and redundant supplies"
+  needs: [1202-4.4]
+  misconception: "A bigger power supply makes a computer faster."
+  target: "Cable, load and measure a power supply"
+- id: 1201-3.7
+  points: 26
+  book: ["1:5:257-310"]
+  concepts: "placing, connecting, drivers, sharing, duplex, trays, secure printing, scanning"
+  needs: [1201-2.6]
+  misconception: "The newest driver is always right."
+  target: "Set up a simulated office printer and its queue"
+- id: 1201-3.8
+  points: 12
+  book: ["1:5:310-315", "1:5:269-281"]
+  concepts: "laser, inkjet, thermal and impact upkeep; the laser imaging steps"
+  needs: [1202-4.4]
+  misconception: "All printers need the same cleaning."
+  target: "Open four printers and service each one"
+- id: 1201-4.1
+  points: 16
+  book: ["1:11:649-668"]
+  concepts: "virtual machines, sandboxes, desktops, type 1 and 2 hypervisors, containers"
+  needs: [1202-1.2]
+  misconception: "A container is a small virtual machine."
+  target: "A working virtual machine manager"
+- id: 1201-4.2
+  points: 16
+  book: ["1:11:668-688"]
+  concepts: "public, private, hybrid, community; IaaS, PaaS, SaaS; metering, elasticity, tenancy"
+  needs: [1201-2.7]
+  misconception: "The cloud is always cheaper."
+  target: "Run a service for a month and answer for the bill"
+- id: 1201-5.1
+  points: 13
+  book: ["1:12:704-722"]
+  concepts: "beeps, black screens, no power, shutdowns, smells, swollen capacitors, wrong clock"
+  needs: [1201-3.3, 1201-3.5, 1201-3.6]
+  misconception: "A dead computer means a dead board."
+  target: "Diagnose faults on the 3D computer by testing one thing at a time"
+- id: 1201-5.2
+  points: 13
+  book: ["1:12:722-735"]
+  concepts: "lights, noises, missing drives, slow reads, SMART warnings, failed arrays"
+  needs: [1201-3.4]
+  misconception: "A drive that still opens files is healthy."
+  target: "Rescue data before a drive dies, against its real decline"
+- id: 1201-5.3
+  points: 14
+  book: ["1:13:774-783"]
+  concepts: "wrong input, cabling, burnt-out bulbs, dead pixels, burn-in, flicker, dimness"
+  needs: [1201-3.1, 1201-3.2]
+  misconception: "A dark screen means a broken screen."
+  target: "Swap one thing at a time in a projection room"
+- id: 1201-5.4
+  points: 15
+  book: ["1:13:783-799"]
+  concepts: "batteries, heat, charging, broken glass, liquid, weak signal, drift, malware"
+  needs: [1201-1.1]
+  misconception: "A wet phone should be charged to see if it still works."
+  target: "A repair counter with phones that react to tests"
+- id: 1201-5.5
+  points: 11
+  book: ["1:12:756-763"]
+  concepts: "intermittent Wi-Fi, slow links, jitter, poor calls, port flapping, sign-in failures"
+  needs: [1201-2.2, 1201-2.5, 1201-2.6]
+  misconception: "If one site is slow, the network is slow."
+  target: "A live network with hidden faults to measure"
+- id: 1201-5.6
+  points: 17
+  book: ["1:13:799-823"]
+  concepts: "lines, blanks, ghosts, jams, garbage, wrong trays, stuck queues, finishing faults"
+  needs: [1201-3.7, 1201-3.8]
+  misconception: "Bad print always means empty toner."
+  target: "Read real print samples and trace each mark to its part"
+- id: 1202-1.1
+  points: 21
+  book: ["2:1:6-15", "2:2:158-166"]
+  concepts: "Windows, Linux, macOS, ChromeOS and phone systems; file systems; end of life"
+  needs: []
+  misconception: "Every computer can read every disk."
+  target: "Try the same disk in four systems"
+- id: 1202-1.2
+  points: 28
+  book: ["2:1:8-17", "2:3:176-216", "2:2:158-166"]
+  concepts: "boot methods, clean install, upgrade, image, zero-touch, partitions, GPT and MBR"
+  needs: [1202-1.1, 1202-4.3]
+  misconception: "An upgrade and a clean install keep the same things."
+  target: "A full simulated installation, wrong turns included"
+- id: 1202-1.3
+  points: 23
+  book: ["2:1:32-42", "2:1:15-17"]
+  concepts: "Home, Pro, Pro for Workstations, Enterprise; domain, BitLocker, limits; upgrade paths"
+  needs: [1202-1.1]
+  misconception: "Pro is only a dearer Home."
+  target: "Find out from inside a machine what it can and cannot do"
+- id: 1202-1.4
+  points: 22
+  book: ["2:2:72-95"]
+  concepts: "Task Manager, Event Viewer, Disk Management, Device Manager, services, other consoles"
+  needs: [1202-1.1]
+  misconception: "Ending an unknown process is harmless."
+  target: "A simulated Windows desktop with these tools working"
+- id: 1202-1.5
+  points: 29
+  book: ["2:3:217-236"]
+  concepts: "moving about, network commands, disk commands, sfc, policies, asking for help"
+  needs: [1202-1.4]
+  misconception: "The command line is only for experts."
+  target: "The existing simulated command prompt, opened up beyond the set line"
+- id: 1202-1.6
+  points: 36
+  book: ["2:2:95-155"]
+  concepts: "which setting lives where in Control Panel and Settings"
+  needs: [1202-1.4]
+  misconception: "Control Panel and Settings show the same things."
+  target: "Set up a simulated desktop for a real person"
+- id: 1202-1.7
+  points: 23
+  book: ["2:3:236-260"]
+  concepts: "workgroup and domain, shared folders, printers, firewall, address settings, VPN, metered links"
+  needs: [1201-2.6]
+  misconception: "Sharing a folder lets the whole world in."
+  target: "Join simulated machines and make them talk"
+- id: 1202-1.8
+  points: 42
+  book: ["2:4:271-306"]
+  concepts: "installing apps, system folders, updates, Finder, Spotlight, Keychain, FileVault, Time Machine"
+  needs: [1202-1.1]
+  misconception: "A Mac needs no backup and no updates."
+  target: "A simulated Mac desktop"
+- id: 1202-1.9
+  points: 45
+  book: ["2:4:306-350"]
+  concepts: "files, permissions, packages, network tools, editors, key files, kernel and boot loader"
+  needs: [1202-1.1]
+  misconception: "sudo fixes whatever does not work."
+  target: "The existing simulated Linux, with permissions that bite"
+- id: 1202-1.10
+  points: 18
+  book: ["2:1:17-23"]
+  concepts: "32 and 64 bit, graphics, memory, storage, dongles, licences, effect on the business"
+  needs: [1202-1.1]
+  misconception: "If it installs, it will run well."
+  target: "Test an installation on a trial machine first"
+- id: 1202-1.11
+  points: 11
+  book: ["2:1:23-32"]
+  concepts: "cloud mail, storage, sync, identity, licences"
+  needs: [1201-4.2]
+  misconception: "A synchronised file is a backup."
+  target: "A small admin centre with users and licences"
+- id: 1202-2.1
+  points: 44
+  book: ["2:5:366-396"]
+  concepts: "doors, badges, guards, biometrics; least privilege, zero trust, MFA, SSO, MDM, IAM"
+  needs: []
+  misconception: "Two passwords are two factors."
+  target: "Walk a building and its accounts as an intruder would"
+- id: 1202-2.2
+  points: 36
+  book: ["2:5:388-396", "2:6:457-488"]
+  concepts: "Defender, firewall, users and groups, NTFS and share permissions, UAC, BitLocker, Active Directory"
+  needs: [1202-1.7, 1202-2.1]
+  misconception: "Share permissions beat file permissions."
+  target: "Real effective permissions, worked out by the game"
+- id: 1202-2.3
+  points: 10
+  book: ["2:6:505-513"]
+  concepts: "WPA2, WPA3, TKIP, AES, RADIUS, TACACS+, Kerberos, multifactor"
+  needs: [1201-2.2]
+  misconception: "A hidden network name is protection."
+  target: "Try to join and to break into differently secured networks"
+- id: 1202-2.4
+  points: 25
+  book: ["2:5:396-414"]
+  concepts: "kinds of malware and the tools against them"
+  needs: []
+  misconception: "Every malicious program is a virus."
+  target: "Tell families apart from their behaviour in a sealed room"
+- id: 1202-2.5
+  points: 31
+  book: ["2:5:414-428"]
+  concepts: "phishing and its kin, tailgating, impersonation, attacks, weak systems"
+  needs: [1202-2.4]
+  misconception: "Only careless people fall for it."
+  target: "Letters, calls and visits that have to be checked, not guessed"
+- id: 1202-2.6
+  points: 7
+  book: ["2:7:589-597"]
+  concepts: "the official removal order and the reason for each step"
+  needs: [1202-2.4, 1202-1.4]
+  misconception: "Delete the file and it is over."
+  target: "Clean an infected machine that comes back if a step is missed"
+- id: 1202-2.7
+  points: 24
+  book: ["2:5:428-440"]
+  concepts: "encryption at rest, passwords, screen locks, account limits, AutoRun, unused services"
+  needs: [1202-2.2]
+  misconception: "Changing a password every week makes it strong."
+  target: "Harden a machine that is then attacked"
+- id: 1202-2.8
+  points: 24
+  book: ["2:6:520-532"]
+  concepts: "screen locks, remote wipe, updates, encryption, own and company devices"
+  needs: [1201-1.3]
+  misconception: "Finding a lost phone matters more than locking it."
+  target: "A lost phone, played against the clock"
+- id: 1202-2.9
+  points: 13
+  book: ["2:5:440-445"]
+  concepts: "drilling, shredding, degaussing, burning; wiping, formatting, certificates"
+  needs: [1201-3.4]
+  misconception: "An emptied bin is an empty disk."
+  target: "Try to recover files after each method"
+- id: 1202-2.10
+  points: 17
+  book: ["2:6:505-520"]
+  concepts: "default passwords, updates, filtering, UPnP, screened subnet, guest network, ports"
+  needs: [1201-2.6, 1202-2.3]
+  misconception: "A new router is safe as it comes."
+  target: "A configurable router that gets probed"
+- id: 1202-2.11
+  points: 24
+  book: ["2:6:488-505"]
+  concepts: "trusted downloads, extensions, password managers, certificates, private browsing, proxies"
+  needs: [1202-2.5]
+  misconception: "A padlock means an honest site."
+  target: "A simulated browser with good and bad sites"
+- id: 1202-3.1
+  points: 12
+  book: ["2:7:542-580"]
+  concepts: "blue screens, slowness, boot trouble, services, memory warnings, USB trouble, clock drift"
+  needs: [1202-1.4, 1202-1.5]
+  misconception: "Reinstalling is the first step."
+  target: "Faults on the simulated desktop, with evidence in its own logs"
+- id: 1202-3.2
+  points: 13
+  book: ["2:7:597-608"]
+  concepts: "apps that fail, updates, battery, restarts, connections, rotation"
+  needs: [1201-1.3]
+  misconception: "A factory reset is the quick answer."
+  target: "Faults on the simulated phone"
+- id: 1202-3.3
+  points: 16
+  book: ["2:7:608-614"]
+  concepts: "unofficial stores, developer mode, root access, spoofed apps, traffic, warnings, leaks"
+  needs: [1202-2.4, 1202-3.2]
+  misconception: "Phones do not get malware."
+  target: "Trace a suspicious app by what it does"
+- id: 1202-3.4
+  points: 14
+  book: ["2:7:580-589"]
+  concepts: "false alarms, changed files, pop-ups, redirection, certificate warnings, failed updates"
+  needs: [1202-2.4, 1202-2.11]
+  misconception: "A warning in the browser comes from the computer."
+  target: "Separate true from false alarms on a live desktop"
+- id: 1202-4.1
+  points: 27
+  book: ["2:10:749-765"]
+  concepts: "tickets, assets, procedures, agreements, knowledge articles"
+  needs: []
+  misconception: "A ticket is only for the boss."
+  target: "Write tickets that another character then has to use"
+- id: 1202-4.2
+  points: 23
+  book: ["2:10:765-773"]
+  concepts: "purpose, scope, risk, rollback, sandbox, approval, acceptance"
+  needs: [1202-4.1]
+  misconception: "A small change needs no plan."
+  target: "Carry out a change that can go wrong"
+- id: 1202-4.3
+  points: 14
+  book: ["2:10:773-781"]
+  concepts: "full, incremental, differential, synthetic; restoring, testing, rotation, 3-2-1"
+  needs: [1201-3.4]
+  misconception: "A backup that has run is a backup that works."
+  target: "Restore from backups that the player set up earlier"
+- id: 1202-4.4
+  points: 14
+  book: ["2:9:684-706"]
+  concepts: "ESD, grounding, power off first, lifting, fire, goggles"
+  needs: []
+  misconception: "A power supply is safe once unplugged."
+  target: "The rules apply at every bench in the game"
+- id: 1202-4.5
+  points: 11
+  book: ["2:9:706-722"]
+  concepts: "safety sheets, disposal, heat, humidity, dust, surges, brownouts, battery backup"
+  needs: []
+  misconception: "A power strip protects against everything."
+  target: "Look after a room through a bad week"
+- id: 1202-4.6
+  points: 21
+  book: ["2:9:722-737"]
+  concepts: "chain of custody, first response, licences, private data, agreements, posters"
+  needs: [1202-4.1]
+  misconception: "The first thing to do is look inside."
+  target: "Every case in the game keeps a real custody record"
+- id: 1202-4.7
+  points: 26
+  book: ["2:10:781-793"]
+  concepts: "clothes, plain words, listening, timekeeping, hard conversations, privacy"
+  needs: []
+  misconception: "The customer who is angry is wrong."
+  target: "Conversations in which people remember how they were treated"
+- id: 1202-4.8
+  points: 19
+  book: ["2:8:623-649"]
+  concepts: "script types, uses, and what scripts can break"
+  needs: [1202-1.5]
+  misconception: "A script that ran once is safe."
+  target: "Read, run and repair small scripts in a sandbox"
+- id: 1202-4.9
+  points: 14
+  book: ["2:8:649-660"]
+  concepts: "RDP, VPN, VNC, SSH, RMM, SPICE, WinRM, sharing tools, and their risks"
+  needs: [1201-2.1]
+  misconception: "A remote tool is safe because it asks for a password."
+  target: "Reach a distant machine and leave no door open"
+- id: 1202-4.10
+  points: 12
+  book: ["2:8:660-675"]
+  concepts: "where it is used, policy, bias, invented answers, accuracy, private and public tools"
+  needs: []
+  misconception: "A confident answer is a checked answer."
+  target: "Check an assistant's advice against the evidence"
