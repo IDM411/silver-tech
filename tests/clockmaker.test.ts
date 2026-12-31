@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bookOf, opened, readReading } from '../src/books';
-import { begin, bench, BUILD, chapters, DEED, DISCS, faultOf, findings, finish, FIRST, foundIn, judge, judgeSection, LATER, NEW, next, notes, openReading, people, POWER, report, RESCUE, SECOND, step, wanted, type More, type Step } from '../src/clockmaker';
+import { begin, bench, BUILD, chapters, DEED, DISCS, faultOf, findings, finish, FIRST, foundIn, judge, judgeSection, LATER, NEW, next, notes, openReading, people, POWER, report, RESCUE, ruledOut, SECOND, step, wanted, type More, type Step } from '../src/clockmaker';
 import { act, arr, FAULTS, GROUPS, left, load, mended, other, pieces, replay, runs, whole, type Do, type Fault, type Pc } from '../src/sim/pc';
 
 const run = (p: Pc, list: Do[]) => list.reduce((q, a) => { const r = act(q, a); expect(r.no, JSON.stringify(a)).toBeUndefined(); return r.pc; }, p);
@@ -66,6 +66,7 @@ describe('Case 007', () => {
     let m = does(w.at, begin(w.at, undefined, seed), steps(w.find)); const g = faultOf(w.at, m)!, seenAll = notes(w.at, m).map((x) => x.i);
     expect(left(g.among, g.base, m.did, m.saw, seenAll)).toEqual([f]); expect(judge(w.at, m, f as Fault, seenAll).ok).toBe(true);
     for (const x of g.among) if (x !== f) { const v = judge(w.at, m, x, seenAll); expect(v.ok, x).toBe(false); expect(v.note).toMatch(/would not fit/); }
+    expect(ruledOut(w.at, m).map((x) => x.how).filter((x) => /Nothing/.test(x))).toEqual([]);
     if (w.mend) m = does(w.at, m, steps(w.mend)); expect(wanted(w.at, m), f).toBe('');
   });
   it('cannot be passed by pressing the button and guessing', () => {

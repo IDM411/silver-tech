@@ -3,7 +3,7 @@ import { reply, shuffle, type Job } from '../books';
 import { sfx } from './sound';
 
 /** A job to do with your hands. `onDone` hears whether it worked at the first try. */
-export function Workbench({ job, seed, onDone, next }: { job: Job; seed: string; onDone: (first: boolean) => void; next: string }) {
+export function Workbench({ job, seed, onDone, onSlip, next }: { job: Job; seed: string; onDone: (first: boolean) => void; onSlip?: (said: string, why: string) => void; next: string }) {
   const [solved, setSolved] = useState(false);
   const [misses, setMisses] = useState(0);
   const first = useRef(true);
@@ -14,14 +14,14 @@ export function Workbench({ job, seed, onDone, next }: { job: Job; seed: string;
       <p className="qlabel">Your turn at the workbench</p>
       <h2 tabIndex={-1} data-focus>{job.title}</h2>
       <p>{job.goal}</p>
-      <View job={job} seed={seed} work={work} solved={solved} />
+      <View job={job} seed={seed} work={work} solved={solved} slip={onSlip} />
       {solved && <div className="qnote" role="status"><b>It works.</b> {job.done}{first.current && <> <b>You did it without help, so its leaf lights up on your skill tree.</b></>}</div>}
       {solved && <button className="primary" onClick={() => onDone(first.current)}>{next}</button>}
     </section>);
 }
-type V = { job: Job; seed: string; work: (ok: boolean) => void; solved: boolean };
+type V = { job: Job; seed: string; work: (ok: boolean) => void; solved: boolean; slip?: (said: string, why: string) => void };
 
-function Parts({ job, seed, work, solved }: V) {
+function Parts({ job, seed, work, solved, slip }: V) {
   const parts = useMemo(() => job.parts.map((p, i) => ({ ...p, options: shuffle(p.options, `${seed}${job.id}${i}`) })), [job, seed]);
   const [set, setSet] = useState<(number | undefined)[]>([]);
   const [tried, setTried] = useState<boolean[]>([]);
@@ -37,7 +37,7 @@ function Parts({ job, seed, work, solved }: V) {
         {lamp !== 'off' && <p className="effect"><b>{lamp === 'good' ? 'Works.' : 'Trouble.'}</b> {o!.note}</p>}
       </fieldset>;
     })}</div>
-    <div className="row"><button className={solved ? '' : 'primary'} disabled={!all} onClick={() => { setTried(parts.map(() => true)); work(parts.every((p, i) => p.options[set[i]!].ok)); }}>Try it</button>
+    <div className="row"><button className={solved ? '' : 'primary'} disabled={!all} onClick={() => { setTried(parts.map(() => true)); if (!solved) parts.forEach((p, i) => { const o = p.options[set[i]!]; if (!o.ok) slip?.(`${p.name}: ${o.text}`, o.note); }); work(parts.every((p, i) => p.options[set[i]!].ok)); }}>Try it</button>
       <span role="status">{!all ? `${parts.filter((_, i) => set[i] !== undefined).length} of ${parts.length} chosen` : shown && good < parts.length ? `${good} of ${parts.length} parts work. Change the others and try again.` : solved ? 'You can still change things and see what would have happened.' : 'Ready.'}</span></div>
   </>;
 }

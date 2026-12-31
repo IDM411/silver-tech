@@ -50,7 +50,7 @@ AI may reword dialogue, explain a concept another way or draft a candidate case.
 
 ## Skill tree and ranks
 
-`content/curriculum/tree.yaml` places every skill, and a test checks that each has exactly one place. `src/curriculum/ranks.ts` works out leaves and ranks from the profile. The profile keeps two lists that only grow: `solo`, skills ever done without help, and `kept`, skills ever still known a day later. `settle` fills them from older records.
+`content/curriculum/tree.yaml` places every skill, and a test checks that each has exactly one place. `src/curriculum/ranks.ts` works out leaves and ranks from the profile, and keeps them apart: leaves come from skills, ranks from closed cases. The profile keeps lists that only grow: `solo` (skills ever done without help), `kept` (still known a day later), `elsewhere` (done without help somewhere new) and `clean` (cases with no report sent back). `slips` holds wrong ideas until they are mended. `settle` fills the first two from older records, and `keepRank` stores the rank that older records had earned. The new fields are optional, so an older record opens as it is.
 
 ## Discord status
 

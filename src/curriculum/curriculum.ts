@@ -48,7 +48,8 @@ export function matrix(ls: Lesson[] = lessons, uses: Record<string, string[]> = 
 
 /* ---------- the competence record, kept apart from any one save ---------- */
 
-export interface Profile { v: 1; proofs: Record<string, Partial<Record<Proof, number>>>; read: string[]; /** Practice: how strong each skill is, and when to repeat it. */ drills?: Record<string, { level: number; due: number }>; /** What has been seen in any case, and which cases are closed. */ met?: string[]; closed?: string[]; /** Skills ever done without help, and skills ever still known a day or more later. These only grow. */ solo?: string[]; kept?: string[] }
+export interface Profile { v: 1; proofs: Record<string, Partial<Record<Proof, number>>>; read: string[]; /** Practice: how strong each skill is, and when to repeat it. */ drills?: Record<string, { level: number; due: number }>; /** What has been seen in any case, and which cases are closed. */ met?: string[]; closed?: string[]; /** Skills ever done without help, and skills ever still known a day or more later. These only grow. */ solo?: string[]; kept?: string[]; /** Skills done without help in a place that was new. */ elsewhere?: string[]; /** Wrong ideas, one for each answer that was wrong. */ slips?: Slip[]; /** Cases in which every report was accepted the first time. */ clean?: string[]; /** The rank from the days when skills made the rank. It is never taken away. */ rank?: number }
+export interface Slip { topic: string; said: string; why: string }
 export const newProfile = (): Profile => ({ v: 1, proofs: {}, read: [] });
 const DAY = 86400000;
 
@@ -78,8 +79,8 @@ const thing = (x: unknown) => !!x && typeof x === 'object' && !Array.isArray(x);
 function readProfile(text: string | null): Profile | null {
   try {
     const p = JSON.parse(text ?? '');
-    const lists = [p.read, p.met ?? [], p.closed ?? [], p.solo ?? [], p.kept ?? []];
-    return p.v === 1 && thing(p.proofs) && thing(p.drills ?? {}) && lists.every((l) => Array.isArray(l) && l.every((x) => typeof x === 'string')) ? p : null;
+    const lists = [p.read, p.met ?? [], p.closed ?? [], p.solo ?? [], p.kept ?? [], p.elsewhere ?? [], p.clean ?? []];
+    return p.v === 1 && thing(p.proofs) && thing(p.drills ?? {}) && (p.slips ?? []).every((x: Slip) => [x.topic, x.said, x.why].every((y) => typeof y === 'string')) && (p.rank === undefined || Number.isInteger(p.rank)) && lists.every((l) => Array.isArray(l) && l.every((x) => typeof x === 'string')) ? p : null;
   } catch { return null; }
 }
 /** Opens the record. A damaged one is never thrown away in silence: the copy from the last good start takes its place, and `damaged` holds the broken text. */

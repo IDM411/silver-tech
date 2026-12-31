@@ -16,8 +16,9 @@ const drawn = boughs.map((b, i) => {
   const s = (r: number) => { const p = at(a, r); return `${p.x.toFixed(1)} ${p.y.toFixed(1)}`; };
   return { ...b, leaves, d: `M${ROOT.x} ${ROOT.y - 20} C${ROOT.x} ${ROOT.y - 130} ${s(120)} ${s(225)} L${[300, 380, 460, 566].map(s).join(' L')}`, tag: { x: Math.min(W - 84, Math.max(84, at(a, 630).x)), y: at(a, 630).y - 34 * Math.abs(Math.cos(rad(a))) ** 3 } };
 });
-const SAYS: Record<Light, string> = { dark: 'Not met yet', bud: 'Tried. Not yet done without help', lit: 'Done without help', star: 'Still known a day or more later' };
-const MARK: Record<Light, string> = { dark: '', bud: '•', lit: '✓', star: '★' };
+const SAYS: Record<Light, string> = { dark: 'Not met yet', bud: 'Tried. Not yet done without help', lit: 'Done without help', new: 'Done without help somewhere new', star: 'Still known a day or more later' };
+const MARK: Record<Light, string> = { dark: '', bud: '•', lit: '✓', new: '◆', star: '★' };
+const LIT: Light[] = ['lit', 'new', 'star'];
 const pc = (p: { x: number; y: number }) => ({ left: `${(p.x / W) * 100}%`, top: `${(p.y / H) * 100}%` });
 
 export function Badge({ at: n }: { at: number }) {
@@ -31,8 +32,7 @@ export function Badge({ at: n }: { at: number }) {
 export function toNext(p: Profile) {
   const r = rankOf(p), n = r.next;
   if (!n) return 'This is the highest rank.';
-  const need = [r.solo < n.solo && `${n.solo - r.solo} more without help`, r.kept < n.kept && `${n.kept - r.kept} more that you still know a day later`].filter(Boolean);
-  return `For ${n.name}: ${need.join(', and ')}.`;
+  return `For ${n.name}: close ${n.cases - r.cases} more ${n.cases - r.cases === 1 ? 'case' : 'cases'}.`;
 }
 
 export function SkillTree() {
@@ -43,23 +43,23 @@ export function SkillTree() {
   const [id, setId] = useState(start.drill.id);
   const leaf = all.find((l) => l.drill.id === id)!, d = leaf.drill, is = lights.get(id)!, bough = boughs.find((b) => b.leaves.some((l) => l.drill.id === id))!;
   const home = homeOf(d), book = bookOf(home) ?? caseOf(home)!, when = profile.drills?.[id]?.due ?? 0, ready = when <= Date.now();
-  const count = (x: Light[]) => all.filter((l) => x.includes(lights.get(l.drill.id)!)).length, rank = rankOf(profile);
+  const count = (x: Light[]) => all.filter((l) => x.includes(lights.get(l.drill.id)!)).length, rank = rankOf(profile), clean = profile.clean?.length ?? 0;
   return (
     <section className="skilltree" aria-label="Skill tree">
-      <div className="rankbar"><Badge at={rank.at} /><div><h2>{rank.name}</h2><p>{toNext(profile)}</p></div>
-        <details><summary>All ranks</summary><p>Ranks are not bought with points. Only skills that you did without help count, and a rank once earned stays yours.</p><table><thead><tr><th>Rank</th><th>Done without help</th><th>Still known a day later</th></tr></thead><tbody>{RANKS.map((r, i) => <tr key={r.name} className={i === rank.at ? 'now' : ''}><th scope="row">{r.name}</th><td>{r.solo}</td><td>{r.kept}</td></tr>)}</tbody></table></details></div>
+      <div className="rankbar"><Badge at={rank.at} /><div><h2>{rank.name}</h2><p>{`${rank.cases} ${rank.cases === 1 ? 'case' : 'cases'} closed${clean ? `, ${clean} without a single report sent back` : ''}. ${toNext(profile)}`}</p></div>
+        <details><summary>All ranks</summary><p>A rank tells how many cases you have closed. It does not tell what you can do: that is what the skill tree below is for. A rank once earned stays yours.</p><table><thead><tr><th>Rank</th><th>Cases closed</th></tr></thead><tbody>{RANKS.map((r, i) => <tr key={r.name} className={i === rank.at ? 'now' : ''}><th scope="row">{r.name}</th><td>{r.cases}</td></tr>)}</tbody></table></details></div>
       <h2>Your skill tree</h2>
-      <p>{`${count(['lit', 'star'])} of ${all.length} skills are lit.`} Near the trunk are the first steps, and towards the tips the work gets harder. A leaf lights up when you do the skill without help: at the first try at the workbench, or from memory in practice.</p>
-      <ul className="key" aria-label="What the leaves mean">{(['dark', 'bud', 'lit', 'star'] as Light[]).map((x) => <li key={x}><i className={`leaf ${x}`} aria-hidden="true">{MARK[x]}</i>{SAYS[x]}</li>)}</ul>
+      <p>{`${count(LIT)} of ${all.length} skills are lit.`} Near the trunk are the first steps, and towards the tips the work gets harder. A leaf lights up when you do the skill without help: at the first try at the workbench, or from memory in practice.</p>
+      <ul className="key" aria-label="What the leaves mean">{(['dark', 'bud', 'lit', 'new', 'star'] as Light[]).map((x) => <li key={x}><i className={`leaf ${x}`} aria-hidden="true">{MARK[x]}</i>{SAYS[x]}</li>)}</ul>
       <div className="crown">
         <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
           {[236, 318, 400, 482].map((r) => <path key={r} d={`M${ROOT.x - r} ${ROOT.y} A${r} ${r} 0 0 1 ${ROOT.x + r} ${ROOT.y}`} className="ring" />)}
           <path className="trunk" d={`M${ROOT.x - 58} ${H} C${ROOT.x - 26} ${H - 40} ${ROOT.x - 24} ${ROOT.y - 90} ${ROOT.x - 10} ${ROOT.y - 150} L${ROOT.x + 10} ${ROOT.y - 150} C${ROOT.x + 24} ${ROOT.y - 90} ${ROOT.x + 26} ${H - 40} ${ROOT.x + 58} ${H}Z`} />
-          {drawn.map((b) => { const lit = b.leaves.filter((l) => ['lit', 'star'].includes(lights.get(l.drill.id)!)).length; return <g key={b.id}><path d={b.d} className="limb" /><path d={b.d} className="sap" pathLength={1} strokeDasharray={`${lit ? 0.3 + (0.7 * lit) / b.leaves.length : 0} 2`} />{b.leaves.map((l) => <path key={l.drill.id} className={`twig ${lights.get(l.drill.id)}`} d={`M${l.stem.x} ${l.stem.y} L${l.x} ${l.y}`} />)}</g>; })}
+          {drawn.map((b) => { const lit = b.leaves.filter((l) => LIT.includes(lights.get(l.drill.id)!)).length; return <g key={b.id}><path d={b.d} className="limb" /><path d={b.d} className="sap" pathLength={1} strokeDasharray={`${lit ? 0.3 + (0.7 * lit) / b.leaves.length : 0} 2`} />{b.leaves.map((l) => <path key={l.drill.id} className={`twig ${lights.get(l.drill.id)}`} d={`M${l.stem.x} ${l.stem.y} L${l.x} ${l.y}`} />)}</g>; })}
         </svg>
         {PARTS.map((n, i) => <span key={n} className="ringname" style={pc({ x: ROOT.x - 277 - i * 82, y: ROOT.y + 14 })}>{n}</span>)}
         {drawn.map((b) => <div className="bough" key={b.id} role="group" aria-label={b.name}>
-          <h3 style={pc(b.tag)}>{b.name}<small>{`${b.leaves.filter((l) => ['lit', 'star'].includes(lights.get(l.drill.id)!)).length} of ${b.leaves.length}`}</small></h3>
+          <h3 style={pc(b.tag)}>{b.name}<small>{`${b.leaves.filter((l) => LIT.includes(lights.get(l.drill.id)!)).length} of ${b.leaves.length}`}</small></h3>
           {b.leaves.map((l) => { const x = lights.get(l.drill.id)!; return <button key={l.drill.id} className={`leaf ${x}`} style={pc(l)} aria-pressed={id === l.drill.id} aria-label={`${l.drill.skill}. ${SAYS[x]}`} onClick={() => setId(l.drill.id)} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setId(l.drill.id); }}>{MARK[x]}</button>; })}
         </div>)}
       </div>

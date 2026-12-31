@@ -84,7 +84,10 @@ export function Path() {
   const stage = !closed.length ? 1 : alone < mine.length ? 2 : kept < mine.length ? 3 : 4;
   const at = (n: number) => (n < stage ? 'yes' : n === stage ? 'now' : 'no');
   return (
-    <><SkillTree /><div className="path paper">
+    <><SkillTree />
+      {!!profile.slips?.length && <div className="path paper slipsbox"><h2>Worth another look</h2><p>These answers were wrong, and each is a mistake that many people make. One goes away when you do its job right at the first try in practice.</p>
+        <dl className="how">{profile.slips.slice(-8).reverse().map((x) => <div key={x.topic + x.said}><dt>{`You said: ${x.said}`}</dt><dd>{x.why}</dd></div>)}</dl>{profile.slips.length > 8 && <p className="fine">{profile.slips.length - 8} older ones are not shown.</p>}<button onClick={() => go('library', 'practice')}>Go to practice</button></div>}
+      <div className="path paper">
       <h2>From beginner to professional</h2>
       <p>One case does not make a technician. A skill grows when you use it again with less help, and then in places you have not seen before.</p>
       <ol>
