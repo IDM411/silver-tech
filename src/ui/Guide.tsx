@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { ahead, chapters, current, isDone, reached, type Step } from '../guide';
 import { lessons } from '../curriculum/curriculum';
+import { pairs } from '../curriculum/practice';
 import { TOOLS, useGame, type Tool } from './ctx';
+import { Alike } from './Practice';
 import { sfx } from './sound';
 import { Words } from './Words';
 
@@ -75,6 +77,7 @@ function Body({ t }: { t: Step }) {
         </> : <div role="status">
           <p className="gdone">✓ Done. What that means:</p>
           <p className="gdo"><Words>{t.see!}</Words></p>
+          {t.pair && <Alike p={pairs.find((x) => x.id === t.pair)!} />}
           {t.ask && <Ask t={t} onRight={() => setRight(true)} />}
           <div className="row">
             {(!t.ask || right) && <button className="primary" onClick={() => seen([t.id])}>Next step</button>}
@@ -86,7 +89,7 @@ function Body({ t }: { t: Step }) {
   );
 }
 export function Guide({ news }: { news: string[] }) {
-  const { guide, setGuide } = useGame();
+  const { guide, setGuide, go } = useGame();
   const [folded, setFolded] = useState(false);
   const t = current(guide);
   const n = t ? chapters.findIndex((x) => x.steps.includes(t)) : -1;
@@ -99,7 +102,7 @@ export function Guide({ news }: { news: string[] }) {
       </div>
       {!folded && <>
         <div className="gbar" aria-hidden="true">{chapters.map((x, i) => <i key={x.title} className={i < n || !t ? 'full' : i === n ? 'now' : ''} />)}</div>
-        {t ? <Body key={t.id} t={t} /> : <><h2>You have finished the guide</h2><p>Look round as long as you like. The library is a good place to go next.</p></>}
+        {t ? <Body key={t.id} t={t} /> : <><h2>You have finished the guide</h2><p>Next, practise the commands with less help each time, so that they stay with you.</p><button className="primary" onClick={() => go('library', 'practice')}>Go to practice</button><p className="gwhy"><button className="link" onClick={() => go('library', 'path')}>See the path from beginner to professional</button></p></>}
         <div role="status">{news.map((x) => <p key={x} className="gnews">New in your notebook: <b>{x}</b></p>)}</div>
         <p className="fine"><button className="link" onClick={() => setGuide({ ...guide, on: false })}>Turn the guide off</button></p>
       </>}

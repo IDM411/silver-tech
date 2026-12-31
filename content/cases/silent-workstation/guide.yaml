@@ -243,6 +243,7 @@
         - [/dev/sdb, is the same drive as before]
       why: A drive is split into sections called partitions, like rooms in a house. You need to know which room holds what.
       done: [[drive.gpt]]
+      pair: mode-gpt
       see: "Two things matter. First, “Disklabel type: gpt”. GPT is the modern way to divide a drive, and Windows set up like this can only start through UEFI. Second, the small “EFI System” partition. It holds the files that start Windows."
       ask:
         q: The drive needs UEFI. What was the computer set to?
@@ -426,7 +427,7 @@
       title: Show somebody the evidence
       tool: people
       target: "who:falk present"
-      do: "Go back to Desmond Falk. Under “Put evidence to Desmond”, choose “Firmware event log” and click “Show it”."
+      do: "Go back to Desmond Falk. Under “Show Desmond something you found”, choose “Firmware event log” and click “Show it”."
       why: The log has a failed start on Friday at 07:09, when nobody was supposed to have touched the machine. People often remember more when they see a record.
       done: [[say.falk.attempt]]
       see: He did press the button, at about ten past eight. The computer wrote 07:09. That is the same hour's difference, and this time it comes from a person and not from the machine.
@@ -436,7 +437,7 @@
     - id: plan
       title: Why repair a copy?
       tool: bench
-      do: "You think there are two faults: the wrong boot mode and the missing BCD file. A diagnosis is only a guess until the repair works. So you will put your copy on a spare drive, repair that, and see whether it starts."
+      do: "You think there are two faults: the wrong boot mode and the missing BCD file. A diagnosis is only a guess until the repair works. So you will write your copy onto a spare drive, repair that, and see whether it starts. A copy on a second drive is called a clone."
       why: Repairing writes to a drive. The original is evidence, so it stays untouched.
       button: Let's try it
     - id: dockclone
@@ -459,6 +460,7 @@
         - [of=/dev/sdc, "copies to the spare drive"]
       why: "This is the same command in the other direction. Always read the “of=” part twice, because whatever is there gets overwritten."
       done: [[clone.written]]
+      pair: image-clone
       see: The spare is now a clone, an exact twin of the original with the same two faults.
     - id: fit
       title: Put the clone in the computer
@@ -485,6 +487,7 @@
       do: "Click “Power on” and read the screen."
       why: Change one thing, then test. If you change two things at once, you never learn which one mattered.
       done: [[boot.bcderror]]
+      pair: settings-bcd
       see: "A different message, and that is good news. The computer now finds the starting program. The program then looks for the BCD file, and the BCD file is missing. The first fault was hiding the second one."
     - id: stick
       title: Start the repair tools
@@ -566,7 +569,7 @@
         - [bcdboot, puts fresh start-up files in place and builds a new BCD]
         - ['C:\Windows', is where Windows itself is]
         - ["/s S:", is the start-up partition to repair]
-        - [/f UEFI, asks for the modern kind of start-up files]
+        - [/f UEFI, "asks for the modern kind of start-up files. It does not touch the settings that you changed earlier"]
       why: This replaces the missing list that says where Windows is.
       done: [[bcd.rebuilt]]
       see: "“Boot files successfully created.” That is what the tool claims. You still have to test it."
@@ -926,4 +929,4 @@
       why: A finding that cannot survive a question is not finished.
       stuck: ["Avoid answers that go further than the evidence, and answers that wave the question away. The careful one usually gives a fact and its limit."]
       done: [["phase:closed"]]
-      see: "Case closed. You found two faults, ruled out an accident, protected the evidence, repaired a copy and showed who was there. The library has two short questions on each subject. Try them while it is fresh."
+      see: "Case closed. You found two faults, ruled out an accident, protected the evidence, repaired a copy and showed who was there. Next, practise the commands without help, so that they stay with you."

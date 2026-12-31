@@ -1,0 +1,16 @@
+# Things that sound alike and are not the same.
+- id: settings-bcd
+  title: UEFI settings or boot configuration?
+  a: { name: UEFI settings, is: "Kept inside the computer. They decide how it looks for Windows. You change them on the Setup screen." }
+  b: { name: Boot configuration (BCD), is: "A file kept on the drive. It says where Windows is. You repair it with a command such as bcdboot." }
+  tip: The settings are how to look. The BCD is the map. You need both.
+- id: image-clone
+  title: Image or clone?
+  a: { name: Image, is: "A copy of a whole drive, kept in one file. Good for looking at and for storing safely." }
+  b: { name: Clone, is: "A copy of a whole drive, written onto a second drive. It can go into a computer and start it." }
+  tip: They hold the same contents. One is a file and the other is a real drive.
+- id: mode-gpt
+  title: UEFI or GPT?
+  a: { name: UEFI, is: "How the computer starts. It belongs to the computer." }
+  b: { name: GPT, is: "How the drive is divided into sections. It belongs to the drive." }
+  tip: They are partners. Windows on a GPT drive needs a computer that starts with UEFI.

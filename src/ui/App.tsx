@@ -96,7 +96,7 @@ export function App() {
   if (s.phase === 'briefing') return <Title intro onBegin={() => { act({ type: 'accept' }); go('desk'); }} levels={levels} setLevels={setLevels} />;
 
   const t = clockAt(c, s.minutes);
-  const ctx: Ctx = { c, s, act, tool, go, focus, profile, prove: (l, k) => setProfile((p) => prove(p, l, k, Date.now())), places, setPlaces, guide, setGuide, full: full ?? !guide.on, setFull, clock: `${t.day} ${t.time}` };
+  const ctx: Ctx = { c, s, act, tool, go, focus, profile, setProfile, prove: (l, k) => setProfile((p) => prove(p, l, k, Date.now())), places, setPlaces, guide, setGuide, full: full ?? !guide.on, setFull, clock: `${t.day} ${t.time}` };
   const View = { desk: Desk, case: CaseFile, people: People, bench: Bench, terminal: BenchTerminal, files: Files, board: Board, notebook: Notebook, library: Library, report: Report }[tool];
   return (
     <Game.Provider value={ctx}>

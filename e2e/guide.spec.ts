@@ -30,10 +30,10 @@ const BY_HAND: Record<string, (p: Page) => Promise<unknown>> = {
   },
   defend: async (p) => { await shot(p, 'g-lawyer'); for (const x of [/Every line has a number/, /It records a badge\./, /checked that the copy matches/]) await p.getByRole('button', { name: x }).click(); },
 };
-const SCAN = ['welcome', 'plug', 'symptom', 'bootpage', 'dd', 'listesp', 'note', 'documents', 'listvol', 'boardintro', 'tiessd', 'legacy1', 'who1', 'reportintro'];
+const SCAN = ['welcome', 'plug', 'symptom', 'bootpage', 'dd', 'listesp', 'note', 'documents', 'listvol', 'second', 'achterberg', 'confront', 'boardintro', 'tiessd', 'legacy1', 'who1', 'reportintro'];
 
 test('a beginner can finish the case by following the guide and nothing else', async ({ page: p }) => {
-  test.setTimeout(100_000);
+  test.setTimeout(150_000);
   const errors: string[] = []; p.on('pageerror', (e) => errors.push(e.message));
   await p.goto('/'); await p.getByRole('button', { name: 'Begin the investigation' }).click(); await p.getByRole('button', { name: 'Take the case' }).click();
   const g = p.getByRole('complementary', { name: 'Your guide' });
@@ -80,11 +80,24 @@ test('a beginner can finish the case by following the guide and nothing else', a
       if (SCAN.includes(t.id)) { await accessible(p, `${t.id} answered`); await shot(p, `g-${t.id}-ask`); }
       await g.locator('.gask').getByRole('button', { name: right.text, exact: true }).click();
     }
+    if (['second', 'confront'].includes(t.id)) { await accessible(p, `${t.id} done`); await shot(p, `g-${t.id}-done`); }
     await g.getByRole('button', { name: 'Next step' }).click();
   }
   expect(await p.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches)).toBe(true);
   await expect(g.getByRole('heading', { name: 'You have finished the guide' })).toBeVisible();
   await expect(p.getByRole('heading', { name: 'Case 001 is closed' })).toBeVisible();
+  // On to practice: the line is shown, then partly hidden, then gone.
+  await g.getByRole('button', { name: 'Go to practice' }).click(); await accessible(p, 'practice'); await shot(p, 'p-start'); await p.getByRole('button', { name: 'Start a round' }).click();
+  const job = p.getByRole('region', { name: 'Practice job' }), drills = parse(readFileSync('content/curriculum/drills.yaml', 'utf8')) as { job: string; show?: string }[];
+  const type = async (line: string) => { await job.getByRole('textbox').fill(line); await job.getByRole('button', { name: 'Check' }).click(); };
+  await accessible(p, 'practice job'); await shot(p, 'p-job'); await type('smartctl'); await expect(job).toContainText('Not yet.'); await type('smartctl -a /dev/sdc'); await expect(job).toContainText('That works.'); await shot(p, 'p-right'); await job.getByRole('button', { name: 'Next' }).click();
+  for (let i = 0; i < 30 && await job.count(); i++) {
+    const text = await job.locator('h2').textContent(), x = drills.find((y) => y.job === text)!;
+    if (i === 6) await shot(p, 'p-gap'); await type(x.show!); await expect(job).toContainText('That works.'); await job.getByRole('button', { name: 'Next' }).click();
+  }
+  await expect(p.getByText('Round finished.')).toBeVisible(); await expect(p.getByText('Done from memory')).toHaveCount(4); await accessible(p, 'round finished'); await shot(p, 'p-end');
+  await p.getByRole('button', { name: 'Your path' }).click(); await expect(p.getByText('4 of 13 skills done from memory.')).toBeVisible(); await accessible(p, 'path'); await shot(p, 'p-path');
+  await p.getByRole('button', { name: 'Plain words' }).click(); await accessible(p, 'words'); await shot(p, 'p-words');
   expect(errors).toEqual([]);
 });
 

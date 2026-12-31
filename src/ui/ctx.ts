@@ -13,7 +13,7 @@ export const TOOLS: { id: Tool; name: string; hint: string }[] = [
   { id: 'files', name: 'File explorer', hint: 'Read what was recovered' },
   { id: 'board', name: 'Evidence board', hint: 'Tie evidence to theories' },
   { id: 'notebook', name: 'Notebook', hint: 'Discoveries and notes' },
-  { id: 'library', name: 'Library', hint: 'Look something up' },
+  { id: 'library', name: 'Library', hint: 'Practise and look things up' },
   { id: 'report', name: 'Report', hint: 'State and defend your findings' },
 ];
 export type Places = Record<string, { x: number; y: number }>;
@@ -27,6 +27,7 @@ export interface Ctx {
   go: (t: Tool, focus?: string) => void;
   focus: string | null;
   profile: Profile;
+  setProfile: (p: Profile) => void;
   prove: (lesson: string, kind: Proof) => void;
   places: Places;
   setPlaces: (p: Places) => void;

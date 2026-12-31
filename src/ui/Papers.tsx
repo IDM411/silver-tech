@@ -135,8 +135,8 @@ function Closed() {
           <li>You ruled out {out} of {wrong} false theories.</li>
         </ul>
         <h2>Before you forget</h2>
-        <p>The library has two questions on each subject you used. A third opens a day after you answer them, to see what has stayed with you.</p>
-        <button className="primary" onClick={() => go('library')}>Open the library</button>
+        <p>You will not remember those commands from typing them once. Practise them now with less help each time. It takes a few minutes.</p>
+        <div className="row"><button className="primary" onClick={() => go('library', 'practice')}>Practise what you used</button><button onClick={() => go('library', 'path')}>See your path</button></div>
       </aside>
     </div>
   );

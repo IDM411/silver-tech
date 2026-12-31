@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { met } from '../engine/engine';
 import type { CharacterDef } from '../engine/types';
 import { useGame } from './ctx';
@@ -28,32 +28,33 @@ export function People() {
   const { c, s, act } = useGame();
   const [who, setWho] = useState(c.characters[0].id);
   const [show, setShow] = useState('');
-  const box = useRef<HTMLDivElement>(null);
   const p = c.characters.find((x) => x.id === who)!;
+  const name = p.name.split(' ')[0];
   const talk = s.transcript[who] ?? [];
-  useEffect(() => { box.current?.scrollTo(0, box.current.scrollHeight); }, [talk.length, who]);
+  const asked = (x: CharacterDef, id: string) => s.asked.includes(`${x.id}.${id}`);
+  const open = (x: CharacterDef) => x.topics.filter((t) => met(c, s, t.needs));
+  // Everything they were shown, with what they said to it, newest first.
+  const shown = talk.flatMap((t, i) => (t.who === 'you' && !p.topics.some((x) => x.ask === t.text) ? [{ i, you: t.text, them: talk[i + 1]?.text }] : [])).reverse();
+  /** What an answer put in the notebook, in one plain sentence. */
+  const gist = (gives?: string[]) => c.evidence.filter((e) => e.kind === 'claim' && s.evidence.includes(e.id) && e.when.some((o) => gives?.includes(o)));
   return (
     <div className="people">
       <h1>Interview room</h1>
-      <div className="faces" role="group" aria-label="Witnesses">{c.characters.map((x) => <button key={x.id} data-g={`who:${x.id}`} aria-pressed={x.id === who} onClick={() => { setWho(x.id); setShow(''); }}><Portrait p={x} /><span>{x.name}<small>{x.role}</small></span></button>)}</div>
-      <div className="talkgrid">
-        <section className="paper transcript">
-          <p className="look">{p.look}</p>
-          <div ref={box} className="said" role="log" aria-label={`Conversation with ${p.name}`} tabIndex={0}>
-            <p className="them">{p.greeting}</p>
-            {talk.map((t, i) => <p key={i} className={t.who}>{t.text}</p>)}
-          </div>
-        </section>
-        <section className="asks">
-          <h2>Ask</h2>
-          {p.topics.filter((t) => met(c, s, t.needs)).map((t) => <button key={t.id} data-g={s.asked.includes(`${who}.${t.id}`) ? undefined : `ask:${who}.${t.id}`} className={s.asked.includes(`${who}.${t.id}`) ? 'was' : ''} onClick={() => act({ type: 'ask', who, topic: t.id })}>{t.ask}</button>)}
-          <h2>Put evidence to {p.name.split(' ')[0]}</h2>
-          {s.evidence.length ? <form className="row" data-g="present" onSubmit={(e) => { e.preventDefault(); if (show) act({ type: 'present', who, evidence: show }); }}>
-            <label className="sr" htmlFor="show">Evidence</label>
-            <select id="show" value={show} onChange={(e) => setShow(e.target.value)}><option value="">Choose an item</option><EvidenceOptions c={c} s={s} /></select>
-            <button disabled={!show}>Show it</button></form> : <p>You have nothing to show yet.</p>}
-        </section>
-      </div>
+      <div className="faces" role="group" aria-label="Witnesses">{c.characters.map((x) => { const all = open(x), done = all.filter((t) => asked(x, t.id)).length; return <button key={x.id} data-g={`who:${x.id}`} aria-pressed={x.id === who} onClick={() => { setWho(x.id); setShow(''); }}><Portrait p={x} /><span>{x.name}<small>{done === all.length ? '✓ All questions asked' : done ? `${done} of ${all.length} asked` : 'Not questioned yet'}</small></span></button>; })}</div>
+      <section className="paper interview" aria-label={`Talking to ${p.name}`} key={who}>
+        <div className="meet"><Portrait p={p} /><div><h2>{p.name}</h2><p className="role">{p.role}</p><p>{p.who}</p><p className="look">{p.look}</p></div></div>
+        <p className="speech">{p.greeting}</p>
+        <h3>Ask {name}</h3>
+        <ul className="asks">{open(p).map((t) => { const g = gist(t.gives); return <li key={t.id}>{asked(p, t.id)
+          ? <div role="status"><p className="you"><span aria-hidden="true">✓ </span>{t.ask}</p><p className="speech">{t.say}</p>{g.map((e) => <p key={e.id} className="gist"><b>In your notes:</b> {e.text}</p>)}</div>
+          : <button data-g={`ask:${who}.${t.id}`} onClick={() => act({ type: 'ask', who, topic: t.id })}>{t.ask}</button>}</li>; })}</ul>
+        <h3>Show {name} something you found</h3>
+        {s.evidence.length ? <><p className="fine">People sometimes remember more when they see a record.</p><form className="row" data-g="present" onSubmit={(e) => { e.preventDefault(); if (show) act({ type: 'present', who, evidence: show }); }}>
+          <label className="sr" htmlFor="show">Evidence</label>
+          <select id="show" value={show} onChange={(e) => setShow(e.target.value)}><option value="">Choose an item</option><EvidenceOptions c={c} s={s} /></select>
+          <button disabled={!show}>Show it</button></form></> : <p className="fine">You have nothing to show yet.</p>}
+        <div role="log" aria-label={`What ${name} said about your evidence`}>{shown.map((x) => <div key={x.i} className="reply"><p className="you">{x.you}</p><p className="speech">{x.them}</p></div>)}</div>
+      </section>
     </div>
   );
 }

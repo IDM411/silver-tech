@@ -1,0 +1,149 @@
+# Practice jobs. Each sets a skill from a case in a new setting. `accept` is a pattern for the whole line; every pattern must match.
+# `gap` is the same line with the important parts missing. `traps` answer a likely mistake.
+- id: smart
+  skill: Ask a drive about its health
+  lesson: drivehealth
+  unlock: [smart.health]
+  job: "A friend's laptop is slow, and you suspect its drive. You have connected it, and it is called /dev/sdc. Ask it for its whole health record."
+  show: smartctl -a /dev/sdc
+  gap: "smartctl ___ /dev/___"
+  accept: ['^(sudo )?smartctl( |$)', ' (-a|--all|-x)( |$)', ' /dev/sdc( |$)', '^((sudo )?\S+)( \S+){2}$']
+  parts: [[smartctl, "talks to the drive's own health record, which is called SMART"], ["-a", "means all of it"], [/dev/sdc, is the drive]]
+  hint: "The tool's name is SMART with “ctl” on the end, short for control."
+- id: parts
+  skill: See how a drive is divided
+  lesson: partitions
+  unlock: [drive.gpt]
+  job: "You are handed an unknown drive, /dev/sdc. List its partitions without changing anything."
+  show: fdisk -l /dev/sdc
+  gap: "fdisk ___ /dev/___"
+  accept: ['^(sudo )?fdisk (-l|--list) /dev/sdc$']
+  traps:
+    - { match: '^(sudo )?fdisk /dev/sdc$', note: "Careful. Without -l, fdisk opens the drive for editing. The -l only lists." }
+  parts: [[fdisk, shows and edits how a drive is divided], ["-l", "means list, so it only looks"], [/dev/sdc, is the drive]]
+  hint: "The -l matters. It means list."
+- id: image
+  skill: Copy a whole drive into a file
+  lesson: handling
+  unlock: [image.made]
+  job: "Before you try to rescue files from /dev/sdc, copy the whole drive into a file called rescue.img, in blocks of 4M."
+  show: dd if=/dev/sdc of=rescue.img bs=4M
+  gap: "dd if=___ of=___ bs=___"
+  accept: ['^(sudo )?dd ', ' if=/dev/sdc( |$)', ' of=(\./)?rescue\.img( |$)', ' bs=4M( |$)', '^(sudo )?dd( (if|of|bs|status|conv)=\S+)+$']
+  traps:
+    - { match: ' if=(\./)?rescue\.img .*of=/dev/sdc|of=/dev/sdc.* if=(\./)?rescue\.img', note: "Stop. That copies the other way round and would write over the drive you want to rescue. “if” is where it comes from, and “of” is where it goes." }
+    - { match: '^(sudo )?dd if=/dev/sdc of=(\./)?rescue\.img$', note: "That would work, but slowly. Add the block size, which is the bs= part." }
+  parts: [["if=", "input file: where it comes from"], ["of=", "output file: where it goes"], ["bs=4M", "block size: how much to copy at a time"]]
+  hint: "if is the input and of is the output."
+- id: hash
+  skill: Prove that two things are identical
+  lesson: handling
+  unlock: [image.verified]
+  job: "Show that rescue.img is an exact copy of /dev/sdc, by making a fingerprint of both in one line."
+  show: sha256sum /dev/sdc rescue.img
+  gap: "sha256sum ___ ___"
+  accept: ['^(sudo )?sha256sum ', ' /dev/sdc( |$)', ' (\./)?rescue\.img( |$)', '^(sudo )?sha256sum \S+ \S+$']
+  parts: [[sha256sum, makes a SHA-256 fingerprint of each thing you name], [/dev/sdc, is the original], [rescue.img, is the copy]]
+  hint: "The method is SHA-256, and the command is that name with “sum” on the end."
+- id: mount
+  skill: Open a partition without changing it
+  lesson: handling
+  unlock: [esp.listed]
+  job: "Open the first partition of /dev/sdc in the folder /mnt/usb, so that nothing on it can be changed."
+  show: mount -o ro /dev/sdc1 /mnt/usb
+  gap: "mount -o ___ /dev/___ /mnt/___"
+  accept: ['^(sudo )?mount ', ' (-o ro|-r|--read-only)( |$)', ' /dev/sdc1 /mnt/usb/?( |$)', '^(sudo )?mount( -o ro| -r| --read-only)? /dev/sdc1 /mnt/usb/?( -o ro| -r| --read-only)?$']
+  traps:
+    - { match: '^(sudo )?mount /dev/sdc1 /mnt/usb/?$', note: "That opens it, but it lets files be changed. Add the part that means read only." }
+    - { match: ' /dev/sdc ', note: "You named the whole drive. The first partition has a number on the end." }
+  parts: [[mount, opens a partition in a folder], ["-o ro", "is the option for read only"], [/dev/sdc1, is partition 1 of the drive sdc], [/mnt/usb, is the folder where its files appear]]
+  hint: "ro is short for read only."
+- id: list
+  skill: See what is in a folder
+  lesson: bootchain
+  unlock: [esp.listed]
+  job: "List what is in the folder /mnt/usb, with sizes and dates."
+  show: ls -l /mnt/usb
+  gap: "ls ___ /mnt/___"
+  accept: ['^ls -[a-zA-Z]*l[a-zA-Z]* /mnt/usb/?$']
+  traps:
+    - { match: '^ls /mnt/usb/?$', note: "That shows the names only. Add the option that gives the long version." }
+  parts: [[ls, is short for list], ["-l", "means the long version, with sizes and dates"], [/mnt/usb, is the folder]]
+  hint: "The command is the word list with letters missing."
+- id: volumes
+  skill: Find a partition from Windows
+  lesson: partitions
+  unlock: [bcd.rebuilt]
+  prompt: "DISKPART>"
+  any: true
+  job: "You are in Windows' recovery tools, inside diskpart. Show every volume, so that you can find the small start-up partition."
+  show: list volume
+  gap: "list ___"
+  accept: ['^lis(t)? vol(u|um|ume)?$']
+  traps:
+    - { match: '^lis(t)? (dis|par)', note: "That lists something else. You want the volumes." }
+  parts: [[list, shows a list of things], [volume, "is a section of a drive that can hold files"]]
+  hint: "Diskpart uses plain words: say what to do, then what to do it to."
+- id: letter
+  skill: Give a partition a letter
+  lesson: partitions
+  unlock: [bcd.rebuilt]
+  prompt: "DISKPART>"
+  any: true
+  job: "You have selected the start-up partition in diskpart. Give it the letter T."
+  show: assign letter=T
+  gap: "assign ___=___"
+  accept: ['^assign letter ?= ?t:?$']
+  parts: [[assign, gives something to the selected volume], [letter=T, "is the letter to give it"]]
+  hint: "You are assigning a letter."
+- id: bootfiles
+  skill: Rebuild the start-up files of Windows
+  lesson: bootchain
+  unlock: [bcd.rebuilt]
+  prompt: 'X:\Sources>'
+  any: true
+  job: 'Another computer says that its boot configuration is missing. Windows is in D:\Windows, and the start-up partition has the letter T. Rebuild its start-up files for UEFI.'
+  show: 'bcdboot D:\Windows /s T: /f UEFI'
+  gap: 'bcdboot ___ /s ___ /f ___'
+  accept: ['^bcdboot(\.exe)? d:\\windows\\? ', ' /s t:( |$)', ' /f uefi( |$)', '^\S+ \S+( /s t:| /f uefi){2}$']
+  traps:
+    - { match: '^bcdboot(\.exe)? t:', note: "First comes the place where Windows is. The start-up partition goes after /s." }
+  parts: [[bcdboot, rebuilds the boot files and the BCD], ['D:\Windows', is where Windows is], ["/s T:", "is the start-up partition, also called the system partition"], [/f UEFI, chooses files for a computer that starts the modern way]]
+  hint: "The name joins BCD, the missing list, and boot."
+
+- id: which-config
+  skill: Tell the settings from the BCD file
+  lesson: bootchain
+  unlock: [boot.bcderror]
+  job: "A computer reaches the Windows starting program. Then it says that its Boot Configuration Data is missing. What needs repairing?"
+  options:
+    - { text: "The BCD file on the drive", ok: true, note: "Yes. Boot Configuration Data is the BCD file. The settings must be right already, because the starting program was found." }
+    - { text: "The UEFI settings in the computer", note: "Those decide how the computer looks for the starting program. It was found, so they are doing their job." }
+    - { text: "The Windows desktop settings", note: "Windows has not started yet, so its own settings cannot matter." }
+- id: which-place
+  skill: Know where a setting is kept
+  lesson: uefi
+  unlock: [boot.restored]
+  job: "A computer worked yesterday. Today it says “No bootable device found”. The drive is healthy and nothing on it has changed. Where do you look first?"
+  options:
+    - { text: "In the computer's own settings, at the boot mode and boot order", ok: true, note: "Yes. If the drive is the same, look at how the computer is searching it." }
+    - { text: "In the BCD file", note: "The computer has not got that far. This message comes before anything on the drive is started." }
+    - { text: "Nowhere. Replace the drive", note: "The drive is healthy. You would spend money and still have the fault." }
+- id: which-copy
+  skill: Choose between an image and a clone
+  lesson: handling
+  unlock: [clone.written]
+  job: "You want to test a repair in the real computer, without touching the original drive. What do you need?"
+  options:
+    - { text: "An image, which is a copy kept in a file", note: "An image is good for looking and for storing. A computer cannot normally start from a file sitting in a folder." }
+    - { text: "A clone, which is a copy written onto a second drive", ok: true, note: "Yes. A clone is a real drive, so it can go into the computer and start it." }
+    - { text: "A copy of the documents folder", note: "That holds only the person's files. It has nothing that starts Windows." }
+- id: one-change
+  skill: Work on one fault at a time
+  lesson: bootchain
+  unlock: [boot.restored]
+  job: "You repair something, and the computer now shows a different error. What does that most likely mean?"
+  options:
+    - { text: "The repair failed, so undo it", note: "If it had made no difference, you would expect the same message." }
+    - { text: "It got further, and a second fault is showing", ok: true, note: "Yes. A new message is often progress. Read it as a new question." }
+    - { text: "The computer is beyond repair", note: "It is telling you more than it did before. That is good news." }

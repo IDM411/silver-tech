@@ -29,7 +29,7 @@ Steps 2 to 6 can happen in any order.
 | Evidence board | With the guide on: answer one plain question at a time. Without it, or by choice: pin theories on cork and tie evidence as supporting or contradicting |
 | Notebook | Review automatic discoveries and write private notes |
 | Case notes | Open from any screen as a small pop-up: who each person is, what they said, when they came and went, and all the evidence |
-| Library | Read lessons and take checks |
+| Library | Practise skills, see the path ahead, read lessons and take checks |
 | Report | State conclusions, cite evidence and answer a challenge |
 
 The network laboratory, packet analyser and security operations centre arrive with the cases that need them. They do not appear on the desk as empty rooms.
@@ -74,6 +74,22 @@ The guide is a panel beside every tool. It exists because the first player, a be
 - One step never asks for more than one idea. On the evidence board each step is one everyday yes or no question: the player picks the proof from three, answers, and reads the answer with its proof. A wrong answer in this view is explained and not counted. The report works the same way: seven plain questions, one at a time, each with a short choice of proof and a check before moving on. The full report, in technical words, is one click away, and it is what players see without the guide. Two earlier versions of the board used cork, with menus and threads, and the first player got lost in both.
 - Longer steps show a list of what is done and what is left. The report is written one section at a time, and sections that come back are listed with what they need.
 - The guide only reads the state of the game, so a player can wander off, turn it off or come back at any time.
+
+## Practice
+
+One case shows a command once, and nobody remembers a command from that. The library has a practice section with 13 jobs: nine commands and four choices. Each sets a skill from the case in a new situation.
+
+- Help is taken away: the whole line, then part of it, then nothing.
+- A skill done from memory comes back after 1 day, 3 days, a week and 3 weeks. Forgetting it brings the help back.
+- Other correct ways of typing a line are accepted. A dangerous mistake, such as copying in the wrong direction, gets its own explanation.
+- A skill appears once the player has met it in the case. Progress is kept in the browser with the competence record, apart from any one save.
+- “Your path” shows where the player is between a guided case and professional work. It says plainly which parts are not built.
+
+Terms that sound alike, such as UEFI settings and boot configuration, are explained side by side at the step where they meet and again in the library.
+
+## Interviews
+
+The player talks to one person at a time. Each answer opens under its question, with what it added to the notebook. The first version kept the questions and the answers in separate boxes, and the first player disliked it.
 
 ## Sound
 

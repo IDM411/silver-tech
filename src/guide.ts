@@ -27,6 +27,8 @@ export interface Step {
   part?: { id: string; choose: string; proof: string; offer: string[]; wrong: string; answer: string };
   ask?: { q: string; options: { text: string; ok?: boolean; note: string }[] };
   lesson?: string;
+  /** Two things that sound alike, explained side by side with the result. */
+  pair?: string;
 }
 export const chapters = data as { title: string; steps: Step[] }[];
 export const steps = chapters.flatMap((c) => c.steps);
