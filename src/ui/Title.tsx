@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { books, type Reading } from '../books';
 import { cases } from '../cases';
 import type { CaseDef, Difficulty } from '../engine/types';
 import type { Saved } from './App';
@@ -14,13 +15,14 @@ const LEVELS: { id: Difficulty; name: string; text: string }[] = [
 ];
 type Props = { levels: Levels; setLevels: (l: Levels) => void } & (
   | { intro: CaseDef; onBegin: () => void }
-  | { intro?: undefined; saves: Record<string, Saved>; picked: string; onPick: (id: string) => void; onContinue: (id: string) => void; onNew: (id: string, d: Difficulty) => void; onImport: (t: string) => boolean });
+  | { intro?: undefined; saves: Record<string, Saved>; picked: string; readings: Record<string, Reading>; onRead: (id: string, again?: boolean) => void; onStudy: (what: string) => void; onContinue: (id: string) => void; onNew: (id: string, d: Difficulty) => void; onImport: (t: string) => boolean });
 
 export function Title(p: Props) {
   const [level, setLevel] = useState<Difficulty>('apprentice');
   const [code, setCode] = useState('');
   const [bad, setBad] = useState(false);
-  const [sure, setSure] = useState(false);
+  const [over, setOver] = useState<string | null>(null);
+  const [again, setAgain] = useState('');
   const [line, setLine] = useState(0);
   useEffect(() => {
     if (!p.intro) return;
@@ -43,33 +45,41 @@ export function Title(p: Props) {
       </main>
     );
   }
-  // The case picked last, or else the first that is not closed.
-  const c = cases.find((x) => x.id === p.picked) ?? cases.find((x) => p.saves[x.id]?.game.phase !== 'closed') ?? cases[0];
-  const saved = p.saves[c.id]?.game;
-  const state = (id: string) => { const g = p.saves[id]?.game; return !g ? 'New' : g.phase === 'closed' ? 'Closed' : 'In progress'; };
+  const state = (id: string) => { const g = p.saves[id]?.game, r = p.readings[id]; return !g && !r ? 'New' : g?.phase === 'closed' || r?.closed ? 'Closed' : 'Open'; };
+  const shelf = [...cases, ...books].map((x) => ({ id: x.id, number: x.number, title: x.title, teaser: x.teaser, state: state(x.id) }));
+  const isCase = (id: string) => cases.some((x) => x.id === id);
+  const open = (id: string) => { if (!isCase(id)) p.onRead(id); else if (p.saves[id]) p.onContinue(id); else p.onNew(id, level); };
+  // The book touched last, or else the first that is not closed.
+  const c = shelf.find((x) => x.id === (over ?? p.picked)) ?? shelf.find((x) => x.state !== 'Closed') ?? shelf[0];
+  const begun = shelf.filter((x) => x.state !== 'New');
+  const chosen = begun.find((x) => x.id === again);
   return (
     <main className="title">
       <Scene />
-      <div className="plate">
+      <div className="plate wide">
         <h1>The Digital Detective</h1>
-        <div className="shelf" role="group" aria-label="Cases">{cases.map((x) => <button key={x.id} aria-pressed={x.id === c.id} onClick={() => { p.onPick(x.id); setSure(false); }}><small>Case {x.number}. {state(x.id)}</small><b>{x.title}</b></button>)}</div>
-        <p className="lede">{c.teaser}</p>
-        {saved && (
-          <p className="resume"><button className="primary" onClick={() => p.onContinue(c.id)}>Continue the case</button>
-            <span>{saved.phase === 'closed' ? 'Closed' : `${saved.evidence.length} items in the notebook`}, {LEVELS.find((l) => l.id === saved.difficulty)!.name}</span></p>
-        )}
-        <fieldset>
-          <legend>{saved ? 'Or begin again as' : 'Begin as'}</legend>
-          {LEVELS.map((l) => (
-            <label key={l.id} className={level === l.id ? 'on' : ''}>
-              <input type="radio" name="level" checked={level === l.id} onChange={() => setLevel(l.id)} />
-              <span><b>{l.name}</b>{l.text}</span>
-            </label>
-          ))}
-        </fieldset>
-        {saved && !sure
-          ? <button onClick={() => setSure(true)}>Begin a new investigation</button>
-          : <button className={saved ? 'danger' : 'primary'} onClick={() => p.onNew(c.id, level)}>{saved ? 'Discard the old one and begin' : 'Begin the investigation'}</button>}
+        <p className="lede">Take a book from the shelf and its case begins. New to computers? Start with 001.</p>
+        <div className="shelf" role="group" aria-label="Cases" onPointerLeave={() => setOver(null)}>{shelf.map((x, i) => <button key={x.id} className={`vol v${i % 5} h${i % 3} ${x.state.toLowerCase()}`} aria-describedby="teaser" onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOver(x.id); }} onFocus={() => setOver(x.id)} onClick={() => open(x.id)}><small>{x.number}</small><b>{x.title}</b><i>{x.state}</i></button>)}</div>
+        <p id="teaser" className="teaser"><b>{`${c.number}. ${c.title}.`}</b> {c.teaser}</p>
+        <div className="row">{c.state === 'Open' && <button className="primary" onClick={() => open(c.id)}>Continue the case</button>}<button onClick={() => p.onStudy('practice')}>Practice</button><button onClick={() => p.onStudy('path')}>Your path</button><button onClick={() => p.onStudy('handbook')}>Handbook</button><SoundControls levels={p.levels} setLevels={p.setLevels} /></div>
+        <details>
+          <summary>How much help do you want?</summary>
+          <fieldset>
+            <legend>For Cases 001 and 002, when you begin them</legend>
+            {LEVELS.map((l) => (
+              <label key={l.id} className={level === l.id ? 'on' : ''}>
+                <input type="radio" name="level" checked={level === l.id} onChange={() => setLevel(l.id)} />
+                <span><b>{l.name}</b>{l.text}</span>
+              </label>
+            ))}
+          </fieldset>
+        </details>
+        {begun.length > 0 && <details>
+          <summary>Start a book again</summary>
+          <label htmlFor="again">Which one?</label>
+          <select id="again" value={again} onChange={(e) => setAgain(e.target.value)}><option value="">Choose a book</option>{begun.map((x) => <option key={x.id} value={x.id}>{`${x.number}. ${x.title}`}</option>)}</select>
+          {chosen && <p>You will lose your place in this book. What you have practised is kept. <button className="danger" onClick={() => (isCase(chosen.id) ? p.onNew(chosen.id, level) : p.onRead(chosen.id, true))}>Begin it again</button></p>}
+        </details>}
         <details>
           <summary>Load a save code</summary>
           <label htmlFor="code">Paste the code from another browser</label>
@@ -77,8 +87,7 @@ export function Title(p: Props) {
           <button onClick={() => { let t = ''; try { t = new TextDecoder().decode(Uint8Array.from(atob(code.trim()), (x) => x.charCodeAt(0))); } catch { /* reported below */ } if (!p.onImport(t)) setBad(true); }}>Load</button>
           {bad && <p role="alert">That code is damaged or belongs to another version.</p>}
         </details>
-        <p className="fine">{c.length}. You can stop at any time. Progress is saved in this browser.</p>
-        <SoundControls levels={p.levels} setLevels={p.setLevels} />
+        <p className="fine">Cases 001 and 002 are long, with a whole office to search. The others are shorter. You can stop at any time. Progress is saved in this browser.</p>
       </div>
     </main>
   );

@@ -66,3 +66,11 @@ Together the two cases touch 24 of the 63 objectives in part. None is fully cove
 
 - [Core 1 objectives, document version 4.0](https://lecbyo.files.cmp.optimizely.com/download/34be017cb73211ef8985a6f347fbf652)
 - [Core 2 objectives, document version 4.0](https://lecbyo.files.cmp.optimizely.com/download/cefedfb2b8a511ef809306d06d323538)
+
+## Cases 003 to 016
+
+Each of the 63 A+ objectives has one chapter in one of these books, one job and one page in the handbook. `tests/books.test.ts` checks this. The handbook was compared with the published objectives by hand and by a word search. An expert has not reviewed it.
+
+The strict states above (planned, partial, covered) are still worked out from the lessons alone. A chapter does not make an objective “covered”.
+
+Everything is in `content/books/` as plain text: `stories-*.txt`, `jobs-*.txt` and `cards-*.txt`. The form is described at the top of each file.

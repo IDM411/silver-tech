@@ -42,6 +42,8 @@ export interface Ctx {
   clock: string;
   guide: GuideState;
   setGuide: (g: GuideState) => void;
+  /** Opened from the shelf, with no case on the desk. */
+  shelf?: boolean;
   /** Whether the board and the report are shown whole, or as one question at a time. */
   full: boolean;
   setFull: (on: boolean) => void;

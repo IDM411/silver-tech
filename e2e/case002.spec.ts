@@ -14,7 +14,7 @@ const accessible = async (p: Page, where: string) => {
   const r = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).exclude('.react-flow__attribution').analyze();
   expect.soft(r.violations.map((v) => `${where}: ${v.id} ${v.nodes.slice(0, 3).map((n) => `${n.target} ${n.any[0]?.message ?? ''}`).join(' | ')}`)).toEqual([]);
 };
-const begin = async (p: Page) => { await p.goto('/'); await p.getByRole('button', { name: /The Second Doorman/ }).click(); await p.getByRole('button', { name: 'Begin the investigation' }).click(); await p.getByRole('button', { name: 'Take the case' }).click(); };
+const begin = async (p: Page) => { await p.goto('/'); await p.getByRole('button', { name: /The Second Doorman/ }).click(); await p.getByRole('button', { name: 'Take the case' }).click(); };
 const phone = async (p: Page, n: string) => { const was = p.viewportSize()!; await p.setViewportSize({ width: 375, height: 760 }); await p.waitForTimeout(250); await shot(p, n); expect(await p.evaluate(() => document.documentElement.scrollWidth), n).toBeLessThanOrEqual(375); await p.setViewportSize(was); };
 const SCAN = ['welcome', 'warn', 'frontcfg', 'backcfg', 'arp', 'switch', 'box', 'still', 'fixed', 'papers', 'confront', 't-rogue1'];
 
@@ -58,8 +58,8 @@ test('a beginner can finish Case 002 by following the guide and nothing else', a
 
 test('each case keeps its own save, and the old single save becomes Case 001', async ({ page: p }) => {
   await begin(p); await p.getByRole('navigation', { name: 'Tools' }).getByRole('button', { name: 'Interview room' }).click(); await p.getByRole('button', { name: 'When did the trouble begin?' }).click();
-  await p.goto('/'); await expect(p.getByRole('button', { name: /The Second Doorman/ })).toContainText('In progress'); await expect(p.getByRole('button', { name: /The Silent Workstation/ })).toContainText('New');
-  await p.getByRole('button', { name: /The Silent Workstation/ }).click(); await p.getByRole('button', { name: 'Begin the investigation' }).click(); await p.getByRole('button', { name: 'Take the case' }).click();
+  await p.goto('/'); await expect(p.getByRole('button', { name: /The Second Doorman/ })).toContainText('Open'); await expect(p.getByRole('button', { name: /The Silent Workstation/ })).toContainText('New');
+  await p.getByRole('button', { name: /The Silent Workstation/ }).click(); await p.getByRole('button', { name: 'Take the case' }).click();
   await p.getByRole('navigation', { name: 'Tools' }).getByRole('button', { name: 'Interview room' }).click(); await expect(p.getByRole('button', { name: /Desmond Falk/ })).toBeVisible();
   // Put the save back where the older version kept it, without the parts it did not have.
   await p.evaluate(() => {
@@ -68,7 +68,7 @@ test('each case keeps its own save, and the old single save becomes Case 001', a
   });
   await p.goto('/'); await expect(p.getByRole('button', { name: /The Silent Workstation/ })).toContainText('Closed'); await expect(p.getByRole('button', { name: /The Second Doorman/ })).toContainText('New');
   // Case 002 is next, and practice from Case 001 is still there.
-  await expect(p.getByRole('button', { name: /The Second Doorman/ })).toHaveAttribute('aria-pressed', 'true'); await p.getByRole('button', { name: 'Begin the investigation' }).click(); await p.getByRole('button', { name: 'Take the case' }).click();
+  await expect(p.locator('#teaser')).toContainText('The Second Doorman'); await p.getByRole('button', { name: /The Second Doorman/ }).click(); await p.getByRole('button', { name: 'Take the case' }).click();
   await p.getByRole('navigation', { name: 'Tools' }).getByRole('button', { name: 'Library' }).click(); await p.getByRole('button', { name: 'Practice', exact: true }).click(); await expect(p.getByText('Ask a drive about its health')).toBeVisible();
-  await p.getByRole('button', { name: 'Leave' }).click(); await p.getByRole('button', { name: /The Silent Workstation/ }).click(); await p.getByRole('button', { name: 'Continue the case' }).click(); await expect(p.getByRole('complementary', { name: 'Your guide' })).toBeVisible();
+  await p.getByRole('button', { name: 'Leave' }).click(); await p.getByRole('button', { name: /The Silent Workstation/ }).click(); await expect(p.getByRole('complementary', { name: 'Your guide' })).toBeVisible();
 });

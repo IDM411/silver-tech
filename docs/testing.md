@@ -17,6 +17,8 @@ A case ships only when a program can solve it from the evidence, and cannot solv
 | Some people cannot play | An automated accessibility scan runs on every tool, and the case is completed by keyboard |
 | A beginner gets stuck | Every guide step is checked to be unfinished before its own action and finished after it. A browser test completes the case using the guide's instructions |
 | It breaks in a real browser | A browser test plays the full case on desktop and checks the layout on a phone |
+| A shorter book cannot be finished | A browser test reads all fourteen from the first page to the last, with a wrong answer in every chapter |
+| A topic is missing | Every objective must have exactly one chapter, one job and one handbook page |
 
 ## What automated checks cannot settle
 

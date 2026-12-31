@@ -43,3 +43,7 @@ AI may reword dialogue, explain a concept another way or draft a candidate case.
 ## More than one case
 
 `src/cases.ts` lists every case. A case names its own tools, opening day, report title and the observation that proves its repair, so the engine and the screens have no story in them. A case may have an office network (`net.yaml`), a workstation, or both. Each case has its own save (`save:<case id>`). The single save from the first version is read as Case 001. Practice and lessons that one case opens are kept in the competence record, so they stay open in the others.
+
+## The shorter books
+
+`src/booktext.ts` reads the text files in `content/books/`, and `src/books.ts` offers the result. `src/ui/Casebook.tsx` shows an open book and `src/ui/Workbench.tsx` its jobs, of three kinds: parts to choose, steps to order and commands to type. A book needs no `GameState`. Its place is saved as `book:<id>`, and finished jobs go into the profile, where practice finds them.

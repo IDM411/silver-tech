@@ -35,7 +35,7 @@ const SCAN = ['welcome', 'plug', 'symptom', 'bootpage', 'dd', 'listesp', 'note',
 test('a beginner can finish the case by following the guide and nothing else', async ({ page: p }) => {
   test.setTimeout(150_000);
   const errors: string[] = []; p.on('pageerror', (e) => errors.push(e.message));
-  await p.goto('/'); await p.getByRole('button', { name: 'Begin the investigation' }).click(); await p.getByRole('button', { name: 'Take the case' }).click();
+  await p.goto('/'); await p.getByRole('button', { name: /The Silent Workstation/ }).click(); await p.getByRole('button', { name: 'Take the case' }).click();
   const g = p.getByRole('complementary', { name: 'Your guide' });
   for (const t of steps) {
     await expect(g.getByRole('heading', { name: t.link ? 'Answer the question on the board' : t.title, exact: true })).toBeVisible();
@@ -102,7 +102,7 @@ test('a beginner can finish the case by following the guide and nothing else', a
 });
 
 test('case notes open over any screen, with who people are, what they said and what was found', async ({ page: p }) => {
-  await p.goto('/'); await p.getByRole('button', { name: 'Begin the investigation' }).click(); await p.getByRole('button', { name: 'Take the case' }).click();
+  await p.goto('/'); await p.getByRole('button', { name: /The Silent Workstation/ }).click(); await p.getByRole('button', { name: 'Take the case' }).click();
   const n = p.getByRole('dialog', { name: 'Case notes' }), open = p.getByRole('button', { name: 'Case notes', exact: true });
   await p.getByRole('button', { name: 'Interview room' }).first().click(); await open.click();
   await expect(n.locator('.who')).toHaveCount(6); await expect(n).toContainText("Orrell's boss"); await expect(n).not.toContainText('Lintel'); await expect(n.getByText('You have not questioned them yet.')).toHaveCount(4);
@@ -117,7 +117,7 @@ test('case notes open over any screen, with who people are, what they said and w
 
 test('the guide works on a phone, explains words, keeps its place and can be turned off', async ({ page: p }) => {
   await p.setViewportSize({ width: 375, height: 760 });
-  await p.goto('/'); await p.getByRole('button', { name: 'Begin the investigation' }).click(); await p.getByRole('button', { name: 'Take the case' }).click();
+  await p.goto('/'); await p.getByRole('button', { name: /The Silent Workstation/ }).click(); await p.getByRole('button', { name: 'Take the case' }).click();
   const g = p.getByRole('complementary', { name: 'Your guide' });
   await shot(p, 'gm-1'); await g.getByRole('button', { name: "I'm ready" }).click(); await g.getByRole('button', { name: /^Go to the/ }).click();
   for (const _ of [1, 2, 3]) {

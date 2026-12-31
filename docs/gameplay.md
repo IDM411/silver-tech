@@ -102,3 +102,9 @@ Skill trees, experience points, procedural variation, imported case packs and AI
 ## Less help as the cases go on
 
 In Case 002 a guide step for a skill that was used before says what to do and keeps the line hidden. The player tries it, and can ask to see the line. New skills are still shown in full.
+
+## The bookshelf and the shorter books
+
+The title screen is a bookshelf. All sixteen books can be opened at any time, and a click starts or continues one. Practice, the path and the handbook are beside it.
+
+The player asked to learn by doing and not by memorising. So a chapter never asks for a definition. It goes: read the scene, look at three clues, do a job at the workbench, answer a question about the case, and choose the clue that proves it. At the workbench every choice can be tried, a wrong one shows its consequence, and nothing is lost by it. The handbook is always open for looking things up.

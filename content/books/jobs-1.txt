@@ -1,0 +1,453 @@
+# One hands-on job for each exam objective. Nothing here has to be known beforehand: the player tries things and sees what happens.
+# "## objective | title", ">" what to achieve, "=" shown when it works.
+# Setting things up: "@" is a part with a choice; under it "+" is a setting that works and "-" one that does not, each with what the player then sees.
+# Putting steps in order: "1 step | what happens". The order in the file is the right order; "x" after the bar tells what goes wrong if it is done too early.
+# Typing: "$ what to do | pattern that is accepted | the line to show | what the computer answers"; "h command | what it does" is the note pinned beside the keyboard.
+
+## 1201-1.1 | Rebuild a laptop
+> A nurse's laptop is in pieces on your bench. She needs it to be quick, to reach the Wi-Fi and to let her sign in with her finger. Choose a part for each place, and switch it on.
+@ The slot for storage
++ NVMe solid-state drive | It starts in eight seconds.
+- Old spinning hard drive | It starts, after a minute and a half. You can hear it working. She wanted it quick.
+- Memory stick (SODIMM) | It does not go in. This is memory, and the slot is for storage.
+@ The slot for memory
++ SODIMM, 16 GB | The laptop counts 16 GB and carries on.
+- DIMM, 16 GB | Twice as long as the slot. That kind is for desktop computers.
+- Nothing | Beeps. No computer starts without memory.
+@ The small slot with two thin wires beside it
++ Wi-Fi card, both antenna wires clipped on | Full signal. The wires run up around the screen, where they can hear well.
+- Wi-Fi card, wires left loose | It sees the hospital's network and loses it again. Without antennas it is nearly deaf.
+- Leave it empty | No Wi-Fi at all.
+@ Signing in with a finger
++ Fingerprint reader | One touch, and she is in. That is biometrics: your body is the key.
+- NFC reader | It waits for a card to be held near it. It cannot read a finger.
+- Webcam | It looks at you. It can only help where face sign-in is set up.
+= It starts in eight seconds and knows her finger. You have just replaced the four parts that technicians replace most often.
+
+## 1201-1.2 | Set up a desk
+> A reporter comes in every morning with a thin laptop that has one USB-C socket. She wants two screens, a keyboard and the network, all with one click. She also sketches, and uses a headset while walking around. Fit out her desk.
+@ What the laptop clicks into
++ Docking station that works over USB-C | One click, and both screens, the keyboard and the network come alive. It charges too.
+- Port replicator with only USB sockets | The keyboard works. There is nowhere to plug in the screens.
+- Lightning cable | It does not fit. Lightning is the plug of older iPhones.
+@ The headset
++ Bluetooth headset | She walks to the window and still hears you.
+- Headset with a cable | It works, until she stands up.
+- NFC headset | NFC reaches only a few centimetres. It is for tapping and paying, not for sound.
+@ Drawing
++ Drawing pad with a pen | Her line is thick where she presses and thin where she does not.
+- Trackpad | It moves the pointer. Drawing a face with it is misery.
+- Webcam | It films her drawing nothing.
+= One click in the morning, one in the evening. That is what a docking station is for.
+
+## 1201-1.3 | Give a phone to a new colleague
+> A new clerk needs a phone for work. Mail and calendar must arrive, the company must be able to protect its own files, and her headphones have to work. Set the phone up.
+@ Whose rules are on the phone
++ Put it under the company's phone management (MDM) | The phone asks for a screen lock and installs the mail program by itself.
+- No management | It works. If she loses it, nobody can protect the company's files.
+@ Her work account
++ Add the account and turn on mail, contacts and calendar | Forty letters and Monday's meeting appear.
+- Add only the mail | The letters come. She misses Monday's meeting, because the calendar was left out.
+- Copy the letters over by hand | They are old by lunchtime.
+@ Her headphones
++ Turn on Bluetooth, make them findable, find them, enter the PIN, test | Music. She smiles.
+- Turn on Bluetooth and nothing else | The phone looks around, and the headphones do not show themselves. They must be put in pairing mode.
+@ Mobile internet
++ Turn on data, with a warning near the monthly limit | She has a map on the bus, and no surprise bill.
+- Leave data off | Outside the office no letters arrive.
+= She is ready for work, and the company's files are safe if the phone is lost.
+
+## 1201-2.1 | Be the gatekeeper
+> This is a firewall. Everything that enters the small office passes through numbered doors, called ports. People must reach the website safely, and the staff must work from afar safely. Each door does one job. Open and shut them, and watch who gets in.
+@ Door 443: web pages, encrypted (HTTPS)
++ Open | Customers see the shop. Nobody on the way can read what they type.
+- Shut | The telephone rings. “Your shop is gone!”
+@ Door 80: web pages, not encrypted (HTTP)
++ Open only to send people on to 443 | Those who type the old address land on the safe door.
+- Open for the whole shop | It works, but on the way a stranger reads a customer's password aloud to you.
+@ Door 23: control from afar, not encrypted (Telnet)
++ Shut | Someone rattles the handle and goes away.
+- Open | Somebody listening on the line has read the administrator's password.
+@ Door 22: control from afar, encrypted (SSH)
++ Open, only for the staff's addresses | The technician signs in from home. A stranger on the line sees only noise.
+- Shut | The technician has to drive to the office at midnight.
+@ Door 3389: a whole Windows screen from afar (RDP)
++ Shut to the internet | Nothing happens, which is the idea.
+- Open to the whole internet | Nine hundred wrong passwords in one minute, from everywhere.
+@ Door 53: asking for the address behind a name (DNS)
++ Open for questions going out | Names work: people type a name, and the page comes.
+- Shut | Nothing opens by name. Everybody says that “the internet is broken”.
+= You have just written your first set of firewall rules. You will meet these doors again and again, so there is no need to learn the numbers tonight.
+
+## 1201-2.2 | Tame the Wi-Fi
+> A café wants quick Wi-Fi at the counter and some Wi-Fi in the garden, far away behind a brick wall. The neighbours all use channel 6. Choose, and walk around with your phone.
+@ The till at the counter, two metres away
++ 5 GHz | Quick and calm. Nobody else is here.
+- 2.4 GHz | It works, but it waits its turn behind forty phones.
+@ The garden behind the wall
++ 2.4 GHz | Slow, but it gets through the bricks.
+- 5 GHz | It is gone after the wall. Quicker waves have more trouble with walls.
+- 6 GHz | It does not even reach the garden door.
+@ The channel for 2.4 GHz
++ Channel 1 or 11 | Quiet. Neither of them touches channel 6.
+- Channel 6 | You are shouting along with all the neighbours.
+- Channel 4 | Worse. It overlaps with channel 6 and disturbs both.
+@ Paying with a phone at the counter
++ NFC | Tap, and it is paid. It works only when it is very close, and that is what makes it safer.
+- Bluetooth | It would reach across the room. Whose coffee are you paying for?
+= Close and quick, or far and slow. That is the choice behind every wireless network.
+
+## 1201-2.3 | Who does what in the server room?
+> The labels have fallen off six servers, and the newspaper cannot work. Give each job to the right server, and listen to whether the shouting stops.
+@ New computers need an address
++ DHCP server | A laptop is plugged in, and it has an address at once.
+- DNS server | “What name do you want to look up?” it asks. The laptop has no address and cannot even ask.
+@ People type names, and computers need numbers
++ DNS server | They type the name of the archive, and it opens.
+- DHCP server | It hands out another address. The name is still unknown.
+@ The photographs that everybody shares
++ File server | Everybody opens the same folder.
+- Print server | It tries to print 40,000 photographs.
+@ Checking who may sign in
++ AAA server | It checks who you are, what you may do, and notes what you did.
+- Web server | It shows everybody a lovely page, and lets everybody in.
+@ One clock for all
++ NTP server | All the clocks agree to the second. Now the diaries can be compared.
+- Mail server | It writes you a letter about the time. The letter is late.
+@ The diaries of all machines, in one place
++ Syslog server | Wiping one computer no longer hides anything.
+- Leave them on each computer | The one that you need has just been wiped.
+= The shouting has stopped. A server is only a computer with one job that others depend on.
+
+## 1201-2.4 | Put a shop on the internet
+> A florist has bought the name bloom.example. The name has to lead to her website, letters have to reach her, and nobody else may send letters in her name. Fill in the records, and then send a test letter.
+@ A record: from the name to the website
++ The number of the web server | Her page opens. Roses everywhere.
+- The number of her own laptop | It works until she closes the laptop.
+@ MX record: where letters go
++ The mail server | Your test letter arrives.
+- The web server | “No such mailbox.” The web server does not take letters.
+- Nothing | Your letter comes back. Nobody knows where to bring it.
+@ SPF: who may send letters in her name
++ Only her mail server | A forger tries it from somewhere else, and the letter is refused.
+- Everybody | A stranger orders four hundred lilies in her name.
+@ DHCP in her shop: the addresses it may lend
++ Lend from .100 to .200, and always give the printer the same one | Phones come and go. The printer stays where it is.
+- Lend all of them, the printer's too | On Monday the printer has moved, and nobody can print.
+= A name, a letter box, a guard at the door and addresses to lend. Every website on earth needs these.
+
+## 1201-2.5 | Wire up the office
+> There are twelve computers, a camera on the roof without a power socket, and an internet line made of glass fibre. Choose the boxes, and look at the lamps.
+@ Where the fibre comes in
++ ONT | It turns light into electrical signals. A green lamp.
+- Cable modem | It expects a TV cable. The fibre does not even fit.
+- DSL modem | It listens for a telephone line and hears nothing.
+@ Between your office and the internet
++ Router | It passes traffic from one network to another. All twelve see the world.
+- Switch | The twelve can see one another, and nothing beyond.
+@ Joining the twelve computers
++ Switch | A letter for computer 4 goes only to computer 4.
+- Hub | It shouts every letter to all twelve. Slow, and everybody can listen.
+- Patch panel alone | It is only a neat board of sockets. Nothing talks.
+@ The camera on the roof
++ A switch with PoE | Data and electricity come through one cable. The camera opens its eye.
+- An ordinary switch | The camera stays dark. It has no power.
+= Fibre, ONT, router, switch, camera. You can follow the light from the street to the roof.
+
+## 1201-2.6 | Give a computer an address
+> The front desk computer has to be set up by hand. The others have addresses such as 192.168.7.21, and the way out of the network is at 192.168.7.1. Fill in the form, and test it.
+@ Address
++ 192.168.7.50 | Nobody else has it, and it is in the same street as the others.
+- 192.168.7.1 | “Address conflict.” The router already lives there.
+- 192.168.9.50 | A different street. It cannot see its neighbours.
+- 169.254.3.3 | That is what a computer invents when nobody gives it an address. It leads nowhere.
+@ Subnet mask (it says which part of the address is the street)
++ 255.255.255.0 | The first three numbers are the street. The last one is the house.
+- 255.255.255.255 | A street with only one house in it. Very lonely.
+@ Gateway (the way out)
++ 192.168.7.1 | Letters for the world go through the router.
+- 192.168.7.50 | It sends everything to itself. It can see the office, and never the internet.
+@ DNS server (the one that knows names)
++ 192.168.7.1 | You type a name, and the page opens. This router also answers questions about names.
+- Leave it empty | Numbers work and names do not. This is one of the most common faults of all.
+= The front desk is online. When a network fails, technicians check just these four lines first.
+
+## 1201-2.7 | Internet for four places
+> Four customers, four places. There is no best kind of internet, only one that suits the place. Connect them all.
+@ A flat in the city, with fibre in the cellar
++ Fibre | Very quick in both directions.
+- Satellite | It works, but each click waits for a trip into space and back.
+@ A farm where there is no cable and no mobile signal
++ Satellite | The dish looks at the sky, and the farmer reads the weather.
+- Mobile internet | “No service.” There is no mast for miles.
+- Cable | They would have to dig for thirty kilometres.
+@ A flower van that is somewhere else each day
++ Mobile internet | It works wherever there is a mobile signal.
+- DSL | It would need a telephone line behind the van.
+@ An old house with a telephone line and nothing else
++ DSL | Not quick, but it comes through the line that is there already.
+- Fibre | None in this street yet. Perhaps next year.
+= City, farm, van and old house. You asked what each place has, and that is the whole skill.
+
+## 1201-2.8 | Make a network cable
+> Your turn to make one. Do the steps in the order that you think is right. If you are too early, you will see why.
+1 Strip the outer cover with the cable stripper | Eight thin wires in four twisted pairs. | x The wires are still inside their cover.
+2 Lay the wires in the order of the standard, T568B | White-orange, orange, white-green, blue, white-blue, green, white-brown, brown. | x You cannot sort wires that you cannot reach, and it is too late once the plug is on.
+3 Push the wires into the plug and squeeze it with the crimper | A good crunch. The little gold teeth bite into the wires. | x The wires are not in order yet. This cable would connect the wrong things.
+4 Test it with the cable tester | Eight lamps, one after the other. All green. | x There is nothing to test yet.
+5 Punch the other cable down in the wall socket, and label it | It clicks into place, and in five years somebody will bless you for the label. | x First be sure that your cable works.
+= That was a real network cable. A crimper, a stripper and a tester cost less than a good lunch, so you can do this at home as well.
+
+## 1201-3.1 | Choose three screens
+> Three people need a screen, and all of them want “the best one”. Listen to what each of them does all day.
+@ A photographer, who judges colours
++ IPS panel | Red is red, from every side.
+- TN panel | She leans to the left, and the sky changes colour.
+@ A player of fast games
++ A high refresh rate, 240 Hz | The picture is redrawn 240 times in a second. Nothing smears.
+- 60 Hz with beautiful colours | Lovely, but his enemy arrives between two pictures.
+@ Somebody who watches films in a dark room
++ OLED | Black is really black, because each dot makes its own light and can turn itself off.
+- TN panel | Black looks grey. The light behind it is always on.
+@ A shop window that must be bright by day
++ Mini-LED | Thousands of small lamps behind the picture. You can read it in the sun.
+- A dim old LCD with a dying inverter | It flickers, and then it is dark.
+= Nobody got “the best screen”, and everybody got the right one.
+
+## 1201-3.2 | The box of cables
+> Every technician has a box of cables like this. Use the right one for each thing, and see what comes on.
+@ From the computer to a new television, picture and sound
++ HDMI | Picture and sound through one cable.
+- VGA | It fits only old sets. A soft picture, and no sound at all.
+@ From the switch to a building 400 metres away
++ Fibre | It is only light in glass. 400 metres is nothing.
+- Copper cable, Cat 6 | It is good for up to 100 metres. After that the signal fades.
+@ A solid-state drive inside an older computer
++ SATA cable | “Drive found.”
+- Ethernet cable | Wrong shape. That one is for networks.
+@ In the air space above a ceiling
++ Plenum-rated cable | The fire inspector nods.
+- Ordinary cable | The inspector shakes his head. In a fire its smoke would be poisonous.
+@ A laptop to a quick outside drive
++ Thunderbolt | 100 GB before your tea is ready.
+- USB 2.0 | 100 GB by the evening.
+= You looked at the shape, the distance and the place. That is how to read a box of cables.
+
+## 1201-3.3 | Fit the memory
+> A small office server has four slots. It has to start, run quickly, and never let one wrong bit slip into the accounts.
+@ The generation. The board says DDR5
++ DDR5 | It clicks in.
+- DDR4 | The notch is in another place. Do not force it.
+@ The shape
++ DIMM, the long one | Right for a desktop or a server.
+- SODIMM, the short one | It rattles about in the slot. It belongs in a laptop.
+@ Finding mistakes by itself
++ ECC memory | At 03:00 one bit flips. The server notices, puts it right and writes it down.
+- Ordinary memory | At 03:00 one bit flips. Somebody is now paid 80,000 too much.
+@ Two sticks and four slots
++ In the pair of slots with the same colour | Dual channel. Two roads in place of one.
+- Next to each other, anywhere | It works, on one road only.
+= Generation, shape, checking and pairs. Look at those four before you ever buy memory.
+
+## 1201-3.4 | Pull out a drive
+> Here is a box with four drives of 1 TB each. A photographer's life's work goes in there. Set it up, and then I shall pull out a drive while it is running.
+@ How the four drives work together
++ RAID 5 | You pull one out, and everything is still there. Three drives' worth of space, and one may fail.
++ RAID 6 | You pull out one, and then another. Everything is still there. You have two drives' worth of space.
++ RAID 10 | You pull one out, and its twin carries on. Two drives' worth of space, and quick.
+- RAID 0 | Very quick. You pull one out, and everything is gone.
+@ Which drives
++ Solid-state drives | Silent, quick, and nothing in them moves.
+- Four spinning drives of different ages, from a drawer | One is clicking already.
+@ And in case the whole box burns
++ A copy somewhere else as well | Now she can sleep. RAID helps when a drive dies. It is not a backup.
+- Nothing, because RAID is enough | She deletes a folder by mistake, and all four drives delete it, perfectly.
+= You pulled out a drive, and no picture was lost. Try the other kinds of RAID too, and see what each of them costs.
+
+## 1201-3.5 | Build a computer
+> Here are the parts for a clerk's computer. The board says “microATX, socket AM5”. Put it together, and press the button.
+@ The processor
++ AMD, socket AM5 | It drops into place without any force.
+- Intel, socket LGA 1700 | It does not fit. Never push.
+@ On top of the processor
++ Thermal paste and a cooler | 45 degrees. Calm.
+- The cooler without paste | 95 degrees after four minutes. It turns itself off.
+- Nothing | Off again within seconds.
+@ The case
++ One that takes microATX | The screw holes line up.
+- One only for Mini-ITX | The board is bigger than the case.
+@ In the settings before Windows starts (UEFI)
++ Secure Boot on, TPM on | Windows 11 is content, and nothing strange can start first.
+- TPM off | “This PC can't run Windows 11.”
+@ Four screens on one desk
++ Add a graphics card | Four pictures.
+- Use the one socket on the board | One picture, and three black screens.
+= It starts. You have built a computer: board, processor, cooling, settings, card.
+
+## 1201-3.6 | Give it power
+> The parts of this computer need 480 watts when they work hard. You live where the mains is 230 volts. Choose the power supply, and switch it on.
+@ How strong
++ 650 watts | It runs quietly, with room to spare.
+- 400 watts | All is well, until the first game starts. Then it is dark.
+@ The small red switch at the back
++ 230 V | Just right.
+- 115 V | Bang, and a smell that you will not forget. In a real house that supply is dead.
+@ The big plug on the board
++ 24-pin | The board wakes up.
+- Only the small plug for the processor | The fan twitches, and nothing else happens.
+@ For a server that must never stop
++ Two supplies, where either one is enough (redundant) | You pull one out. Nobody notices.
+- One very strong one | You pull it out. Everybody notices.
+= Count the watts, check the voltage, and then plug it in.
+
+## 1201-3.7 | Put a printer to work
+> A solicitor's office has a new printer. Everybody must be able to print, on both sides of the page, but secret papers must never lie in the tray for all to see.
+@ How it is connected
++ With a network cable, to the office network | All nine desks can find it.
+- By USB, to one desk | One desk can print. When that computer sleeps, nobody else can.
+@ The driver
++ The one made for this model, PCL or PostScript as it asks | Clean pages.
+- Any that is lying around | Forty pages of ÿ@#¶.
+@ Paper
++ Duplex on | Both sides are printed, and half the paper is saved.
+- Tray 3, thick card | It prints a letter on something like a birthday card.
+@ Secret papers
++ Print only when the owner holds up a badge | The will waits inside the printer until she stands beside it.
+- Print at once | The cleaner has read the will.
+@ Scans
++ To a safe shared folder | They are where they should be.
+- To anybody's mail | One wrong letter in the address, and a stranger has the will.
+= Connection, driver, page settings, protection. In that order you can put any printer to work.
+
+## 1201-3.8 | Follow one page through a laser printer
+> A laser printer does seven things to make one page. Do them yourself. If you are too early, you will see what comes out.
+1 Processing: build the whole page in memory | The printer now knows what it has to draw. | x There is no page to draw yet.
+2 Charging: give the drum an even electric charge | The drum is ready, like a clean blackboard. | x The printer does not know the page yet.
+3 Exposing: draw the page on the drum with the laser | An invisible picture, made of electricity. | x The laser has nothing to write on. Charge the drum first.
+4 Developing: bring the toner to the drum | The powder sticks where the laser has been. You can see the page now. | x Without a picture on the drum, the powder has no idea where to go.
+5 Transferring: pull the powder onto the paper | It lies there quite loose. Do not breathe. | x There is no powder on the drum yet.
+6 Fusing: melt the powder into the paper with heat | Warm paper. Now it does not smudge. | x You are heating an empty page.
+7 Cleaning: wipe the drum for the next page | Ready for the next one. | x You have just wiped off the page before it was finished.
+= One page. Now you can repair one too: if the powder rubs off, which step failed? The one with the heat.
+
+## 1201-4.1 | A computer inside a computer
+> You want to open a suspicious file without any danger to your own computer. Build a computer made only of software, and open the file in there.
+@ In your computer's own settings (UEFI)
++ Turn on virtualisation support | The program says: “Ready.”
+- Leave it off | “This computer cannot run virtual machines.”
+@ The program that runs it (hypervisor)
++ Type 2, a program on your normal Windows | It opens in a window. Good for one desk.
+- Type 1, in place of Windows | Splendid for a server room. But your own Windows would be gone.
+@ Memory for the guest. You have 16 GB
++ 4 GB | Both run well.
+- 16 GB | Nothing is left for your own computer. Everything stands still.
+@ The guest's network
++ Cut off from yours | The file shouts for its friends, and nobody hears it.
+- Joined to yours | The file has found your holiday photographs.
+@ Before you open the file
++ Take a snapshot | It was malware. One click, and the guest is as good as new.
+- Just open it | It was malware. You can build the guest all over again.
+= That is a sandbox. You let something bad happen in a place where it could not hurt you.
+
+## 1201-4.2 | Rent only what you need
+> A small theatre asks for “some cloud”. They know nothing about servers, and they sell most of their tickets on one day of the year. Choose for them, and watch opening day.
+@ Mail and documents
++ SaaS: a finished program in the browser | They sign in and write. Somebody else does the rest.
+- IaaS: rented empty computers | “What is an operating system?” asks the theatre.
+@ The ticket shop, which their programmer writes
++ PaaS: a place that runs her program | She brings the program. The rest is looked after.
+- SaaS | There is no finished product for their odd old seats.
+@ Opening day: 40,000 people at once
++ Let it grow and shrink by itself (elasticity) | It grows at nine and shrinks at noon. They pay for three hours.
+- A fixed size, for a normal day | At 09:01 the shop falls over.
+- A fixed size, for opening day | It works, and they pay for it all year long.
+@ The list of guests, which may not leave their own building
++ Keep that part at home, and the rest outside (hybrid cloud) | The lawyer is happy, and so is the shop.
+- All of it in a public cloud | The lawyer is on the telephone.
+= The cloud is somebody else's computer. You decided how much of it they should look after.
+
+## 1201-5.1 | It will not start
+> This computer is dead. There is no light and no sound. Do not guess: check from the wall inwards. If you skip a step, you will see why the order matters.
+1 Ask what changed, and look before you touch | “It was fine yesterday. Then the cleaner came.” | x You are already working, and you have not asked anybody anything.
+2 Check the plug, the socket and the switch at the back | The switch at the back is off. A light comes on now, and then three beeps. | x You are opening the computer, and it may not even be plugged in.
+3 Read the beeps in the board's manual | “Three beeps: memory.” | x There are no beeps yet. It has no power.
+4 Switch off, pull the plug, and press the memory in again | One stick was loose. Click. | x Which part? You have not read what the beeps say.
+5 Start it, and check that everything works | A picture, a sign-in, and a happy owner. | x It would only beep at you again.
+6 Write down what it was | Next time it takes two minutes. | x It is not repaired yet.
+= Power, beeps, part, test, note. You had two faults, and the order found both of them.
+
+## 1201-5.2 | Rescue a dying drive
+> A teacher's drive has begun to click. All her lessons are on it, and there is no copy. You have one careful hour.
+1 Stop using the drive, and read its own health record (SMART) | “Failure predicted.” The drive says it itself. | x You are putting work on a drive, and you do not know how ill it is.
+2 Copy the lessons to another drive | 3,112 files. Two would not come. She cries a little, from relief. | x Look at its health first. It decides how careful you must be.
+3 Fit a new drive | Solid-state. No more clicking. | x The lessons are still only on the old one.
+4 Put the system and the lessons back | Everything is where it was. | x There is no new drive to put them on.
+5 Set up a backup that runs by itself | The next drive may die as it likes. | x There is nothing to back up yet.
+= Data first, repair second. Drives can be bought, and lessons cannot.
+
+## 1201-5.3 | Bring back the picture
+> Four rooms, four bad pictures. Try something in each room, and look at the wall.
+@ Room 1: “No signal”, but the lamp is on
++ Choose the right input | The projector was listening to another socket.
+- Replace the lamp | It was a good lamp. It still says “No signal”.
+@ Room 2: the picture is wider at the top than at the bottom
++ Correct the keystone | A proper rectangle.
+- Lower the resolution | Now it is crooked and blurred.
+@ Room 3: a faint news ticker is always there, even on other channels
++ Say honestly that it is burn-in, and use a screen saver on the next one | It cannot be removed. The same picture stood there for years.
+- Restart it | It comes back, and so does the ticker.
+@ Room 4: it goes dark after twenty minutes, and works again when cold
++ Clean the filter and the fan | It lasts for the whole film.
+- Replace the cable | A new cable, and dark again after twenty minutes.
+= Signal, shape, burn-in, heat. The picture itself told you where to look.
+
+## 1201-5.4 | Four phones on the counter
+> Four people come into a repair shop. Do something for each of them, and see whether they smile.
+@ “It charges only if I hold the plug at an angle.”
++ Clean the socket, and then look for a worn socket | Fluff, a whole nest of it. Now it clicks in.
+- Put in a new battery | It still has to be held at an angle.
+@ “I dropped it in the sink.”
++ Turn it off, do not charge it, dry it and have it opened | It has a chance.
+- Plug it in, to see whether it still works | A small blue spark. It had a chance.
+@ “When I touch the A, it writes a K.”
++ Take off the screen protector, clean the glass, calibrate the touch | A is A again.
+- Reset the whole phone | An empty phone, and A is still K.
+@ “The back is coming off. It looks round.”
++ Stop using it. The battery is swollen and must be taken out safely | They had slept with it under the pillow. You have done a good thing today.
+- Press it flat and tape it | Never. A pierced battery can catch fire in your hands.
+= Three smiles, and one person who will sleep more safely.
+
+## 1201-5.5 | The network is slow
+> Three complaints about one network. Measure first, and then do something.
+@ “My calls sound like a robot, but films are fine.”
++ Give voice traffic priority (QoS) | The voices pass first. Films can wait a moment, because they have a buffer.
+- Buy a faster line | It costs more. The robot still speaks whenever somebody sends a big file.
+@ “My computer goes on and off the network all day.” The lamp on the switch blinks
++ Try another cable and another socket on the switch | Steady. The plug had lost its little clip. This was port flapping.
+- Install the browser again | The lamp still blinks. A browser cannot reach a cable.
+@ “Upstairs the Wi-Fi is awful.” One bar of signal
++ Put an access point upstairs | Four bars.
+- Set a longer password | Very safe, and still one bar.
+@ “Nobody can get in since this morning.” Everybody's address begins with 169.254
++ Look at the DHCP server | It had stopped. Now it lends out addresses again, and everybody is back.
+- Restart every computer | Forty restarts, and still 169.254.
+= One person has a fault: look near them. Everybody has a fault: look in the middle.
+
+## 1201-5.6 | The printer hospital
+> Five pages from five ill printers. Look at each page, and treat the printer.
+@ The powder comes off on your finger
++ Replace the fuser | It melts again. Nothing comes off.
+- Replace the toner | New powder, and it comes off just as well.
+@ A thin line from top to bottom on every page
++ Clean or replace the drum | A clean page.
+- Use thicker paper | A thin line, on thicker paper.
+@ Pages full of ÿ@#¶
++ Install the right driver | Words.
+- Clean the drum | Very clean ÿ@#¶.
+@ It takes five sheets at a time and jams
++ New pickup rollers, and fresh dry paper | One sheet, and one more. Lovely.
+- Restart the computer | Five sheets.
+@ Forty documents are waiting, and nothing moves
++ Clear the queue and restart the print spooler | It coughs once and prints.
+- Send it again, ten times | Now fifty are waiting.
+= You looked at the page, and the page told you which part was ill.

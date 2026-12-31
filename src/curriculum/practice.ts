@@ -1,6 +1,7 @@
 /** Practice jobs and when to repeat them. Help is taken away as a skill gets stronger, and then the gaps grow. */
 import drillData from '../../content/curriculum/drills.yaml';
 import pairData from '../../content/curriculum/pairs.yaml';
+import { jobs } from '../books';
 import { lessons, type Profile } from './curriculum';
 
 export interface Drill {
@@ -11,10 +12,15 @@ export interface Drill {
   any?: boolean;
   /** Or a choice to make. */
   options?: { text: string; ok?: boolean; note: string }[];
+  /** Or a job at the workbench, named by its exam objective. */
+  bench?: string;
 }
 export interface Pair { id: string; title: string; a: { name: string; is: string }; b: { name: string; is: string }; tip: string }
 export const drills = drillData as Drill[];
 export const pairs = pairData as Pair[];
+/** Every workbench job comes back as practice once its chapter has been read. */
+const benches: Drill[] = jobs.map((j) => ({ id: `job:${j.id}`, skill: j.title, lesson: '', unlock: [`job:${j.id}`], job: j.goal, bench: j.id }));
+export const allDrills = [...drills, ...benches];
 
 const DAY = 86400000;
 /** Days to wait after reaching each strength. Up to 2 the next go comes in the same sitting. */
@@ -22,17 +28,17 @@ const WAIT = [0, 0, 0, 1, 3, 7, 21];
 export const TOP = WAIT.length - 1;
 export const STRENGTH = ['Not practised yet', 'Done with the answer in view', 'Done with part of it hidden', 'Done from memory', 'Still remembered a day later', 'Still remembered days later', 'Yours to keep'];
 
-export const known = (obs: string[]) => drills.filter((d) => d.unlock.some((o) => obs.includes(o)));
+export const known = (obs: string[]) => allDrills.filter((d) => d.unlock.some((o) => obs.includes(o)));
 /** Keeps what one case taught when another is opened. */
 export function remember(p: Profile, obs: string[], closed?: string): Profile {
-  const keys = new Set([...drills, ...lessons].flatMap((x) => x.unlock)), met = p.met ?? [];
+  const keys = new Set([...allDrills, ...lessons].flatMap((x) => x.unlock)), met = p.met ?? [];
   const fresh = obs.filter((o) => keys.has(o) && !met.includes(o));
   const done = closed && !p.closed?.includes(closed) ? [...(p.closed ?? []), closed] : p.closed;
   return fresh.length || done !== p.closed ? { ...p, met: [...met, ...fresh], closed: done } : p;
 }
 export const strength = (p: Profile, id: string) => p.drills?.[id]?.level ?? 0;
 /** How much help to give: 0 shows the line, 1 leaves gaps, 2 shows nothing. A choice never shows its answer. */
-export const help = (p: Profile, d: Drill) => (d.options ? 2 : Math.min(2, strength(p, d.id)));
+export const help = (p: Profile, d: Drill) => (d.options || d.bench ? 2 : Math.min(2, strength(p, d.id)));
 export const due = (p: Profile, obs: string[], now: number) => known(obs).filter((d) => (p.drills?.[d.id]?.due ?? 0) <= now);
 
 /** Four skills at a time, the ones already begun first. */
@@ -41,8 +47,15 @@ export const round = (p: Profile, obs: string[], now: number) =>
 
 export function practise(p: Profile, d: Drill, ok: boolean, now: number): Profile {
   const was = strength(p, d.id);
-  const level = ok ? Math.min(TOP, Math.max(was + 1, d.options ? 3 : 0)) : Math.max(0, Math.min(was, 2) - 1);
+  // A job done with a mistake or two was still done. It waits a day, not a minute.
+  if (d.bench && !ok) return { ...p, drills: { ...p.drills, [d.id]: { level: 1, due: now + DAY } } };
+  const level = ok ? Math.min(TOP, Math.max(was + 1, d.options || d.bench ? 3 : 0)) : Math.max(0, Math.min(was, 2) - 1);
   return { ...p, drills: { ...p.drills, [d.id]: { level, due: now + WAIT[level] * DAY } } };
+}
+/** The first go at a workbench job, inside its book. It comes back as practice a day later. */
+export function firstJob(p: Profile, objective: string, now: number): Profile {
+  const id = `job:${objective}`, q = remember(p, [id]);
+  return q.drills?.[id] ? q : { ...q, drills: { ...q.drills, [id]: { level: 1, due: now + DAY } } };
 }
 export function mark(d: Drill, line: string): { ok: boolean; note?: string } {
   const flags = d.any ? 'i' : '';

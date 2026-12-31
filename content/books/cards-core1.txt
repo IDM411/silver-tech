@@ -1,0 +1,565 @@
+# Every point of the CompTIA A+ 220-1201 objectives in plain words. One line each: name | meaning.
+# "##" starts an objective and "@" starts a small group that is learned together. A meaning must not give its own name away.
+
+## 1201-1.1
+@ Parts of a laptop you can replace
+Battery | Stores power so that the machine runs without a cable. It wears out, and a swollen one must be replaced at once.
+Keyboard | The letters you press. A few broken ones can be swapped alone, but often the whole set is changed.
+RAM (memory) | Holds what the computer is working on right now. Adding more helps when many programs are open.
+HDD or SSD (drive) | Keeps files when the power is off. Swapping an old spinning one for a chip-based one makes a laptop much faster.
+Wireless card | The small board that lets a laptop use Wi-Fi and Bluetooth. Its thin cables must be clipped back on.
+@ Seeing, hearing and connecting
+Wi-Fi antenna | Thin wires, usually run around the screen, that pick up the radio signal. If one comes loose, the signal is weak.
+Camera (webcam) | Takes your picture in video calls. Many have a sliding cover for privacy.
+Microphone | Picks up your voice. If callers cannot hear you, check that it is not muted or blocked.
+@ Privacy and identity
+Biometrics | Proves who you are with your body, such as a fingerprint reader or a face camera.
+Near-field scanner | Reads a card or a badge that is held almost against the laptop.
+
+## 1201-1.2
+@ Plugs for small devices
+USB-C | The small oval plug that fits either way up. It carries power, data and often a picture.
+MicroUSB | A small, older plug with sloping sides that fits only one way up. Common on older Android phones.
+MiniUSB | Older and thicker than the micro kind. Found on old cameras and card readers.
+Lightning | Apple's own small plug, used on iPhones before the iPhone 15.
+@ Connecting without a plug
+NFC | Works only when two things almost touch, as when you pay with a phone.
+Bluetooth | Short-range radio for headphones, keyboards and speakers, up to about ten metres.
+Tethering (hotspot) | Sharing a phone's mobile internet with a laptop.
+@ Things you add
+Stylus | A pen for writing or drawing on a screen.
+Headset | Earphones and a microphone together, for calls.
+Speakers | Play sound for a whole room.
+Webcam | A separate camera that plugs in, often better than the built-in one.
+@ On and around the desk
+Docking station | Turns a laptop into a desk computer with one connection. It often adds screens, network and power, and is usually made for certain models.
+Port replicator | Simply gives a laptop more of the sockets that it already has. It is simpler than a dock.
+Trackpad | The flat area below the keyboard that moves the pointer.
+Drawing pad | A separate flat tablet that artists plug in and draw on.
+Track point | The little stick in the middle of some keyboards that moves the pointer.
+
+## 1201-1.3
+@ Mobile internet
+3G, 4G and 5G | Generations of the mobile phone network. Each is faster than the one before.
+Hotspot | A phone acts as a small Wi-Fi access point for other devices.
+Wi-Fi | Uses a nearby access point, not the phone company, so it does not use up mobile data.
+SIM | A small card that tells the phone company which customer this is.
+eSIM | The same identity, built into the phone and set up by software. There is no card to swap.
+@ Joining headphones to a phone, in order
+Enable Bluetooth | Step 1. Turn the short-range radio on.
+Enable pairing | Step 2. Make the headphones visible, so that they can be found.
+Find a device for pairing | Step 3. Look for the headphones in the phone's list.
+Enter the PIN code | Step 4. Type the number shown, if one is asked for, to prove it is the right device.
+Test connectivity | Step 5. Play a sound to see that it really works.
+@ Where am I
+GPS services | Works out your place from satellites. Best under open sky.
+Cellular location services | Works out roughly where you are from nearby phone masts.
+@ Phones at work
+MDM | One system that lets a company set up, control and lock many phones from one place.
+Corporate device | A phone that the company owns, so the company decides how it is set up.
+BYOD | Your own phone, used for work. Only the work part should be managed.
+Policy enforcement | Rules a phone must follow, such as having a screen lock, or it cannot open work mail.
+Corporate applications | The work programs that are sent to phones and removed when somebody leaves.
+@ Keeping things the same everywhere
+Data cap | A limit on how much mobile internet you may use. Large copies should wait for Wi-Fi.
+Calendar sync | Your appointments appear on every device.
+Contacts sync | Your address book appears on every device.
+Mail sync | Your messages appear on every device.
+Cloud storage sync | Your files are copied to an online store and to every device.
+
+## 1201-2.1
+@ Moving files and working from afar
+20 and 21: FTP | Moves files between computers. Old, and nothing is hidden from listeners.
+22: SSH | A command window on a distant computer, fully encrypted.
+23: Telnet | A command window on a distant computer with no encryption at all. Do not use it.
+3389: RDP | Shows and controls a distant Windows desktop.
+445: SMB, once called CIFS | Shared folders and printers in a Windows office.
+@ Mail
+25: SMTP | Sends mail from server to server.
+110: POP3 | Downloads mail to one device, and usually removes it from the server.
+143: IMAP | Reads mail that stays on the server, so every device sees the same.
+@ Names, addresses and the web
+53: DNS | Turns names into addresses.
+67 and 68: DHCP | Lends each computer an address.
+80: HTTP | Web pages sent in the open.
+443: HTTPS | Web pages sent encrypted.
+@ Office directories
+137 to 139: NetBIOS over TCP/IP (NetBT) | An old way for Windows computers to find each other by name.
+389: LDAP | Looks up people and computers in a company directory.
+@ Two ways to send
+TCP | Checks that every piece arrived, in order. For web pages, mail and files.
+UDP | Sends without checking. Quicker, for calls, games and name lookups.
+
+## 1201-2.2
+@ The three bands
+2.4 GHz | Reaches furthest and goes through walls best, but it is slow and crowded. Microwave ovens disturb it.
+5 GHz | Faster and less crowded, but it does not reach as far.
+6 GHz | The newest and least crowded, and it has the shortest reach. Only newer devices can use it.
+@ Choosing a channel
+Channel | A slice of a band. Neighbours on the same slice slow each other down.
+Channels 1, 6 and 11 | The three slices of the oldest band that do not overlap each other.
+Channel width | How much of the band is used at once. Wider is faster and collides with more neighbours.
+Regulations | Each country's law about which slices may be used and how strongly.
+Band | A whole range of radio frequencies, such as 5 GHz.
+@ The Wi-Fi family, by number
+802.11a | 1999. The 5 GHz one, up to 54 Mbps.
+802.11b | 1999. The slow 2.4 GHz one, up to 11 Mbps.
+802.11g | 2003. 2.4 GHz, up to 54 Mbps.
+802.11n (Wi-Fi 4) | 2009. The first to use both 2.4 and 5 GHz, with several antennas at once.
+802.11ac (Wi-Fi 5) | 2013. Only 5 GHz, and much faster.
+802.11ax (Wi-Fi 6 and 6E) | 2019 onwards. Made for crowded places. The version with an E adds the 6 GHz band.
+@ Shorter distances
+Bluetooth | Joins a few personal things, such as earphones, over some metres.
+NFC | Works at a few centimetres. For tapping to pay.
+RFID | Tags without a battery that answer a reader. In shop labels, pets and door cards.
+
+## 1201-2.3
+@ Servers that keep an office running
+DNS server | Turns names into addresses.
+DHCP server | Lends addresses to computers.
+File share server | Keeps shared folders for everybody.
+Print server | Takes in documents and feeds them to the printers.
+Mail server | Sends, receives and keeps messages.
+@ Servers behind the scenes
+Syslog server | Collects the diaries of many devices in one place.
+Web server | Hands out web pages.
+AAA server | Checks who you are, what you may do, and writes down what you did.
+Database server | Keeps large tables of information that can be searched quickly.
+NTP server | Keeps every clock right.
+@ Boxes between you and the internet
+Spam gateway | Stops junk mail before it reaches the office.
+UTM | One box with many protections, such as a firewall, a virus filter and a website filter.
+Load balancer | Shares visitors out between several servers, so that none is overwhelmed.
+Proxy server | Fetches web pages on your behalf, and can filter them or keep copies.
+@ Computers that do not look like computers
+SCADA | Controls machinery such as pumps, floodgates and power plants.
+Legacy and embedded systems | Old or built-in computers that are hard to update, so keep them apart from the rest.
+IoT devices | Everyday things on the network, such as a thermostat, a doorbell or a kettle.
+
+## 1201-2.4
+@ What DNS records say
+A record | Gives the IPv4 address of a name.
+AAAA record | Gives the IPv6 address of a name.
+CNAME record | Says that this name is only another name for that one.
+MX record | Says which server takes mail for a domain.
+TXT record | Holds any text. Often used to prove who owns a domain and to fight junk mail.
+@ Three guards against forged mail
+SPF | Lists which servers may send mail for a domain.
+DKIM | Adds a digital signature, so that changes can be noticed.
+DMARC | Says what to do with mail that fails the other two checks, and sends reports.
+@ Lending addresses
+Lease | How long an address is lent for.
+Reservation | The same device always gets the same address.
+Scope | The range of addresses that may be lent.
+Exclusion | Addresses inside the range that must not be lent, because something already uses them.
+@ Dividing and joining networks
+VLAN | Splits one switch into separate networks, for example to keep guests away from staff.
+VPN | An encrypted tunnel through the internet to a distant network.
+
+## 1201-2.5
+@ Boxes that move traffic
+Router | Joins one network to another, such as the office to the internet.
+Managed switch | Joins devices in a building, and can be configured and watched.
+Unmanaged switch | Joins devices in a building. You plug it in, and there is nothing to set.
+Access point | Lets Wi-Fi devices join the wired network.
+Firewall | Lets wanted traffic through and blocks the rest.
+@ In the wiring cupboard
+Patch panel | A board of sockets where all the wall cables end, so that they are tidy and easy to change.
+Network interface card (NIC) | The part of a computer that the network cable plugs into.
+MAC address | The hardware number of a network device.
+@ How the internet comes in
+Cable modem | Brings the internet over the television company's line.
+DSL modem | Brings the internet over the copper telephone line.
+ONT | The box where a fibre line ends, and light becomes an ordinary network signal.
+@ Power through the network cable
+Power over Ethernet (PoE) | One network cable carries both data and electricity, for cameras, phones and access points.
+PoE injector | A small box that adds power to one network cable.
+PoE switch | Gives power on many of its ports, with no extra boxes.
+PoE standards | 802.3af gives about 15 watts, 802.3at about 30, and 802.3bt up to about 60 or 90.
+
+## 1201-2.6
+@ Kinds of address
+Private address | Used only inside buildings. Begins with 10, 172.16 to 172.31, or 192.168.
+Public address | Belongs to one place on the whole internet.
+IPv4 address | Four numbers, such as 192.168.1.20.
+IPv6 address | Much longer, written with letters and colons. Made because the older kind ran out.
+APIPA address | Begins with 169.254. The computer made it up because nobody lent it one.
+@ Setting it up
+Static | Set by hand, and it does not change. For servers and printers.
+Dynamic | Lent automatically by DHCP. For most computers.
+Subnet mask | Shows which part of an address is the network and which part is the device.
+Gateway | The way out of the network. Usually the router.
+
+## 1201-2.7
+@ Ways to get the internet
+Satellite | Works almost anywhere, but the signal travels to space, so there is often a delay.
+Fibre | Light through glass. The fastest and steadiest.
+Cable | Comes through the television line. Fast, and shared with the neighbours.
+DSL | Comes through the telephone line. Slower the further you are from the exchange.
+Cellular | Comes through the mobile phone network.
+WISP | A local company beams it by radio to an antenna on your roof. Common in the countryside.
+@ Networks by size
+PAN | The devices around one person, such as a phone and a watch.
+LAN | One building or one office.
+WLAN | One building, without cables.
+MAN | A whole city.
+WAN | Joins places that are far apart. The internet is the largest.
+SAN | A special fast network that joins servers to shared storage.
+
+## 1201-2.8
+@ Making a cable
+Cable stripper | Takes off the outer cover without cutting the wires inside.
+Crimper | Squeezes a plug onto the end of a cable.
+Punchdown tool | Pushes wires into the back of a wall socket or a patch panel.
+@ Finding out what is wrong
+Cable tester | Checks that every wire in a cable is joined correctly, end to end.
+Toner probe | Puts a sound on one cable, so that you can find its other end in a bundle.
+Loopback plug | Sends a port's own signal back to it, to test the port.
+Wi-Fi analyzer | Shows nearby wireless networks, their channels and their strength.
+Network tap | Copies the traffic that goes past, so that it can be studied.
+
+## 1201-3.1
+@ Flat screens with a light behind them
+LCD | The general name for screens where liquid crystals block or pass light from behind.
+IPS | True colours and a good picture from every side. Best for photographs.
+TN | Cheap and very quick, but the colours fade when you look from the side.
+VA | The deepest black of the three crystal kinds, but it can be slower.
+Mini-LED | Thousands of tiny lights behind the screen, dimmed in small areas for better contrast.
+@ Other parts
+OLED | Every dot makes its own light, so black is truly black. A still picture can leave a mark.
+Touch screen (digitizer) | The layer that feels your finger or pen.
+Inverter | Powered the lamp behind older screens. When it fails, the picture is there but very dark.
+@ Words on the box
+Pixel density | How many dots fit into each inch. More looks sharper.
+Refresh rate | How many times a second the picture is redrawn, in hertz.
+Resolution | How many dots there are across and down, such as 1920 by 1080.
+Color gamut | How wide a range of colours the screen can show.
+
+## 1201-3.2
+@ Copper network cable
+Categories | Cat 5e carries 1 gigabit, Cat 6 carries 10 gigabits over a short run, and Cat 6a does so for 100 metres.
+T568A and T568B | Two standard colour orders for the eight wires. Use the same one at both ends.
+Unshielded twisted pair (UTP) | The ordinary network cable, with nothing around the pairs to block interference.
+Shielded twisted pair (STP) | Has a metal wrap, for places with heavy machinery or strong interference.
+Direct burial | Made tough enough to lie in the ground.
+Coaxial | One thick core inside a round screen, used for cable television and cable modems.
+Plenum-rated | Has a cover that gives off little smoke. Required in the air space above ceilings.
+@ Fibre
+Single-mode fibre | One narrow path for light. For many kilometres.
+Multimode fibre | A wider path for light. For shorter runs inside a building or a campus.
+ST connector | A round fibre plug that you push in and twist.
+SC connector | A square fibre plug that you push until it clicks.
+LC connector | The small fibre plug with a clip. The most common in new equipment.
+@ Cables for things on the desk
+USB 2.0 | Up to 480 Mbps. The plug usually has a black or white inside.
+USB 3.0 | Up to 5 Gbps. The plug often has a blue inside.
+Serial cable | An old, slow, one-bit-at-a-time link. Still used to set up network equipment.
+Thunderbolt | Very fast, for drives, docks and screens. Newer versions use the USB-C shape, with a lightning mark.
+@ Cables for pictures
+HDMI | Picture and sound in one, on televisions and most screens.
+DisplayPort | Picture and sound for computer screens. The plug has one cut corner.
+DVI | An older, wide white plug for pictures, without sound in most cases.
+VGA | The old blue plug with 15 pins. An analog picture and no sound.
+USB-C video | The small oval plug, when the computer can send a picture through it.
+@ Inside the computer
+SATA cable | Joins a drive to the main board inside the case.
+eSATA cable | The same kind of link, for a drive outside the case. It carries no power.
+Molex | An old four-pin power plug for drives and fans.
+Adapter | Changes one kind of plug into another.
+@ Plugs to recognise
+RJ11 | The small telephone plug.
+RJ45 | The network plug, with eight contacts.
+F-type | Screws onto coaxial cable.
+Punchdown block | A board where bare wires are pressed into slots.
+MicroUSB plug | Small with sloping sides, on older phones.
+MiniUSB plug | Older and thicker, on old cameras.
+USB-C plug | Oval, and fits either way up.
+Lightning plug | Apple's own, on older iPhones.
+DB9 | A D-shaped plug with nine pins, for serial links.
+
+## 1201-3.3
+@ Memory
+DIMM | The long memory stick for desktop computers.
+SODIMM | The short memory stick for laptops.
+DDR3, DDR4 and DDR5 | Generations of memory. The notch is in a different place on each, so they cannot be mixed.
+ECC memory | Finds and corrects small errors by itself. For servers.
+Non-ECC memory | The ordinary kind, without error correction.
+Channel configurations | Using matched sticks in the right slots lets the processor talk to two or four at once, which is faster.
+
+## 1201-3.4
+@ Drives that spin
+Spindle speed | How fast the discs turn. 5400 and 7200 are common, and 10,000 and 15,000 are for servers.
+3.5-inch drive | The desktop size.
+2.5-inch drive | The laptop size.
+@ Drives made of chips
+NVMe | The fast language for chip-based drives, made for them from the start.
+SATA SSD | A chip-based drive on the older connection. About 550 megabytes a second at most.
+PCIe drive | Uses the same fast lanes as a graphics card.
+SAS | The server connection. Tougher, and made to run all day.
+M.2 | A thin stick that lies flat on the main board. It can use either the older or the faster connection.
+mSATA | A small, older card-shaped drive, from before the thin stick replaced it.
+@ Several drives as one (RAID)
+RAID 0 | Splits data across drives. Fast, but if one drive fails, everything is lost.
+RAID 1 | Two drives with the same contents. One may fail.
+RAID 5 | Three or more drives with recovery data spread out. One may fail.
+RAID 6 | Four or more drives with double recovery data. Two may fail.
+RAID 10 | Pairs of copies, joined together for speed. Needs at least four drives.
+@ Storage you can carry
+Flash drive | The small stick that plugs into USB.
+Memory card | The tiny card in cameras and phones.
+Optical drive | Reads CDs, DVDs or Blu-ray discs with a laser.
+
+## 1201-3.5
+@ Sizes of main board
+ATX | The full size, with the most slots.
+microATX | A shorter one that fits smaller cases and has fewer slots.
+ITX | The very small one, usually with one slot.
+@ Sockets on the main board
+PCI | The old, slower slot for extra cards.
+PCIe | The modern slot for graphics and other cards. Longer ones are faster.
+Power connectors | The 24-pin one feeds the board, and a separate 4- or 8-pin one feeds the processor.
+SATA connector | Where cables from drives plug in.
+eSATA connector | On the back, for a drive outside the case.
+Headers | Small groups of pins for the power button, front USB, sound and fans.
+M.2 connector | A small slot where a thin drive or wireless card lies flat.
+@ Will the processor fit?
+AMD socket | Made for one company's processors, such as AM4 or AM5.
+Intel socket | Made for the other company's processors, such as LGA 1700.
+Multisocket board | Holds more than one processor. For servers.
+@ Start-up settings
+Boot options | The order of devices the computer tries to start from.
+USB permissions | Lets you turn the USB sockets off, so that nobody can plug in a stick.
+TPM settings | Turns on the chip that keeps secret keys. Windows 11 needs it.
+Fan considerations | How quickly the fans turn, and at what temperature they speed up.
+Secure Boot | Only starts software that carries a trusted signature.
+Boot password | Asked for before the computer starts anything.
+BIOS password | Asked for before the settings can be changed.
+Temperature monitoring | Shows how warm the processor and the board are.
+@ Keeping keys safe
+TPM | A chip in one computer that keeps the keys for encrypting its drive.
+HSM | A strong separate device that keeps keys for a whole company.
+@ The processor
+x86 and x64 | The design in most desktop computers. The first is 32-bit and the second is 64-bit.
+ARM | A design that saves power, used in phones, tablets and some laptops.
+Core configurations | One chip can hold several workers, so it can do several things at once.
+Virtualization support | A setting that lets the processor run virtual machines well.
+@ Cards you add
+Sound card | Better audio in and out.
+Video card | Draws the picture. For games, design and several screens.
+Capture card | Records a picture from a camera or a game console.
+Network card | Adds a network socket, or replaces a broken one.
+@ Keeping cool
+Fan | Moves warm air out of the case.
+Heat sink | A block of metal fins that draws warmth away from a chip.
+Thermal paste or pad | Fills the tiny gaps between a chip and the metal above it.
+Liquid cooling | Pumps fluid past the chip to a radiator. For very hot computers.
+
+## 1201-3.6
+@ Choosing a power supply
+Input voltage | The mains is 110 to 120 volts in some countries and 220 to 240 in others. An old supply with a switch must be set correctly.
+3.3 volts | Feeds memory and small chips.
+5 volts | Feeds USB devices and some drive electronics.
+12 volts | Feeds the processor, the graphics card and the motors.
+20+4 pin connector | The large plug for the main board. Its last four pins come off for old boards.
+Redundant power supply | A second one that takes over if the first fails. For servers.
+Modular power supply | You attach only the cables that you need, so the case is tidier.
+Wattage rating | How much power it can give in total. It must be more than all the parts need together.
+Energy efficiency | How little is wasted as heat. The 80 Plus labels show it.
+
+## 1201-3.7
+@ Setting up a printer
+Unboxing and location | Take out every strip of tape, and choose a level place with air, power and network nearby.
+Driver | The software that lets the computer speak to that model. It must match the operating system.
+PCL | A printer language that is quick and good for ordinary office pages.
+PostScript | A printer language that gives exact results on any device. For design and publishing.
+Firmware | The printer's own built-in software. Updates fix faults and close security holes.
+@ How it is connected
+USB printer | One cable to one computer.
+Ethernet printer | A network cable, so that the whole office can use it.
+Wireless printer | Joins by Wi-Fi or Bluetooth.
+Printer share | One computer lets others use its printer. That computer has to be on.
+Print server | A computer or box whose job is to look after printers for everybody.
+@ Settings for a page
+Duplex | Prints on both sides of the paper.
+Orientation | Upright (portrait) or sideways (landscape).
+Tray settings | Which drawer holds which size or kind of paper.
+Quality | Finer and slower, or rougher and cheaper.
+@ Who may print
+User authentication | You sign in before you may print.
+Badging | You hold your card against the printer, and it releases your pages.
+Audit logs | A record of who printed what, and when.
+Secured prints | The pages wait inside until you type a code beside the printer.
+@ Scanning
+Email scan | Sends the picture to an address.
+SMB scan | Saves the picture in a shared folder on the network.
+Cloud scan | Sends the picture to an online store.
+Automatic document feeder (ADF) | Pulls in a stack of pages one after another.
+Flatbed scanner | The glass plate. For books, photographs and fragile paper.
+
+## 1201-3.8
+@ Laser printers
+Replace toner | Change the powder that makes the letters, when pages turn pale.
+Apply maintenance kit | Fit a set of new rollers and a new fuser after a set number of pages.
+Calibrate | Line the colours up again, so that they fall in the right place.
+Clean a laser printer | Remove loose powder with a special vacuum. An ordinary one can spread it through the air.
+@ Inkjet printers
+Ink cartridge | Holds the liquid colour. Replace it when a colour runs out.
+Printhead | Sprays tiny drops. Clean it when lines are missing.
+Roller | Grips the paper and moves it.
+Feeder | Lifts one sheet at a time from the stack.
+Clear a jam | Switch off, and pull the paper gently in the direction that it travels.
+@ Thermal printers (receipts and labels)
+Feed assembly | Moves the roll of paper through.
+Special thermal paper | Turns dark when it is heated, so no ink is used. It fades in heat and sunlight.
+Heating element | Makes the marks. Clean it gently when it is cool.
+Remove debris | Clear away dust and scraps of label.
+@ Impact printers (with pins)
+Multipart paper | Several sheets that copy through when they are struck.
+Ribbon | The inked band. Replace it when the print is faint.
+Impact printhead | The pins that strike. Replace it when parts of letters are missing. It gets hot.
+Impact paper | Has holes down both sides and must sit on the sprockets.
+
+## 1201-4.1
+@ Why pretend to be a computer?
+Virtual machine | A whole computer made of software, running inside a real one.
+Sandbox | A closed-off place to try something dangerous. When you finish, you throw it away.
+Test development | Programmers try their work on many systems without buying many computers.
+Application virtualization | One program runs in its own bubble without being installed on the computer.
+Legacy software and OS | Keeps an old program alive on the old system that it needs.
+Cross-platform virtualization | Runs a program for one system on another, such as Windows on a Mac.
+@ What it needs
+Security needs | Keep each guest apart and updated, because one weak guest can endanger the rest.
+Network needs | Decide whether a guest may reach the internet, the office or nothing at all.
+Storage needs | Each guest is a very large file, and several of them need a big, fast drive.
+@ What runs it
+VDI | People's desktops run on a server, and they see them from any screen.
+Container | Packs one program with all it needs, but shares the system underneath. Smaller and quicker than a full guest.
+Type 1 hypervisor | Runs straight on the hardware. For servers.
+Type 2 hypervisor | Runs as a program on top of Windows, macOS or Linux. For your own desk.
+
+## 1201-4.2
+@ Whose cloud is it?
+Private cloud | For one organisation alone.
+Public cloud | Rented out to anybody.
+Hybrid cloud | Part of it your own and part of it rented, joined together.
+Community cloud | Shared by several organisations with the same needs, such as hospitals.
+@ How much do they do for you?
+IaaS | You rent bare computers and storage, and look after everything on them.
+PaaS | You rent a ready place to build and run your own programs.
+SaaS | You rent a finished program and use it in the browser, such as web mail.
+@ What makes it a cloud
+Shared resources | Many customers use the same hardware. Cheaper.
+Dedicated resources | Hardware kept for you alone. Dearer and more predictable.
+Metered utilization | You pay for what you use, as with electricity.
+Ingress and egress | Data going in and data coming out. Bringing it out often costs money.
+Elasticity | Grows when you are busy and shrinks when you are not.
+Availability | How much of the time it is working, such as 99.9 per cent.
+File synchronization | The same files on all your devices, always up to date.
+Multitenancy | Many customers on one system, each unable to see the others.
+
+## 1201-5.1
+@ It will not start properly
+POST beeps | A pattern of sounds at start-up. The maker's list says which part each pattern means, often memory.
+Proprietary crash screen | A full-screen error, such as the blue one in Windows. Write down the code.
+Blank screen | The fans turn but nothing is shown. Check the screen's cable and input, then memory and graphics.
+No power | Nothing at all happens. Check the wall socket, the lead and the power supply, in that order.
+@ It runs badly
+Sluggish performance | Everything is slow. Look for heat, too little memory or a failing drive.
+Overheating | It is hot and slows down or stops. Clean out the dust and check the fans and the paste.
+Random shutdown | It turns off without warning. Suspect heat first, and then the power supply.
+Application crashes | One program closes by itself. Update it, then test the memory.
+@ Warnings to take seriously
+Burning smell | Pull the plug at once. Something is failing or shorting.
+Unusual noise | A rattle is often a fan. A click or a scrape is often a drive.
+Capacitor swelling | Small cans on the board bulge at the top. Replace the board.
+Inaccurate date and time | The clock is wrong each morning. Replace the coin battery.
+
+## 1201-5.2
+@ Signs from the drive itself
+LED status indicators | A light that is off, amber or flashing in an odd way shows which drive has trouble.
+Grinding noise | Metal is touching inside. Stop, and copy what you can.
+Clicking sound | The arm inside keeps failing to find its place. Copy the data now.
+Bootable device not found | Nothing to start from. Check the boot order, the cable and then the drive.
+S.M.A.R.T. failure | The drive's own health record predicts trouble. Replace it before it dies.
+Audible alarm | The storage cabinet beeps because a drive in it has failed.
+@ Signs from your files and speed
+Data loss or corruption | Files are missing or will not open. Stop writing to the drive.
+Extended read and write times | Opening and saving take far too long.
+Low IOPS | The drive cannot keep up with many small requests.
+Missing drive in the OS | It does not appear in Windows. It may only need to be initialised or given a letter.
+@ Signs from a group of drives
+RAID failure | One or more members have died. Replace the right one, and let it rebuild.
+Array missing | The whole group has vanished. Suspect the controller card or its cable.
+
+## 1201-5.3
+@ No picture, or a poor one
+Incorrect input source | The screen works, but it is listening to the wrong socket. Choose the right one with its button.
+Physical cabling issue | A loose or bent plug. Push it in or change it before anything else.
+Burnt-out bulb | The projector runs, but there is no light. Replace the lamp when it is cool.
+Fuzzy image | Blurred. Focus the projector, or set the screen to its own natural resolution.
+Dim image | Hard to see. Raise the brightness. If that fails, the light behind it is dying.
+Flashing screen | Flickers. Suspect the cable, the driver or the refresh rate.
+@ Something is wrong in the picture
+Display burn-in | A faint shape of an old picture that never leaves.
+Dead pixel | One tiny dot that is always black or always one colour.
+Incorrect color display | Everything looks too green or too pink. Often a bent pin or a bad cable.
+Distorted image | Stretched or bent. Correct the slope of the projector (keystone) or the driver.
+Sizing issue | The edges are cut off or black bars appear. Match the resolution and the scaling.
+@ And also
+Audio issue | There is a picture but no sound. Choose the screen or the speakers as the output.
+Intermittent projector shutdown | It turns off after a while. It is too hot. Clean the filter and give it air.
+
+## 1201-5.4
+@ Power trouble
+Poor battery health | It runs out by lunch although it was full. Check its health and replace it.
+Swollen battery | The case bulges or the screen lifts. Stop, do not charge it, and never press on it.
+Improper charging | It fills slowly or not at all. Try another cable, clean the socket, then try another charger.
+Overheating | Too hot to hold. Take it out of the sun, close programs and remove the cover.
+@ Damage
+Broken screen | Cracked glass. It may still work, but it cuts fingers. Replace it.
+Liquid damage | Switch off at once and do not charge it. Indicators inside show that it got wet.
+Physically damaged port | The plug wobbles or the pins are bent. Replace the socket.
+@ Touch trouble
+Digitizer issue | The picture is fine, but touch does nothing in places.
+Cursor drift | The pointer or touch moves by itself. Clean the screen, then calibrate the touch so that it matches your finger again.
+Stylus does not work | The pen has no effect. Check its battery, its tip and its pairing.
+@ Software and signal
+Poor or no connectivity | Weak or missing signal. Check aeroplane mode, then join again.
+Malware | Strange programs, pop-ups and a fast-emptying battery. Scan it, and remove what you do not know.
+Unable to install new applications | Often there is no space left, or the system is too old.
+Degraded performance | Slow in everything. Restart, free some space and update.
+
+## 1201-5.5
+@ Slow or uneven
+Intermittent wireless connectivity | The Wi-Fi comes and goes. Look at distance, walls and channels.
+Slow network speeds | Everything works but takes too long. Test with a cable to compare.
+High latency | A long wait before each answer, as in a satellite call.
+Jitter | The wait keeps changing, so voices break up.
+Poor VoIP quality | Calls sound choppy or robotic. Give voice traffic priority.
+@ Broken in part
+Limited connectivity | Joined to the network, but with no way out. Often a missing address.
+Port flapping | A switch port goes up and down again and again. Suspect the cable or the plug.
+External interference | A microwave oven, a motor or a neighbour's network disturbs the signal.
+Authentication failure | The network refuses you. Check the password, the account and the clock.
+Intermittent internet connectivity | The office works, but the outside comes and goes. Look at the modem and the provider.
+
+## 1201-5.6
+@ Marks on the page
+Lines down the page | On a laser printer the drum is scratched or dirty. On an inkjet the head is dirty.
+Garbled print | Nonsense letters. It is the wrong driver, or a damaged one.
+Faded print | Pale letters. Toner or ink is running out.
+Speckling | Small dots all over. Loose toner inside, or a worn drum.
+Double or echo image | A ghost of the picture further down. The drum was not cleaned, or the fuser is failing.
+Incorrect page orientation | Sideways. The setting in the program does not match the printer's.
+@ Paper trouble
+Paper jam | Stuck inside. Clear it, then look for worn rollers and damp paper.
+Paper not feeding | It hums, but takes nothing. The pickup rollers are worn or dirty.
+Multipage misfeed | Takes several sheets at once. Fan the stack, and check for damp.
+Tray not recognized | The printer thinks that the drawer is missing. Take it out and push it in fully.
+Staple jam | The fastener is stuck in the finisher. Open it and pull the bent ones out.
+Hole punch problem | No holes, or in the wrong place. Empty the box of little circles.
+Grinding noise | Gears or rollers scrape. Stop before something breaks.
+@ Nothing comes out
+Multiple prints pending | Many documents wait in line. The first one is often stuck.
+Frozen print queue | Nothing in the line moves, and nothing can be deleted. Restart the Print Spooler service.
+Connectivity issue | The computer cannot reach the printer. Check the cable, the Wi-Fi and the address.

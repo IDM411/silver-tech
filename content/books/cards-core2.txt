@@ -1,0 +1,902 @@
+# Every point of the CompTIA A+ 220-1202 objectives in plain words. Same form as cards-core1.txt.
+
+## 1202-1.1
+@ Systems for desks
+Windows | Microsoft's. The most common in offices, with the most programs.
+macOS | Apple's, only for Mac computers.
+Linux | Free, and made in many versions. Common on servers.
+Chrome OS | Google's. Light, and built around the browser. Common in schools.
+@ Systems for pockets
+iOS | Runs on iPhones.
+iPadOS | Runs on Apple's tablets.
+Android | Runs on phones and tablets from many makers.
+@ Ways to arrange files on a drive
+NTFS | The usual one for Windows. It has permissions and allows very large files.
+ReFS | A newer Microsoft one for servers, built to survive damage.
+FAT32 | Old and read by almost everything, but no file may be larger than 4 GB.
+exFAT | For large memory cards and sticks that both Windows and Mac must read.
+ext4 | The usual one for Linux.
+XFS | Another one for Linux, good with very large files.
+APFS | Apple's.
+@ How long will it last?
+End-of-life (EOL) | The maker has stopped fixing it. Security holes stay open for ever.
+Update limitations | Some devices are too old to receive the newest version.
+Compatibility concerns | A program or a drive made for one system may not work with another.
+
+## 1202-1.2
+@ Where can it start from?
+USB start | From a small stick. The usual way today.
+Network start (PXE) | From a server in the building, without a disc or a stick.
+Flash or solid-state start | From a drive made of chips, inside or outside.
+Internet start | Downloads the system from its maker while it installs.
+External or hot-swappable start | From a drive that can be plugged in while the computer runs.
+Internal partition start | From a section of the drive that is already in the computer.
+Multiboot | Several systems on one computer. You choose at start-up.
+@ Ways to install
+Clean install | Wipes everything and begins fresh.
+Upgrade install | Puts a newer version over the old one, and keeps files and programs.
+Image deployment | Copies one prepared system onto many computers.
+Remote network installation | A server installs the system on computers without anybody sitting at them.
+Zero-touch deployment | A new computer sets itself up when the user first signs in.
+Recovery partition | A hidden section that can put the system back as it was when bought.
+Repair installation | Puts damaged system files right, and keeps your own files.
+Third-party drivers | Extra software from the maker of a part, loaded during setup so that the drive or network is seen.
+@ Preparing the drive
+GPT | The modern map of a drive. Used with UEFI, and for drives over 2 TB.
+MBR | The old map. Up to 2 TB and four main sections.
+Drive format | Prepares a section to hold files, and wipes the list of what was there.
+@ Before you upgrade
+Back up files and preferences | Copy them first. Upgrades do fail.
+Application and driver support | Check that the programs and parts still work with the new version.
+Hardware compatibility | Check that the processor, the memory and the TPM are good enough.
+Feature updates | Large updates that come about once a year and add new things.
+Product life cycle | Each version is supported until a published date. Plan for it.
+
+## 1202-1.3
+@ Versions of Windows
+Windows 10 Home | For families. It cannot join a company domain. Its free support ended on 14 October 2025.
+Windows 10 Pro | For small businesses. It can join a domain.
+Windows 10 Pro for Workstations | For very powerful computers with several processors.
+Windows 10 Enterprise | For large companies, under a volume licence.
+Windows 11 Home | The present version for families. It needs a TPM 2.0 chip.
+Windows 11 Pro | The present version for businesses.
+Windows 11 Enterprise | The present version for large companies.
+N versions | Sold in Europe without the media player and some media features.
+@ What the better versions add
+Domain or workgroup | A domain is run from one server. A workgroup is a few equal computers. Home can only do the second.
+Desktop style | The look, such as the centred Start button in version 11.
+RDP host | Lets others connect to this computer's desktop. Not in Home.
+RAM limits | Home takes 128 GB, and Pro takes 2 TB.
+BitLocker | Encrypts the whole drive. Managed in Pro and above.
+gpedit.msc | The editor for detailed rules. Not in Home.
+@ Moving to a new version
+In-place upgrade | Goes over the old version and keeps everything.
+Clean install | Starts again with an empty drive.
+TPM requirement | Version 11 needs the security chip, version 2.0.
+UEFI requirement | Version 11 needs the modern firmware, able to use Secure Boot.
+
+## 1202-1.4
+@ Task Manager, tab by tab
+Processes | What is running now, and how much it uses. End a frozen program here.
+Performance | Live graphs of processor, memory, disk and network.
+Startup | What opens by itself when you sign in. Turn off what you do not need.
+Users | Who is signed in, and what each one is using.
+Services | Programs that work in the background. Start or stop them here.
+@ Tools that end in .msc
+Event Viewer (eventvwr.msc) | The computer's diary. Look here first for errors.
+Disk Management (diskmgmt.msc) | Divides drives into sections and gives them letters.
+Task Scheduler (taskschd.msc) | Runs something at a set time.
+Device Manager (devmgmt.msc) | All the hardware and its drivers. A yellow mark means trouble.
+Certificate Manager (certmgr.msc) | The digital identity cards that this user trusts.
+Local Users and Groups (lusrmgr.msc) | Accounts on this one computer.
+Performance Monitor (perfmon.msc) | Records measurements over hours or days.
+Group Policy Editor (gpedit.msc) | Detailed rules for what users may do.
+@ Other tools
+System Information (msinfo32.exe) | A full list of what is in the computer.
+Resource Monitor (resmon.exe) | Shows exactly which program is using the disk or the network.
+System Configuration (msconfig.exe) | Chooses how Windows starts, such as safe mode.
+Disk Cleanup (cleanmgr.exe) | Removes files that are no longer needed.
+Disk Defragment (dfrgui.exe) | Puts the pieces of files together on a spinning drive.
+Registry Editor (regedit.exe) | The settings behind all the settings. Back it up first.
+
+## 1202-1.5
+@ Moving around
+cd | Go into another folder.
+dir | List what is in this folder.
+md | Make a new folder.
+rmdir | Remove a folder.
+robocopy | Copy whole folders, carefully, and carry on after an interruption.
+@ Network
+ipconfig | Show this computer's network settings.
+ping | Ask another computer to answer.
+netstat | Show the connections that are open now.
+nslookup | Ask DNS which address a name has.
+net use | Join a shared folder to a drive letter.
+tracert | List each stop on the way.
+pathping | List each stop, and measure how much is lost at each.
+@ Drives
+chkdsk | Look for faults on a drive. With /f it repairs them.
+format | Prepare a drive for files. It erases what was there.
+diskpart | Divide drives from the command line. It is powerful, and it does not ask twice.
+@ Who and what
+hostname | Show the name of this computer.
+net user | Show and change accounts.
+winver | Show which version of Windows this is.
+whoami | Show which account you are using.
+[command] /? | Show help for that command.
+@ Looking after Windows
+gpupdate | Fetch the newest rules from the domain now.
+gpresult | Show which rules apply to this user and computer.
+sfc | Check the files of Windows itself, and repair them. Use /scannow.
+
+## 1202-1.6
+@ Control Panel: devices and programs
+Internet Options | Old browser settings, such as the proxy and security zones.
+Devices and Printers | Add or remove printers and see what is connected.
+Programs and Features | Uninstall a program or turn parts of Windows on.
+Device Manager | See each part of the hardware and update its driver.
+Sound | Choose speakers and microphones.
+Mail | Set up accounts for Outlook.
+@ Control Panel: people and system
+User Accounts | Change your account type or picture.
+Network and Sharing Center | See your connection and change the network card's settings.
+System (Control Panel) | The computer's name, its memory and whether it is in a domain.
+Windows Defender Firewall | Decide which programs may be reached from the network.
+Indexing Options | Choose which folders search looks through.
+Administrative Tools | A folder of advanced tools, such as Event Viewer.
+Ease of Access | Larger text, a reader for the blind and other help.
+@ File Explorer Options
+Hidden files | Shows files that Windows normally keeps out of sight.
+Hide extensions | Turn this off to see endings such as .exe. It helps you spot tricks.
+General options | How folders open, and whether one click or two is needed.
+View options | Details of how files are listed.
+@ Power Options
+Hibernate | Saves your work to the drive and turns off fully. Uses no power.
+Sleep (suspend) | Keeps your work in memory and uses a little power. Wakes quickly.
+Standby | An older name for the light rest from which a computer wakes quickly.
+Power plans | Ready-made choices, such as Balanced or High performance.
+Closing the lid | Choose what a laptop does when you shut it.
+Fast startup | Saves part of Windows when you shut down, so that the next start is quicker.
+USB selective suspend | Turns off sockets that are not in use. Turn it off if a device keeps dropping out.
+@ The Settings app
+Time and Language | Clock, time zone and keyboard language.
+Update and Security | Updates, backup and protection.
+Personalization | Background, colours and the taskbar.
+Apps | Remove programs and choose which one opens each kind of file.
+Privacy | Decide which programs may use the camera, the microphone and your location.
+System (Settings) | Display, sound, storage and notifications.
+Devices | Bluetooth, mouse and printers.
+Network and Internet | Wi-Fi, VPN and aeroplane mode.
+Gaming | Game mode and recording.
+Accounts | Sign-in, email and family.
+
+## 1202-1.7
+@ Sharing in an office
+Domain joined | One server knows every user, and you can sign in at any desk.
+Workgroup | A few computers, each with its own accounts.
+Shared resources | Folders and devices that others may use over the network.
+Shared printer | Several people print to one machine.
+File server | One computer that holds everybody's files.
+Mapped drive | A shared folder that looks like a drive letter.
+@ The firewall on this computer
+Application exceptions | Allow one named program through.
+Firewall configuration | Turn it on for each kind of network, and set rules for ports.
+@ The computer's own address
+IP addressing scheme | The plan of which addresses are used for what.
+DNS settings | Which server turns names into addresses.
+Subnet mask | Which part of the address is the network.
+Gateway | The way out.
+Static or dynamic | Set by hand, or lent automatically.
+@ Joining a network
+VPN connection | A private tunnel to the office from outside.
+Wireless connection | Joins by radio. Choose the name and type the password.
+Wired connection | Joins by cable. The most reliable.
+WWAN connection | Joins through the mobile phone network, with a SIM in the laptop.
+@ Other choices
+Proxy settings | Sends web traffic through another server first.
+Public network | For cafés. This computer hides from the others.
+Private network | For home. Computers may see each other.
+Network path | An address such as \\server\folder, typed into File Explorer.
+Metered connection | Tells Windows that data costs money, so large updates wait.
+
+## 1202-1.8
+@ Installing on a Mac
+.dmg | A disk image. Open it, and drag the program out.
+.pkg | An installer that asks questions and puts files in place.
+.app | The program itself.
+App Store | Apple's own shop, where programs are checked.
+Uninstall on a Mac | Drag the program to the Trash, or use its own remover.
+@ Folders on a Mac
+/Applications | Where programs live.
+/Users | Where each person's files live.
+/Library | Settings and helper files for everybody.
+/System | macOS itself. Leave it alone.
+/Users/Library | Settings for one person only. It is hidden.
+@ Looking after a Mac
+Apple ID | The account for the shop and iCloud. A company can limit what it may do.
+Mac backups | Keep a second copy, checked now and then.
+Mac antivirus | Macs do get malware, so protection still matters.
+Updates and patches | Install them soon after they appear.
+Rapid Security Response | A small urgent fix from Apple between ordinary updates.
+@ Settings on a Mac
+Displays | Resolution, and how several screens are arranged.
+Networks | Wi-Fi, cable and VPN.
+Printers | Add one or see its queue.
+Scanners | Add one and choose where its pictures go.
+Privacy (Mac) | Which programs may use the camera, files and location.
+Accessibility | Larger pointer, spoken text and other help.
+Time Machine | Backs up by itself to another drive, every hour.
+@ Moving around a Mac
+Multiple desktops | Several separate workspaces to switch between.
+Mission Control | Shows every open window at once.
+Spotlight | Search for anything. Press Command and Space.
+Gestures | Swipes and pinches on the trackpad.
+Finder | The file browser.
+Dock | The row of icons at the bottom.
+@ Apple's own services and tools
+Keychain | Keeps passwords safe.
+iCloud | Apple's online storage and syncing.
+iMessage | Messages between Apple devices.
+FaceTime | Video calls between Apple devices.
+iCloud Drive | Files kept online and shown on every device.
+Continuity | Begin on one Apple device and carry on with another.
+Disk Utility | Checks, repairs and formats drives.
+FileVault | Encrypts the whole drive of a Mac.
+Terminal | The command line on a Mac.
+Force Quit | Closes a program that has frozen.
+
+## 1202-1.9
+@ Files in Linux
+ls | List what is in a folder.
+pwd | Show which folder you are in.
+mv | Move or rename a file.
+cp | Copy a file.
+rm | Delete a file. There is no bin to get it back from.
+@ Who may touch a file, and finding things
+chmod | Change who may read, write or run a file.
+chown | Change who owns a file.
+grep | Find lines that contain a word.
+find | Look for files by name, size or date.
+@ Drives and power
+fsck | Check a file system and repair it. Do it when it is not in use.
+mount | Attach a drive to a folder.
+su | Become another user, often root.
+sudo | Run one command with full powers.
+@ Installing
+apt | Installs programs on Debian and Ubuntu.
+dnf | Installs programs on Fedora and Red Hat.
+@ Network in Linux
+ip | Show or change network addresses.
+ping | Ask another computer to answer.
+curl | Fetch a web address from the command line.
+dig | Ask DNS about a name, in detail.
+traceroute | List each stop on the way.
+@ Asking the system
+man | Read the manual for a command.
+cat | Show what is inside a file.
+top | Watch what is using the processor, live.
+ps | List running programs, once.
+du | Show how much space folders use.
+df | Show how much space is free on each drive.
+nano | A simple text editor.
+@ Important files
+/etc/passwd | The list of users.
+/etc/shadow | The scrambled passwords. Only root may read it.
+/etc/hosts | A small list of names and addresses, kept by hand.
+/etc/fstab | Which drives to attach at start-up.
+/etc/resolv.conf | Which DNS server to ask.
+@ Inside Linux
+systemd | Starts and looks after the services.
+Kernel | The core that talks to the hardware.
+Bootloader | Starts the core of the system when the power comes on.
+Root account | The one user who may do anything. Use it rarely.
+
+## 1202-1.10
+@ Will it run on this computer?
+32-bit or 64-bit | A program for the larger kind needs a processor and a system of that kind.
+Dedicated or integrated graphics | A separate graphics card has its own memory. The built-in kind borrows from the computer.
+VRAM requirement | Memory on the graphics card itself. Design programs need plenty.
+RAM requirement | How much working memory the program needs.
+CPU requirement | How fast a processor it needs, and which kind.
+External hardware token | A small USB key that must be plugged in before the program runs.
+Storage requirement | How much free space it needs.
+Application to OS compatibility | Whether it was made for this version of this system.
+@ How it arrives
+Physical media | A disc or a stick.
+Mountable ISO file | A disc in the form of one file, which can be opened as if it were real.
+Downloadable package | A file from the maker's website.
+Image deployment | Comes already installed, as part of a prepared system.
+@ What could it upset?
+Impact on the device | Will it slow this computer or fill its drive?
+Impact on the network | Will it use up the connection for everybody?
+Impact on operation | Who will support it, and who needs training?
+Impact on the business | What does it cost, and what stops if it fails?
+
+## 1202-1.11
+@ An office in the cloud
+Cloud email | Mail kept by a provider and opened from any device.
+Cloud storage | Files kept by a provider.
+Sync and folder settings | Choose which folders are copied to this computer and which stay online.
+Identity synchronization | The office account and the cloud account stay the same, with one password.
+Licensing assignment | Give each person the right to use the service, and take it back when they leave.
+@ Working together
+Spreadsheet | Rows and columns that several people fill in at once.
+Videoconferencing | Meetings with pictures and sound.
+Presentation tool | Slides that a team can make together.
+Word processing tool | Letters and reports that several people write at once.
+Instant messaging | Short written messages, straight away.
+
+## 1202-2.1
+@ Around the building
+Bollard | A strong post that stops cars.
+Access control vestibule | A small room with two doors. The second opens only when the first has closed.
+Badge reader | Opens a door for the right card, and keeps a record.
+Video surveillance | Cameras that watch and record.
+Alarm system | Makes a noise and calls for help.
+Motion sensor | Notices that something moved.
+Door lock | Keeps a room shut.
+Equipment lock | Ties a laptop to a desk or closes a server cabinet.
+@ People and barriers
+Security guard | A person who can judge and decide.
+Fence | Marks and protects the edge of the land.
+Lighting | Leaves nowhere dark to hide.
+Magnetometer | Finds metal. The gate you walk through at an airport.
+@ Getting through the door
+Key fob | A small tag for your key ring that opens a door.
+Smart card | A card with a chip that proves who you are.
+Mobile digital key | Your phone opens the door.
+Key | The oldest way. It is easily copied, and it keeps no record.
+@ Your body as the key
+Retina scanner | Looks at the back of the eye.
+Fingerprint scanner | Reads the tip of a finger.
+Palm print scanner | Reads the whole hand.
+Facial recognition | Looks at the shape of your face.
+Voice recognition | Listens to how you speak.
+@ Ideas that limit damage
+Least privilege | Give people only what they need for their work.
+Zero Trust | Check every request, even from inside the building.
+Access control list (ACL) | A list of who may do what with something.
+SAML | A way for one website to tell another who you are.
+Single sign-on (SSO) | Sign in once and open everything.
+Just-in-time access | Powers that are given for an hour and then taken back.
+Privileged access management (PAM) | Guards the most powerful accounts, and records their use.
+@ A second proof (multifactor)
+Multifactor authentication | Two different kinds of proof, such as a password and a phone.
+Email code | A number sent to your inbox.
+Hardware token | A small device that you carry and that proves it is you.
+Authenticator application | A program on your phone that shows or approves a code.
+SMS code | A number sent as a text. Better than nothing, but it can be stolen.
+Voice call code | A number read to you over the telephone.
+TOTP | A number that changes every 30 seconds or so.
+One-time password (OTP) | A code that works only once.
+@ Looking after it all
+MDM | Controls all the phones of a company from one place.
+Data loss prevention (DLP) | Stops private information from being sent out.
+Identity access management (IAM) | Decides who has an account and what it may open.
+Directory services | One list of all users and computers.
+
+## 1202-2.2
+@ Built-in protection
+Defender Antivirus on or off | The protection that comes with Windows. Switch it off only for a good reason and for a short time.
+Update definitions | Fetch the newest list of known malware.
+Firewall on or off | Keep it on, for every kind of network.
+Port security | Open or close one numbered door.
+Application security | Allow or block one named program.
+@ Kinds of account
+Local account | Lives on this computer only.
+Microsoft account | The same account on every computer, through the internet.
+Standard account | For everyday work. It cannot change the system.
+Administrator | May change everything. Use it only when you need to.
+Guest user | Very limited, for a visitor. It is off by default.
+Power user | An old group with some extra rights. Kept for old programs.
+@ Ways to sign in
+Username and password | The ordinary way.
+PIN | A short code that works only on this one device.
+Fingerprint sign-in | Touch a sensor.
+Face sign-in | Look at the camera.
+SSO sign-in | Sign in to Windows, and other things open too.
+Windows Hello (passwordless) | Signs in with your body or a short code, so that no password is sent.
+@ Who may open a file
+NTFS permissions | Always apply, at the computer and over the network.
+Share permissions | Apply only over the network. If both kinds are set, the stricter one wins.
+File attributes | Marks such as read-only or hidden.
+Inheritance | A folder passes its rules on to what is inside it.
+@ Asking for more power
+Run as administrator | Opens one program with full powers.
+User Account Control (UAC) | Asks “are you sure?” before the system is changed.
+@ Scrambling files
+BitLocker | Encrypts the whole drive.
+BitLocker To Go | Encrypts a USB stick.
+Encrypting File System (EFS) | Encrypts single files and folders for one user.
+@ Run from one server (Active Directory)
+Join a domain | Make a computer part of the office.
+Log-in script | Runs by itself when somebody signs in.
+Organizational unit | A container for users or computers. Move one in, and it gets those rules.
+Home folder | A person's own place on the server.
+Group Policy | Rules sent to many computers at once.
+Security group | A list of people who get the same rights.
+Folder redirection | Documents look local, but they are kept on the server.
+
+## 1202-2.3
+@ Scrambling the signal
+WPA2 | The older safe standard. Still acceptable, with a long password.
+WPA3 | The newest standard. It protects even a weak password from guessing.
+TKIP | An old way of scrambling that has been broken. Avoid it.
+AES | The strong way of scrambling. Choose this one.
+@ Who may join?
+RADIUS | A central server that checks each person's own name and password, for example for office Wi-Fi.
+TACACS+ | Mostly for administrators who sign in to network equipment. It encrypts the whole message.
+Kerberos | Gives out tickets in a Windows domain. It needs clocks that agree.
+Multifactor | Asks for a second kind of proof.
+
+## 1202-2.4
+@ Kinds of malware
+Trojan | Pretends to be something useful.
+Rootkit | Hides deep in the system so that other tools cannot see it.
+Virus | Sticks to files and spreads when they are opened.
+Spyware | Watches what you do and reports it.
+Ransomware | Locks your files and asks for money.
+Keylogger | Records every letter that you type.
+@ More kinds
+Boot sector virus | Starts before the system does.
+Cryptominer | Uses your computer to make money for somebody else. It runs hot and slow.
+Stalkerware | Put on a phone by somebody close, to follow its owner.
+Fileless malware | Lives only in memory and uses tools that are already there.
+Adware | Fills the screen with advertisements.
+Potentially unwanted program (PUP) | Came along with something else. Not quite malware, and not welcome.
+@ Tools to find and stop it
+Recovery console | Repair tools that run without starting Windows.
+EDR | Watches one computer's behaviour and can cut it off.
+MDR | The same kind of watching, done by hired experts day and night.
+XDR | Joins the signals from computers, mail and network into one picture.
+Antivirus | Compares files with a list of known threats.
+Anti-malware | Looks for every kind of bad software, not only the kind that spreads through files.
+Email security gateway | Checks messages before they reach anybody.
+Software firewall | Stops unwanted connections on one computer.
+@ People and last resorts
+User education | Teaching people about common threats.
+Antiphishing training | Sending harmless fake messages to staff, so that they learn to spot real ones.
+OS reinstallation | Wipe and start again. The only way to be sure.
+
+## 1202-2.5
+@ Tricks by message
+Phishing | A false email that wants your password.
+Vishing | The same trick by telephone.
+Smishing | The same trick by text message.
+QR code phishing | A square code that leads to a false page.
+Spear phishing | A false message written for one chosen person.
+Whaling | A false message aimed at the head of a company.
+@ Tricks in person
+Shoulder surfing | Watching somebody type.
+Tailgating | Following somebody through a locked door.
+Impersonation | Pretending to be a person you trust.
+Dumpster diving | Looking through the rubbish for useful papers.
+@ Attacks on a service or network
+Denial of service (DoS) | One computer floods another until it stops.
+Distributed denial of service (DDoS) | Thousands of computers do the flooding together.
+Evil twin | A false Wi-Fi network with the same name as the real one.
+Spoofing | Faking an address or a name.
+On-path attack | Sitting in the middle and reading what goes past.
+@ Attacks on passwords and programs
+Zero-day attack | Uses a hole that the maker does not know about yet.
+Brute-force attack | Tries every possible password.
+Dictionary attack | Tries a list of common words.
+SQL injection | Types database commands into a web form.
+Cross-site scripting (XSS) | Hides harmful code in a page that other people open.
+@ Attacks from within and around
+Insider threat | Somebody who works there.
+Business email compromise | Uses a real company mailbox to ask for money.
+Supply chain attack | Gets in through a supplier or an update.
+@ Weak places
+Non-compliant system | Does not follow the company's rules.
+Unpatched system | Has not had its updates.
+Unprotected system | Has no antivirus or no firewall.
+End-of-life system | Gets no more fixes from its maker.
+Personal devices (BYOD) | Phones that the company does not control.
+
+## 1202-2.6
+@ Removing malware, steps 1 to 5
+1. Investigate and verify | Look at the symptoms, and be sure that it is malware.
+2. Quarantine | Take it off the network, so that it cannot spread.
+3. Disable System Restore | So that the malware is not kept inside a restore point.
+4. Remediate | Begin to clean the infected system.
+5. Update anti-malware software | Get the newest list of threats before you scan.
+@ Removing malware, steps 6 to 10
+6. Scan and remove | Use safe mode or a preinstallation environment, where the malware is not running.
+7. Reimage or reinstall | If it cannot be cleaned, start again from a clean copy.
+8. Schedule scans and run updates | So that it does not happen again.
+9. Enable System Restore | Turn it on again, and make a fresh, clean restore point.
+10. Educate the end user | Explain kindly how it got in.
+
+## 1202-2.7
+@ A good password
+Length | Longer is stronger. The most important of these.
+Character types | Mix letters, numbers and signs.
+Uniqueness | A different one for each account.
+Complexity | Hard to guess, and not a word with a 1 at the end.
+Expiration | It must be changed after a set time or after a leak.
+Password manager | Remembers them all, so that you need only one.
+UEFI password | Stops others from changing how the computer starts.
+@ Good habits for everybody
+Data-at-rest encryption | Scrambles what is stored, so that a stolen drive is useless.
+Screensaver lock | Hides the screen when you walk away.
+Log off | Sign out when you have finished.
+Secure critical hardware | Lock laptops away or fix them to the desk.
+Protect PII and passwords | Leave no private papers or notes on the desk.
+@ Looking after accounts
+Restrict user permissions | Nobody gets more than their work needs.
+Restrict log-in times | No signing in at three in the morning.
+Disable guest account | No way in without a name.
+Failed attempts lockout | After several wrong tries, the account closes for a while.
+Timeout | The screen closes by itself after some minutes.
+Account expiration date | A temporary worker's account ends with the job.
+@ Closing doors on the computer
+Change the default administrator | Everybody knows the standard name and password.
+Disable AutoRun | A stick that is plugged in must not start anything by itself.
+Disable unused services | What is not running cannot be attacked.
+
+## 1202-2.8
+@ Locking a phone
+Device encryption | Scrambles what is stored on the phone.
+Face unlock | Opens when it sees you.
+PIN code | A number to open the phone. Longer is better.
+Fingerprint unlock | Opens to your touch.
+Pattern lock | Join the dots. Smears on the glass can show it.
+Swipe | Opens for anybody. This is no protection.
+Configuration profile | A file that sets many options at once.
+@ Keeping it safe
+OS updates | Fixes for the phone's own system.
+Application updates | Fixes for each program.
+Phone antivirus | Looks for known bad programs.
+Phone anti-malware | Looks for any kind of harmful software.
+Content filtering | Blocks dangerous or unsuitable websites.
+@ If it is lost
+Locator application | Shows the phone on a map and can make it ring.
+Remote wipe | Erases the phone from far away.
+Remote backup | A copy of everything, kept online.
+Failed log-in restriction | Too many wrong codes, and it locks or erases itself.
+@ Rules at work
+MDM policy | The company's settings, sent to every phone.
+BYOD or corporate-owned | Who owns the phone decides how much the company may control.
+Profile security requirements | What a phone must have before it may open work files.
+
+## 1202-2.9
+@ Destroying a drive
+Drilling | Makes holes through the discs.
+Shredding | Cuts the whole drive into small pieces. Good for chips too.
+Degaussing | A strong magnet clears a spinning drive. It does nothing to one made of chips.
+Incineration | Burns it, at a licensed place.
+@ Using it again
+Erasing (wiping) | Writes over everything, so that nothing can be brought back.
+Low-level formatting | Done with the maker's tool. Resets the drive at its deepest level.
+Standard formatting | Clears only the list of files. The files can often still be recovered.
+@ Asking a company to do it
+Third-party vendor | An outside firm that destroys drives for you.
+Certificate of destruction | Proof on paper of which drives were destroyed, and when.
+Regulatory and environmental requirements | The law about private data and about electronic waste.
+
+## 1202-2.10
+@ First things to do with a new router
+Change default passwords | The standard ones are printed on the internet.
+Firmware updates | Fix the holes in the router's own software.
+Physical placement | Put it where strangers cannot reach it and the signal covers the rooms.
+Secure management access | Only from inside, and only encrypted.
+@ What it lets through
+IP filtering | Allows or blocks certain addresses.
+Router content filtering | Blocks kinds of website.
+Universal Plug and Play (UPnP) | Lets devices open doors in the router by themselves. Turn it off.
+Screened subnet | A separate area for computers that the public may reach.
+Disable unused ports | Close every door that nobody needs.
+Port forwarding | Sends visitors for one numbered door to one computer inside.
+@ The wireless side
+Change the SSID | The network's name. Do not leave the maker's name in it.
+Disable SSID broadcast | Hides the name. It only stops casual visitors.
+Encryption settings | Choose WPA3, or WPA2 with AES.
+Guest access | A separate network for visitors, with no way to the office.
+
+## 1202-2.11
+@ Getting a browser safely
+Trusted source | The maker's own website or shop.
+Hashing | Compare the file's fingerprint with the one on the maker's page.
+Untrusted source | An unknown website or an advertisement. Do not install from it.
+Browser patching | Keep it up to date. Old browsers are attacked first.
+@ Small programs inside the browser
+Trusted extension | From the official shop, by a known maker, and with few rights.
+Untrusted extension | Can read every page you open. Remove it.
+Enable or disable plug-ins | Old helpers for media and documents. Off unless needed.
+Enable or disable extensions | Switch each small add-on off or on, to find the one that causes trouble.
+Enable or disable features | Turn parts of the browser off, such as notifications.
+@ Settings that protect you
+Password manager | Remembers your passwords, and will not fill them in on a false site.
+Valid certificate | Shows that the name matches and the connection is private.
+Pop-up blocker | Stops new windows from jumping out.
+Clear browsing data | Removes history and cookies.
+Clear cache | Removes stored copies of pages. Do this when a page looks old or broken.
+Private browsing | Leaves no history on this computer. The websites still see you.
+Browser synchronization | Your bookmarks and passwords on every device. Not on a shared one.
+Ad blocker | Hides advertisements, and some of the dangerous ones.
+Browser proxy | Sends pages through another server. If you did not set it, ask who did.
+Secure DNS | Encrypts the questions about website names.
+
+## 1202-3.1
+@ Windows stops
+Blue screen (BSOD) | Windows met an error it could not pass. Note the code, and think of new hardware or drivers.
+Frequent shutdowns | It turns itself off. Check heat, power and the event log.
+System instability | It freezes and behaves oddly. Test the memory and undo recent changes.
+No OS found | It cannot find Windows. Check the boot order and the drive.
+Boot issue | It begins to start and fails. Use startup repair or safe mode.
+@ Windows struggles
+Degraded performance | Everything is slow. Look in Task Manager for what is using it.
+Low memory warning | Too many programs at once. Close some or add RAM.
+USB resource warning | Too many devices on one controller. Move some to other sockets.
+Slow profile load | Signing in takes minutes. The user's profile is too large or damaged.
+Time drift | The clock runs away. Check the time server and the coin battery.
+@ Programs misbehave
+Service not starting | A background program has failed. Check what it depends on, and its account.
+Application crashing | One program closes by itself. Update it, repair it or install it again.
+
+## 1202-3.2
+@ A program on the phone misbehaves
+App fails to launch | It will not open. Restart the phone, then clear its stored data.
+App crashes or will not close | Force it to stop, then update it.
+App fails to update | Check for space, the Wi-Fi and the shop account.
+App fails to install | Check for space, and that the system is new enough.
+@ The whole phone misbehaves
+Slow to respond | Close programs, free some space and restart.
+OS fails to update | It needs power, space and Wi-Fi, all three.
+Battery life issue | Look at which program uses the most.
+Random reboots | It restarts by itself. Update it, then suspect a bad program or the battery.
+Screen does not autorotate | The rotation lock is on, or the program does not allow it.
+@ The phone will not connect
+Bluetooth issue | Forget the device and pair it again.
+Wi-Fi issue | Forget the network and join it again.
+NFC issue | Turn it on, take off a thick cover and touch the right spot.
+
+## 1202-3.3
+@ How a phone becomes unsafe
+Unofficial app store | A shop that nobody checks.
+Developer mode | Hidden settings for programmers. They open doors.
+Root access or jailbreak | The maker's protection has been removed.
+Unauthorized application | A program that the company did not allow.
+Application spoofing | A false program that looks like a real one.
+@ Signs that something is wrong
+High network traffic | The phone sends much more than its owner does.
+Degraded response time | The phone has become slow for no reason.
+Data-usage limit notification | The month's allowance is gone too early.
+Limited internet connectivity | Some things load and others do not.
+No internet connectivity | Nothing loads, although the signal is good.
+High number of ads | Advertisements appear even on the home screen.
+Fake security warning | “Your phone is infected! Tap here.” The message itself is the trick.
+Unexpected application behavior | A program does things you did not ask for.
+Leaked personal files | Your private pictures or data turn up elsewhere.
+
+## 1202-3.4
+@ Signs on the computer
+Unable to access the network | Malware may have changed the settings or blocked the way out.
+Desktop alert | A message on the screen that no real program sent.
+False antivirus alert | A window that says you are infected and wants you to pay or call.
+Missing or renamed files | Your documents have gone or have strange endings.
+Inability to access files | You are refused, or they have been encrypted.
+Unwanted OS notifications | Messages in the corner of the screen from websites you once allowed.
+OS update failure | Malware often stops Windows from getting fixes.
+@ Signs in the browser
+Frequent pop-ups | Windows jump out again and again.
+Certificate warning | The browser cannot confirm who is on the other end.
+Redirection | You ask for one page and get another.
+Degraded browser performance | Pages have become very slow. Look at the extensions.
+
+## 1202-4.1
+@ What goes in a ticket
+User information | Who needs help, and how to reach them.
+Device information | Which computer, with its tag number.
+Description of the issue | What happens, in the user's own words.
+Category | What kind of problem it is, such as printing or network.
+Severity | How bad it is, and how many people it stops.
+Escalation level | Who takes it next if you cannot solve it.
+@ Writing it clearly
+Issue description | One clear sentence about what is wrong.
+Progress notes | What was tried, by whom and when.
+Issue resolution | What solved it, so that the next person can do it faster.
+@ Knowing what you own
+Inventory list | Every device in one list.
+CMDB | A database of devices and how they depend on each other.
+Asset tag | A label with a number on each device.
+Procurement life cycle | From asking and buying to using and throwing away.
+Warranty and licensing | Until when it is covered, and what you may use.
+Assigned user | Who has the device now.
+@ Useful papers
+Incident report | What happened, when, and what was done.
+Standard operating procedure (SOP) | The agreed steps for a job that is done often.
+Software installation procedure | The steps for one special program.
+Onboarding checklist | Everything a new person needs on the first day.
+Off-boarding checklist | Everything to take back or close when somebody leaves.
+Internal SLA | A promise between departments about how quickly help will come.
+External SLA | The same kind of promise, from an outside company.
+Knowledge base | Articles with answers to known problems.
+
+## 1202-4.2
+@ Be ready before you change anything
+Rollback plan | How to go back if it fails.
+Backup plan | A fresh copy of the data before you begin.
+Sandbox testing | Try it somewhere harmless first.
+Responsible staff member | The person who answers for it.
+Date and time of change | When it will happen, so that nobody is surprised.
+@ Asking for permission
+Request form | The paper that starts a change.
+Purpose of the change | Why it is needed.
+Scope of the change | What it includes, and what it does not.
+Affected systems | Which services will feel it.
+Risk analysis | What could go wrong, and how likely that is.
+Risk level | Low, medium or high.
+@ Kinds of change
+Standard change | Routine and low in risk. Approved in advance.
+Normal change | Must be reviewed and approved first.
+Emergency change | Cannot wait. Done now and reviewed afterwards.
+Change freeze | A time when nothing may be changed, such as the end of the year.
+Maintenance window | The hours when work is allowed, often at night.
+@ Doing it properly
+Change board approval | A group that says yes or no.
+Implementation | Carrying it out, step by step.
+Peer review | A colleague checks your plan.
+End-user acceptance | The people who use it confirm that it works.
+
+## 1202-4.3
+@ Kinds of backup
+Full backup | Everything, each time. Slow to make and quick to restore.
+Incremental backup | Only what changed since the last backup of any kind. Quick to make, slow to restore.
+Differential backup | Everything that changed since the last complete one. It grows each day.
+Synthetic full backup | Built from earlier backups, without reading the computer again.
+@ Getting it back
+In-place recovery | Writes over what is there now.
+Alternative location recovery | Restores to another place, so that you can compare first.
+@ Does it work?
+Backup testing | Restore something now and then, to be sure that you can.
+Testing frequency | How often you try. Agree on it in advance.
+@ Where and how long
+Onsite | A copy in the building. Quick to reach, and lost in the same fire.
+Offsite | A copy somewhere else. Safe from the fire, and slower to fetch.
+Grandfather-father-son | Keeps monthly, weekly and daily copies.
+3-2-1 rule | Three copies, on two kinds of storage, with one somewhere else.
+
+## 1202-4.4
+@ Protecting the parts from static
+ESD strap | Worn on the wrist, and connects you to ground.
+ESD mat | Lies on the table and carries static electricity away.
+Antistatic bag | Silver or pink, for storing parts.
+Component handling and storage | Hold a board by its edges, and keep it dry and cool.
+@ Protecting yourself
+Equipment grounding | The third pin of the plug carries a dangerous current away.
+Disconnect power | Pull the plug before you open a computer.
+Lifting technique | Bend your knees, keep your back straight, and ask for help if it is heavy.
+Fire safety | For burning electrical equipment use a Class C (US) or CO2 extinguisher, and never water.
+Safety goggles | Protect your eyes from dust and flying bits.
+Air filter mask | Protects your lungs from dust and toner.
+@ Tidy and legal
+Cable management | Tie the cords up, so that nobody trips and air can move.
+Compliance with government regulations | Follow the law on safety at work.
+
+## 1202-4.5
+@ Getting rid of things
+Safety data sheet (MSDS) | Tells you how to handle, store and throw away a substance, and what to do if it spills.
+Battery disposal | Take it to a collection point. It can burn in the rubbish.
+Toner disposal | Give the empty one back to the maker or a recycler. Do not let the powder fly.
+Device disposal | Wipe the data, and take it to electronic recycling.
+@ The air around the machines
+Temperature | Too warm shortens the life of equipment.
+Humidity | Too dry makes static, and too damp makes rust. Around 50 per cent is good.
+Ventilation | Room for air to move past the machines.
+Equipment placement | Off the floor, away from sun, water and heaters.
+Dust cleanup | Do it regularly. A blanket of it keeps the heat in.
+Compressed air and vacuum | Blow outdoors, or use a special anti-static cleaner.
+@ When the electricity misbehaves
+Power surge | A sudden jump in voltage. It can kill equipment.
+Brownout | The voltage falls for a while. Lights go dim.
+Blackout | No electricity at all.
+Uninterruptible power supply (UPS) | A battery that gives you time to shut down properly.
+Surge suppressor | Stops sudden jumps. It does not help when the power is gone.
+
+## 1202-4.6
+@ When something bad is found
+Chain of custody | A record of everybody who held the evidence, without gaps.
+Informing management or police | Tell the right people at once, and do not investigate alone.
+Copy of the drive | Work on an exact duplicate and leave the original untouched.
+Incident documentation | Write down what you saw and did, with times.
+Order of volatility | Collect first what disappears first, such as memory before the drive.
+@ What may I use, and how?
+Valid license | You have the right to use the software, and can show it.
+Perpetual license | Pay once and use it for ever.
+Personal-use license | Cheap or free at home, and not allowed in a business.
+Corporate-use license | For many users in a company.
+Open-source license | You may use it, read it and change it, under its own rules.
+EULA | The terms you accept when you install a program.
+DRM | A technical lock against copying.
+@ Private information
+Credit card information | Protected by the card companies' own rules (PCI DSS).
+Government-issued information | Such as a passport or a social security number.
+PII | Anything that points to one person, such as a name with an address.
+Healthcare data | About a person's body and illness. Protected by special laws.
+Data retention requirements | How long records must be kept, and when they must be destroyed.
+@ Promises and rules
+NDA | One side promises to keep secrets.
+Mutual NDA | Both sides promise to keep secrets.
+Acceptable use policy (AUP) | What you may and may not do with the company's computers.
+Splash screen | A notice before you sign in, saying that this system is private and watched.
+Regulatory and business compliance | Following the laws and rules that apply to this kind of work.
+
+## 1202-4.7
+@ How you look and sound
+Professional appearance | Clean, tidy and right for the place.
+Formal dress | A suit, for a bank or a court.
+Business casual | Neat, but without a tie. For most offices.
+Proper language | Plain words, without jargon, short forms or slang.
+Positive attitude | Calm and confident, so that the customer relaxes.
+@ How you treat people
+Active listening | Let them finish, and take notes.
+Cultural sensitivity | Use the titles that people use for themselves, and respect their customs.
+Being on time | And if you will be late, ring before they wonder.
+Avoiding distractions | Your own calls, messages and chats can wait.
+@ When it is difficult
+Not arguing | Stay calm, and do not defend yourself.
+Not dismissing | If it matters to them, it matters.
+Not judging | Never make somebody feel stupid.
+Clarifying | Ask open questions, and then say the problem back in your own words.
+Discretion | Never tell stories about customers, and never online.
+@ Promises and follow-up
+Setting expectations | Say what you will do and by when, and tell them if that changes.
+Offering options | Repair or replace, with the cost of each.
+Providing documentation | Leave a note of what you did.
+Following up | Ask some days later whether all is well.
+Handling private material | Do not read what lies on the desk, the screen or the printer.
+
+## 1202-4.8
+@ Scripts by their ending
+.bat | A simple list of commands for Windows.
+.ps1 | PowerShell. The strong one for Windows.
+.vbs | Visual Basic Script. Old, and being removed from Windows.
+.sh | For Linux and Mac.
+.js | JavaScript. Mostly for web pages.
+.py | Python. For almost anything, on every system.
+@ What they are good for
+Basic automation | Do a dull job the same way each time.
+Restarting machines | Turn many computers off and on at night.
+Remapping network drives | Join everybody to the right shared folders.
+Installing applications | Put a program on a hundred computers.
+Automated backups | Copy files every evening without being asked.
+Gathering information | Ask every computer how much space is left.
+Initiating updates | Begin fixes everywhere at the same time.
+@ What can go wrong
+Introducing malware | A script from the internet may hide something. Read it first.
+Changing system settings by accident | One wrong line, repeated on every computer.
+Crashes from mishandled resources | A loop that never ends uses up all the memory.
+
+## 1202-4.9
+@ Ways to reach a distant computer
+RDP | Windows' own way to see and use a distant desktop. Never leave it open to the internet.
+VPN | First enter the office network through a private tunnel, then work as if you were there.
+VNC | Shows a distant screen on any system. Often not encrypted by itself.
+SSH | An encrypted command line, mostly for Linux and network equipment.
+RMM | A tool with which a support company watches and repairs many customers' computers.
+SPICE | Shows the screen of a virtual machine.
+WinRM | Runs PowerShell commands on distant Windows computers.
+@ Tools from other companies
+Screen-sharing software | Show your screen to a helper, who may also take the mouse.
+Videoconferencing software | A meeting in which a screen can be shown too.
+File transfer software | Sends large files safely.
+Desktop management software | Looks after many computers from one screen.
+Security considerations | Every way in is a door. Use strong sign-in, encryption and updates, and close it afterwards.
+
+## 1202-4.10
+@ AI at work
+Application integration | AI built into programs you already use, such as mail or a word processor.
+Appropriate use | The company's rules on what AI may be used for.
+Plagiarism | Passing off its words, or somebody else's, as your own.
+@ What it gets wrong
+Bias | It repeats the unfairness in what it learned from.
+Hallucination | It invents something and says it with confidence.
+Accuracy | It may be out of date or wrong. Check it against a source.
+@ Where do your words go?
+Private AI | Runs for your company only, and your data stays inside.
+Public AI | Open to anybody. What you type may be kept.
+Data security | Who could steal what you put in?
+Data source | What did it learn from, and may that be used?
+Data privacy | Never paste in customers' names or secrets.

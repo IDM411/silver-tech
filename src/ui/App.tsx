@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { bookOf, books, opened, readReading, type Reading } from '../books';
 import { caseOf, cases } from '../cases';
 import { apply, fromSave, hard, newGame, theoryStatus, toSave } from '../engine/engine';
 import type { Action, Difficulty, GameState, Outcome } from '../engine/types';
 import { creditCase, loadProfile, prove, type Profile } from '../curriculum/curriculum';
-import { remember } from '../curriculum/practice';
+import { firstJob, remember } from '../curriculum/practice';
 import { newGuide, readGuide, type GuideState } from '../guide';
 import { clockAt } from '../sim/time';
 import { Bench } from './Bench';
 import { Board } from './Board';
+import { Casebook } from './Casebook';
 import { Game, TOOLS, toolsOf, type Ctx, type Places, type Tool } from './ctx';
 import { Desk } from './Desk';
 import { Files } from './Files';
@@ -47,6 +49,9 @@ export function App() {
     return Object.fromEntries(all.map((x) => [x.game.caseId, x]));
   });
   const [picked, setPicked] = useState<string>(() => read('last') ?? '');
+  const [readings, setReadings] = useState<Record<string, Reading>>(() => Object.fromEntries(books.map((b) => [b.id, readReading(b.id, read(`book:${b.id}`))]).filter(([, r]) => r)));
+  const [reading, setReading] = useState<string | null>(null);
+  const [study, setStudy] = useState<string | null>(null);
   const [s, setS] = useState<GameState | null>(null);
   const live = useRef<GameState | null>(null);
   const [places, setPlaces] = useState<Places>({});
@@ -102,8 +107,23 @@ export function App() {
     return o;
   }, []);
 
+  const turn = (id: string, r: Reading) => { setReadings((x) => ({ ...x, [id]: r })); write(`book:${id}`, JSON.stringify(r)); };
+  if (!s && reading) {
+    const b = bookOf(reading)!;
+    return <Casebook book={b} r={readings[reading]} set={(r) => turn(b.id, r)} levels={levels} setLevels={setLevels}
+      onJob={(o) => setProfile((p) => firstJob(p, o, Date.now()))}
+      onClose={() => { turn(b.id, { ...readings[b.id], stage: 4, closed: true }); setProfile((p) => remember(p, [], b.id)); }}
+      leave={() => { setPicked(b.id); setReading(null); scrollTo(0, 0); }} />;
+  }
+  if (!s && study) {
+    // Practice, the handbook and the path can be used without a case on the desk.
+    const back = () => { setStudy(null); scrollTo(0, 0); };
+    const ctx = { cases, met: profile.met ?? [], tool: 'library', focus: study, profile, setProfile, shelf: true, leave: (id?: string) => { if (id) setPicked(id); back(); }, go: (t: Tool, f?: string) => (t === 'library' ? setStudy(f ?? 'practice') : back()), prove: (l, k) => setProfile((p) => prove(p, l, k, Date.now())) } as Partial<Ctx> as Ctx;
+    return <Game.Provider value={ctx}><header className="bar"><button className="home" onClick={back}>Back to the shelf</button><div className="barend"><SoundControls levels={levels} setLevels={setLevels} /></div></header><div className="stage"><main className="tool library"><Library /></main></div></Game.Provider>;
+  }
   if (!s) {
-    return <Title saves={saves} picked={picked} onPick={setPicked} levels={levels} setLevels={setLevels}
+    return <Title saves={saves} picked={picked} readings={readings}
+      onRead={(id, again) => { const r = readings[id]; if (!r || again) turn(id, { ...opened(), closed: !!r?.closed }); write('last', id); sfx('page'); setPicked(id); setReading(id); }} onStudy={(f) => { sfx('page'); setStudy(f); scrollTo(0, 0); }} levels={levels} setLevels={setLevels}
       onContinue={(id) => start(saves[id])}
       onNew={(id, d: Difficulty) => { const g = newGame(caseOf(id)!, d); start({ game: g, places: {}, guide: newGuide(g) }); go('desk'); }}
       onImport={(t) => { const o = openSave(t); if (!o) return false; start(o); return true; }} />;

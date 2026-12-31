@@ -2,7 +2,7 @@
 
 A detective game for the browser that teaches IT support, networking and security through investigations. You examine a machine, question witnesses, tie evidence to theories and defend a written report. A right answer without evidence is sent back.
 
-**Status:** Phase 1. Two cases can be played from start to finish: Case 001, *The Silent Workstation*, about a computer that will not start, and Case 002, *The Second Doorman*, about a computer that is sent to the wrong place on the network.
+**Status:** sixteen cases stand on a bookshelf, and a click on a book starts its case. Two are long cases with a whole office to search: Case 001, *The Silent Workstation*, about a computer that will not start, and Case 002, *The Second Doorman*, about a computer that is sent to the wrong place on the network. Cases 003 to 016 are shorter books, and share all 63 A+ topics between them.
 
 ## Run it
 
@@ -24,20 +24,23 @@ Set `CHROMIUM` to a browser's path to use one you already have. Set `SHOTS` to a
 - A step-by-step guide for people with no computer knowledge. It gives one action at a time, says why, explains the result and helps less as the case goes on.
 - Plain meanings for unfamiliar words, one click away.
 - An original noir theme, sound effects and rain, each with its own volume. All of it is made in the browser, with no audio files.
-- Four difficulty levels.
-- Practice jobs that bring commands back with less help each time.
+- In the shorter books every chapter has a story, three clues, a job at the workbench, a question and a proof. The 63 jobs are done by trying: fit parts, open and shut ports, put steps in order or type commands from a note, and see what happens.
+- A handbook with every point of the A+ topics in plain words, to look things up in.
+- Four difficulty levels in the two long cases.
+- Practice that brings back commands with less help each time, and workbench jobs in a new order.
 - Thirteen lessons with checks, and a competence record kept apart from story progress.
 - Automatic saving in the browser for each case, and a save code to move a case to another device.
 - Everything runs without a server, an account or AI.
 
 ## What is not built
 
-- Cases 003 onwards, and the Network+ and Security+ campaigns.
+- The Network+ and Security+ campaigns.
+- A full simulation behind Cases 003 to 016. Their workbench answers each choice with a written result.
 - A network laboratory where you build your own network, packet analyser and security operations centre.
 - Skill trees, experience points, procedural variation and imported case packs.
 - Optional AI features, accounts and any server.
 
-Of the 63 CompTIA A+ objectives (220-1201 and 220-1202), 24 are partly covered and none is fully covered. This is not a complete exam course. No outside expert has reviewed the technical content yet.
+Of the 63 CompTIA A+ objectives (220-1201 and 220-1202), every one has a chapter, a job and its points in the handbook. Not every point is practised, and none meets the project's strict test for full cover, which asks for every point to be used in two cases. This is not a complete exam course, and it does not replace practice exams. No outside expert has reviewed the technical content yet.
 
 This project is not affiliated with or endorsed by CompTIA. CompTIA, A+, Network+ and Security+ are its trademarks.
 

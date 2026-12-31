@@ -9,7 +9,7 @@ const accessible = async (p: Page, where: string) => {
   expect.soft(r.violations.map((v) => `${where}: ${v.id} ${v.nodes.slice(0, 3).map((n) => `${n.target} ${n.any[0]?.message ?? ''}`).join(' | ')}`)).toEqual([]);
 };
 async function begin(p: Page, level = 'Investigator') {
-  await p.goto('/'); await p.getByText(level, { exact: true }).click(); await press(p, 'Begin the investigation'); await press(p, 'Take the case');
+  await p.goto('/'); await p.getByText('How much help do you want?').click(); await p.getByText(level, { exact: true }).click(); await p.getByRole('button', { name: /The Silent Workstation/ }).click(); await press(p, 'Take the case');
 }
 async function sh(p: Page, ...lines: string[]) { for (const l of lines) { await p.locator('.shell input').fill(l); await p.locator('.shell input').press('Enter'); } }
 async function tie(p: Page, from: string, to: string, rel = 'It supports') {
@@ -67,7 +67,7 @@ test('the case can be played from the briefing to the epilogue', async ({ page: 
   await p.getByRole('dialog').getByRole('button', { name: 'contradicts' }).click(); await expect(p.locator('.react-flow__edge')).toHaveCount(6); await shot(p, '12-board-after');
 
   await tool(p, 'Notebook'); await shot(p, '13-notebook'); await accessible(p, 'notebook');
-  await tool(p, 'Library'); await shot(p, '14-library'); await accessible(p, 'library'); await press(p, 'Your competence'); await accessible(p, 'record'); await press(p, 'A+ objectives'); await expect(p.getByText('0 of 63 A+ objectives are fully covered')).toBeVisible(); await accessible(p, 'matrix'); await shot(p, '15-matrix');
+  await tool(p, 'Library'); await shot(p, '14-library'); await accessible(p, 'library'); await press(p, 'Your competence'); await accessible(p, 'record'); await press(p, 'A+ objectives'); await expect(p.getByText('All 63 A+ topics have a chapter')).toBeVisible(); await accessible(p, 'matrix'); await shot(p, '15-matrix');
 
   // A reload keeps everything.
   await p.reload(); await press(p, 'Continue the case'); await tool(p, 'Evidence board'); await expect(p.locator('.react-flow__edge')).toHaveCount(6);
@@ -131,7 +131,7 @@ test('plays music after the first click, and the player can quieten it', async (
   });
   const loud = () => p.evaluate(() => { const a = (window as any).ear as AnalyserNode | undefined; if (!a) return -1; const d = new Float32Array(a.fftSize); a.getFloatTimeDomainData(d); return Math.sqrt(d.reduce((x, y) => x + y * y, 0) / d.length); });
   await p.goto('/'); expect(await loud()).toBe(-1);
-  await p.getByRole('button', { name: 'Begin the investigation' }).click(); await press(p, 'Take the case');
+  await p.getByRole('button', { name: /The Silent Workstation/ }).click(); await press(p, 'Take the case');
   await expect.poll(loud, { timeout: 8000 }).toBeGreaterThan(0.004);
   await press(p, 'Sound'); await accessible(p, 'sound settings'); await shot(p, 'snd'); const music = p.getByRole('slider', { name: /Music/ }); await music.focus(); await p.keyboard.press('Home'); await expect(music).toHaveValue('0');
   await press(p, 'Turn all sound off'); await expect.poll(loud, { timeout: 8000 }).toBeLessThan(0.0005);
