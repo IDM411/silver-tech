@@ -1,5 +1,5 @@
 /** The detective's theme: an original slow blues in C minor, written as data. Beats count from 0. Numbers are MIDI notes. */
-export type Voice = 'bass' | 'vibes' | 'horn' | 'brush' | 'tap';
+export type Voice = 'bass' | 'vibes' | 'horn';
 export interface Note { at: number; note: number; len: number; vel: number; voice: Voice }
 export const BPM = 66;
 export const BARS = 16;
@@ -40,10 +40,6 @@ export function pass(n: number): Note[] {
     c.bass.forEach((note, i) => out.push({ at: b + i, note, len: 0.95, vel: i % 2 ? 0.8 : 0.95, voice: 'bass' }));
     if (bar % 4 === 3) out.push({ at: b + 3 + S, note: c.bass[3], len: 0.3, vel: 0.45, voice: 'bass' });
     for (const [at, vel] of bar % 2 ? [[S, 0.3]] : [[0, 0.36], [2 + S, 0.22]]) c.notes.forEach((note, i) => out.push({ at: b + at + i * 0.02, note, len: 2.4, vel, voice: 'vibes' }));
-    for (let i = 0; i < 4; i++) {
-      out.push({ at: b + i, note: 0, len: 0.8, vel: i % 2 ? 0.55 : 0.8, voice: 'brush' });
-      if (i % 2) out.push({ at: b + i, note: 0, len: 0.1, vel: 0.6, voice: 'tap' }, { at: b + i + S, note: 0, len: 0.1, vel: 0.35, voice: 'tap' });
-    }
   });
   if (p === 0) for (const [bar, beat, note, len] of HORN) out.push({ at: bar * 4 + beat, note, len, vel: 0.8, voice: 'horn' });
   if (p === 1) for (const [bar, beat, note, len] of VIBES) out.push({ at: bar * 4 + beat, note, len, vel: 0.62, voice: 'vibes' });

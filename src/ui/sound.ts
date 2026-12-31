@@ -52,15 +52,13 @@ export function studio(ctx: BaseAudioContext) {
       const low = filter(g, 'lowpass', 620); tone(low, 'triangle', f, t, t + len * 1.15); const o = ctx.createGain(); o.gain.value = 0.32; o.connect(low); tone(o, 'triangle', f * 2, t, t + len * 1.15);
       hiss(filter(env(music, t, n.vel * 0.035, 0.002, t + 0.04), 'bandpass', 900), t, t + 0.04);
     }
-    if (n.voice === 'brush') hiss(filter(env(music, t, n.vel * 0.13, len * 0.4, t + len), 'bandpass', 4200, 0.5), t, t + len);
-    if (n.voice === 'tap') hiss(filter(env(music, t, n.vel * 0.18, 0.003, t + 0.11, 0.4), 'highpass', 5200), t, t + 0.11);
     if (n.voice === 'horn') {
-      // A muted trumpet: it slides up to the note, and the vibrato comes in late.
+      // A muted trumpet: the vibrato comes in late.
       const end = t + len + 0.12, g = ctx.createGain(), v = n.vel * 0.24;
       g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.07); g.gain.linearRampToValueAtTime(v * 0.75, t + len * 0.8); g.gain.linearRampToValueAtTime(0.0001, end);
       g.connect(music); const s = ctx.createGain(); s.gain.value = 0.8; g.connect(s).connect(room);
       const mute = filter(filter(g, 'lowpass', 2600), 'bandpass', 1150, 0.9);
-      const o = tone(mute, 'sawtooth', f, t, end); o.detune.setValueAtTime(-45, t); o.detune.linearRampToValueAtTime(0, t + 0.09);
+      const o = tone(mute, 'sawtooth', f, t, end);
       if (len > 0.7) { const depth = ctx.createGain(); depth.gain.setValueAtTime(0, t + 0.35); depth.gain.linearRampToValueAtTime(11, t + 0.9); depth.connect(o.detune); tone(depth, 'sine', 5.1, t, end); }
     }
   };
@@ -69,12 +67,12 @@ export function studio(ctx: BaseAudioContext) {
   const puff = (t: number, type: BiquadFilterType, f: number, v: number, attack: number, len: number, q = 0.8) => hiss(filter(env(effects, t, v, attack, t + len), type, f, q), t, t + len);
   const chime = (t: number, notes: number[], gap: number, v = 0.9) => notes.forEach((n, i) => vibes(effects, hz(n), t + i * gap, 1.5, v));
   const effect: Record<Effect, (t: number) => void> = {
-    found: (t) => { puff(t, 'bandpass', 3400, 0.09, 0.03, 0.12); puff(t + 0.13, 'bandpass', 2900, 0.08, 0.03, 0.14); chime(t + 0.22, [67, 74], 0.13); },
-    page: (t) => { puff(t, 'bandpass', 2200, 0.3, 0.08, 0.26, 0.5); puff(t + 0.12, 'highpass', 4800, 0.1, 0.03, 0.14); },
+    found: (t) => chime(t, [67, 74], 0.13),
+    page: (t) => { puff(t, 'bandpass', 1600, 0.3, 0.001, 0.03); knock(t, 300, 0.14, 0.04); },
     click: (t) => { puff(t, 'bandpass', 2600, 0.5, 0.001, 0.022); knock(t, 420, 0.24, 0.03); },
     clunk: (t) => { knock(t, 170, 0.5); puff(t, 'bandpass', 1500, 0.24, 0.001, 0.05); puff(t + 0.09, 'bandpass', 2700, 0.17, 0.001, 0.025); },
-    panel: (t) => { puff(t, 'bandpass', 1900, 0.2, 0.1, 0.34, 3); knock(t + 0.32, 240, 0.35); },
-    hum: (t) => { effect.click(t); const o = tone(filter(env(effects, t + 0.05, 0.16, 0.5, t + 1.7), 'lowpass', 420), 'sawtooth', 48, t + 0.05, t + 1.7); o.frequency.linearRampToValueAtTime(96, t + 0.8); puff(t + 0.05, 'lowpass', 900, 0.09, 0.6, 1.7); },
+    panel: (t) => { knock(t, 240, 0.35); puff(t, 'bandpass', 1900, 0.3, 0.001, 0.05); knock(t + 0.14, 200, 0.25); },
+    hum: (t) => { effect.click(t); const o = tone(filter(env(effects, t + 0.05, 0.16, 0.5, t + 1.7), 'lowpass', 420), 'sawtooth', 96, t + 0.05, t + 1.7); },
     beep: (t) => { effect.hum(t); for (const x of [0.75, 1.0]) tone(env(effects, t + x, 0.06, 0.005, t + x + 0.17), 'square', 440, t + x, t + x + 0.17); },
     start: (t) => { effect.hum(t); chime(t + 0.8, [60, 67, 72, 76], 0.14); },
     key: (t) => { puff(t, 'bandpass', 2300 + Math.random() * 1200, 0.4, 0.001, 0.02); knock(t, 260, 0.16, 0.025); },

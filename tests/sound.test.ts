@@ -16,6 +16,7 @@ describe('the score', () => {
   });
   it('never asks one horn for two notes at once', () => { for (let i = 1; i < HORN.length; i++) expect(HORN[i][0] * 4 + HORN[i][1]).toBeGreaterThanOrEqual(HORN[i - 1][0] * 4 + HORN[i - 1][1] + HORN[i - 1][3] - 0.01); });
 });
+it('has no brushes or other hiss in the music: a player found them annoying', () => { for (let n = 0; n < PASSES; n++) expect([...new Set(pass(n).map((x) => x.voice as string))].filter((v) => !['bass', 'vibes', 'horn'].includes(v))).toEqual([]); });
 describe('effects', () => {
   const on = (p: Player, a: Action) => { const b = p.s; const o = apply(c, b, a); p.s = o.state; return cue(a, b, o); };
   it('match what happened', () => {

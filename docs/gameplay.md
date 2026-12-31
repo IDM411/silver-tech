@@ -73,7 +73,7 @@ The guide is a panel beside every tool. It exists because the first player, a be
 
 ## Sound
 
-The theme is an original slow blues in C minor for bass, brushes, vibraphone and muted horn. It lasts about three minutes before it repeats. Effects mark what happened: a chime for new evidence, a plucked string for a thread that holds, a gavel when the report reaches counsel. No information is given by sound alone. Music, effects and rain have separate volumes, and one button turns everything off.
+The theme is an original slow blues in C minor for bass, vibraphone and muted horn, with no drums. It lasts about three minutes before it repeats. Effects mark what happened: a chime for new evidence, a plucked string for a thread that holds, a gavel when the report reaches counsel. No information is given by sound alone. Music, effects and rain have separate volumes, and one button turns everything off.
 
 ## Not in Phase 1
 
