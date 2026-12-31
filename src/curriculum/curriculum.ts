@@ -74,9 +74,19 @@ export function reviewState(p: Profile, lesson: string, now: number): 'locked' |
   return now - Math.max(r.explain, r.recognise) >= DAY ? 'due' : 'waiting';
 }
 export const unlocked = (l: Lesson, obs: string[]) => l.unlock.some((o) => obs.includes(o));
-export function loadProfile(text: string | null): Profile {
+const thing = (x: unknown) => !!x && typeof x === 'object' && !Array.isArray(x);
+function readProfile(text: string | null): Profile | null {
   try {
     const p = JSON.parse(text ?? '');
-    return p?.v === 1 && p.proofs && Array.isArray(p.read) ? p : newProfile();
-  } catch { return newProfile(); }
+    const lists = [p.read, p.met ?? [], p.closed ?? [], p.solo ?? [], p.kept ?? []];
+    return p.v === 1 && thing(p.proofs) && thing(p.drills ?? {}) && lists.every((l) => Array.isArray(l) && l.every((x) => typeof x === 'string')) ? p : null;
+  } catch { return null; }
 }
+/** Opens the record. A damaged one is never thrown away in silence: the copy from the last good start takes its place, and `damaged` holds the broken text. */
+export function openProfile(text: string | null, copy: string | null): { profile: Profile; damaged: string | null; restored: boolean } {
+  const p = readProfile(text);
+  if (p) return { profile: p, damaged: null, restored: false };
+  const old = readProfile(copy);
+  return { profile: old ?? newProfile(), damaged: text || null, restored: !!old };
+}
+export const loadProfile = (text: string | null): Profile => openProfile(text, null).profile;

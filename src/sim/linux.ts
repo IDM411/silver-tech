@@ -52,16 +52,16 @@ const dev = (d: 'original' | 'clone') => (d === 'original' ? '/dev/sdb' : '/dev/
 
 /** Disks the bench can see, with the state of what is on each. */
 function disks(s: GameState) {
-  const out: { dev: string; sep: string; bcd: boolean; written: boolean; ro: boolean; drive: string }[] = [];
+  const out: { dev: string; sep: string; bcd: boolean; written: boolean; ro: boolean; drive: string; /** Its partitions have names of their own. */ parts: boolean }[] = [];
   const o = docked(s, 'original');
-  if (o) out.push({ dev: '/dev/sdb', sep: '', bcd: s.machine.original.bcd, written: true, ro: o.blocker, drive: 'original' });
-  if (docked(s, 'clone')) out.push({ dev: '/dev/sdc', sep: '', bcd: s.machine.clone.bcd, written: s.machine.clone.written, ro: false, drive: 'clone' });
-  if (s.linux.loop) out.push({ dev: '/dev/loop0', sep: 'p', bcd: false, written: true, ro: s.linux.loop === 'ro', drive: 'image' });
+  if (o) out.push({ dev: '/dev/sdb', sep: '', bcd: s.machine.original.bcd, written: true, ro: o.blocker, drive: 'original', parts: true });
+  if (docked(s, 'clone')) out.push({ dev: '/dev/sdc', sep: '', bcd: s.machine.clone.bcd, written: s.machine.clone.written, ro: false, drive: 'clone', parts: s.machine.clone.written });
+  if (s.linux.loop) out.push({ dev: '/dev/loop0', sep: 'p', bcd: false, written: true, ro: s.linux.loop === 'ro', drive: 'image', parts: !s.linux.flat });
   return out;
 }
 const partition = (s: GameState, path: string) => {
   for (const d of disks(s)) {
-    if (!d.written) continue;
+    if (!d.parts) continue;
     for (const p of PARTS) if (path === `${d.dev}${d.sep}${p.n}`) return { disk: d, p };
   }
   return null;
@@ -253,7 +253,7 @@ export function runLinux(c: CaseDef, s: GameState, raw: string): ShellResult {
       for (const d of disks(s)) {
         const n = d.dev.slice(5);
         out.push(`${n.padEnd(11)}${'465.8G'.padStart(7)}  ${d.ro ? 1 : 0} ${d.drive === 'image' ? 'loop' : 'disk'}`);
-        if (d.written) PARTS.forEach((p, i) => {
+        if (d.parts) PARTS.forEach((p, i) => {
           const at = Object.entries(s.linux.mounts).find(([, m]) => m.source === `${d.dev}${d.sep}${p.n}`)?.[0] ?? '';
           out.push(`${i === 3 ? '└─' : '├─'}${(n + d.sep + p.n).padEnd(9)}${p.size.padStart(7)}  ${d.ro ? 1 : 0} part ${at}`.trimEnd());
         });
@@ -262,7 +262,7 @@ export function runLinux(c: CaseDef, s: GameState, raw: string): ShellResult {
       break;
     }
     case 'blkid':
-      for (const d of disks(s)) if (d.written) for (const p of PARTS) if (p.fs)
+      for (const d of disks(s)) if (d.parts) for (const p of PARTS) if (p.fs)
         out.push(`${d.dev}${d.sep}${p.n}: LABEL="${p.label}" UUID="${p.uuid}" TYPE="${p.fs}"`);
       if (!out.length) out.push('/dev/nvme0n1p1: TYPE="vfat"', '/dev/nvme0n1p2: TYPE="ext4"');
       break;
@@ -320,7 +320,7 @@ export function runLinux(c: CaseDef, s: GameState, raw: string): ShellResult {
         if (s.linux.loop) return fail(`dd: failed to open '${dst}': the image is in use by /dev/loop0. Unmount it first.`);
         s.machine.image = { made: true, altered: s.machine.original.altered };
         s.machine.hashes.image = false;
-        out.push('119237+1 records in', '119237+1 records out', `${total}, 1262.9 s, 396 MB/s`);
+        out.push('119235+1 records in', '119235+1 records out', `${total}, 1262.9 s, 396 MB/s`);
         res.obs.push('image.made'); res.minutes = 21;
         res.custody = `Image of drive ${SERIAL} taken to orrell.img${o.blocker ? ' through the write blocker' : ' with no write blocker fitted'}.`;
         break;
@@ -329,7 +329,7 @@ export function runLinux(c: CaseDef, s: GameState, raw: string): ShellResult {
         if (dst !== '/dev/sdc') return fail(`dd: failed to open '${dst}': No such device. The spare drive appears as /dev/sdc when it is docked.`);
         if (!docked(s, 'clone')) return fail("dd: failed to open '/dev/sdc': No such device. Is the spare drive docked?");
         s.machine.clone = { written: true, bcd: false };
-        out.push('119237+1 records in', '119237+1 records out', `${total}, 1101.6 s, 454 MB/s`);
+        out.push('119235+1 records in', '119235+1 records out', `${total}, 1101.6 s, 454 MB/s`);
         res.obs.push('clone.written'); res.minutes = 18; res.custody = 'Image written to a spare drive, the working clone.';
         break;
       }
@@ -355,15 +355,16 @@ export function runLinux(c: CaseDef, s: GameState, raw: string): ShellResult {
       if (!plain.length && (has('a') || !flags.length)) { if (s.linux.loop) out.push(`/dev/loop0: (${IMG})`); break; }
       if (has('d') || has('D') || has('detach')) {
         if (Object.values(s.linux.mounts).some((m) => m.source.startsWith('/dev/loop0'))) return fail('losetup: /dev/loop0: detach failed: Device or resource busy');
-        s.linux.loop = false; break;
+        s.linux.loop = false; delete s.linux.flat; break;
       }
       const img = plain.find((p) => path(p) === IMG);
       if (!img || !s.machine.image.made) return fail(`losetup: ${plain[0] ?? 'image'}: failed to set up loop device: No such file or directory`);
-      if (!has('P')) return fail('losetup: the image was attached without -P, so no partitions would appear. Add -P.');
       if (!has('f') && !plain.includes('/dev/loop0')) return fail('losetup: name a loop device, or use -f to take the first free one.');
       if (s.linux.loop) return fail('losetup: the image is already attached as /dev/loop0');
       s.linux.loop = has('r') ? 'ro' : 'rw';
-      out.push('/dev/loop0');
+      if (!has('P')) s.linux.flat = true;
+      if (has('show')) out.push('/dev/loop0');
+      res.remark = !has('P') ? 'The image is /dev/loop0 now, but without -P nobody looked for the partitions inside it, so there is no /dev/loop0p1. Let it go with losetup -d /dev/loop0, and attach it again with -P.' : !has('show') ? 'It says nothing, and it worked: the image is /dev/loop0 now. With --show it would have told you the name.' : undefined;
       break;
     }
     case 'mount': {

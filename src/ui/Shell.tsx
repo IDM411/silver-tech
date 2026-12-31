@@ -48,6 +48,7 @@ const SUGGEST: { when: (o: string[], m: ReturnType<typeof useGame>['s']) => bool
   { when: (o) => !o.includes('image.made'), cmd: 'dd if=/dev/sdb of=orrell.img bs=4M', why: 'Copy every sector to an image file.' },
   { when: (o) => !o.includes('image.verified'), cmd: 'sha256sum /dev/sdb orrell.img', why: 'Prove that the copy is exact.' },
   { when: (_, s) => s.machine.image.made && !s.linux.loop, cmd: 'losetup -rPf --show orrell.img', why: 'Present the image as a read-only disk.' },
+  { when: (_, s) => !!s.linux.flat, cmd: 'losetup -d /dev/loop0', why: 'Let the image go, and attach it again with -P so that its partitions appear.' },
   { when: (_, s) => !!s.linux.loop && !s.linux.mounts['/mnt/esp'], cmd: 'mount -o ro /dev/loop0p1 /mnt/esp', why: 'Attach the EFI system partition.' },
   { when: (o, s) => !!s.linux.mounts['/mnt/esp'] && !o.includes('esp.listed'), cmd: 'ls -l /mnt/esp/EFI/Microsoft/Boot', why: 'Look at the boot files.' },
   { when: (o, s) => !!s.linux.loop && !o.includes('esp.deleted'), cmd: 'fls -r -d -l /dev/loop0p1', why: 'Look for deleted entries.' },

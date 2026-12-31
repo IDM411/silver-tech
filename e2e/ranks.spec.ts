@@ -30,3 +30,10 @@ test('a closed case leaves its object on the trophy shelf, and the others stay s
   await expect(shelf.getByRole('button')).toHaveCount(1); await shelf.getByRole('button', { name: 'The long lens' }).click(); await expect(p.locator('#teaser')).toContainText('every Tuesday'); await expect(shelf).not.toContainText('sand'); await accessible(p, 'trophies');
   await p.setViewportSize({ width: 375, height: 760 }); expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375); await p.locator('.myrank').click(); expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375); await accessible(p, 'tree on a phone');
 });
+test('a damaged practice record goes back to the last good copy and says so', async ({ page: p }) => {
+  await p.goto('/'); await p.evaluate(() => { localStorage['digital-detective:profile'] = JSON.stringify({ v: 1, proofs: {}, read: [], met: [], solo: ['smart'] }); }); await p.goto('about:blank'); await p.goto('/');
+  await p.evaluate(() => { localStorage['digital-detective:profile'] = '{"v":1,"pro'; }); await p.goto('about:blank'); await p.goto('/');
+  await expect(p.getByRole('alert')).toContainText('went back to the copy'); const s = await p.evaluate(() => ({ now: localStorage['digital-detective:profile'], bad: localStorage['digital-detective:profile-damaged'] }));
+  expect(JSON.parse(s.now).solo).toEqual(['smart']); expect(s.bad).toBe('{"v":1,"pro');
+  await p.getByRole('button', { name: 'Close this message' }).click(); await expect(p.getByRole('alert')).toHaveCount(0); await p.reload(); await expect(p.getByRole('alert')).toHaveCount(0);
+});
