@@ -11,7 +11,7 @@ Replace 63 small choosing jobs with a few systems that really react, and let eve
 | System | State today | Objectives it can serve |
 | --- | --- | --- |
 | Workbench in 3D: a computer, later a laptop and a phone, with parts, cables and faults | A computer runs in Case 007: parts, cables, power, memory, two mirrored discs and 16 faults | 1201: 1.1, 3.2-3.6, 5.1, 5.2; 1202: 4.4 |
-| Network: addresses, services, router, Wi-Fi plan, faults | A small one runs in Case 002 | 1201: 2.1-2.8, 5.5; 1202: 1.7, 2.3, 2.10 |
+| Network: addresses, services, router, Wi-Fi plan, faults | One runs in Case 005: cabinet, cables, ports, power over the cable, addresses, names, open doors and 8 faults. A small one runs in Case 002. Wi-Fi is only a sign of life so far | 1201: 2.1-2.8, 5.5; 1202: 1.7, 2.3, 2.10 |
 | Windows desktop: tools, settings, users, logs, browser, malware | Only the command prompts exist | 1202: 1.2-1.7, 1.10, 2.2, 2.4, 2.6, 2.7, 2.11, 3.1, 3.4 |
 | Linux and Mac | A Linux bench runs in Case 001 | 1202: 1.1, 1.8, 1.9, 4.8 |
 | Phone | Nothing | 1201: 1.3, 5.4; 1202: 2.8, 3.2, 3.3 |
@@ -25,9 +25,9 @@ Each step is one branch and one pull request that can be reviewed alone.
 
 1. **Corrections.** *Done.* The ten technical mistakes, the guessable choices and a backup for damaged saves.
 2. **The benchmark case.** *Built, and waiting for people to play it.* Case 007, as described below. Change it until it is good.
-3. **Standards.** Write down what the benchmark taught: a template, a checklist and tests for later cases.
+3. **Standards.** *Written,* after the second rebuilt case and not after the first, because two cases show what is really shared. See [standards](standards.md).
 4. **Two records.** *Built.* Detective progress and knowledge, apart. See below.
-5. **Networks,** Cases 004 and 005.
+5. **Networks,** Cases 004 and 005. *Case 005 is built and waiting for people to play it. Case 004, with Wi-Fi, is next.*
 6. **The Windows desktop,** Cases 010, 011 and 013. This is the largest system, and it answers the shortage of software troubleshooting.
 7. **Phones, printers, screens, cloud,** Cases 003, 006, 008, 009 and 014.
 8. **People, safety and procedure,** Cases 012, 015 and 016. Custody, safety and tickets become part of every case.

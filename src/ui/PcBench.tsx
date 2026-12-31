@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import * as rules from '../clockmaker';
 import { DISCS, LATER, manual, next, POWER, RESCUE, type Result, type Step } from '../clockmaker';
-import { arr, CABLES, isCable, isPart, isSlot, PARTS, runs, SLOTS, slotOf, spare, type CableId, type Do, type HddId, type PartId, type Pc, type SlotId } from '../sim/pc';
+import type { BenchProps, Play } from './Engine';
+import { arr, CABLES, FAULTS, isCable, isPart, isSlot, PARTS, runs, SLOTS, slotOf, spare, type CableId, type Do, type HddId, type PartId, type Pc, type SlotId } from '../sim/pc';
 import { scene, type Scene3 } from './PcScene';
 import { sfx } from './sound';
 
@@ -11,8 +13,8 @@ const low = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 const Row = ({ title, children }: { title: string; children: ReactNode }) => <div className="pcrow" role="group" aria-label={title}><h3>{title}</h3><div className="picks">{children}</div></div>;
 
 /** A computer to open, take apart, put together and switch on. Everything in the picture can also be done with the buttons beside it. */
-export function PcBench({ at, pc, guided, doing, first, children }: { at: number; pc: Pc; guided: boolean; doing: (s: Step) => Result; first: string; children?: ReactNode }) {
-  const [held, setHeld] = useState<PartId | null>(null), [sel, setSel] = useState<SlotId | null>(null);
+export function PcBench({ at, m, guided, doing: does, first, children }: BenchProps) {
+  const pc: Pc = m.pc, doing = does as (s: Step) => Result, [held, setHeld] = useState<PartId | null>(null), [sel, setSel] = useState<SlotId | null>(null);
   const [say, setSay] = useState<{ t: string; bad?: boolean; got?: string[] }>({ t: first });
   const [over, setOver] = useState(''), [flat, setFlat] = useState(false), [view, setView] = useState<'all' | 'board' | 'back'>('all');
   const canvas = useRef<HTMLCanvasElement>(null), three = useRef<Scene3 | null>(null);
@@ -87,3 +89,14 @@ export function PcBench({ at, pc, guided, doing, first, children }: { at: number
     </div>
   </div>;
 }
+
+/** Case 007 for the screens. */
+export const clockmaker = {
+  ...rules, id: rules.ID, faults: FAULTS, Bench: PcBench, tests: '1201-5.1', early: ['bryony'],
+  first: ['Everything is on the table in front of you. Do one thing at a time.', 'It is dark and silent. Before you change anything, see for yourself what it does.', 'The same darkness as before. See for yourself first.', 'Start it, and let it draw the chart.', 'It is off. Start it, and it will tell you what it knows.', 'It is off, so the clicking has stopped for now. Think before you start it.', '', 'It belongs to the harbour office, and nobody there knows anything about it. Begin at the beginning.'],
+  ready: { [rules.BUILD]: 'It is running. You built this.', [rules.DISCS]: 'You have learned what you can here.', [RESCUE]: 'Three copies, in two places. That will do.' },
+  known: [{ from: 0, name: 'Ansel Thorne', is: 'Clockmaker. He built the engine. He died in March, at 91.' }, { from: rules.DEED, name: 'Meridian Harbour', is: 'The company that is building at the harbour wall.' }],
+  back: { [RESCUE]: 'Begin this evening again' }, again: { button: 'Take another strange computer', offer: 'Another computer with another fault is waiting, if you want to try again.' }, rebuilt: 'The new one is about a computer that you repair yourself.',
+  opening: (at: number, m: rules.More) => (at === LATER && m.bare.length ? `Before you go, Bryony calls. A part that you once held without the wrist strap has begun to fail: ${low(PARTS[m.bare[0] as PartId].name)}. She is paying for a new one. Nobody saw a spark. Nobody ever does.` : ''),
+  careful: (m: rules.More) => (m.pc.bare.length ? 'You worked without the wrist strap this time. Nothing happened that you could see. That is the trouble with it: a small spark can hurt a part, and it fails weeks later.' : ''),
+} as unknown as Play;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { bookOf, opened, readReading } from '../src/books';
-import { begin, bench, BUILD, chapters, DEED, DISCS, faultOf, findings, finish, FIRST, foundIn, judge, judgeSection, LATER, NEW, next, notes, openReading, people, POWER, report, RESCUE, ruledOut, SECOND, step, wanted, type More, type Step } from '../src/clockmaker';
+import { opened, readReading } from '../src/books';
+import { begin, bench, BUILD, chapters, DEED, DISCS, faultOf, finish, FIRST, foundIn, judge, judgeSection, LATER, NEW, next, notes, openReading, POWER, report, RESCUE, ruledOut, SECOND, step, wanted, type More, type Step } from '../src/clockmaker';
 import { act, arr, FAULTS, GROUPS, left, load, mended, other, pieces, replay, runs, whole, type Do, type Fault, type Pc } from '../src/sim/pc';
 
 const run = (p: Pc, list: Do[]) => list.reduce((q, a) => { const r = act(q, a); expect(r.no, JSON.stringify(a)).toBeUndefined(); return r.pc; }, p);
@@ -55,12 +55,6 @@ describe('the computer', () => {
   });
 });
 describe('Case 007', () => {
-  it('has a text for every chapter, and names the same chapters as the book', () => {
-    expect(bookOf('book-007')!.scenes.map((s) => s.id)).toEqual(chapters.map((c) => c.id));
-    for (const c of chapters) expect(c.story.length && c.goal && c.found && c.pro, c.id).toBeTruthy();
-    const ids = findings.map((e) => e.id); for (const x of [...people.flatMap((q) => Object.keys(q.show)), ...report.flatMap((s) => [...s.fits, ...s.need.flatMap((n) => n.any)])]) expect(ids, x).toContain(x);
-    for (const s of report) for (const n of s.need) expect(n.any.every((e) => s.fits.includes(e))).toBe(true);
-  });
   for (const [f, w] of Object.entries(WAY)) it(`lets a careful player find, prove and mend: ${f}`, () => {
     const seed = w.at === SECOND || w.at === LATER ? seedFor(w.at, f as Fault) : 1; expect(faultOf(w.at, { seed, round: 0 })!.truth).toBe(f);
     let m = does(w.at, begin(w.at, undefined, seed), steps(w.find)); const g = faultOf(w.at, m)!, seenAll = notes(w.at, m).map((x) => x.i);

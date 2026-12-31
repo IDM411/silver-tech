@@ -1,4 +1,5 @@
 /** A desktop computer that can be taken apart, put together and switched on. What it does depends only on what is in it. Nothing here knows the story. */
+import { compare } from './faults';
 export type HddId = 'hddA' | 'hddB' | 'hddN' | 'hddM' | 'hddS';
 export type PartId = 'cpu5' | 'cpu1700' | 'cooler' | 'ramA' | 'ramB' | 'ram4' | 'sod' | 'ssd' | 'gpu' | 'psu450' | 'psu750' | HddId;
 export type SlotId = 'cpu' | 'cooler' | 'a1' | 'a2' | 'b1' | 'b2' | 'm2' | 'pcie' | 'psu' | 'bay1' | 'bay2';
@@ -274,13 +275,8 @@ export const FAULTS: Record<Fault, { name: string; make: (p: Pc) => Pc; was: str
 export const GROUPS = { first: ['loose', 'eps8', 'video', 'card'], second: ['loose', 'stickA', 'stickB', 'slotA2', 'slotB2'], hot: ['weak', 'paste', 'fan', 'wall'], black: ['eps8', 'video', 'card', 'loose'], silent: ['switch', 'atx24', 'supply', 'plug'] } as const satisfies Record<string, Fault[]>;
 export type Group = keyof typeof GROUPS;
 
-/** What was seen when these things were done, one line for each. Used to compare what happened with what another cause would have shown. */
-export const replay = (from: Pc, did: Do[]): string[] => { let p = from; return did.map((a) => { const r = act(p, a); p = r.pc; return seen(a, r); }); };
 /** One line that says all that could be noticed. The numbers on the screen count too. */
 export const seen = (a: Do, r: Answer) => `${r.no ?? r.say ?? ''}${a.do === 'power' && r.pc.on ? `|${runs(r.pc).screen.join('|')}` : ''}`;
-/** The causes that these observations leave open. */
-export const left = (among: readonly Fault[], base: Pc, did: Do[], saw: string[], chosen: number[]): Fault[] => among.filter((f) => { const as = replay(FAULTS[f].make(base), did); return chosen.every((i) => as[i] === saw[i]); });
-/** Observations worth writing down: at least one of the causes would have looked different. */
-export const telling = (among: readonly Fault[], base: Pc, did: Do[]): number[] => { const all = among.map((f) => replay(FAULTS[f].make(base), did)); return did.map((_, i) => i).filter((i) => new Set(all.map((x) => x[i])).size > 1); };
+export const { replay, left, telling } = compare<Pc, Do, Fault>(act, seen, FAULTS);
 /** Mended: it starts, and it holds out when it has to work hard. */
 export const mended = (p: Pc) => { const q = { ...p, on: false }, r = runs(q); return r.good && load(q).ok; };
