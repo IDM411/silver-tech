@@ -3,13 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { apply } from '../src/engine/engine';
 import type { Action } from '../src/engine/types';
 import { silentWorkstation as c } from '../src/cases';
-import { cue, DEFAULTS, readLevels, seamless, TUNES } from '../src/ui/sound';
+import { cue, DEFAULTS, readLevels, seamless, SLIDES, TUNES } from '../src/ui/sound';
 import { investigate, Player, writeUp } from './play';
 
 describe('the recordings', () => {
   it('are there, and each is credited with a licence that allows this use', () => {
-    const credits = readFileSync('public/audio/CREDITS.md', 'utf8'), files = readdirSync('public/audio').filter((f) => f.endsWith('.mp3'));
-    expect(files.sort()).toEqual([...TUNES.map((t) => `${t.file}.mp3`), 'rain.mp3'].sort());
+    const credits = readFileSync('public/audio/CREDITS.md', 'utf8'), files = readdirSync('public/audio').filter((f) => !f.endsWith('.md'));
+    expect(files.sort()).toEqual([...TUNES.map((t) => `${t.file}.mp3`), 'rain.mp3', ...SLIDES.map((f) => `${f}.wav`)].sort());
     for (const f of files) expect(credits.split('\n').find((l) => l.includes(f)), f).toMatch(/CC0 1\.0|CC BY 4\.0/);
     for (const t of TUNES) expect(credits).toContain(`| ${t.name} | ${t.by}`);
   });

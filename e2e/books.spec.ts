@@ -83,3 +83,8 @@ test('the lamp follows the mouse along the shelf, and a book stays under it', as
   await shot(p, 'b-lamp');
   await p.getByRole('button', { name: /The Silent Workstation/ }).focus(); await p.mouse.move(1, 1); await expect(p.locator('#teaser')).toContainText('001');
 });
+test('a case can be put back before it is taken, and leaves no trace', async ({ page: p }) => {
+  await p.goto('/'); await p.getByRole('button', { name: /The Second Doorman/ }).click(); await expect(button(p, 'Take the case')).toBeVisible(); await accessible(p, 'letter'); await shot(p, 'b-letter'); await narrow(p, 'b-letter');
+  await button(p, 'Back to the shelf').click(); await expect(p.getByRole('button', { name: /The Second Doorman/ })).toContainText('New'); expect(await p.evaluate(() => localStorage.getItem('digital-detective:save:second-doorman'))).toBeNull();
+  await p.reload(); await expect(p.getByRole('button', { name: /The Second Doorman/ })).toContainText('New'); await p.getByRole('button', { name: /The Second Doorman/ }).click(); await button(p, 'Take the case').click(); await button(p, 'Leave').click(); await expect(p.getByRole('button', { name: /The Second Doorman/ })).toContainText('Open');
+});

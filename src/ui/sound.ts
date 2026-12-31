@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from 'react';
 import type { Action, GameState, Outcome } from '../engine/types';
 
-export type Effect = 'found' | 'page' | 'click' | 'clunk' | 'panel' | 'hum' | 'beep' | 'start' | 'key' | 'enter' | 'thread' | 'wrong' | 'right' | 'stamp' | 'gavel' | 'close' | 'book';
+export type Effect = 'found' | 'page' | 'click' | 'clunk' | 'panel' | 'hum' | 'beep' | 'start' | 'key' | 'enter' | 'thread' | 'wrong' | 'right' | 'stamp' | 'gavel' | 'close';
 export interface Levels { music: number; effects: number; rain: number; mute: boolean }
 export const DEFAULTS: Levels = { music: 0.6, effects: 0.65, rain: 0.35, mute: false };
 export function readLevels(text: string | null): Levels {
@@ -57,8 +57,6 @@ export function studio(ctx: BaseAudioContext) {
     right: (t) => chime(t, [72, 79], 0.1, 0.7),
     stamp: (t) => { knock(t, 120, 0.7, 0.2); puff(t, 'lowpass', 1300, 0.4, 0.001, 0.07); },
     gavel: (t) => { for (const x of [0, 0.32]) { knock(t + x, 310, 0.42, 0.09); puff(t + x, 'bandpass', 1300, 0.3, 0.001, 0.04); } },
-    // A book nudged on a wooden shelf: a soft, short tap, a little different each time.
-    book: (t) => { const f = 190 + Math.random() * 50; knock(t, f, 0.3, 0.07); knock(t + 0.045, f * 1.5, 0.1, 0.04); },
     close: (t) => { effect.stamp(t); chime(t + 0.4, [48, 55, 60, 63, 69, 74], 0.16); },
   };
 
@@ -83,7 +81,7 @@ let player: HTMLAudioElement | null = null, loaded = '', rainOn = false;
 const ears = new Set<() => void>(), got = new Map<string, Promise<Blob>>();
 export const useTune = () => TUNES[useSyncExternalStore((f) => { ears.add(f); return () => ears.delete(f); }, () => tune)];
 /** Fetched when first wanted, and kept. A failed one may be tried again. */
-const recording = (file: string) => { let p = got.get(file); if (!p) { p = fetch(`audio/${file}.mp3`).then((r) => { if (!r.ok) throw new Error(file); return r.blob(); }); p.catch(() => got.delete(file)); got.set(file, p); } return p; };
+const recording = (file: string, kind = 'mp3') => { let p = got.get(file); if (!p) { p = fetch(`audio/${file}.${kind}`).then((r) => { if (!r.ok) throw new Error(file); return r.blob(); }); p.catch(() => got.delete(file)); got.set(file, p); } return p; };
 const wanted = () => !!ctx && !level.mute && level.music > 0 && !document.hidden;
 
 async function playMusic() {
@@ -124,6 +122,19 @@ async function playRain() {
     const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.connect(kit.rain); s.start();
   } catch { rainOn = false; }
 }
+/** A book sliding on its shelf: three recordings, never the same one twice in a row. */
+export const SLIDES = ['book-1', 'book-2', 'book-3'];
+let slides: AudioBuffer[] = [], lastSlide = 0, sliding: { s: AudioBufferSourceNode; g: GainNode } | null = null;
+const fetchSlides = async () => { try { slides = await Promise.all(SLIDES.map(async (f) => ctx!.decodeAudioData(await (await recording(f, 'wav')).arrayBuffer()))); } catch { /* the books are silent */ } };
+export function slide() {
+  if (!ctx || !kit || !slides.length || level.mute || !level.effects || ctx.state !== 'running') return;
+  const t = ctx.currentTime;
+  // Quick moves along the shelf let go of one book before the next.
+  if (sliding) { sliding.g.gain.setTargetAtTime(0, t, 0.02); sliding.s.stop(t + 0.12); }
+  lastSlide = (lastSlide + 1 + Math.floor(Math.random() * (slides.length - 1))) % slides.length;
+  const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = slides[lastSlide]; s.playbackRate.value = 0.92 + Math.random() * 0.16; g.gain.value = 1.3;
+  s.connect(g).connect(kit.effects); s.start(t); sliding = { s, g }; s.onended = () => { if (sliding?.s === s) sliding = null; };
+}
 function apply() {
   if (!ctx || !kit) return;
   const t = ctx.currentTime, on = level.mute ? 0 : 1;
@@ -142,7 +153,7 @@ export function wake() {
       player = new Audio(); ctx.createMediaElementSource(player).connect(kit.music);
       player.addEventListener('ended', () => setTimeout(nextTune, 4000));
       document.addEventListener('visibilitychange', () => { void (document.hidden ? ctx!.suspend() : ctx!.resume()); void playMusic(); });
-      apply();
+      apply(); void fetchSlides();
     }
     if (ctx.state === 'suspended' && !document.hidden) void ctx.resume();
     // Phones let music start only during a tap, and it may have arrived after the first one.

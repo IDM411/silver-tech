@@ -110,6 +110,8 @@ export function App() {
     setTool((t) => (t === 'desk' || caseOf(x.game.caseId)!.tools.includes(t) ? t : 'desk'));
   };
   const leave = (id?: string) => { const g = live.current!; setSaves((x) => ({ ...x, [g.caseId]: { game: g, places, guide } })); setPicked(id ?? g.caseId); setNotesOpen(false); live.current = null; setS(null); };
+  /** Puts back a book whose case was not taken. Nothing has happened in it, so nothing is kept. */
+  const putBack = () => { const id = live.current!.caseId; try { localStorage.removeItem(`${KEY}:save:${id}`); } catch { /* nothing was saved */ } setSaves(({ [id]: _, ...rest }) => rest); setPicked(id); live.current = null; setS(null); };
   const act = useCallback((a: Action, quiet = false): Outcome => {
     const c = caseOf(live.current!.caseId)!;
     const o = apply(c, live.current!, a);
@@ -155,7 +157,7 @@ export function App() {
       onImport={(t, sure) => { const o = openSave(t); if (o) { start(o); return 'done'; } const r = replaceAll(t, sure); if (r === 'done') location.reload(); return r; }} />;
   }
   const c = caseOf(s.caseId)!;
-  if (s.phase === 'briefing') return <Title intro={c} onBegin={() => { act({ type: 'accept' }); go('desk'); }} levels={levels} setLevels={setLevels} />;
+  if (s.phase === 'briefing') return <Title intro={c} onBegin={() => { act({ type: 'accept' }); go('desk'); }} onBack={putBack} levels={levels} setLevels={setLevels} />;
 
   const t = clockAt(c, s.minutes);
   const ctx: Ctx = { c, cases, leave, met: [...s.obs, ...(profile.met ?? [])], s, act, tool, go, focus, profile, setProfile, prove: (l, k) => setProfile((p) => prove(p, l, k, Date.now())), places, setPlaces, guide, setGuide, full: full ?? !guide.on, setFull, clock: `${t.day} ${t.time}` };

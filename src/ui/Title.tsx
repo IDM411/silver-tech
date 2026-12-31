@@ -5,7 +5,7 @@ import type { CaseDef, Difficulty } from '../engine/types';
 import type { Saved } from './App';
 import { Scene } from './Scene';
 import { SoundControls } from './SoundControls';
-import { sfx, type Levels } from './sound';
+import { slide, type Levels } from './sound';
 
 const LEVELS: { id: Difficulty; name: string; text: string }[] = [
   { id: 'apprentice', name: 'Apprentice Detective', text: 'New to computers? Start here. A guide stays with you, gives you one step at a time and explains every word.' },
@@ -14,7 +14,7 @@ const LEVELS: { id: Difficulty; name: string; text: string }[] = [
   { id: 'master', name: 'Master Detective', text: 'As Consulting, but theories are not suggested and a returned report does not say where it fails.' },
 ];
 type Props = { levels: Levels; setLevels: (l: Levels) => void } & (
-  | { intro: CaseDef; onBegin: () => void }
+  | { intro: CaseDef; onBegin: () => void; onBack: () => void }
   | { intro?: undefined; saves: Record<string, Saved>; picked: string; readings: Record<string, Reading>; onRead: (id: string, again?: boolean) => void; onStudy: (what: string) => void; onContinue: (id: string) => void; onNew: (id: string, d: Difficulty) => void; everything: () => string; onImport: (t: string, sure: boolean) => 'ask' | 'done' | null });
 
 export function Title(p: Props) {
@@ -53,7 +53,7 @@ export function Title(p: Props) {
           <h1>{c.title}</h1>
           <p className="when">Case {c.number}, {c.date}</p>
           {c.briefing.map((b, i) => <p key={i} className={i <= line ? 'in' : 'wait'}>{b}</p>)}
-          <button className="primary" onClick={p.onBegin}>Take the case</button>
+          <div className="row"><button className="primary" onClick={p.onBegin}>Take the case</button><button onClick={p.onBack}>Back to the shelf</button></div>
         </article>
       </main>
     );
@@ -84,7 +84,7 @@ export function Title(p: Props) {
               <div className="row3d" aria-hidden="true">{four.map((x) => <div key={x.id} className={`${x.look}${over === x.id ? ' up' : ''}`}><span className="floor" /></div>)}</div>
               <div className="row3d" aria-hidden="true">{four.map((x) => <div key={x.id} className={`${x.look}${over === x.id ? ' up' : ''}`}><span className="bk"><span className="top" /><span className="side" /><span className="side far" /><span className="sp"><small>{x.number}</small><b>{x.title}</b><i>{x.state}</i></span></span></div>)}</div>
               {/* What is clicked: plain buttons that never move. */}
-              <div className="hits">{four.map((x) => <button key={x.id} className={x.look} aria-describedby="teaser" onPointerEnter={(e) => { if (e.pointerType === 'mouse') { setOver(x.id); sfx('book'); } }} onFocus={() => setOver(x.id)} onClick={() => open(x.id)}><span className="sr">{`${x.number} ${x.title} ${x.state}`}</span></button>)}</div>
+              <div className="hits">{four.map((x) => <button key={x.id} className={x.look} aria-describedby="teaser" onPointerEnter={(e) => { if (e.pointerType === 'mouse') { setOver(x.id); slide(); } }} onFocus={() => setOver(x.id)} onClick={() => open(x.id)}><span className="sr">{`${x.number} ${x.title} ${x.state}`}</span></button>)}</div>
             </div>); })}
         </div>
         <p id="teaser" className="teaser"><b>{`${c.number}. ${c.title}.`}</b> {c.teaser}</p>
