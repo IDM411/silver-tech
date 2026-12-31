@@ -1,0 +1,177 @@
+bench:
+  - path: /cases/001/intake.txt
+    size: 611
+    time: "2026-11-13 13:42"
+    body: |
+      QUILLON ROW: INTAKE RECORD 001
+      Item       Desktop workstation, Corvane T40, tag COURIER-WS14
+      Drive      Halden S4 500GB, serial HS4K22107731, fitted
+      From       D. Falk, Greywater Courier
+      Received   Fri 13 Nov 2026 13:42, seal intact
+      State      Off. Not started since collection.
+      Note       Workstation left as received. Every connection of the
+                 original drive to be recorded, and through a write
+                 blocker where possible. A. Pell
+  - path: /cases/001/devices.txt
+    size: 340
+    time: "2026-11-13 13:42"
+    body: |
+      The original drive appears as /dev/sdb when it is docked.
+      The spare drive appears as    /dev/sdc when it is docked.
+      Store the image here as       orrell.img
+      Empty mount points            /mnt/esp  /mnt/windows  /mnt/recovery
+esp:
+  - { path: /EFI/Boot/bootx64.efi, size: 2914120, time: "2026-02-03 10:14", type: binary }
+  - { path: /EFI/Microsoft/Boot/bootmgfw.efi, size: 2914120, time: "2026-02-03 10:14", type: binary }
+  - { path: /EFI/Microsoft/Boot/bootmgr.efi, size: 2897736, time: "2026-02-03 10:14", type: binary }
+  - { path: /EFI/Microsoft/Boot/memtest.efi, size: 1427456, time: "2026-02-03 10:14", type: binary }
+  - { path: /EFI/Microsoft/Boot/BCD.LOG, size: 32768, time: "2026-02-03 10:14", type: binary }
+  - { path: /EFI/Microsoft/Boot/BCD.LOG1, size: 0, time: "2026-02-03 10:14", type: binary }
+  - { path: /EFI/Microsoft/Boot/BCD.LOG2, size: 0, time: "2026-02-03 10:14", type: binary }
+  - { path: /EFI/Microsoft/Boot/en-US/bootmgfw.efi.mui, size: 91136, time: "2026-02-03 10:14", type: binary }
+  - { path: /EFI/Microsoft/Recovery/BCD, size: 24576, time: "2026-02-03 10:15", type: binary }
+recovery:
+  - { path: /Recovery/WindowsRE/Winre.wim, size: 583401472, time: "2026-02-03 10:15", type: binary }
+windows:
+  - { path: /Windows/explorer.exe, size: 5642488, time: "2026-10-14 09:30", type: binary }
+  - { path: /Windows/System32/ntoskrnl.exe, size: 11972496, time: "2026-10-14 09:30", type: binary }
+  - { path: /Windows/System32/winload.efi, size: 2041328, time: "2026-10-14 09:30", type: binary }
+  - { path: /Windows/System32/config/SYSTEM, size: 21757952, time: "2026-11-12 18:02", type: binary }
+  - { path: /Windows/System32/config/SOFTWARE, size: 98566144, time: "2026-11-12 18:02", type: binary }
+  - path: /Windows/System32/winevt/Logs/System.evtx
+    size: 20975616
+    time: "2026-11-12 18:02"
+    type: events
+    gives: [file.events]
+    events:
+      - { time: "2026-11-11 16:11:08", level: Information, source: User32, id: 1074, text: "HalyardUpdate.exe has initiated the restart of computer COURIER-WS14. Reason: firmware update." }
+      - { time: "2026-11-11 16:14:19", level: Information, source: Kernel-General, id: 12, text: The operating system started. }
+      - { time: "2026-11-11 16:14:41", level: Information, source: EventLog, id: 6005, text: The Event log service was started. }
+      - { time: "2026-11-11 17:58:20", level: Information, source: User32, id: 1074, text: "The power off of computer COURIER-WS14 was initiated by COURIER\\torrell." }
+      - { time: "2026-11-11 17:58:31", level: Information, source: Kernel-General, id: 13, text: The operating system is shutting down. }
+      - { time: "2026-11-12 08:52:20", level: Information, source: Kernel-General, id: 12, text: The operating system started. }
+      - { time: "2026-11-12 08:52:43", level: Information, source: EventLog, id: 6005, text: The Event log service was started. }
+      - { time: "2026-11-12 11:07:52", level: Warning, source: DNS-Client, id: 1014, text: Name resolution for the name printers.courier.example timed out. }
+      - { time: "2026-11-12 12:30:14", level: Information, source: WindowsUpdateClient, id: 19, text: "Installation successful: security intelligence update for Defender Antivirus." }
+      - { time: "2026-11-12 18:02:37", level: Information, source: User32, id: 1074, text: "The power off of computer COURIER-WS14 was initiated by COURIER\\torrell." }
+      - { time: "2026-11-12 18:02:46", level: Information, source: EventLog, id: 6006, text: The Event log service was stopped. }
+      - { time: "2026-11-12 18:02:48", level: Information, source: Kernel-General, id: 13, text: The operating system is shutting down. }
+  - path: /Users/torrell/Desktop/thursday.txt
+    size: 742
+    time: "2026-11-12 17:31"
+    gives: [file.plan]
+    body: |
+      THURSDAY
+      - biscuits for Beatriz
+      - shut down, do not just lock the screen
+      - 19:20 to the coast, change at Saltmarsh
+      - the Harbourmaster will only talk in person and only if I
+        leave the telephone behind. Off until Saturday.
+      - told Desmond. He nodded. He was reading something else.
+
+      MONDAY
+      - back on this machine, finish part two
+      - ask Ruben again about the password for the start-up screen
+
+      If this list is being read by someone who is not me, I am
+      fine, I am on a train, and the biscuits are not for you.
+  - path: /Users/torrell/Documents/Meridian/draft-7.txt
+    size: 1390
+    time: "2026-11-12 17:12"
+    gives: [file.draft]
+    body: |
+      THE WALL THAT WAS NOT THERE
+      Part one of two. T. Orrell. NOT FOR CIRCULATION
+
+      Meridian Harbour Group told the city that the new flood wall
+      would protect four thousand homes. Its own surveyors told it
+      otherwise. The Courier has seen two versions of the same
+      survey, dated the same day. In the second, the low ground at
+      Tanner's Reach has been raised by a metre and a half. Nobody
+      moved any earth.
+
+      Between the two versions, Meridian made nine payments to a
+      firm called Lintel Practice. Lintel has a letterhead. It does
+      not have an office, a telephone or, as far as I can find, any
+      staff.
+
+      [DF: you should know before you print this that Meridian has
+      made an offer for the Courier. Page two of the board minutes.
+      I am sorry you are learning it from me. TO]
+  - path: /Users/torrell/Documents/Meridian/payments.csv
+    size: 512
+    time: "2026-11-10 19:44"
+    type: sheet
+    gives: [file.ledger]
+    rows:
+      - [Date, Paid by, Paid to, Marks, Described as]
+      - ["2026-03-04", Meridian Harbour, Calder Surveys, "18,400", Ground survey]
+      - ["2026-03-11", Meridian Harbour, Lintel Practice, "9,000", Foundations]
+      - ["2026-04-02", Meridian Harbour, Lintel Practice, "9,000", Foundations]
+      - ["2026-05-06", Meridian Harbour, Harrow and Finch, "2,150", Printing]
+      - ["2026-06-03", Meridian Harbour, Lintel Practice, "14,500", Foundations]
+      - ["2026-09-17", Meridian Harbour, Lintel Practice, "14,500", Foundations]
+      - ["2026-11-09", Meridian Harbour, Lintel Practice, "22,000", "Foundations, urgent"]
+  - path: /Users/torrell/Documents/recipes/marmalade.txt
+    size: 188
+    time: "2026-01-19 20:10"
+    body: |
+      Seville oranges, 1 kg. Two lemons. Sugar, 2 kg.
+      Do not answer the door once it is boiling.
+  - path: /Users/torrell/Mail/2026-11-12 Vance - the draft.eml
+    size: 1204
+    time: "2026-11-12 16:21"
+    type: mail
+    gives: [file.vmail]
+    mail:
+      from: Corin Vance <c.vance@courier.example>
+      to: Tamsin Orrell <t.orrell@courier.example>
+      date: Thu, 12 Nov 2026 16:20:44 +0100
+      subject: The draft
+      headers: |
+        Return-Path: <c.vance@courier.example>
+        Received: from ws03.courier.example (10.20.4.33) by mail.courier.example; Thu, 12 Nov 2026 16:20:46 +0100
+        Authentication-Results: mail.courier.example; spf=pass; dkim=pass
+        Message-ID: <5f1c0a@courier.example>
+    body: |
+      Tamsin,
+
+      The board would sleep better if this waited until Monday. Is
+      that at all possible?
+
+      Also, a dull question. Is there a copy of the draft anywhere
+      other than your desk? I only ask in case of accidents.
+
+      C.
+  - path: /Users/torrell/Mail/2026-11-12 Orrell - re the draft.eml
+    size: 640
+    time: "2026-11-12 16:34"
+    type: mail
+    mail:
+      from: Tamsin Orrell <t.orrell@courier.example>
+      to: Corin Vance <c.vance@courier.example>
+      date: Thu, 12 Nov 2026 16:34:02 +0100
+      subject: "Re: The draft"
+    body: |
+      No, and no. It lives here.
+
+      What sort of accidents?
+
+      T.
+  - path: /Users/torrell/Mail/2026-08-21 Achterberg - ticket 2207.eml
+    size: 702
+    time: "2026-08-21 09:15"
+    type: mail
+    mail:
+      from: Ruben Achterberg <r.achterberg@halyard-it.example>
+      to: Tamsin Orrell <t.orrell@courier.example>
+      date: Fri, 21 Aug 2026 09:14:51 +0200
+      subject: "Ticket 2207: password for the start-up screen"
+    body: |
+      Hi Tamsin,
+
+      Good idea, and it should be on every machine, not only yours.
+      I'll do them all together and let you know the date. Disk
+      encryption too, once your editor signs the form.
+
+      Ruben

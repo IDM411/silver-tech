@@ -1,0 +1,156 @@
+report:
+  - id: faults
+    title: Why it would not start
+    prompt: Which faults had to be put right before the workstation could start?
+    multi: true
+    options:
+      - { id: ssd, text: The solid-state drive had failed }
+      - { id: legacy, text: The firmware was set to legacy boot on a GPT disk }
+      - { id: battery, text: The CMOS battery was flat }
+      - { id: secure, text: Secure Boot was disabled }
+      - { id: bcd, text: The boot configuration store was missing }
+      - { id: ntfs, text: The Windows file system was corrupt }
+    answer: [legacy, bcd]
+    cite: [[e-restored], [e-fwboot, e-gpt], [e-esp, e-deleted, e-bcderror]]
+    returned: What you cite does not carry this statement. For each fault you name, show the finding. Then show what happened when it was put right.
+    proven: Both faults are shown, and the repaired copy settles the matter.
+    concepts: [uefi, bootchain]
+  - id: nature
+    title: Accident or design
+    prompt: How did the workstation come to be in that state?
+    options:
+      - { id: wear, text: A component wore out }
+      - { id: update, text: The firmware update had an unintended effect }
+      - { id: power, text: It lost power at a bad moment }
+      - { id: hand, text: Somebody changed it on purpose }
+      - { id: unknown, text: The evidence does not say }
+    answer: [hand]
+    cite: [[e-fwlog], [e-cmos, e-syslog, e-smart]]
+    citeHard: [[e-deleted, e-cycles]]
+    returned: Show what was done, and show what rules out at least one of the other explanations.
+    proven: You show the sequence, and you show why the alternatives fail.
+    concepts: [eventlogs]
+  - id: when
+    title: When it happened
+    prompt: When was the workstation put out of action, by a clock you trust?
+    options:
+      - { id: t1802, text: "Thursday, about 18:02" }
+      - { id: t2100, text: "Thursday, about 21:00" }
+      - { id: t2255, text: "Thursday, 22:55 to 22:57" }
+      - { id: t2336, text: "Thursday, 23:36 to 23:57" }
+      - { id: t0709, text: "Friday, 07:09" }
+    answer: [t2336]
+    cite: [[e-fwlog], [e-clock, c-falk-attempt]]
+    returned: A log is only as good as the clock that wrote it. Cite the record, and cite whatever tells you how far to trust its times.
+    proven: The times are corrected and the correction is explained.
+    concepts: [clock]
+  - id: who
+    title: Who had the opportunity
+    prompt: Whom does the evidence place in the building when it was done?
+    options:
+      - { id: orrell, text: Tamsin Orrell }
+      - { id: falk, text: Desmond Falk }
+      - { id: achterberg, text: Ruben Achterberg }
+      - { id: okonjo, text: Beatriz Okonjo }
+      - { id: vance, text: Corin Vance }
+      - { id: nobody, text: It cannot be narrowed to one person }
+    answer: [vance]
+    cite: [[e-badge], [e-fwlog]]
+    citeHard: [[e-clock, c-falk-attempt], [c-vance-admission, e-switch]]
+    returned: Put two records side by side, one for the machine and one for the door, and make sure they are keeping the same time.
+    proven: One name is left when the two records are laid together.
+  - id: statements
+    title: What the witnesses said
+    prompt: Which of these statements does the evidence show to be untrue?
+    multi: true
+    options:
+      - { id: working, text: "Falk: it was working perfectly when she left" }
+      - { id: untouched, text: "Falk: nobody has touched it since" }
+      - { id: basement, text: "Achterberg: I never went up to the newsroom" }
+      - { id: dark, text: "Okonjo: the computer was off when I got to her desk" }
+      - { id: left, text: "Vance: I left at seven and went to dinner, and came in on Friday" }
+    answer: [untouched, left]
+    cite: [[e-badge], [e-cycles, e-fwlog, c-falk-attempt]]
+    returned: For every statement you call untrue, cite the record that it cannot live with. Leave out any that are merely unproven.
+    proven: Two statements fall, and the records that fell them are named.
+  - id: orrell
+    title: Where Orrell is
+    prompt: What does the recovered evidence say about her absence?
+    options:
+      - { id: taken, text: She was taken against her will }
+      - { id: fled, text: She destroyed her work and fled }
+      - { id: planned, text: "She left on a planned journey, and her safe arrival is not yet confirmed" }
+      - { id: safe, text: She is safe and with her source }
+    answer: [planned]
+    cite: [[e-plan], [e-badge, e-syslog]]
+    returned: Say what the documents show and stop there. Cite something that she wrote and something that she did.
+    proven: You say what is known and you say where the knowledge ends.
+    concepts: [handling]
+  - id: remedy
+    title: What the Courier should do
+    prompt: Which actions do you recommend?
+    multi: true
+    options:
+      - { id: password, text: "Set a firmware administrator password, and stop the machine starting from USB" }
+      - { id: secure, text: "Restore UEFI mode and turn Secure Boot back on" }
+      - { id: reinstall, text: Reinstall Windows on the original drive so that it can go back into use }
+      - { id: preserve, text: "Keep the original drive sealed, and return the machine to service on a clone" }
+      - { id: replace, text: Replace the drive because it has shown that it is unreliable }
+      - { id: encrypt, text: "Encrypt the drive, with the recovery key stored safely elsewhere" }
+      - { id: backup, text: Keep a backup of reporters' work somewhere other than the desk }
+      - { id: update, text: Stop installing firmware updates }
+    answer: [password, secure, preserve]
+    allowed: [encrypt, backup]
+    cite: [[e-fwnopw, e-fwboot]]
+    citeHard: [[e-ntfs]]
+    returned: Every recommendation should close a door that was used, and none of them should destroy evidence. Cite the weakness you are closing.
+    proven: Each action answers something that you found.
+    concepts: [uefi, handling]
+challenges:
+  - id: clock
+    ask: "Ottoline Marsh, counsel for the Courier, opens her file. “Your firmware log says 23:37 and then, further down, 22:55. A log that runs backwards is a broken log. Why should anyone rely on it?”"
+    options:
+      - { id: battery, text: "The CMOS battery is old, so small errors are to be expected.", reply: "“Then you have a defective clock,” she says, “and I have a defective log.” You have also contradicted your own test of the battery." }
+      - { id: ignore, text: "The times do not matter. The entries show what was done.", reply: "“They matter to Mr Vance,” she says. “He was not in the building at 22:55.”" }
+      - { id: shift, text: "The entries are numbered in order. After entry 413 the clock was put back exactly one hour, and it is still an hour slow today.", reply: "She writes for some time. “So the order is sound, and the error can be measured. Thank you.”" }
+    answer: shift
+  - id: badge
+    ask: "“You place Mr Vance in the building,” she says. “A door register records a badge. Does it record a man?”"
+    options:
+      - { id: proof, text: "The badge is his, so it was him.", reply: "“People lend badges,” she says. “They lose them, too. You are asking me to assume the thing you were hired to show.”" }
+      - { id: limits, text: "It records a badge. It shows opportunity, and it shows that no other badge was in the building at that hour. It does not show whose hands were on the keyboard.", reply: "“That is the first careful sentence I have heard today,” she says. “I can work with that.”" }
+      - { id: motive, text: "He had a motive. He wanted the story stopped.", reply: "“So did half the city,” she says. “I asked you about a door.”" }
+    answer: limits
+  - id: integrity
+    when: intact
+    ask: "“One last thing. This file was missing when you found it. How do I know that it was not your bench that deleted it?”"
+    options:
+      - { id: trust, text: "We are professionals and we would not have done that.", reply: "“I am sure you would not,” she says. “How do I know that you did not?”" }
+      - { id: hash, text: "The original was connected only through a write blocker, and the image we worked on carries the same SHA-256 fingerprint as the drive.", reply: "She closes the file. “Good. Then we both know what we are talking about.”" }
+      - { id: repaired, text: "We put the file back, so it no longer matters.", reply: "“You put it back?” Her pen stops. “On which drive?”" }
+    answer: hash
+  - id: altered
+    when: altered
+    ask: "“One last thing. Your own custody record says that the original drive was written to on your bench. Why did you not mention it?”"
+    options:
+      - { id: hide, text: "It made no difference to the findings, so I left it out.", reply: "“You left it out,” she repeats, and writes that down in full." }
+      - { id: deny, text: "The change was made before the machine reached us.", reply: "She turns your own custody record round so that you can read it." }
+      - { id: own, text: "I am telling you now. We changed it, and the record says when and how. The firmware log and the door register are separate records, and they do not depend on that drive.", reply: "She looks at you for a moment. “That will cost you some of the drive's weight as evidence. It has not cost you mine.”" }
+    answer: own
+epilogue:
+  letter:
+    - >-
+      Corin Vance resigned from the Courier on Saturday morning, by letter, through a solicitor. Desmond Falk
+      printed part one on the front page and told his readers who had offered to buy the paper.
+    - >-
+      At ten past four that afternoon the telephone rang at Quillon Row. The line was poor and there were gulls
+      on it. "I gather somebody has been at my computer," said Tamsin Orrell. "Is the draft all right?"
+    - >-
+      Pell told her that it was. Then she asked about a firm called Lintel Practice, and for a moment there were only the gulls.
+      "Not on the telephone," said Orrell.
+    - >-
+      The stick has not been found. Pell has opened a second folder and written one word on the front. She has not given it a case number, because she
+      does not yet know how many cases it is.
+  altered: >-
+    There is a note in the file, in your handwriting, about the hour when the original drive was altered at our
+    bench. Pell has read it. She has not mentioned it, and she has moved the write blocker to the front of the shelf.

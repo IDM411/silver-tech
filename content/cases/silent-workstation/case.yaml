@@ -1,0 +1,141 @@
+id: silent-workstation
+number: "001"
+title: The Silent Workstation
+campaign: The Broken Machine
+date: Friday 13 November 2026
+startMinutes: 830
+briefing:
+  - >-
+    Tamsin Orrell has not been seen since Thursday evening. She writes investigations for the
+    Greywater Courier, and her next one was due at the printers tonight.
+  - >-
+    This morning her workstation would not start. Her editor, Desmond Falk, says it was working
+    perfectly when she left. He had it sealed and sent to us at Quillon Row, and he would like us to say
+    that it simply broke.
+  - >-
+    Perhaps it did. Machines break every day, and most of them do it without malice. Find out why
+    this one will not start, what can be recovered, and whether anybody helped it along. Then see which of the
+    people around it told you the truth.
+  - >-
+    You will put your name to a report and I will try to pull it apart. Do not bring me a
+    conclusion you cannot show me. A. Pell
+objectives:
+  - { id: boot, text: Determine why the workstation cannot start, done: { theories: [legacy, bcd] } }
+  - { id: recover, text: Recover what can be read from the drive, done: { evidence: [e-ntfs, e-plan, e-draft] } }
+  - { id: nature, text: Establish whether the failure was an accident, done: { theories: [hand], any: [battery, update, unplug] } }
+  - { id: people, text: Test what the witnesses told you, done: { theories: [vance] } }
+  - { id: repair, text: Prove the diagnosis by repairing a copy, done: { evidence: [e-restored] } }
+loose:
+  - id: lintel
+    text: The name LINTEL is on the stick that disabled the workstation and in the ledger that Orrell was following. Nobody will say who they are.
+    needs: [fw.log, file.ledger]
+  - id: consultant
+    text: A consultant with a card and no telephone number gave Vance the stick and exact instructions.
+    needs: [say.vance.consultant]
+  - id: harbourmaster
+    text: Orrell went to meet a source she calls the Harbourmaster. Nothing on the drive says who that is.
+    needs: [file.plan]
+exhibits:
+  - id: register
+    title: Courier door register
+    needs: [say.falk.register]
+    note: Printed from the door controller, which takes its time from a time server.
+    rows:
+      - [Time, Direction, Name]
+      - ["Thu 12 Nov 08:31", In, D. Falk]
+      - ["Thu 12 Nov 08:47", In, T. Orrell]
+      - ["Thu 12 Nov 09:02", In, C. Vance]
+      - ["Thu 12 Nov 18:05", Out, T. Orrell]
+      - ["Thu 12 Nov 18:40", Out, D. Falk]
+      - ["Thu 12 Nov 19:02", Out, C. Vance]
+      - ["Thu 12 Nov 20:01", In, B. Okonjo]
+      - ["Thu 12 Nov 21:08", In, R. Achterberg]
+      - ["Thu 12 Nov 22:15", Out, B. Okonjo]
+      - ["Thu 12 Nov 23:06", Out, R. Achterberg]
+      - ["Thu 12 Nov 23:28", In, C. Vance]
+      - ["Fri 13 Nov 00:03", Out, C. Vance]
+      - ["Fri 13 Nov 08:04", In, D. Falk]
+    gives: [doc.register]
+  - id: monitor
+    title: Halyard monitoring report
+    needs: [say.achter.monitor]
+    note: Sent by the monitoring agent on Orrell's workstation, COURIER-WS14.
+    rows:
+      - [Field, Reading]
+      - [Last report received, "Thu 12 Nov 17:45"]
+      - [Drive, Halden S4 500GB]
+      - [Health, Passed]
+      - [Power cycle count, "1,187"]
+      - [Free space, 288 GB]
+      - [Next report, not received]
+    gives: [doc.monitor]
+  - id: switchlog
+    title: Network switch session log
+    needs: [say.achter.switch]
+    note: Kept by the switch in the basement cabinet, which takes its time from a time server.
+    rows:
+      - [Time, Event]
+      - ["Thu 12 Nov 22:41", Console login by halyard-ra]
+      - ["Thu 12 Nov 22:44", Firmware image copy started]
+      - ["Thu 12 Nov 22:55", Firmware image verified by halyard-ra]
+      - ["Thu 12 Nov 22:58", Restart ordered by halyard-ra]
+      - ["Thu 12 Nov 23:02", Console logout]
+    gives: [doc.switch]
+firmwareLog:
+  - { seq: 408, time: "Wed 11 Nov 16:12:40", text: Firmware updated 1.14 -> 1.17 }
+  - { seq: 409, time: "Wed 11 Nov 16:14:02", text: "Boot: Windows Boot Manager (Halden S4 500GB)" }
+  - { seq: 410, time: "Thu 12 Nov 08:52:11", text: "Boot: Windows Boot Manager (Halden S4 500GB)" }
+  - { seq: 411, time: "Thu 12 Nov 23:36:18", text: Setup entered }
+  - { seq: 412, time: "Thu 12 Nov 23:37:05", text: "Secure Boot changed: Enabled -> Disabled" }
+  - { seq: 413, time: "Thu 12 Nov 23:37:31", text: 'Boot: USB storage "LINTEL"' }
+  - { seq: 414, time: "Thu 12 Nov 22:55:02", text: Setup entered }
+  - { seq: 415, time: "Thu 12 Nov 22:56:20", text: "Boot mode changed: UEFI -> Legacy" }
+  - { seq: 416, time: "Thu 12 Nov 22:56:31", text: "Settings saved, power off" }
+  - { seq: 417, time: "Fri 13 Nov 07:09:44", text: No bootable device found }
+parts:
+  - id: seam
+    name: Side panel seam
+    outside: true
+    look: A line of old grey dust runs unbroken across the join between the panel and the frame. The two screws are dull and their slots are clean of fresh scratches.
+    gives: [seam.seen]
+  - id: usbport
+    name: Front USB ports
+    outside: true
+    look: Two ports. The right one is furred with dust. The left one has been wiped clean in the shape of a plug.
+    gives: [usb.seen]
+  - id: psu
+    name: Power supply
+    look: A 450 watt unit with a dusty grille. No smell of burning and no bulging cover.
+    test: { label: Test the rails with a supply tester, result: "+12 V reads 12.08. +5 V reads 5.03. +3.3 V reads 3.31. All are within five per cent, which is the tolerance allowed.", powered: "on", gives: [psu.tested] }
+  - id: ram
+    name: Memory
+    look: Two 8 GB DDR4 modules, both fully seated with the clips closed. With bad or missing memory the board would beep and show nothing at all.
+  - id: cpu
+    name: Processor cooler
+    look: The fan turns freely. The paste line around the plate is even and undisturbed.
+  - id: battery
+    name: CMOS battery
+    look: A CR2032 coin cell, printed side up. It keeps the clock running and, on many boards, holds the settings while mains power is off.
+    test: { label: Measure its voltage, result: The meter reads 3.02 volts. A fresh cell is a little over 3 volts and trouble usually starts below about 2.7., powered: "off", gives: [battery.tested] }
+  - id: cable
+    name: SATA data cable
+    look: Seated at both ends with the latch closed. No kinks.
+  - id: drive
+    name: System drive
+    look: A Halden S4 solid-state drive, 500 GB, serial HS4K22107731. It has no moving parts, so silence means nothing.
+hints:
+  - { id: h-talk, unless: [say.falk.working], tool: interview, text: Start with the man who sent the machine., nudge: "Ask Falk when the workstation last worked and who has touched it since." }
+  - { id: h-symptom, unless: [boot.nodevice], tool: bench, text: See the fault for yourself before you explain it., nudge: Connect the power lead at the bench and press the power button. Read the exact words on the screen. }
+  - { id: h-setup, unless: [fw.storage, fw.boot, fw.main, fw.log], tool: bench, text: The firmware knows things that Windows never sees., nudge: "Enter Setup instead of starting normally. Visit every page, and compare its clock with the clock on our wall." }
+  - { id: h-dock, unless: [drive.docked], tool: bench, text: The drive may still be readable even though the machine is not., nudge: "Disconnect power, wear the strap, open the case, take out the original drive and dock it through the write blocker." }
+  - { id: h-smart, unless: [smart.health, drive.gpt], tool: terminal, text: Ask the drive about its own health and layout., nudge: "At the bench terminal run smartctl -a /dev/sdb and then fdisk -l /dev/sdb." }
+  - { id: h-image, unless: [image.made, image.verified], tool: terminal, text: "Work on a copy, and prove it is a copy.", nudge: "dd if=/dev/sdb of=orrell.img bs=4M takes the image. sha256sum /dev/sdb orrell.img compares the two." }
+  - { id: h-mount, unless: [mounted.windows, esp.listed], tool: terminal, text: Look at the partitions that fdisk listed. One of them exists only to start the machine., nudge: "losetup -rPf --show orrell.img, then mount -o ro /dev/loop0p1 /mnt/esp and mount -o ro /dev/loop0p3 /mnt/windows. List /mnt/esp/EFI/Microsoft/Boot and ask what is missing." }
+  - { id: h-deleted, unless: [esp.deleted], tool: terminal, text: "If a file is missing, ask the file system whether it was ever there.", nudge: "fls -r -d -l /dev/loop0p1 lists entries that were deleted." }
+  - { id: h-files, unless: [file.events, file.plan, file.ledger], tool: files, text: "Her own files are intact. Read them, and read what Windows recorded on Thursday.", nudge: "Open the System event log, her notes and the Meridian folder in the file explorer." }
+  - { id: h-people, unless: [doc.register, say.vance.left, say.achter.update], tool: interview, text: Three other people were near that desk in two days., nudge: "Ask Falk who has access. Then question Achterberg, Okonjo and Vance." }
+  - { id: h-repair, unless: [boot.restored], tool: bench, text: A diagnosis is a guess until a repair proves it., nudge: "Dock the spare drive, write the image to it with dd if=orrell.img of=/dev/sdc bs=4M, and fit it in the workstation. Set boot mode to UEFI. Start from the recovery stick and rebuild the boot files with bcdboot." }
+  - { id: h-clock, unless: [clock], tool: board, text: Read the firmware log by entry number and then by time. They disagree., nudge: "Three things measure the same error: the clock on the Main page, the order of the log, and the time Falk says he pressed the button. Pin the theory about the clock and tie two of them to it." }
+  - { id: h-vance, unless: [vance], needs: [clock], tool: board, text: Correct the times and lay them over the door register., nudge: Pin the theory about Vance and tie the register and the firmware log to it. }
+  - { id: h-alternatives, unless: [battery, update, unplug], tool: board, text: "A jury will ask what else it could have been. Have the answer ready.", nudge: "Pin the innocent explanations and tie to each the finding that rules it out." }
+  - { id: h-report, unless: [never], tool: report, text: You have enough to write it up., nudge: Cite the item that proves each statement and leave out the ones that merely agree with it. }

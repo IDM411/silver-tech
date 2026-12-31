@@ -1,0 +1,65 @@
+# CompTIA A+ V15 objectives. Titles are shortened. Source documents (version 4.0) are linked in docs/curriculum.md.
+# 'items' is the approximate number of published bullets, counted only for objectives the game touches so far.
+- { id: 1201-1.1, exam: 220-1201, number: "1.1", title: "Mobile device hardware and replacement" }
+- { id: 1201-1.2, exam: 220-1201, number: "1.2", title: "Mobile accessories and connectivity" }
+- { id: 1201-1.3, exam: 220-1201, number: "1.3", title: "Mobile network connectivity and application support" }
+- { id: 1201-2.1, exam: 220-1201, number: "2.1", title: "TCP and UDP ports, protocols and purposes" }
+- { id: 1201-2.2, exam: 220-1201, number: "2.2", title: "Wireless networking technologies" }
+- { id: 1201-2.3, exam: 220-1201, number: "2.3", title: "Services provided by networked hosts" }
+- { id: 1201-2.4, exam: 220-1201, number: "2.4", title: "Common network configuration concepts" }
+- { id: 1201-2.5, exam: 220-1201, number: "2.5", title: "Networking hardware devices" }
+- { id: 1201-2.6, exam: 220-1201, number: "2.6", title: "Wired and wireless SOHO networks" }
+- { id: 1201-2.7, exam: 220-1201, number: "2.7", title: "Internet connection and network types" }
+- { id: 1201-2.8, exam: 220-1201, number: "2.8", title: "Networking tools and their purposes" }
+- { id: 1201-3.1, exam: 220-1201, number: "3.1", title: "Display components and attributes" }
+- { id: 1201-3.2, exam: 220-1201, number: "3.2", title: "Cable types and connectors" }
+- { id: 1201-3.3, exam: 220-1201, number: "3.3", title: "RAM characteristics" }
+- { id: 1201-3.4, exam: 220-1201, number: "3.4", title: "Storage devices", items: 21 }
+- { id: 1201-3.5, exam: 220-1201, number: "3.5", title: "Motherboards, CPUs and add-on cards", items: 43 }
+- { id: 1201-3.6, exam: 220-1201, number: "3.6", title: "Power supplies", items: 8 }
+- { id: 1201-3.7, exam: 220-1201, number: "3.7", title: "Multifunction devices and printers" }
+- { id: 1201-3.8, exam: 220-1201, number: "3.8", title: "Printer maintenance" }
+- { id: 1201-4.1, exam: 220-1201, number: "4.1", title: "Virtualization concepts" }
+- { id: 1201-4.2, exam: 220-1201, number: "4.2", title: "Cloud computing concepts" }
+- { id: 1201-5.1, exam: 220-1201, number: "5.1", title: "Troubleshoot motherboards, RAM, CPUs and power", items: 13 }
+- { id: 1201-5.2, exam: 220-1201, number: "5.2", title: "Troubleshoot drive and RAID issues", items: 12 }
+- { id: 1201-5.3, exam: 220-1201, number: "5.3", title: "Troubleshoot video, projector and display issues" }
+- { id: 1201-5.4, exam: 220-1201, number: "5.4", title: "Troubleshoot mobile device issues" }
+- { id: 1201-5.5, exam: 220-1201, number: "5.5", title: "Troubleshoot network issues" }
+- { id: 1201-5.6, exam: 220-1201, number: "5.6", title: "Troubleshoot printer issues" }
+- { id: 1202-1.1, exam: 220-1202, number: "1.1", title: "Operating system types and purposes", items: 17 }
+- { id: 1202-1.2, exam: 220-1202, number: "1.2", title: "OS installations and upgrades", items: 22 }
+- { id: 1202-1.3, exam: 220-1202, number: "1.3", title: "Features of Microsoft Windows editions" }
+- { id: 1202-1.4, exam: 220-1202, number: "1.4", title: "Windows operating system features and tools", items: 20 }
+- { id: 1202-1.5, exam: 220-1202, number: "1.5", title: "Microsoft command-line tools", items: 23 }
+- { id: 1202-1.6, exam: 220-1202, number: "1.6", title: "Microsoft Windows settings" }
+- { id: 1202-1.7, exam: 220-1202, number: "1.7", title: "Windows networking features on a client" }
+- { id: 1202-1.8, exam: 220-1202, number: "1.8", title: "macOS features and tools" }
+- { id: 1202-1.9, exam: 220-1202, number: "1.9", title: "Linux client features and tools", items: 34 }
+- { id: 1202-1.10, exam: 220-1202, number: "1.10", title: "Install applications according to requirements" }
+- { id: 1202-1.11, exam: 220-1202, number: "1.11", title: "Cloud-based productivity tools" }
+- { id: 1202-2.1, exam: 220-1202, number: "2.1", title: "Security measures and their purposes" }
+- { id: 1202-2.2, exam: 220-1202, number: "2.2", title: "Basic Windows security settings" }
+- { id: 1202-2.3, exam: 220-1202, number: "2.3", title: "Wireless security protocols and authentication" }
+- { id: 1202-2.4, exam: 220-1202, number: "2.4", title: "Malware types, detection, removal and prevention" }
+- { id: 1202-2.5, exam: 220-1202, number: "2.5", title: "Social engineering, threats and vulnerabilities" }
+- { id: 1202-2.6, exam: 220-1202, number: "2.6", title: "SOHO malware removal" }
+- { id: 1202-2.7, exam: 220-1202, number: "2.7", title: "Workstation security and hardening", items: 20 }
+- { id: 1202-2.8, exam: 220-1202, number: "2.8", title: "Securing mobile devices" }
+- { id: 1202-2.9, exam: 220-1202, number: "2.9", title: "Data destruction and disposal" }
+- { id: 1202-2.10, exam: 220-1202, number: "2.10", title: "Security settings on SOHO networks" }
+- { id: 1202-2.11, exam: 220-1202, number: "2.11", title: "Security settings in a browser" }
+- { id: 1202-3.1, exam: 220-1202, number: "3.1", title: "Troubleshoot Windows OS issues", items: 12 }
+- { id: 1202-3.2, exam: 220-1202, number: "3.2", title: "Troubleshoot mobile OS and application issues" }
+- { id: 1202-3.3, exam: 220-1202, number: "3.3", title: "Troubleshoot mobile security issues" }
+- { id: 1202-3.4, exam: 220-1202, number: "3.4", title: "Troubleshoot PC security issues" }
+- { id: 1202-4.1, exam: 220-1202, number: "4.1", title: "Documentation and support systems" }
+- { id: 1202-4.2, exam: 220-1202, number: "4.2", title: "Change management" }
+- { id: 1202-4.3, exam: 220-1202, number: "4.3", title: "Workstation backup and recovery" }
+- { id: 1202-4.4, exam: 220-1202, number: "4.4", title: "Common safety procedures", items: 12 }
+- { id: 1202-4.5, exam: 220-1202, number: "4.5", title: "Environmental impacts and controls" }
+- { id: 1202-4.6, exam: 220-1202, number: "4.6", title: "Prohibited content, privacy, licensing and policy", items: 19 }
+- { id: 1202-4.7, exam: 220-1202, number: "4.7", title: "Communication and professionalism" }
+- { id: 1202-4.8, exam: 220-1202, number: "4.8", title: "Basics of scripting" }
+- { id: 1202-4.9, exam: 220-1202, number: "4.9", title: "Remote access technologies" }
+- { id: 1202-4.10, exam: 220-1202, number: "4.10", title: "Concepts of artificial intelligence" }

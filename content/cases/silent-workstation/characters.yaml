@@ -1,0 +1,91 @@
+- id: falk
+  name: Desmond Falk
+  role: Editor, the Greywater Courier
+  look: Sixty, ink on one cuff, a tie loosened hours ago. He answers before you have finished asking.
+  portrait: { skin: "#c99a7a", hair: "#8d8a84", coat: "#3a3f4a", style: beard }
+  greeting: You have the machine. Good. How long does it take to say that a computer has died?
+  topics:
+    - { id: working, ask: When did the workstation last work?, say: "Thursday. All day. It was working perfectly when she left, and I want that written down, because I will not have it said that we give our reporters rubbish.", gives: [say.falk.working] }
+    - { id: untouched, ask: Who has touched it since?, say: "Nobody has touched it since. She left, the desk was dark, and this morning it was dead. Your people came for it at eleven.", gives: [say.falk.untouched] }
+    - { id: orrell, ask: Tell me about Tamsin Orrell., say: "Best reporter I ever had, and the least convenient. She was to file by six tonight. She does not answer her telephone. I have rung her sister, and her sister asked me what I had done." }
+    - { id: story, ask: What was she working on?, say: "Meridian Harbour. Land, flood walls, money. I have read the first half and it is good. I have not read the second half, and neither has our lawyer, and tonight was the night." }
+    - { id: register, ask: Who can get into the building at night?, say: "Anyone with a badge. Staff, the cleaner, the computer man from Halyard. The door writes it all down. I will have the register sent over to you.", gives: [say.falk.register] }
+    - { id: owners, ask: Is anyone leaning on you about the story?, needs: { evidence: [e-draft] }, say: "Meridian has made an offer for this newspaper. I found that out from her draft, which is a poor way for an editor to find it out. Corin handles the money side. Ask him what he knew. I would like to hear it too." }
+  present:
+    e-fwlog: { say: "Seven o'clock? I was on a tram at seven. All right. I got in just after eight and I pressed the button myself, ten past or thereabouts. It told me there was no bootable device, so I switched it off again. I should have said. I wanted to read the second half before anybody else did, and that is not a thing an editor likes to admit.", gives: [say.falk.attempt] }
+    e-cycles: { say: "Twice? Once was me. This morning, about ten past eight. It said something about no bootable device and I switched it off. I should have told you. I wanted to read her second half before the lawyers did. The other time was not me.", gives: [say.falk.attempt] }
+    e-symptom: { say: "Yes, those words exactly. That is what it told me. I mean, that is what one would expect it to say. Oh, very well. I tried it this morning, about ten past eight, and turned it straight off.", gives: [say.falk.attempt] }
+    e-badge: { say: "Out at twenty to seven, in at four minutes past eight. That is me, and I can account for the night if you need me to. I was asleep, like a Christian." }
+    e-plan: { say: "Off until Saturday. She might have told me. No, she did tell me, didn't she? She told me the machine would be waiting for her on Monday, and I did not listen to the rest." }
+    e-vmail: { say: "He asked her that? He asked me the same thing at lunch. I took it for good manners." }
+  shrug:
+    - I run a newspaper. If you want an opinion on that, ask someone who charges by the hour.
+    - You will have to tell me what it means before I can tell you what I think of it.
+    - If it does not help me fill page one, I am not sure I can help you with it.
+- id: achterberg
+  name: Ruben Achterberg
+  role: Contract technician, Halyard IT Services
+  look: Thirties, rucksack still on one shoulder, a lanyard with four badges. He writes down what you say.
+  portrait: { skin: "#e0b48f", hair: "#5b3a24", coat: "#2f4a3f", style: short }
+  greeting: I brought my notes. If something I did broke it, I would rather know.
+  topics:
+    - { id: update, ask: When did you last work on that machine?, say: "Wednesday afternoon. Firmware update, 1.14 to 1.17, a security fix. It restarted, Windows came up, she signed in and told me to go away. The update leaves the settings alone. I checked.", gives: [say.achter.update] }
+    - { id: monitor, ask: Do you monitor the workstations?, say: "There is an agent on each one. It reports health and disk counters when the machine is on. The last report from hers was Thursday at 17:45. I'll send it to you.", gives: [say.achter.monitor] }
+    - { id: thursday, ask: What brought you in on Thursday night?, say: "The network switch in the basement. You can't restart a switch while people are working. I was in from just after nine until just after eleven. I never went up to the newsroom.", gives: [say.achter.thursday] }
+    - { id: switch, ask: Can anyone confirm you were in the basement?, needs: { obs: [say.achter.thursday] }, say: "Not a person. The switch can. It logs every console session and it stops and waits for me to confirm things. Here.", gives: [say.achter.switch] }
+    - { id: defaults, ask: What are the factory settings on that model?, say: "UEFI mode, Secure Boot on, internal drive first. If it ever lost its settings it would go back to those. It would also think it was the first of January in some year before you were born." }
+    - { id: password, ask: Why is there no password on the firmware?, needs: { evidence: [e-fwnopw] }, say: "Because it's ticket 2207, and ticket 2207 has been open since August. I should have done it on Wednesday while I was sitting there. I'm not going to pretend otherwise." }
+  present:
+    e-fwlog: { say: "That isn't my session. I use a Windows stick for everything, and it's called HALYARD because I have no imagination. And look at it. The numbers go up and the times go down. Those entries can't be out of order, because the firmware numbers them as it writes them. So it's the clock that moved." }
+    e-clock: { say: "Exactly an hour? Then somebody set it. Batteries don't fail in round numbers. I see it on machines that run two systems, because Windows and Linux don't agree about what a hardware clock is for." }
+    e-fwboot: { say: "It wasn't like that on Wednesday. I had that page open. UEFI, Secure Boot on." }
+    e-badge: { say: "In at eight minutes past nine, out at six minutes past eleven. That's right. That's the switch." }
+    e-gpt: { say: "Yes, they're all GPT. Every machine we've put in since 2019. None of them would start in legacy mode." }
+    e-deleted: { say: "I'd never delete that. Without the store the boot manager has nothing to read. You'd rebuild it with bcdboot, from a recovery stick." }
+  shrug:
+    - I'd be guessing, and I don't like guessing about other people's machines.
+    - I can tell you what it is. I can't tell you why it's there.
+    - That's outside what I look after. Sorry.
+- id: okonjo
+  name: Beatriz Okonjo
+  role: Night cleaner
+  look: Fifties, coat buttoned, handbag on her knee with both hands on it. She has already decided that she will be blamed.
+  portrait: { skin: "#7a4e36", hair: "#241a17", coat: "#6a2f3a", style: scarf }
+  greeting: They said somebody wanted to ask about the plug. I put it back. I always put it back.
+  topics:
+    - { id: unplug, ask: Tell me about the plug., say: "Under the reporter's desk there is a strip with everything in it. I take it out of the wall for the vacuum cleaner and I put it back after. About nine o'clock. Four minutes, no more. If I have broken it, I will say so.", gives: [say.okonjo.unplug] }
+    - { id: dark, ask: Was the computer on when you got to the desk?, say: "No. The computer was off when I got to her desk. No light, no noise. When it is on it has a small white light, and I turn the chair so that it does not shine at me.", gives: [say.okonjo.dark] }
+    - { id: people, ask: Did you see anybody else that night?, say: "The young man for the computers, going down to the basement with his bag. He held the door. I finished at a quarter past ten and there was nobody upstairs." }
+    - { id: orrell, ask: Did you know Ms Orrell?, say: "She leaves the biscuits on the cabinet for me. On Thursday there was a whole packet and a note that said see you Monday." }
+  present:
+    e-syslog: { say: "So it was asleep already when I took the plug out? Since six? Then why has everybody been looking at me?" }
+    e-port: { say: "I dust the top and the screen. I do not put my cloth in the holes." }
+    e-badge: { say: "Yes. One minute past eight, a quarter past ten. I am never late." }
+    e-dust: { say: "That is behind the desk. Nobody asked me to clean behind the desk." }
+  shrug:
+    - I clean the desks. I do not read what is on them.
+    - I do not know what that is.
+    - You should ask the young man with the bag.
+- id: vance
+  name: Corin Vance
+  role: Commercial director, the Greywater Courier
+  look: Forty-five, good coat, telephone face down on the table. He thanks you for your time as he sits.
+  portrait: { skin: "#d8a888", hair: "#2a2523", coat: "#1f2a26", style: slick }
+  greeting: Anything I can do. It's a wretched business, and tonight's edition is my problem as well.
+  topics:
+    - { id: left, ask: Where were you on Thursday evening?, say: "I left at seven and went to dinner. I came in on Friday at my usual time and heard the news from Desmond like everybody else.", gives: [say.vance.left] }
+    - { id: story, ask: What do you know about the Meridian story?, say: "Only that it was going to be expensive. Editors see a front page. I see a letter from somebody's solicitor." }
+    - { id: orrell, ask: Do you know where Ms Orrell is?, say: "I honestly don't. I hope she's well. I'd say that whatever you thought of me." }
+    - { id: offer, ask: Is Meridian trying to buy the newspaper?, needs: { evidence: [e-draft] }, say: "There have been conversations. There are always conversations. A paper that loses money every week is not in a position to refuse to talk." }
+    - { id: account, ask: "The clock was an hour slow. The boot mode was changed at 23:56, and you were in the building until 00:03.", needs: { theories: [vance] }, say: "I see. Then I had better stop. I was given a USB stick and a sheet of instructions. Start from the stick, let it finish, change one setting. I was told it would make the machine sulk until Monday and that nothing would be lost. I asked twice whether anything would be lost. The board needed one quiet weekend. That was all it was supposed to be.", gives: [say.vance.admission] }
+    - { id: consultant, ask: Who gave you the stick?, needs: { obs: [say.vance.admission] }, say: "A consultant. He came recommended, and I couldn't now tell you by whom. He had a card with a name on it and no number. He said his firm looked after foundations. I thought it was a figure of speech.", gives: [say.vance.consultant] }
+  present:
+    e-badge: { say: "Half past eleven, yes. I had forgotten. I went back for a charger, sat at my desk for a while answering messages, and went home. If something was done to that machine, I'd look at when it was done." , gives: [say.vance.back] }
+    e-fwlog: { say: "May I? Boot mode changed, 22:56. I came in at 23:28. I'm not a technical man, but your own log has the damage done half an hour before I arrived. I believe the gentleman from Halyard was in the building at 22:56.", needs: { obs: [doc.register] }, before: "I'm not a technical man. You'd have to tell me what I'm looking at.", gives: [say.vance.alibi] }
+    e-vmail: { say: "I was worried about the lawyers and I asked a colleague a question. I'd ask it again." }
+    e-draft: { say: "I haven't read it. I gather nobody has." }
+    e-port: { say: "A clean socket. I'm sorry, is that evidence?" }
+  shrug:
+    - I'm afraid that's rather beyond me.
+    - I'd want to take advice before I commented on that.
+    - Interesting. What does Desmond say?

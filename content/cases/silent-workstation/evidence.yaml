@@ -1,0 +1,245 @@
+- id: c-falk-working
+  title: "“It worked perfectly when she left”"
+  kind: claim
+  source: Desmond Falk
+  text: Falk says the workstation was working normally when Orrell left on Thursday evening.
+  when: [say.falk.working]
+  supports: [[e-syslog]]
+  settled: { supported: "Falk was right about this. Windows started normally on Thursday morning, logged no disk faults and was shut down in the ordinary way at 18:02." }
+- id: c-falk-untouched
+  title: "“Nobody has touched it since”"
+  kind: claim
+  source: Desmond Falk
+  text: Falk says nobody touched the workstation between Orrell leaving and the courier collecting it.
+  when: [say.falk.untouched]
+  contradicts: [e-cycles, e-fwlog, c-falk-attempt]
+  settled: { contradicted: "The machine was used after she left. Whether Falk was lying or merely did not know is a separate question." }
+- id: c-falk-attempt
+  title: Falk pressed the power button on Friday
+  kind: claim
+  source: Desmond Falk
+  text: Falk admits he tried to start the workstation at about ten past eight on Friday morning, was told there was no bootable device, and switched it off.
+  when: [say.falk.attempt]
+  supports: [[e-fwlog, e-cycles]]
+  settled: { supported: "There is one failed start on Friday morning and he has owned up to it. Note the time the firmware gives it: 07:09. His own account says ten past eight, and the door register has him outside until 08:04." }
+- id: c-achter-update
+  title: Firmware was updated on Wednesday
+  kind: claim
+  source: Ruben Achterberg
+  text: Achterberg updated the workstation's firmware on Wednesday afternoon, the day before the failure.
+  when: [say.achter.update]
+  supports: [[e-fwlog]]
+  settled: { supported: "Entry 408 records the update on Wednesday at 16:12, as he said." }
+- id: c-okonjo-unplug
+  title: Okonjo unplugged the desk strip
+  kind: claim
+  source: Beatriz Okonjo
+  text: Okonjo unplugged the power strip under Orrell's desk to use the vacuum cleaner at about nine on Thursday, and plugged it back in.
+  when: [say.okonjo.unplug]
+- id: c-okonjo-dark
+  title: "“The computer was off when I got to her desk”"
+  kind: claim
+  source: Beatriz Okonjo
+  text: Okonjo says the workstation was dark and silent when she reached the desk, at about nine.
+  when: [say.okonjo.dark]
+  supports: [[e-syslog]]
+  settled: { supported: "Windows had shut down at 18:02, three hours before she reached the desk." }
+- id: c-vance-left
+  title: "“I left at seven and went to dinner”"
+  kind: claim
+  source: Corin Vance
+  text: Vance says he left the building at seven on Thursday and did not return until Friday.
+  when: [say.vance.left]
+  contradicts: [e-badge]
+  settled: { contradicted: "He did leave at 19:02. His badge came back at 23:28 and left again at 00:03." }
+- id: c-vance-alibi
+  title: "“The change was made at 22:56, before I arrived”"
+  kind: claim
+  source: Corin Vance
+  text: Vance admits returning at 23:28. He points out that the firmware log puts the change of boot mode at 22:56, half an hour before he came in.
+  when: [say.vance.alibi]
+  contradicts: [e-clock, c-falk-attempt]
+  settled: { contradicted: "The clock that wrote 22:56 was an hour slow when it did so. The change was made at 23:56, with Vance in the building." }
+  replies: { e-fwlog: "\"The log is what he is leaning on,\" Pell says. \"You need something from outside the log that tells you whether its clock was right.\"", e-badge: "\"The register agrees with him. He came in at 23:28 and the log says 22:56. One of those clocks needs examining.\"" }
+- id: c-vance-admission
+  title: Vance admits using the stick
+  kind: claim
+  source: Corin Vance
+  text: Vance says he started the workstation from a USB stick he had been given, followed printed instructions, and believed it would delay the story until Monday without destroying anything.
+  when: [say.vance.admission]
+  supports: [[e-fwlog]]
+  settled: { supported: "His account matches the log entry by entry: Setup, Secure Boot, the stick, Setup again, boot mode, power off." }
+- id: e-symptom
+  title: "“No bootable device found”"
+  kind: finding
+  source: Workstation bench
+  text: The workstation powers on, passes its self-test and then reports that no bootable device was found.
+  when: [boot.nodevice]
+  concept: bootchain
+- id: e-dust
+  title: Unbroken dust on the case
+  kind: finding
+  source: Workstation bench
+  text: The dust across the side panel join was unbroken before we opened it. Nobody had been inside the case recently.
+  when: [seam.seen]
+- id: e-port
+  title: A wiped USB port
+  kind: circumstantial
+  source: Workstation bench
+  text: The left front USB port is clean while its neighbour is full of dust. Something was plugged in there not long ago.
+  when: [usb.seen]
+- id: e-psu
+  title: Power supply within tolerance
+  kind: finding
+  source: Workstation bench
+  text: The 12 V, 5 V and 3.3 V rails are all within five per cent of their rating.
+  when: [psu.tested]
+  concept: power
+- id: e-cmos
+  title: CMOS battery reads 3.02 V
+  kind: finding
+  source: Workstation bench
+  text: The battery that keeps the clock and settings alive is healthy.
+  when: [battery.tested]
+  concept: power
+- id: e-fwstorage
+  title: Firmware can see the drive
+  kind: finding
+  source: Firmware setup
+  text: The storage page lists a Halden S4 500GB on SATA port 0. The drive answers when it is asked for its name.
+  when: [fw.storage]
+  concept: drivehealth
+- id: e-fwboot
+  title: Boot mode is Legacy only
+  kind: finding
+  source: Firmware setup
+  text: As found, the firmware was set to Legacy boot mode with Secure Boot disabled. Its defaults are UEFI with Secure Boot enabled.
+  when: [fw.boot]
+  concept: uefi
+- id: e-fwnopw
+  title: No firmware password
+  kind: finding
+  source: Firmware setup
+  text: No administrator password is set, so anyone at the keyboard can change how the machine starts.
+  when: [fw.security]
+  concept: uefi
+- id: e-clock
+  title: Firmware clock is one hour slow
+  kind: finding
+  source: Firmware setup
+  text: The firmware clock is slow by exactly one hour when compared with the synchronised clock on our bench. The date is correct.
+  when: [fw.main]
+  concept: clock
+- id: e-fwlog
+  title: Firmware event log
+  kind: fact
+  source: Firmware setup
+  text: >-
+    Entries 411 to 416 record a night session: Setup entered at 23:36, Secure Boot disabled, a USB
+    device named LINTEL started at 23:37, then Setup again at 22:55, boot mode changed from UEFI to Legacy
+    at 22:56, and power off. Entry 417 is a failed start on Friday at 07:09. The entry numbers rise while the
+    times fall back.
+  when: [fw.log]
+  concept: clock
+- id: e-smart
+  title: Drive health is good
+  kind: finding
+  source: Bench terminal
+  text: The drive's own record shows no reallocated or pending sectors, no uncorrectable errors and an overall result of PASSED.
+  when: [smart.health]
+  concept: drivehealth
+- id: e-cycles
+  title: Two power-ons nobody mentioned
+  kind: finding
+  source: Bench terminal and Halyard report
+  text: Halyard's monitor recorded 1,187 power cycles at 17:45 on Thursday. Take away the times we have powered the drive ourselves and the count today is 1,189. It was switched on twice between Orrell leaving and the machine reaching us.
+  when: [smart.cycles, doc.monitor]
+  concept: drivehealth
+- id: e-gpt
+  title: The disk uses GPT
+  kind: finding
+  source: Partition table
+  text: The disk has a GUID partition table with an EFI system partition. Windows installed this way starts through UEFI only.
+  when: [drive.gpt]
+  concept: partitions
+- id: e-image
+  title: Verified image of the drive
+  kind: finding
+  source: Bench terminal
+  text: The image and the drive have the same SHA-256 fingerprint. Work done on the image stands for the drive.
+  when: [image.verified]
+  concept: handling
+- id: e-esp
+  title: The boot store is missing
+  kind: finding
+  source: EFI system partition
+  text: The folder EFI/Microsoft/Boot holds the Windows Boot Manager but no file named BCD, the store that tells it which system to load.
+  when: [esp.listed]
+  concept: bootchain
+- id: e-deleted
+  title: A deleted boot store
+  kind: finding
+  source: EFI system partition
+  text: The file system still holds a deleted entry, _CD, in the boot folder. It was last written on Thursday at 08:52, when Windows last started. The first letter is lost because FAT marks a deletion by overwriting it. FAT does not record when the deletion happened.
+  when: [esp.deleted]
+  concept: bootchain
+- id: e-bcderror
+  title: "A second fault: error 0xc000000f"
+  kind: finding
+  source: Workstation bench
+  text: With the boot mode set back to UEFI, Windows Boot Manager starts and then stops. It reports that the Boot Configuration Data is missing.
+  when: [boot.bcderror]
+  concept: bootchain
+- id: e-ntfs
+  title: Orrell's files are intact
+  kind: finding
+  source: Windows partition
+  text: The Windows partition mounts cleanly and her documents, messages and system files are all readable. The drive was not encrypted.
+  when: [ntfs.readable]
+  concept: partitions
+- id: e-syslog
+  title: Windows log for Thursday
+  kind: fact
+  source: System event log
+  text: Windows started at 08:52 on Thursday, after Wednesday's firmware update. It logged no disk errors, and Orrell shut it down normally at 18:02. There is nothing after that.
+  when: [file.events]
+  concept: eventlogs
+- id: e-badge
+  title: Courier door register
+  kind: fact
+  source: Door controller
+  text: >-
+    Orrell left at 18:05 and did not return. Falk left at 18:40 and returned at 08:04 on Friday. Okonjo was in
+    from 20:01 to 22:15, Achterberg from 21:08 to 23:06. Vance left at 19:02, returned at 23:28 and left at 00:03.
+  when: [doc.register]
+- id: e-switch
+  title: Achterberg's switch session
+  kind: fact
+  source: Network switch log
+  text: Achterberg was logged in at the basement switch from 22:41 to 23:02 and confirmed steps by hand at 22:55 and 22:58.
+  when: [doc.switch]
+- id: e-draft
+  title: The Meridian draft and ledger
+  kind: fact
+  source: Orrell's documents
+  text: Orrell's article says Meridian Harbour Group paid to have flood surveys altered. The ledger shows payments to a firm called Lintel Practice that has no office and no staff. Meridian is also negotiating to buy the Courier.
+  when: [file.draft, file.ledger]
+- id: e-plan
+  title: Orrell planned to go
+  kind: fact
+  source: Orrell's notes
+  text: Her notes for Thursday plan a 19:20 train to the coast to meet a source, with her telephone off until Saturday. She expected to work on the draft again on Monday, on this machine.
+  when: [file.plan]
+- id: e-vmail
+  title: Vance asked about the draft
+  kind: circumstantial
+  source: Orrell's mail
+  text: On Thursday afternoon Vance asked Orrell whether any copy of the draft existed away from her desk, and whether it could wait until Monday.
+  when: [file.vmail]
+- id: e-restored
+  title: The clone starts
+  kind: finding
+  source: Workstation bench
+  text: Windows started from the repaired drive once two things had been put right, the boot mode and the missing boot store. Neither repair was enough alone.
+  when: [boot.restored]
+  concept: bootchain

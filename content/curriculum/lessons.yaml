@@ -1,0 +1,336 @@
+- id: uefi
+  title: UEFI, legacy boot and Secure Boot
+  unlock: [fw.boot, boot.nodevice]
+  prerequisites: []
+  objectives:
+    - { id: 1201-3.5, bullets: [Boot options, Secure Boot, BIOS password] }
+    - { id: 1202-2.7, bullets: [BIOS/UEFI passwords] }
+  body:
+    - Before Windows or Linux can run, the program built into the motherboard has to find it. That program is the firmware. Older boards use BIOS. Boards made in the last decade use UEFI, and people still call the settings screen "the BIOS".
+    - The two look in different places. Legacy BIOS reads the first sector of each disk in its boot order and runs whatever code is there. UEFI reads a small FAT32 partition, the EFI system partition, and starts a named file from it.
+    - Many UEFI boards can imitate the old behaviour. The setting is called legacy mode or CSM. If a system was installed for UEFI and the board is switched to legacy, the firmware looks in the wrong place and reports that there is nothing to start, even though the disk is perfectly healthy.
+    - Secure Boot belongs to UEFI. The firmware checks the digital signature of a loader before running it. It cannot work in legacy mode. A system already installed will usually start with Secure Boot off, so its being off is a weakness and not a fault.
+    - An administrator password on the firmware stops a passer-by from changing any of this.
+  figure:
+    type: steps
+    caption: What each kind of firmware looks for
+    rows:
+      - { name: UEFI, steps: [Firmware, EFI system partition, bootmgfw.efi, Windows] }
+      - { name: Legacy, steps: [Firmware, First sector of the disk, Boot code, Windows] }
+  misconceptions:
+    - "\"No bootable device\" does not mean that no disk was found. It means nothing was found that this firmware can start in its present mode."
+    - Turning Secure Boot off does not switch the board to legacy mode. They are separate settings.
+  proof: { apply: [fw.boot], troubleshoot: [boot.restored], justify: [faults, remedy] }
+  checks:
+    - kind: explain
+      ask: A board is switched from UEFI to legacy mode and Windows no longer starts. What has gone wrong?
+      options:
+        - { text: "The firmware now looks for start-up code in the first sector, and the loader is a file in the EFI system partition", ok: true, note: "Yes. The disk has not changed. The firmware is looking in another place." }
+        - { text: Legacy mode erased the EFI system partition, note: "Changing the mode writes nothing to the disk. Set it back and the partition is still there." }
+        - { text: Legacy mode cannot detect solid-state drives, note: "It detects them. The storage page lists the drive in either mode. Finding a drive and finding something to start on it are separate steps." }
+    - kind: recognise
+      ask: "A school replaces the motherboard in a laboratory PC and keeps the old disk. The new board lists the disk but will not start it. The disk was set up in 2009 with an MBR and BIOS boot code. What do you check first?"
+      options:
+        - { text: Whether the disk is failing, note: "It might be, but the board can already read the disk's name. Start with what has changed, which is the board." }
+        - { text: "Whether the new board is set to UEFI only, with legacy support turned off", ok: true, note: "Yes. It is the same mismatch seen from the other side. An old disk needs the old way of starting." }
+        - { text: Whether Secure Boot keys are up to date, note: "Keys matter only once UEFI has found a loader. This disk has no EFI system partition to find one in." }
+    - kind: retain
+      ask: Which of these can prevent an installed UEFI system from starting?
+      options:
+        - { text: Turning Secure Boot off, note: "That removes a check. An installed system normally still starts." }
+        - { text: Setting the board to legacy mode only, ok: true, note: "Yes. The firmware stops looking in the EFI system partition." }
+        - { text: Setting an administrator password, note: "That protects the settings. It does not affect starting." }
+- id: partitions
+  title: GPT, MBR and what the partitions are for
+  unlock: [drive.docked, winre.started]
+  prerequisites: [uefi]
+  objectives:
+    - { id: 1202-1.1, bullets: [NTFS, FAT32] }
+    - { id: 1202-1.2, bullets: [GPT, MBR, Recovery partition] }
+  body:
+    - A disk is one long row of numbered sectors. A partition table at the front says which stretch belongs to what.
+    - The old table is MBR. It allows four primary partitions and addresses up to 2 TB with ordinary sectors. The newer one is GPT. It allows many more partitions, handles far larger disks and keeps a second copy of itself at the end.
+    - Windows on a GPT disk starts only through UEFI. A standard installation has four partitions, and most people only ever see one of them.
+    - The EFI system partition uses FAT32, because every UEFI board can read it. The Windows partition uses NTFS, which adds permissions, encryption and a journal that helps it survive a crash.
+    - Damage to one partition says nothing about the others. A machine that cannot start may still hold every document intact.
+  figure:
+    type: bar
+    caption: The disk in this case (not to scale)
+    rows:
+      - { name: EFI system, note: 100 MB FAT32. Holds the loader, w: 18 }
+      - { name: Reserved, note: 16 MB. No files, w: 12 }
+      - { name: Windows, note: 465 GB NTFS. Everything you know as the C drive, w: 50 }
+      - { name: Recovery, note: 723 MB NTFS. Repair tools, w: 20 }
+  misconceptions:
+    - The EFI system partition is not a copy of Windows. It holds a few small files that find Windows and start it.
+    - The FAT32 label does not mean that the disk is old.
+  proof: { apply: [drive.gpt], troubleshoot: [ntfs.readable], justify: [faults] }
+  checks:
+    - kind: explain
+      ask: Why does a UEFI Windows disk have a small FAT32 partition?
+      options:
+        - { text: "Because the firmware has to read the loader itself, and FAT32 is the format every UEFI board understands", ok: true, note: "Yes. The firmware has no NTFS support to rely on." }
+        - { text: "Because Windows stores its temporary files there", note: "Those are kept on the NTFS partition. This one holds only start-up files." }
+        - { text: "Because GPT requires one partition to be FAT32", note: "GPT does not care. A GPT data disk may have none. It is starting through UEFI that needs it." }
+    - kind: recognise
+      ask: "A photographer buys a 6 TB drive and prepares it with MBR. Windows offers only 2 TB of it. What do you recommend?"
+      options:
+        - { text: Return the drive as faulty, note: "The drive is fine. The table cannot count high enough." }
+        - { text: "Prepare it again with GPT, while it is still empty", ok: true, note: "Yes. MBR's 32-bit sector numbers stop at about 2 TB with 512-byte sectors." }
+        - { text: Format it as FAT32, note: "That changes the file system inside a partition. The limit is in the partition table, and FAT32 has limits of its own." }
+    - kind: retain
+      ask: "A PC will not start, but its disk is healthy. What does that tell you about the owner's documents?"
+      options:
+        - { text: "They are probably lost, because Windows is damaged", note: "Starting and storing are separate jobs, done by separate partitions." }
+        - { text: "They may well be intact, because they are on a different partition from the start-up files", ok: true, note: "Yes. Attach the drive to another computer, read-only, and look." }
+        - { text: "Nothing can be known until Windows is reinstalled", note: "Reinstalling may destroy what you are trying to save. Read the drive from another computer first." }
+- id: drivehealth
+  title: Drive health and SMART
+  unlock: [drive.docked, boot.nodevice]
+  prerequisites: []
+  objectives:
+    - { id: 1201-3.4, bullets: [SATA solid-state drives, 2.5-inch form factor] }
+    - { id: 1201-5.2, bullets: [Bootable device not found, S.M.A.R.T. failure, Missing drives in OS] }
+  body:
+    - Drives keep a diary. SMART records errors, wear, temperature and how often the drive has been powered on. The command smartctl -a prints it.
+    - For health, look first at reallocated sectors, pending sectors and uncorrectable errors. Zero is what you want. Rising numbers mean you should copy the data today.
+    - "PASSED is a weak promise. It means that no attribute has crossed the maker's threshold. Drives do fail with a PASSED verdict, so read the raw numbers and try reading the data as well."
+    - "Some counters are evidence. Power_Cycle_Count goes up by one each time the drive is given power. A restart does not add to it. If you know what the count was at one moment, you know how many times the drive has been switched on since."
+  figure:
+    type: steps
+    caption: Narrowing down a drive fault
+    rows:
+      - { name: Ask, steps: [Does the firmware list it?, Is SMART clean?, Is the partition table there?, Can files be read?] }
+  misconceptions:
+    - A silent solid-state drive is normal. It has nothing to spin.
+    - Power-on hours measure age in use. They do not measure health.
+  proof: { apply: [smart.health], troubleshoot: [smart.cycles], justify: [nature, statements] }
+  checks:
+    - kind: explain
+      ask: "Which reading is the strongest reason to copy a drive's data immediately?"
+      options:
+        - { text: "Power_Cycle_Count of 4,000", note: "That drive has been switched on often. It is not a sign of damage." }
+        - { text: "Current_Pending_Sector rising from 0 to 48 in a week", ok: true, note: "Yes. Those are sectors that the drive is struggling to read, and there are more of them every day." }
+        - { text: "Temperature of 38 degrees", note: "That is ordinary." }
+    - kind: recognise
+      ask: "A shop says its till was never switched on over the holiday. The drive's power cycle count was 602 when they closed and is 605 now. You have not powered it yourself. What follows?"
+      options:
+        - { text: "The drive is failing", note: "The counter does not measure failure." }
+        - { text: "Someone tampered with the sales records", note: "That goes too far. You know that it was powered on. You do not know what was done." }
+        - { text: "The drive was powered on three times, whatever the shop believes", ok: true, note: "Yes. State that, then look for a record of what happened each time." }
+    - kind: retain
+      ask: "SMART says PASSED but large files fail to copy. What do you conclude?"
+      options:
+        - { text: "The drive is healthy, so the cable must be at fault", note: "The cable may be at fault. PASSED does not clear the drive, though." }
+        - { text: "PASSED does not rule out a failing drive. Look at the raw counters and the error log", ok: true, note: "Yes. The verdict is only a threshold." }
+        - { text: "SMART is unreliable and should be ignored", note: "Its raw numbers are useful. Its one-word verdict is not enough." }
+- id: bootchain
+  title: The Windows boot chain and its repair
+  unlock: [esp.listed, boot.bcderror, winre.started]
+  prerequisites: [uefi, partitions]
+  objectives:
+    - { id: 1202-1.5, bullets: [diskpart, chkdsk, sfc, dir] }
+    - { id: 1202-3.1, bullets: [No OS found, Boot issues] }
+  body:
+    - Starting Windows is a relay. The firmware starts bootmgfw.efi, the Windows Boot Manager. The manager reads the Boot Configuration Data, a small database in a file named BCD. BCD tells it where Windows is. Then winload.efi loads the system.
+    - Each runner fails in a different way, so the error tells you how far the baton got. "No bootable device" comes from the firmware. A blue screen with 0xc000000f that names \EFI\Microsoft\Boot\BCD comes from the Boot Manager, so the firmware has already done its part.
+    - "The repair for missing boot files on a UEFI system is bcdboot. From a recovery prompt, bcdboot C:\\Windows copies fresh files and builds a new store. If it cannot find the system partition, give that partition a letter in diskpart and name it with /s, and use /f UEFI."
+    - "bootrec /fixmbr is often suggested. It writes boot code for BIOS systems. On a UEFI system it reports success and changes nothing that matters."
+    - Check the mode in which the recovery stick itself was started. A stick started in legacy mode assumes that you want legacy files.
+  figure:
+    type: steps
+    caption: The relay, and who complains when the baton is dropped
+    rows:
+      - { name: Runner, steps: [Firmware, bootmgfw.efi, BCD, winload.efi, Windows] }
+      - { name: Complaint, steps: [No bootable device, "0xc000000f, BCD missing", "0xc0000225, no entry", "Stop error"] }
+  misconceptions:
+    - One symptom can have two causes. Fixing the first may only reveal the second.
+    - A command that says it completed successfully has done what it does. That may not be what you needed.
+  proof: { apply: [bcd.rebuilt], troubleshoot: [boot.restored], justify: [faults] }
+  checks:
+    - kind: explain
+      ask: "A PC shows 0xc000000f and names the file \\EFI\\Microsoft\\Boot\\BCD. Which part has already worked?"
+      options:
+        - { text: "None. The firmware could not find a disk", note: "Then the message would come from the firmware and there would be no Windows error code." }
+        - { text: "The firmware found and started the Windows Boot Manager", ok: true, note: "Yes. The Boot Manager is the program that is complaining." }
+        - { text: "Windows itself loaded and then crashed", note: "Windows has not been reached. The Boot Manager does not know where it is." }
+    - kind: recognise
+      ask: "A colleague ran bootrec /fixmbr on a UEFI laptop with a missing BCD. It said the operation completed successfully, and the laptop still will not start. What do you suggest?"
+      options:
+        - { text: "Run it again from another stick", note: "It worked the first time. It is the wrong tool for this job." }
+        - { text: "Use bcdboot to rebuild the files on the EFI system partition", ok: true, note: "Yes. The fault is in the EFI system partition, and fixmbr does not touch that." }
+        - { text: "Replace the drive", note: "Nothing here points to the drive." }
+    - kind: retain
+      ask: "You correct a boot setting and a different error appears. What is the best reading?"
+      options:
+        - { text: "The change was wrong and should be undone", note: "Perhaps, but look at who is complaining now. If it is a later runner, you have made progress." }
+        - { text: "The system has got further, and there is a second fault", ok: true, note: "Yes. Compare which stage each message comes from." }
+        - { text: "The disk has begun to fail", note: "A new message is not evidence of a failing disk." }
+- id: clock
+  title: The hardware clock and time drift
+  unlock: [fw.main, fw.log]
+  prerequisites: []
+  objectives:
+    - { id: 1201-5.1, bullets: [Inaccurate system date/time] }
+    - { id: 1202-3.1, bullets: [Time drift] }
+  body:
+    - A small chip on the motherboard keeps time while the machine is off. It is called the real-time clock, and the CMOS battery keeps it running. It stores a date and a time but no time zone.
+    - That leaves room for disagreement. Windows treats the clock as local time. Linux normally treats it as UTC, and once it has checked the time over a network it sets the clock to match. So a computer that runs one and then the other can be wrong by exactly the time zone offset.
+    - The size of the error tells you its cause. A clock that lost power returns to a factory date, often years ago. A weak battery drifts by odd amounts. An error of exactly one hour, with the date and minutes right, was made by a computer following a rule.
+    - "Records inherit the errors of the clock that wrote them. When you compare two logs, ask each one the same questions: who keeps your clock, and what do you both agree happened at the same moment? A numbered log helps, because the numbers give the order even when the times do not."
+    - Greywater is one hour ahead of UTC in winter.
+  figure:
+    type: steps
+    caption: One moment, written down three ways
+    rows:
+      - { name: Bench clock, steps: ["14:00, local time"] }
+      - { name: Windows writes, steps: ["14:00 to the hardware clock"] }
+      - { name: Linux writes, steps: ["13:00 to the hardware clock"] }
+  misconceptions:
+    - A wrong clock does not always mean a dead battery.
+    - A log with impossible times is not worthless. Once the error has been measured, it can be corrected.
+  proof: { apply: [fw.main], troubleshoot: [clock], justify: [when] }
+  checks:
+    - kind: explain
+      ask: Why can starting a Linux stick leave a Windows PC's clock wrong by a whole number of hours?
+      options:
+        - { text: "Linux keeps the hardware clock in UTC and Windows reads it as local time", ok: true, note: "Yes. The chip holds no time zone, so each system assumes its own rule." }
+        - { text: "Linux drains the CMOS battery", note: "The battery is not used while mains power is on, and Linux does nothing to it." }
+        - { text: "Linux cannot read the hardware clock", note: "It reads it well enough. It disagrees about what the number means." }
+    - kind: recognise
+      ask: "A camera recorder's footage shows a delivery at 09:14. The driver's receipt, printed by a synchronised till, says 09:21. The recorder shows 15:03 when your own watch says 15:10. When was the delivery?"
+      options:
+        - { text: "09:14, because video is stronger evidence than paper", note: "The picture may be reliable while its clock is not. You have just measured that clock." }
+        - { text: "09:21, because the recorder is seven minutes slow", ok: true, note: "Yes. The error today matches the difference between the records." }
+        - { text: "It cannot be known, because the records disagree", note: "They disagree by an amount you can explain, so you can correct one of them." }
+    - kind: retain
+      ask: "After a week unplugged, a PC starts with its date set to 1 January 2018. What is the likely cause?"
+      options:
+        - { text: "The CMOS battery no longer holds the clock", ok: true, note: "Yes. It has gone back to a factory date." }
+        - { text: "A second operating system changed the clock to UTC", note: "That moves the hour. It does not move the year." }
+        - { text: "The time server is wrong", note: "This happened with the machine unplugged, before it could ask any server." }
+- id: power
+  title: Checking power and board safely
+  unlock: [case.opened, psu.tested, battery.tested]
+  prerequisites: []
+  objectives:
+    - { id: 1201-3.6, bullets: ["Output 3.3V vs. 5V vs. 12V", Wattage rating] }
+    - { id: 1201-5.1, bullets: [No power, POST beeps] }
+    - { id: 1202-4.4, bullets: [ESD straps, Disconnect power before repairing PC] }
+  body:
+    - Unplug the machine before you open it. A desktop supply keeps some of the board live even when the computer is off.
+    - Wear a wrist strap. A discharge too small for you to feel can kill a chip, or damage it so that it fails next month.
+    - "A power supply provides three main voltages: 12 V for the processor and motors, 5 V for drives and USB, and 3.3 V for chips. Each should be within five per cent. For 12 V that means 11.4 to 12.6."
+    - The self-test that runs at power-on checks the essentials before anything appears on the screen. If the machine shows a picture and gets as far as looking for a disk, then the power, processor and memory are working well enough.
+    - "The CMOS battery is usually a CR2032, a 3 volt cell. If it fails, the clock and sometimes the settings return to their defaults."
+  figure:
+    type: steps
+    caption: What reaching each stage proves
+    rows:
+      - { name: Stage, steps: [Fans turn, Picture appears, Disk search begins] }
+      - { name: So these work, steps: [Mains and supply, "Processor, memory, graphics", Self-test passed] }
+  misconceptions:
+    - Fans that spin do not prove that a supply is good. It may still sag under load.
+  proof: { apply: [psu.tested], troubleshoot: [battery.tested], justify: [nature] }
+  checks:
+    - kind: explain
+      ask: A supply's 12 V rail measures 11.1 V. What does that mean?
+      options:
+        - { text: "It is within tolerance", note: "Five per cent below 12 is 11.4. This is lower than that." }
+        - { text: "It is out of tolerance, and the supply should be replaced", ok: true, note: "Yes. Expect random restarts under load." }
+        - { text: "The mains supply is weak", note: "The supply is meant to hold its output steady over a range of input voltage." }
+    - kind: recognise
+      ask: "A PC powers on, shows the maker's logo, then says that no operating system was found. A friend wants to replace the memory. What do you say?"
+      options:
+        - { text: "Good idea. Memory faults stop a computer from starting", note: "They do, but they normally stop it before the logo." }
+        - { text: "It passed its self-test, so look at storage and boot settings first", ok: true, note: "Yes. Let the stage it reached narrow the search." }
+        - { text: "Replace the power supply first", note: "It has run the processor, memory and graphics. Look further along." }
+    - kind: retain
+      ask: What is the first thing to do before removing a part from a desktop PC?
+      options:
+        - { text: "Shut it down from the Start menu", note: "That is needed, but the board stays partly live while the lead is connected." }
+        - { text: "Disconnect it from mains power", ok: true, note: "Yes. Then put on the strap." }
+        - { text: "Remove the CMOS battery", note: "That would lose the clock and perhaps the settings, and it does not make the machine safe." }
+- id: eventlogs
+  title: Reading event logs
+  unlock: [ntfs.readable, fw.log]
+  prerequisites: []
+  objectives:
+    - { id: 1202-1.4, bullets: [Event Viewer] }
+    - { id: 1202-3.1, bullets: [Boot issues] }
+  body:
+    - "Windows keeps its logs as .evtx files in Windows\\System32\\winevt\\Logs. System.evtx records starts, stops, drivers and disks. You can read it on another computer, which is useful when the machine itself will not start."
+    - "Some event numbers are worth knowing. 6005 means that the log service started, so the machine came up. 6006 means a clean stop. 1074 names who asked for the shutdown. 41 or 6008 means that the machine went down without warning."
+    - Event files store their times in UTC, and the viewer converts them for you. Two people in different places can read different hours from the same file.
+    - What is missing can matter as much as what is there. If a machine was used and Windows logged nothing, then whatever ran was not that copy of Windows.
+    - The firmware on business machines keeps a log of its own. It records changes of settings and what was started, whichever system came next.
+  figure:
+    type: steps
+    caption: Two shutdowns as the System log tells them
+    rows:
+      - { name: Clean, steps: ["1074, user asked", "6006, log stopped", "13, shutting down"] }
+      - { name: Sudden, steps: [Nothing at the time, "41, at next start", "6008, at next start"] }
+  misconceptions:
+    - Most warnings in a healthy log are noise. Look for what changed at the time of the fault.
+  proof: { apply: [file.events], troubleshoot: [fw.log], justify: [nature] }
+  checks:
+    - kind: explain
+      ask: "The last three System events are 1074, 6006 and 13. How did the machine go down?"
+      options:
+        - { text: "It lost power", note: "A machine that loses power has no time to write anything. You would see 41 or 6008 at the next start." }
+        - { text: "Somebody shut it down normally", ok: true, note: "Yes. Event 1074 also names the account." }
+        - { text: "It crashed", note: "A crash leaves event 41 at the next start and often a stop code." }
+    - kind: recognise
+      ask: "A clinic's server went down overnight. The first event in the morning is 6008, and there is nothing in the hour before. What is the best first theory?"
+      options:
+        - { text: "A member of staff shut it down", note: "Then you would see 1074 and 6006." }
+        - { text: "It stopped suddenly, so check the power and look for a crash", ok: true, note: "Yes. 6008 means that the previous shutdown was unexpected." }
+        - { text: "The logs were deleted", note: "Clearing a log leaves an event of its own. Start with the plain reading." }
+    - kind: retain
+      ask: "A drive shows signs of use on Sunday, but the Windows logs are empty for that day. What could explain both?"
+      options:
+        - { text: "Another system was started from a USB stick", ok: true, note: "Yes. The installed Windows was never running, so it recorded nothing." }
+        - { text: "Windows does not log at weekends", note: "It does." }
+        - { text: "The event log was full", note: "By default it overwrites its oldest entries. It does not stop." }
+- id: handling
+  title: Handling digital evidence
+  unlock: [drive.docked, case.opened]
+  prerequisites: []
+  objectives:
+    - { id: 1202-1.9, bullets: [ls, cat, mount, grep, find] }
+    - { id: 1202-4.6, bullets: [Chain of custody, "Copy of drive (data integrity and preservation)", Incident documentation] }
+  body:
+    - Treat the original as if you will be asked about every touch, because you may be.
+    - A computer writes to a drive as soon as it mounts it. A write blocker sits between the two and lets reads through while refusing writes. Fit it before you connect the drive.
+    - Take a complete image, sector by sector, with a tool such as dd. That captures deleted entries and empty space, which copying files would miss.
+    - Then hash both. SHA-256 turns any amount of data into a short fingerprint, and changing a single bit changes the fingerprint completely. If the drive and the image match, work on the image stands for the drive.
+    - Test repairs on a clone. A repair writes to the disk, and what it overwrites may be the evidence.
+    - Keep a record of who had the item, when, and what was done. If something goes wrong, record that as well. A mistake that is written down can be weighed. A hidden one ruins everything near it.
+  figure:
+    type: steps
+    caption: From original to working copy
+    rows:
+      - { name: Order, steps: [Original, Write blocker, Image, Compare hashes, Clone, Repair] }
+  misconceptions:
+    - Copying the files is not the same as taking an image. Deleted entries are left behind.
+    - A matching hash shows that two copies are the same. It does not show that the original was untouched before you received it.
+  proof: { apply: [image.made], troubleshoot: [clone.written], justify: [orrell, remedy] }
+  checks:
+    - kind: explain
+      ask: What does it prove when an image and a drive have the same SHA-256 hash?
+      options:
+        - { text: "That nobody has ever altered the drive", note: "It says nothing about what happened before you made the comparison." }
+        - { text: "That the image is an exact copy of the drive as it was when hashed", ok: true, note: "Yes. That is exactly as far as it goes." }
+        - { text: "That the drive has no errors", note: "It compares contents. It does not judge them." }
+    - kind: recognise
+      ask: "An employee hands you a USB stick that may hold stolen plans. What do you do first?"
+      options:
+        - { text: "Plug it into your laptop to see whether it matters", note: "Your laptop will write to it, and it may run something you did not want." }
+        - { text: "Record who gave it to you and when, then image it through a write blocker", ok: true, note: "Yes. Start with the record, then make the copy." }
+        - { text: "Copy the interesting files to a shared folder", note: "That loses deleted files and dates, and spreads the plans further." }
+    - kind: retain
+      ask: "You discover that yesterday you mounted an evidence drive without a write blocker. What now?"
+      options:
+        - { text: "Restore it to how it was and carry on", note: "That is a second alteration, and this time a deliberate one." }
+        - { text: "Write down what happened and when, tell whoever is in charge, and work from an image", ok: true, note: "Yes. The honest record is what saves the rest of the evidence." }
+        - { text: "Say nothing unless you are asked", note: "When it comes out, everything else you touched will be doubted." }
