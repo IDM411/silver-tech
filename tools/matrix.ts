@@ -5,6 +5,7 @@ import { caseLessons, lessons, objectives } from '../src/curriculum/curriculum';
 import * as clockmaker from '../src/clockmaker';
 import * as lighthouse from '../src/lighthouse';
 import * as switchboard from '../src/switchboard';
+import { situations } from '../src/curriculum/exam';
 import { drills } from '../src/curriculum/practice';
 
 export interface Plan { id: string; points: number; book: string[]; concepts: string; needs: string[]; misconception: string; target: string }
@@ -58,6 +59,8 @@ Exam version: CompTIA A+ 220-1201 and 220-1202 (V15), objectives document versio
 A dialogue, a tooltip or a multiple-choice answer never raises an objective above “Introduced”. The number of points is the number of lines under the objective in the official list, group headings included. “Points used” counts every point that a long case's lesson names, so it is an upper limit. For Cases 004, 005 and 007 the points are listed in their \`case.yaml\`.
 
 The last chapter of Case 007 gives a fault that the player has not seen, on another computer and without hints. That tests a part of 1201-5.1 without help. It is one of six faults, so the objective is not counted as assessed. The last chapter of Case 005 does the same for a part of 1201-2.6, with one of seven faults, and the last chapter of Case 004 for a part of 1201-5.5, with one of eight.
+
+The test room asks ${situations.length} situations, at least two for each objective, without help. They show what a player knows, and not that an objective is assessed: two situations cannot stand for all its points.
 
 ## Core 1 (220-1201)
 

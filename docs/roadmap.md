@@ -28,10 +28,10 @@ Each step is one branch and one pull request that can be reviewed alone.
 3. **Standards.** *Written,* after the second rebuilt case and not after the first, because two cases show what is really shared. See [standards](standards.md).
 4. **Two records.** *Built.* Detective progress and knowledge, apart. See below.
 5. **Networks,** Cases 004 and 005. *Both are built, and waiting for people to play them.*
-6. **The Windows desktop,** Cases 010, 011 and 013. *Next.* This is the largest system, and it answers the shortage of software troubleshooting.
+6. **The Windows desktop,** Cases 010, 011 and 013. *Next.* This is the largest system. It answers the shortage of software troubleshooting, and Core 2 has no real lab without it. The test room, which shows what has stayed, was *built* before it. See below.
 7. **Phones, printers, screens, cloud,** Cases 003, 006, 008, 009 and 014.
 8. **People, safety and procedure,** Cases 012, 015 and 016. Custody, safety and tickets become part of every case.
-9. **Cases that mix everything,** with faults that change each time and no help, then readiness checks for each exam domain.
+9. **Cases that mix everything,** with faults that change each time and no help, then a rehearsal with all 90 questions.
 10. **Review from outside:** a qualified technician and several beginners. Only then can an objective become “Validated”.
 
 Network+ and Security+ wait until step 10 is done.
@@ -74,6 +74,26 @@ Network+ and Security+ wait until step 10 is done.
 | A beginner has finished it | Not yet |
 
 Tests on the bench cost time only where time matters, with the dying disc. Smells and swollen parts are not in it yet.
+
+## Ready for the real test
+
+The project owner asked on 1 January 2027 that the game should really teach, so that most of the content is known with confidence on the day of the test, “whether it is a lab or something else”. The plan up to then counted what the game covers. It did not ask what the player can still do, and how sure they are.
+
+**What the real tests are,** from the official objectives, version 4.0: two tests, each with at most 90 questions in 90 minutes, some multiple-choice and some performance-based. Core 1 is passed with 675 and Core 2 with 700, on a scale from 100 to 900.
+
+| What was missing | What closes it | State |
+| --- | --- | --- |
+| Questions in the form of the test, without help | The test room: 136 situations of our own, at least two for each objective and three for fault finding. Each answer has its reason | *Built.* Not checked by a technician |
+| How sure the player is | “I am sure” or “I am guessing” with every answer. Known means right and sure in two different situations, with a night between them | *Built* |
+| Practice against the clock | A rehearsal: 3 labs and 27 situations in 30 minutes, with the shares of the real test | *Built.* A full one with 90 needs more situations first |
+| A plain answer to “am I ready?” | A page for each test, weighed like the real one. It names the part where most is to be won | *Built.* The bar is our own, and nobody has compared it with a real result yet |
+| Labs on something that reacts, for Core 1 | Strange faults at the benches of Cases 004, 005 and 007, as often as one likes | *Built* for three of the 27 objectives. Printers, screens and phones are missing |
+| Labs for Core 2 | The Windows desktop, with strange faults from its first version on | *Not built.* This is the largest gap. Until then the workbench jobs stand in, and they only react with written results |
+| Enough different situations | About eight for each objective, so that nobody meets the same one often enough to learn it by heart | *Not built.* There are two or three |
+| Other forms of lab: putting things in their place on a picture, setting up a router from a description | Grow out of the benches of Cases 004 and 005 | *Not built* |
+| A check from outside | A technician reads the situations, and a player compares the page with a practice test from another maker | *Open* |
+
+So the order below stays, with one change: every new system brings its strange faults to the test room at once, and more situations are written with every case.
 
 ## Two separate records
 

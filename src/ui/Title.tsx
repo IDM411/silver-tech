@@ -96,7 +96,7 @@ export function Title(p: Props) {
         </div>
         <div className="trophies" role="group" aria-label="Trophies" onPointerLeave={() => setThing(null)}>{shelf.map((x) => (won.includes(x) ? <button key={x.id} aria-label={TROPHIES[x.id].name} aria-describedby="teaser" onPointerEnter={(e) => { if (e.pointerType === 'mouse') setThing(x.id); }} onFocus={() => setThing(x.id)} onBlur={() => setThing(null)} onClick={() => setThing(x.id)}><Thing id={x.id} /></button> : <span key={x.id} className="gap" title={`Close Case ${x.number} to fill this place`}><i>{x.number}</i></span>))}</div>
         <p id="teaser" className="teaser">{held ? <><b>{TROPHIES[held.id].name}.</b> {TROPHIES[held.id].from} <i>{`Case ${held.number}, ${held.title}.`}</i></> : <><b>{`${c.number}. ${c.title}.`}</b> {c.teaser}</>}</p>
-        <div className="row">{c.state === 'Open' && <button className="primary" onClick={() => open(c.id)}>Continue the case</button>}<button onClick={() => p.onStudy('practice')}>Practice</button><button onClick={() => p.onStudy('path')}>Your path</button><button onClick={() => p.onStudy('handbook')}>Handbook</button><SoundControls levels={p.levels} setLevels={p.setLevels} /></div>
+        <div className="row">{c.state === 'Open' && <button className="primary" onClick={() => open(c.id)}>Continue the case</button>}<button onClick={() => p.onStudy('practice')}>Practice</button><button onClick={() => p.onStudy('exam')}>Test room</button><button onClick={() => p.onStudy('path')}>Your path</button><button onClick={() => p.onStudy('handbook')}>Handbook</button><SoundControls levels={p.levels} setLevels={p.setLevels} /></div>
         <details>
           <summary>How much help do you want?</summary>
           <fieldset>

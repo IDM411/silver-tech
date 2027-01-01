@@ -48,7 +48,9 @@ export function matrix(ls: Lesson[] = lessons, uses: Record<string, string[]> = 
 
 /* ---------- the competence record, kept apart from any one save ---------- */
 
-export interface Profile { v: 1; proofs: Record<string, Partial<Record<Proof, number>>>; read: string[]; /** Practice: how strong each skill is, and when to repeat it. */ drills?: Record<string, { level: number; due: number }>; /** What has been seen in any case, and which cases are closed. */ met?: string[]; closed?: string[]; /** Skills ever done without help, and skills ever still known a day or more later. These only grow. */ solo?: string[]; kept?: string[]; /** Skills done without help in a place that was new. */ elsewhere?: string[]; /** Wrong ideas, one for each answer that was wrong. */ slips?: Slip[]; /** Cases in which every report was accepted the first time. */ clean?: string[]; /** The rank from the days when skills made the rank. It is never taken away. */ rank?: number }
+export interface Profile { v: 1; proofs: Record<string, Partial<Record<Proof, number>>>; read: string[]; /** Practice: how strong each skill is, and when to repeat it. */ drills?: Record<string, { level: number; due: number }>; /** What has been seen in any case, and which cases are closed. */ met?: string[]; closed?: string[]; /** Skills ever done without help, and skills ever still known a day or more later. These only grow. */ solo?: string[]; kept?: string[]; /** Skills done without help in a place that was new. */ elsewhere?: string[]; /** Wrong ideas, one for each answer that was wrong. */ slips?: Slip[]; /** Cases in which every report was accepted the first time. */ clean?: string[]; /** The test room: the newest answers to each topic, whole rehearsals, and labs for each machine. */ answers?: Record<string, Answer[]>; trials?: Trial[]; labs?: Record<string, { done: number; alone: number }>; /** The rank from the days when skills made the rank. It is never taken away. */ rank?: number }
+export interface Answer { n: number; ok: boolean; sure: boolean; at: number }
+export interface Trial { exam: string; at: number; right: number; of: number; minutes: number }
 export interface Slip { topic: string; said: string; why: string }
 export const newProfile = (): Profile => ({ v: 1, proofs: {}, read: [] });
 const DAY = 86400000;
@@ -80,7 +82,7 @@ function readProfile(text: string | null): Profile | null {
   try {
     const p = JSON.parse(text ?? '');
     const lists = [p.read, p.met ?? [], p.closed ?? [], p.solo ?? [], p.kept ?? [], p.elsewhere ?? [], p.clean ?? []];
-    return p.v === 1 && thing(p.proofs) && thing(p.drills ?? {}) && (p.slips ?? []).every((x: Slip) => [x.topic, x.said, x.why].every((y) => typeof y === 'string')) && (p.rank === undefined || Number.isInteger(p.rank)) && lists.every((l) => Array.isArray(l) && l.every((x) => typeof x === 'string')) ? p : null;
+    return p.v === 1 && thing(p.proofs) && thing(p.drills ?? {}) && (p.slips ?? []).every((x: Slip) => [x.topic, x.said, x.why].every((y) => typeof y === 'string')) && thing(p.answers ?? {}) && Object.values(p.answers ?? {}).every((l) => Array.isArray(l) && l.every((a) => thing(a) && Number.isFinite(a.at))) && Array.isArray(p.trials ?? []) && (p.trials ?? []).every((t: Trial) => [t.at, t.right, t.of, t.minutes].every(Number.isFinite)) && thing(p.labs ?? {}) && (p.rank === undefined || Number.isInteger(p.rank)) && lists.every((l) => Array.isArray(l) && l.every((x) => typeof x === 'string')) ? p : null;
   } catch { return null; }
 }
 /** Opens the record. A damaged one is never thrown away in silence: the copy from the last good start takes its place, and `damaged` holds the broken text. */
