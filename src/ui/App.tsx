@@ -15,6 +15,7 @@ import { Game, TOOLS, toolsOf, type Ctx, type Places, type Tool } from './ctx';
 import { Desk } from './Desk';
 import { findDiscord, playing } from './discord';
 import { Engine, type Play } from './Engine';
+import { lighthouse } from './AirBench';
 import { switchboard } from './NetBench';
 import { clockmaker } from './PcBench';
 import { Files } from './Files';
@@ -64,7 +65,7 @@ function replaceAll(text: string, sure: boolean): 'ask' | 'done' | null {
 }
 
 /** Cases around a machine that reacts. The other books are read page by page. */
-const LONG: Record<string, Play> = { [clockmaker.id]: clockmaker, [switchboard.id]: switchboard };
+const LONG: Record<string, Play> = { [lighthouse.id]: lighthouse, [clockmaker.id]: clockmaker, [switchboard.id]: switchboard };
 export function App() {
   const [saves, setSaves] = useState<Record<string, Saved>>(() => {
     // The first case used to have the only save, under a shorter name.

@@ -35,8 +35,8 @@ async function work(p: Page, id: string, slip = false) {
   await expect(bench.getByText('It works.', { exact: true })).toBeVisible();
 }
 
-// Cases 005 and 007 have tests of their own, in switchboard.spec.ts and clockmaker.spec.ts.
-for (const [k, b] of books.filter((x) => !['005', '007'].includes(x.number)).entries()) test(`Book ${b.number} can be read from the first page to the last`, async ({ page: p }) => {
+// Cases 004, 005 and 007 have tests of their own, in lighthouse.spec.ts, switchboard.spec.ts and clockmaker.spec.ts.
+for (const [k, b] of books.filter((x) => !['004', '005', '007'].includes(x.number)).entries()) test(`Book ${b.number} can be read from the first page to the last`, async ({ page: p }) => {
   test.setTimeout(90000);
   const errors: string[] = []; p.on('pageerror', (e) => errors.push(e.message));
   await p.goto('/'); await p.getByRole('button', { name: new RegExp(b.title) }).click();

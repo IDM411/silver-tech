@@ -113,7 +113,7 @@ export function Engine({ play, book, r: first, set, onJob, onSlip, onClose, leav
     <div className="handin">{(unread > 0 || unheard.length > 0) && <p>{[unread ? `${unread === 1 ? 'One paper is' : `${unread} papers are`} still unread.` : '', unheard.length ? `You have not talked to ${unheard.map((p) => p.name).join(' or ')} yet.` : ''].filter(Boolean).join(' ')}</p>}<button className="primary" onClick={() => to(2)}>Write the report</button></div></>);
   if (stage === 1) return shell(<><h1 tabIndex={-1} data-focus>{s.title}</h1><p className="goal7">{c.goal}</p>
     <play.Bench key={`${at}${m.round}`} at={at} m={m} guided={c.help === 'full'} doing={doing} first={play.first[at]}>
-      {c.method && <div className="nowcard"><p className="qlabel">How to find a fault</p><ol>{c.method.map((x) => <li key={x}>{x}</li>)}</ol></div>}
+      {c.method && <div className="nowcard"><p className="qlabel">How to go about it</p><ol>{c.method.map((x) => <li key={x}>{x}</li>)}</ol></div>}
       {c.hints && <div className="hints7">{hinted || hints.length ? hints.map((h, i) => <p className="qnote" key={h}><b>{`Hint ${i + 1}.`}</b> {h}</p>) : null}{hints.length < c.hints.length && <button className="link" onClick={() => { setHinted(true); doing({ act: 'hint' }); }}>{hints.length ? 'Another hint' : 'I am stuck. Give me a hint'}</button>}</div>}
     </play.Bench>
     <div className="handin"><p role="status">{need || (f ? 'It works. Now write down what it was.' : play.ready[at])}</p><button className="primary" disabled={!!need} onClick={() => { setAsked(0); if (f || asks.length) to(2); else done(); }}>{f ? 'Write the report' : asks.length ? 'Go on' : 'Finish this chapter'}</button>

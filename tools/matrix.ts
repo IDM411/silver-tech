@@ -3,6 +3,7 @@ import coverageData from '../content/curriculum/coverage.yaml';
 import { chapterOf, jobOf, type Job } from '../src/books';
 import { caseLessons, lessons, objectives } from '../src/curriculum/curriculum';
 import * as clockmaker from '../src/clockmaker';
+import * as lighthouse from '../src/lighthouse';
 import * as switchboard from '../src/switchboard';
 import { drills } from '../src/curriculum/practice';
 
@@ -16,7 +17,7 @@ export const ASSESSED: Record<string, string> = {};
 export const VALIDATED: Record<string, string> = {};
 
 /** Cases around a machine that reacts. Each lists the points that its bench practises. */
-const BENCH: Record<string, { practises: Record<string, string[]>; what: string }> = { [switchboard.ID]: { practises: switchboard.practises, what: 'a network to plug together in Case 005' }, [clockmaker.ID]: { practises: clockmaker.practises, what: 'a computer to take apart in Case 007' } };
+const BENCH: Record<string, { practises: Record<string, string[]>; what: string }> = { [lighthouse.ID]: { practises: lighthouse.practises, what: 'a house with Wi-Fi, cables, locks and a router in Case 004' }, [switchboard.ID]: { practises: switchboard.practises, what: 'a network to plug together in Case 005' }, [clockmaker.ID]: { practises: clockmaker.practises, what: 'a computer to take apart in Case 007' } };
 
 const kind = (j: Job) => (j.tasks.length ? 'typed lines, fixed replies' : j.steps.length ? 'steps in order' : 'choices with written results');
 
@@ -50,13 +51,13 @@ Exam version: CompTIA A+ 220-1201 and 220-1202 (V15), objectives document versio
 | --- | --- | --- |
 | Not covered | Nothing in the game | ${n('Not covered')} |
 | Introduced | Explained, and tried by choosing, ordering or typing a line with a fixed reply | ${n('Introduced')} |
-| Practised in part | Some of its points are carried out in a system that reacts, in Case 001, 002, 005 or 007 | ${n('Practised in part')} |
+| Practised in part | Some of its points are carried out in a system that reacts, in Case 001, 002, 004, 005 or 007 | ${n('Practised in part')} |
 | Independently assessed | Solved without help in a setting not seen before | ${n('Independently assessed')} |
 | Validated | Also checked by a qualified person and by test players | ${n('Validated')} |
 
-A dialogue, a tooltip or a multiple-choice answer never raises an objective above “Introduced”. The number of points is the number of lines under the objective in the official list, group headings included. “Points used” counts every point that a long case's lesson names, so it is an upper limit. For Cases 005 and 007 the points are listed in their \`case.yaml\`.
+A dialogue, a tooltip or a multiple-choice answer never raises an objective above “Introduced”. The number of points is the number of lines under the objective in the official list, group headings included. “Points used” counts every point that a long case's lesson names, so it is an upper limit. For Cases 004, 005 and 007 the points are listed in their \`case.yaml\`.
 
-The last chapter of Case 007 gives a fault that the player has not seen, on another computer and without hints. That tests a part of 1201-5.1 without help. It is one of six faults, so the objective is not counted as assessed. The last chapter of Case 005 does the same for a part of 1201-2.6, with one of seven faults.
+The last chapter of Case 007 gives a fault that the player has not seen, on another computer and without hints. That tests a part of 1201-5.1 without help. It is one of six faults, so the objective is not counted as assessed. The last chapter of Case 005 does the same for a part of 1201-2.6, with one of seven faults, and the last chapter of Case 004 for a part of 1201-5.5, with one of eight.
 
 ## Core 1 (220-1201)
 

@@ -50,7 +50,7 @@ AI may reword dialogue, explain a concept another way or draft a candidate case.
 
 ## Long cases around a machine
 
-Cases 005 and 007 are books whose jobs run on a simulated machine. `src/sim/pc.ts` and `src/sim/lan.ts` hold the machines and know no story. `src/sim/faults.ts` replays what the player did on a machine with each other fault, and so works out which causes an observation leaves open. `src/longcase.ts` holds chapters, hints, evidence, reports and saves for all of them. `src/ui/Engine.tsx` is the shared screen, and each case brings its bench. [Standards](standards.md) says how to add one.
+Cases 004, 005 and 007 are books whose jobs run on a simulated machine. `src/sim/pc.ts`, `src/sim/lan.ts` and `src/sim/wifi.ts` hold the machines and know no story. `src/sim/faults.ts` replays what the player did on a machine with each other fault, and so works out which causes an observation leaves open. `src/longcase.ts` holds chapters, hints, evidence, reports and saves for all of them. `src/ui/Engine.tsx` is the shared screen, and each case brings its bench. [Standards](standards.md) says how to add one.
 
 ## Skill tree and ranks
 
