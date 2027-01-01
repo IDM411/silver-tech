@@ -77,90 +77,15 @@
 = Abara rang at midnight from a borrowed telephone, unhurt and cross about the satchel. “Bring a torch,” they said. “The light has been acting strangely.”
 
 #= 004 | The Lighthouse Signal | The old lighthouse has a new kind of light, and it only shines on Tuesdays.
-
+# This case has rules of its own. Its text is in content/cases/lighthouse, and only the chapters are named here.
 ## 1201-2.2 | Too many voices
-> The lighthouse is a small museum now. The keeper, Piet Marlowe, sells tickets on a tablet, and the Wi-Fi drops every time a ferry comes in. “Forty phones,” he says, “all shouting at once.”
-* A list of nearby networks | Nine networks, and all of them are on the 2.4 GHz band. Seven use channel 6, and so does the museum.
-* The tablet | It can use 2.4 and 5 GHz. It stands two metres from the access point.
-* The kettle | It is electric, and it is off.
-? What would help the tablet the most?
-+ Use the 5 GHz band for it | Yes. That band is much less crowded, and the tablet is close, so the shorter reach does not matter.
-- Move to the 6 GHz band | The tablet cannot use that one.
-- Stay on channel 6, but make it wider | It would then collide with even more neighbours.
-! 1
-= The till works. One of the nine networks is called LINTEL-3.
-
 ## 1201-2.7 | How does it reach the shore?
-> There is no cable to the lighthouse, no telephone line and hardly any mobile signal. Yet the museum has good, quick internet with almost no delay.
-* The roof | A small dish points straight at the church tower in town, two kilometres away.
-* A bill | “Greywater Wireless. Monthly service. Antenna rental.”
-* The telephone socket | Painted over many years ago.
-? What kind of connection is this?
-+ Wireless from a local tower (WISP) | Yes. A local company beams it from a tower to an antenna on the roof.
-- Satellite, from a dish on the roof | A satellite dish points at the sky, and there would be a long delay.
-- DSL, over the old telephone line | That needs a telephone line, and the socket is painted over.
-! 1
-= Whoever stands on the church tower can see the lighthouse. Who has the key to the tower?
-
 ## 1201-2.8 | The cable in the wall
-> In the lamp room a grey network cable comes out of one wall and goes into another. There are thirty cables like it in the cupboard downstairs. You have to know which one it is.
-* Your bag | A crimper, a toner probe, a loopback plug and a cable stripper.
-* The cupboard | Thirty grey cables without labels, in one bundle.
-* The keeper | “I never ran a cable up there. The lamp has not been lit since 1988.”
-? Which tool finds this one cable among the thirty?
-+ The toner probe | Yes. Put the sound on the cable upstairs, and listen for it in the bundle downstairs.
-- The crimper | That puts a plug on a cable. It cannot find one.
-- The loopback plug | That tests a network socket.
-! 2
-= The seventeenth cable sings. It runs to a small box behind the paint tins.
-
 ## 1201-5.5 | Broken voices
-> Marlowe's internet telephone has been useless on Tuesdays. “I hear every second word,” he says. The internet company says that the line is fast.
-* A test on a Tuesday | Speed: good. The wait before each answer jumps between 20 and 400 milliseconds.
-* A test on a Wednesday | Speed: good. The wait is always about 20 milliseconds.
-* The telephone | New, and it works perfectly at the keeper's house.
-? What is ruining the calls on Tuesdays?
-+ Jitter: the delay keeps changing | Yes. Voices need a steady flow. Something is using the line in bursts on Tuesdays.
-- Port flapping: the line goes up and down | Then the connection would drop completely, and come back.
-- A bad telephone | It works perfectly somewhere else.
-! 1
-= Every Tuesday something in the lighthouse sends a great deal of data to somebody.
-
 ## 1202-2.3 | An old lock
-> The box behind the paint tins has its own Wi-Fi network, LINTEL-3. Achterberg looks at how it is protected and laughs out loud.
-* The security page | “Protection: TKIP.”
-* The date on the box | Made in 2019.
-* The museum's own network | “Protection: WPA2, AES.”
-? Why does Achterberg laugh?
-+ It is hardly protected: TKIP was broken years ago | Yes. AES is the strong one. The museum's own network is safer than the spies' network.
-- It should use WPA2, which is the weakest kind there is | With AES and a long password, WPA2 is still acceptable. The box uses something older.
-- It is too new to have any protection at all | It does have some. Look at which.
-! 1
-= Pell writes: “Careful about secrets, careless about locks.” It may be the most useful thing we know about them.
-
 ## 1202-2.10 | Close the doors
-> Before you leave, Marlowe asks you to make his own router safe. “I left it as it came out of the box,” he says.
-* The sign-in page | “User: admin. Password: admin.”
-* A list of open doors | “Opened automatically by UPnP: 5. Newest: Tuesday.”
-* The place | A locked office on the first floor.
-? A box opened doors in the router by itself, every Tuesday. What stops that from happening again?
-+ Turn off UPnP, and change the password | Yes. UPnP let the box open doors without asking. The default password let anybody change the rest.
-- Hide the network's name | The box was already inside, and it did not need a password to open doors.
-- Move the router to a locked room upstairs | It is already behind a locked door.
-! 2
-= Five doors closed. The box is in an evidence bag, still warm.
-
-## end | What the light was for
-> The box behind the paint tins had a long lens beside it, and the lens pointed down at the harbour wall. Every Tuesday it sent pictures of the wall to an address in the city.
-* The pictures | The same crack in the harbour wall, week after week. It is getting longer.
-* The timing | Meridian's engineers visit the wall every Tuesday.
-* A postcard | In Orrell's handwriting: “P. They are measuring it. Why do they not say so? T.”
-? What was the box doing?
-+ It was measuring how the crack grows | Yes. The pictures show the same crack again and again.
-- It was counting the visitors | The lens pointed at the wall.
-- It was guiding ships into the harbour at night | Nobody on a ship would have known about it.
-! 1
-= They know that the wall is failing. An adviser to Meridian, a very polite Mr Quoin, rang to thank Pell for “finding our lost weather camera”. Nobody had told him that it was found.
+## deed | Who let him in?
+## end | The station across the bay
 
 #= 005 | The Switchboard | The telephone exchange still runs the city's messages, and some of them arrive before they are sent.
 # This case has rules of its own. Its text is in content/cases/switchboard, and only the chapters are named here.

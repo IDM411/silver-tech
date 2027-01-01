@@ -1,0 +1,231 @@
+# Case 004. Eight chapters. The Wi-Fi, the line, the cable and the router are in src/sim/wifi.ts, and the rules of the case are in src/lighthouse.ts.
+# help: full (one step at a time), some (the method stays in view), asked (hints on request), none.
+chapters:
+  - id: 1201-2.2
+    help: full
+    story:
+      - The old lighthouse at the harbour mouth is a small museum now. Its keeper, Piet Marlowe, sells the tickets on a till that works over Wi-Fi.
+      - "“It is a good till,” says Marlowe. “Until the ferry comes in. Then forty telephones walk through my door, and nothing works for an hour.”"
+      - Wi-Fi is radio. Everybody who talks on the same piece of the air has to wait for the others. You have brought a second access point, and a plan of the house.
+    goal: Place and set the two access points so that the till, the visitors and the keeper’s tablet up in the tower all work while the ferry is in.
+    found: The till and the tower have a quiet channel on 2.4 GHz, and the forty telephones have 5 GHz in their own room. Everybody has enough air.
+    pro: Neither band is the better one. 2.4 GHz reaches further and gets through walls, but it has only three channels that keep out of each other’s way. 5 GHz has room for many, and stone stops it. 6 GHz has even more room and reaches even less far, and only newer devices know it. So a professional measures first, and never turns every access point up to the widest channel.
+  - id: 1201-2.7
+    help: some
+    story:
+      - "The Wi-Fi is fast now, and Marlowe is still not happy. “When I telephone my sister, we both talk at once. And then we both stop.”"
+      - The museum’s way out to the world is an old satellite dish in the yard. You have a day to try something better. The museum can pay 60 a month.
+      - "“The ferry company wants a picture of the harbour, day and night,” says Marlowe. “And I want to hear my sister.”"
+    goal: Find a line that carries the tickets, the calls and the picture for 60 a month. And walk once round the gallery at the top, because every antenna stands better up there.
+    method:
+      - Write down what the house needs. How much comes in, how much goes out, and how long may an answer take?
+      - Try a line, and test it. The speed is only half of the answer. The delay is the other half.
+      - Ask what stands between the antenna and the other side. Then try another place for it.
+      - Let a month go by, and read every complaint.
+    hints:
+      - Your satellite is fast. But the signal flies 36,000 kilometres up and the same way down again, for the question and for the answer. No other dish makes that way shorter.
+      - The old telephone wire is too thin for the picture, and digging is too dear. What is left goes through the air, to a tower in the town.
+      - Both the dish of the local company (WISP) and the mobile antenna have to see the town. From the gallery they do. Mind the 50 GB.
+    asks:
+      - ask: The satellite line was twice as fast as it needed to be. Why were the calls so bad?
+        options:
+          - { text: "The way is so long that every answer comes late", ok: true, note: "Yes. Speed says how much arrives in a second. Delay says how long you wait for the first piece. A call needs little speed, and no delay." }
+          - { text: "A call needs more speed than all the other things together", note: "A call needs less than a hundredth of what the picture needs." }
+          - { text: "Satellites only send down, and never receive", note: "This one received 5 Mb/s from the museum. It simply was far away." }
+          - { text: "The dish was too small for a human voice", note: "The voice arrived whole. It arrived late." }
+    found: The line goes to the town on the shortest way now, and Marlowe has talked with the sister for an hour. But up on the gallery there was a second dish, and nobody in the museum had ordered it.
+    pro: Before you sell anybody a line, ask what it is for. Somebody who plays games or telephones needs a short delay, and somebody who sends large pictures needs speed outward. Satellites that fly low, at about 550 kilometres, answer nearly as quickly as a cable. Here they were only too dear. And a dish that sees its tower today may look at a new crane next year.
+  - id: 1201-2.8
+    help: asked
+    story:
+      - The new antenna hangs on the gallery. From there an old cable runs down inside the wall to the cupboard. Somebody tore the plug off its lower end, and the plug at the top was made by the man who did it all himself, years ago.
+      - And there is another cable. It is grey, it goes into the wall of the lamp room, and it has no label. Thirty cables like it arrive in the cupboard downstairs. “I never ran one up there,” says Marlowe.
+    goal: Make the antenna’s cable run at full speed. Then find out where the grey cable goes, and what hangs on it.
+    hints:
+      - Put a plug on the bare end, in one of the two orders on the card. Then test it with the lamps, and plug it in as well. The two tests do not tell you the same thing.
+      - The plug at the top is the trouble. Its wires lie neatly side by side, in pairs. But inside a plug, the third and the sixth place belong together. Cut it off, and make both ends after the same card.
+      - For the grey cable, clip the tone generator to its end in the lamp room. Then hold the probe to the bundles in the cupboard, and then to each cable of the loudest one.
+    asks:
+      - ask: All eight lamps of the tester can light up in order, and the cable is still bad. How can that be?
+        options:
+          - { text: "The lamps show where each wire ends, and not which wires are twisted together", ok: true, note: "Yes. Each twisted pair cancels out noise. If a signal is split over two pairs, it leaks into its neighbours, and a simple tester does not notice." }
+          - { text: "The lamps need more power than the network has", note: "The tester has its own battery. It sends a little current down one wire after the other." }
+          - { text: "A tester only checks the colours of the wires", note: "It cannot see any colour. It only finds out which place leads to which." }
+          - { text: "If all eight light up in order, the cable is always good", note: "You have just seen one that was not. It ran at a hundredth of its speed." }
+    found: The seventeenth cable was the one that sang. It ends at a small grey box behind the paint tins. And at its upper end, behind a shutter, sits a camera with a lens as long as your arm.
+    pro: Cut off the old plug, and never trust one that you did not make. Use the same order at both ends. In most houses that is T568B, and what counts is that everybody keeps to one. Do not clip a tone generator to a cable that is in use. And when a wall socket is part of the way, its wires are pressed in with a punchdown tool, and a loopback plug tells you whether the socket of the computer itself still works.
+  - id: 1201-5.5
+    help: asked
+    story:
+      - You left the box where it was. You wanted to know first what it does.
+      - On Tuesday, at a quarter past ten, Marlowe rings. “I hear every,” says the telephone. “Word. Since ten. Tues.”
+      - "The internet company says that the line is fast. It is. You come over, and sit down at the router."
+    goal: Find out why the calls break up, and mend it so that you can ring Pell and understand every word. Then report what it was.
+    hints:
+      - Ring Pell first, so that you have heard it. Then measure the delay. Four numbers that are close together are good, and four that jump are not.
+      - Measure it in pieces. From the telephone to the router is one piece, and from the router to the world is the other. In which of them do the numbers begin to jump?
+      - With a cable at the router the numbers jump as well, but only on the way out. So it is not the Wi-Fi. Either the line is bad, or somebody in the house is filling it. The router knows who sends.
+    found: Every Tuesday, from ten to eleven, the grey box sends out as much as the line can carry. You did not have to pull its plug to help Marlowe. It is enough to let the voices go first.
+    pro: A speed test would have shown you a fast line, downward. Look at the way out as well, and at the delay while somebody else is busy. And if you unplug a strange box, its owner notices within the hour. Sometimes that is right. Sometimes you would rather know who comes to look.
+  - id: 1202-2.3
+    help: asked
+    story:
+      - The box behind the paint tins also has a Wi-Fi network of its own. You have seen its name already, in the list of the analyser. LINTEL-3.
+      - Pell looks at you. “No,” Pell says. “We do not break into it. It is not ours, and then nothing that we find is worth anything.”
+      - So you set up a practice network that is locked in the same way, in your own bag, with your own router. And you sit down with a laptop where a stranger would sit, on the quay.
+    goal: Read the label on the box. Then try to break into your practice network, and change its lock until a stranger cannot get in, and Marlowe’s old tablet and your new telephone both can.
+    hints:
+      - Let the stranger try first. Each complaint belongs to one setting.
+      - Some locks are broken by themselves, such as WEP and TKIP. Others are only as good as the password. A short one is guessed at home, by a machine that never gets tired.
+      - The tablet does not know WPA3. So the network has to take WPA2 as well, with AES, and then the password has to be long. Switch off WPS, the PIN that lets people in by another way.
+    asks:
+      - ask: In a large company everybody signs in to the Wi-Fi with a name and a password of their own. What is that good for?
+        options:
+          - { text: "When somebody leaves, only that one person’s key stops working", ok: true, note: "Yes. The access point asks a server, often a RADIUS server, whether this person may come in. With one password for all, you would have to change it on every device." }
+          - { text: "The Wi-Fi reaches further when it knows who is there", note: "Radio does not care about names." }
+          - { text: "Then the network needs no encryption any more", note: "It still has it, and every person even gets a key of their own." }
+          - { text: "It is easier to set up than one password for everybody", note: "It is more work, and it needs a server. That is why a small museum does without." }
+    found: The people behind the box took great care to hide it, and locked it with a lock from a museum. And the name on the label has a number in it. Somewhere there may be a LINTEL-1 and a LINTEL-2.
+    pro: You were allowed to attack this network, because it was yours. Without written permission the same afternoon would have been a crime, even against a thief. In companies there is a second question after the password, a code on the telephone or a key in the hand. And TACACS+ is a name that you may meet beside RADIUS. It is mostly used for the people who look after routers and switches.
+  - id: 1202-2.10
+    help: asked
+    story:
+      - The box has to be able to reach somebody outside, and nobody gave it a way out. “I never touched that router,” says Marlowe. “I left it as it came out of its box. It is new. Surely new things are safe?”
+      - The museum also has an old machine in the corner. It shows the tides to the whole harbour, and it has to stay where the world can read it.
+    goal: Read the router’s diary. Then set it so that one whole night goes by in which the pilots read the tides, and nobody gets in.
+    hints:
+      - Read the diary, and then let a night go by. Each complaint belongs to one setting.
+      - With UPnP, any device in the house can open a port without asking a person. If you only shut the ports, they are open again by morning.
+      - The tide page needs port 443, and nothing else has to be open. But put that machine into the screened part, where it cannot reach the till. Give the visitors a network of their own. Then a new password, the new firmware, and no sign-in from outside.
+    asks:
+      - ask: The old machine with the tides has to be open to the world. Why does it stand in a part of its own?
+        options:
+          - { text: "If somebody gets into it, they find nothing else there", ok: true, note: "Yes. That part is called a screened subnet. You expect the machine to fall one day, and you have decided beforehand how far the damage goes." }
+          - { text: "Nobody outside can find it there", note: "Everybody can find it, and everybody should. The pilots read it every morning." }
+          - { text: "It is quicker there", note: "It is exactly as quick as before." }
+          - { text: "The router does not check what goes to that part", note: "It checks it on both sides, on the way in from the world and on the way on into the house." }
+    found: Six settings, and the house is shut. The diary had more to tell. The box opened its own way out. And on a Tuesday somebody signed in to the router from far away, with the password from the manual.
+    pro: A new router is set up so that it works at once, and not so that it is safe. The password, the firmware, UPnP and the sign-in from outside are the first things to look at, and it takes ten minutes. Put it where no visitor can press its reset button. A content filter can keep bad pages out of the visitors’ network as well. And write down what you changed.
+  - id: deed
+    help: none
+    story:
+      - On a Wednesday Pell and you take the box from its place, with Marlowe as a witness. There is a memory card in it.
+      - Now there are papers on the table and three people in the room. One of them has known for months how the box came here.
+    goal: Hear all three. Read the papers. Then write a report that says what you can show, and stops there.
+    found: A man with a card from the weather service was let in on the third of March. Since then a camera has photographed the harbour wall every Tuesday, and sent the pictures away. The crack in the wall is getting longer.
+    pro: You left the box alone until you knew what it did, you broke into nothing that was not yours, and you had a witness when you took it away. That is why this report can be used. And you struck out a sentence that you believe.
+  - id: end
+    help: none
+    story:
+      - Across the bay stands a lifeboat station. Its crew is called out by a telephone that works over Wi-Fi, and since yesterday nobody can rely on it. Marlowe gave them your name.
+      - It is another house with other numbers. Nobody helps you this time, and you have not seen this fault before.
+    goal: Find the fault, mend it, ring Pell, and write down what it was and how you know.
+    found: You came to a strange house with a fault that nobody had shown you, and the crew can be called out again.
+    pro: Does the telephone have a connection at all? If not, ask the router why it refuses. If it does, measure in pieces, first from the telephone to the router, and then from the router to the world. And measure once with a cable. That one test tells you whether to look at the air or at the line.
+    last:
+      - On Friday the telephone rings in Pell’s office. A very polite voice introduces itself as Mr Quoin, an adviser to Meridian Harbour. He would like to thank Pell for finding their lost weather camera.
+      - "“Do be so kind as to send it back,” he says."
+      - Pell puts the receiver down and looks at it for a while. Nobody had told anyone that a camera was found.
+
+# What can be found out, and where. `from` is the chapter.
+evidence:
+  - { id: dish, from: 1, title: A second dish on the gallery, text: "It is small and grey, and it looks at the church tower. On its back is a sticker: “Greywater Wireless, customer 0312”. Marlowe has never been their customer." }
+  - { id: box, from: 2, title: The box behind the paint tins, text: "A small grey box at the lower end of cable 17. Its lamp is blinking. Nobody in the museum knows it." }
+  - { id: lens, from: 2, title: The camera in the lamp room, text: "It sits behind a shutter, at the upper end of the grey cable. Its long lens does not look at the sea. It looks down at the harbour wall." }
+  - { id: tuesday, from: 3, title: The router’s list of busy machines, text: "“LS-BOX. Every Tuesday, 10:00 to 11:00. Sent outward: 8 GB.” On all the other days it sends nothing." }
+  - { id: lintel3, from: 4, title: The label on the box, text: "“LINTEL-3. Lock: TKIP. Maintenance: bring the blue laptop.” It was made in 2019." }
+  - { id: admin, from: 5, title: A sign-in from outside, text: "“Tuesday, 09:38. User admin signed in, from outside the house.” Nobody had ever changed the password. It was admin, as in the manual." }
+  - { id: doors, from: 5, title: The ports that were opened by themselves, text: "“Opened by UPnP: 4. The last one on a Tuesday, 09:41, port 37777, asked for by LS-BOX.”" }
+  - { id: pictures, from: 6, title: The memory card from the box, text: "43 pictures, one for each Tuesday since the beginning of March. They all show the same crack in the harbour wall. In the first it is as long as a hand, and in the last as long as an arm." }
+  - { id: visitors, from: 6, title: The museum’s visitors’ book, text: "“3 March. A. Sill, weather service. To the lamp room, 50 minutes. Let in by J. Reef.”" }
+  - { id: weather, from: 6, title: A letter from the weather service, text: "“We have no camera in the lighthouse and never had one. We do not know a Mr Sill.”" }
+  - { id: bill, from: 6, title: The customer card of Greywater Wireless, text: "“Customer 0312. Lintel Survey. Antenna on the lighthouse, from 3 March. Paid in cash, one year in advance.”" }
+  - { id: notice, from: 6, title: A notice at the harbour, text: "“Meridian Harbour. Our engineers visit the wall on Tuesdays from ten to eleven. Please keep clear.”" }
+  - { id: postcard, from: 6, title: A postcard to Pell, text: "It was lying in the lamp room, under the camera. “P. They are measuring it. Why do they not say so? T.” It is Tamsin Orrell’s handwriting." }
+  - { id: sparks, from: 6, title: Marlowe’s old radio licence, text: "From 1988. It allows a radio for ships. It has run out, and the radio stands in a glass case in the hall." }
+  - { id: words, from: 6, title: What Reef says in the end, text: "“I let him in. He had a card from the weather service. He gave me fifty for a coffee, and he said that there was no need to trouble Mr Marlowe with it.”" }
+
+people:
+  - id: marlowe
+    name: Piet Marlowe
+    role: Keeper of the lighthouse
+    asks:
+      - { ask: Who has a key to the lamp room?, say: "“I have one, and there is one on a hook in the ticket office. Reef takes it for the guided tours.”" }
+      - { ask: Did you ever allow a camera up there?, say: "“Only the one for the ferry company, and you put that up yourself. It looks at the quay.”" }
+      - { ask: Where were you on the third of March?, say: "“At my sister’s, for her birthday. Reef looked after the house.”" }
+    show:
+      dish: "“I thought it belonged to the weather people. Everybody thinks that somebody else knows.”"
+      postcard: "“The newspaper woman? She was here in the summer. She stood at the window for a long time, and asked me what day it was.”"
+      sparks: "“That was a fine radio. It has nothing to do with this, if you ask me.”"
+      visitors: "“Reef never told me that anybody was here.”"
+    else: "“I know about lamps, detective. You will have to explain that one.”"
+  - id: lund
+    name: Casper Lund
+    role: Fitter at Greywater Wireless
+    asks:
+      - { ask: Did you put up the second dish?, say: "“No. We only sent it. The customer wanted to fix it himself. All I did was to turn our side on, in the church tower.”" }
+      - { ask: Who pays for it?, say: "“It was paid in cash, for a whole year. That is rare. It is all on the customer card.”" }
+      - { ask: Can you see what goes through it?, say: "“How much, yes. What, no. And I would not tell you without a paper from a judge.”" }
+    show:
+      bill: "“That is our card. Lintel Survey. I never met anybody from there. It was all done by telephone, and very politely.”"
+      dish: "“Customer 0312. Yes, that one is ours.”"
+      tuesday: "“Tuesdays, yes. On our side it looks like a tooth, once a week.”"
+    else: "“I only look after the dishes.”"
+  - id: reef
+    name: Jonna Reef
+    role: Guide at the museum
+    asks:
+      - { ask: Have you seen the box before?, say: "“There is a lot in that cupboard. I only go in for the brooms.”" }
+      - { ask: Was a stranger ever in the lamp room?, say: "“Visitors go up with me. And they come down with me.”" }
+      - { ask: Do you know a Mr Sill?, say: "“No. That is, I do not think so. One meets so many people.”" }
+    show:
+      visitors: "Reef reads the line, and then reads it again. “That is my name, yes. I let him in. He had a card from the weather service. He gave me fifty for a coffee, and he said that there was no need to trouble Mr Marlowe with it.”"
+      weather: "“Not from the weather service?” Reef sits down. “I let him in. He had a card, with a little cloud on it. He gave me fifty for a coffee.”"
+      box: "“As I said. I go in for the brooms.”"
+      lens: "“That shutter is always closed. I thought it was broken.”"
+      pictures: "“So that is what it was for? It is only a wall.”"
+    turns: [visitors, weather]
+    else: "“I tell people about the lamp. I do not know about such things.”"
+
+report:
+  - id: what
+    ask: What was the box doing in the lighthouse?
+    options:
+      - { text: "It photographed a crack in the harbour wall every Tuesday, and sent the pictures out", ok: true, note: "" }
+      - { text: "It listened to the visitors’ telephones, and wrote down what they said on their calls", note: "It has a camera and a memory card, and there are only pictures on the card." }
+      - { text: "It watched the ships in the harbour", note: "Look at where the lens points, and at what is in the pictures." }
+      - { text: "It measured the weather for the harbour", note: "The weather service does not know of it." }
+    need:
+      - { any: [pictures], why: "What shows what the camera photographed?" }
+      - { any: [tuesday], why: "What shows that something was sent out, and when?" }
+    fits: [pictures, tuesday, lens, box, doors]
+  - id: how
+    ask: How did it get there?
+    options:
+      - { text: "A man who pretended to come from the weather service was let in", ok: true, note: "" }
+      - { text: "Somebody broke in at night, while the museum was shut and Marlowe was away", note: "Nobody broke anything. Somebody wrote a name into the visitors’ book, and by day." }
+      - { text: "Somebody got into the router from outside", note: "That happened as well. But nobody can send a box and a lens through a router." }
+      - { text: "Greywater Wireless put it up by mistake", note: "They only sent a dish. The customer fixed it himself." }
+    need:
+      - { any: [visitors, words], why: "What shows that somebody was let in?" }
+      - { any: [weather], why: "What shows that the visitor was not who they said they were?" }
+    fits: [visitors, words, weather, bill, dish]
+  - id: far
+    ask: One of these sentences goes further than your evidence. Which one do you strike out?
+    options:
+      - { text: "Meridian had the camera put there", ok: true, note: "" }
+      - { text: "The crack is longer now than in March", note: "The pictures show it, one Tuesday after the other. It may stay." }
+      - { text: "Somebody signed in to the router from outside", note: "It is in the router’s diary, with the minute. It may stay." }
+      - { text: "The dish was paid for by somebody who called himself Lintel Survey", note: "It is on the customer card. It may stay." }
+    need:
+      - { any: [bill], why: "What do you know about who ordered it?" }
+    fits: [bill, notice]
+
+# Lines of the official objectives that a player works with on the bench. Something that is only mentioned is not listed. tools/matrix.ts reads this.
+practises:
+  1201-2.2: [2.4GHz, 5GHz, Frequencies, Channels, Channel width]
+  1201-2.7: [Satellite, Cellular, Digital subscriber line (DSL), Wireless internet service provider (WISP)]
+  1201-2.8: [Crimper, Cable stripper, Wi-Fi analyzer, Toner probe, Cable tester]
+  1201-5.5: [Intermittent wireless connectivity, Jitter, Poor Voice over Internet Protocol (VoIP) quality, Port flapping, High latency, External interference, Authentication failures, Limited connectivity]
+  1202-2.3: [Wi-Fi Protected Access 2 (WPA2), Wi-Fi Protected Access 3 (WPA3), Temporal Key Integrity Protocol (TKIP), Advanced Encryption Standard (AES)]
+  1202-2.10: [Change default passwords, Firmware updates, Universal Plug and Play (UPnP), Screened subnet, Configure secure management access, Encryption settings, Configuring guest access, Disabling unused ports]

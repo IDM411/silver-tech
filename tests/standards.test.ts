@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { bookOf, opened, readReading } from '../src/books';
 import { objectives } from '../src/curriculum/curriculum';
 import * as clockmaker from '../src/clockmaker';
+import * as lighthouse from '../src/lighthouse';
 import * as switchboard from '../src/switchboard';
 import { FAULTS as computer } from '../src/sim/pc';
 import { FAULTS as network } from '../src/sim/lan';
+import { FAULTS as radio } from '../src/sim/wifi';
 
 /** The rules in docs/standards.md that a test can check. A new long case is added here, and has to pass them all. */
-const CASES = [{ name: 'Case 005', c: switchboard, faults: network }, { name: 'Case 007', c: clockmaker, faults: computer }] as unknown as { name: string; c: typeof clockmaker; faults: typeof computer }[];
+const CASES = [{ name: 'Case 004', c: lighthouse, faults: radio }, { name: 'Case 005', c: switchboard, faults: network }, { name: 'Case 007', c: clockmaker, faults: computer }] as unknown as { name: string; c: typeof clockmaker; faults: typeof computer }[];
 const HELP = ['full', 'some', 'asked', 'none'];
 
 for (const { name, c, faults } of CASES) describe(`${name} keeps the standards`, () => {

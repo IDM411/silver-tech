@@ -2,7 +2,7 @@
 
 A detective game for the browser that teaches IT support, networking and security through investigations. You examine a machine, question witnesses, tie evidence to theories and defend a written report. A right answer without evidence is sent back.
 
-**Status:** sixteen cases stand on a bookshelf, and a click on a book starts its case. Two are long cases with a whole office to search: Case 001, *The Silent Workstation*, about a computer that will not start, and Case 002, *The Second Doorman*, about a computer that is sent to the wrong place on the network. Cases 003 to 016 are shorter books, and share all 63 A+ topics between them. Two of these have been rebuilt around a machine that reacts: Case 007, *The Clockmaker's Engine*, around a computer in 3D, and Case 005, *The Switchboard*, around a network that the player plugs together, tests and repairs. They set the [standards](docs/standards.md) for the others, and nobody outside has tested them yet.
+**Status:** sixteen cases stand on a bookshelf, and a click on a book starts its case. Two are long cases with a whole office to search: Case 001, *The Silent Workstation*, about a computer that will not start, and Case 002, *The Second Doorman*, about a computer that is sent to the wrong place on the network. Cases 003 to 016 are shorter books, and share all 63 A+ topics between them. Three of these have been rebuilt around a machine that reacts: Case 007, *The Clockmaker's Engine*, around a computer in 3D, Case 005, *The Switchboard*, around a network that the player plugs together, tests and repairs, and Case 004, *The Lighthouse Signal*, around Wi-Fi. They set the [standards](docs/standards.md) for the others, and nobody outside has tested them yet.
 
 ## Run it
 
@@ -25,6 +25,7 @@ Set `CHROMIUM` to a browser's path to use one you already have. Set `SHOTS` to a
 - Plain meanings for unfamiliar words, one click away.
 - Recorded noir music and rain, and sound effects made in the browser, each with its own volume. The recordings and their licences are listed in [`public/audio/CREDITS.md`](public/audio/CREDITS.md). Music: “Night on the Docks - Sax” Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/, and “Satin Danger” Kevin MacLeod, CC0. Rain: Kresiek The Furry, CC0. Sliding books: Kenney, CC0.
 - In Case 007, a computer in 3D with 16 possible faults. Its lamps, beeps and screen follow from what is in it, and a report is accepted only if what the player saw rules out the other causes. The last fault changes each time.
+- In Case 004, a plan of a house with two access points to place and a live map of their signal, a cable with eight wires to put into a plug, a lock to attack and then to choose, and 9 possible faults.
 - In Case 005, a network cabinet with cables to move, computers to question and 8 possible faults. Any repair that would work in real life is accepted.
 - In the other shorter books every chapter has a story, three clues, a job at the workbench, a question and a proof. The jobs are done by trying: fit parts, open and shut ports, put steps in order or type commands from a note, and see what happens.
 - A handbook with every point of the A+ topics in plain words, to look things up in.
@@ -40,7 +41,7 @@ Set `CHROMIUM` to a browser's path to use one you already have. Set `SHOTS` to a
 ## What is not built
 
 - The Network+ and Security+ campaigns.
-- A full simulation behind Cases 003 to 016, except Cases 005 and 007. Their workbench answers each choice with a written result.
+- A full simulation behind Cases 003 to 016, except Cases 004, 005 and 007. Their workbench answers each choice with a written result.
 - A free network laboratory outside a case, packet analyser and security operations centre.
 - Skill trees, experience points, procedural variation and imported case packs.
 - Optional AI features, accounts and any server.

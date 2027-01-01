@@ -1,6 +1,6 @@
 # Standards for a long case
 
-Drawn from two rebuilt cases, 007 (a computer) and 005 (a network). Two cases show what is a rule and what was only an accident of the first one. No outside player has tried either yet, so this page will change when they do.
+Drawn from two rebuilt cases, 007 (a computer) and 005 (a network), and then used for a third, 004 (Wi-Fi), without a change to the rules. No outside player has tried any of them yet, so this page will change when they do.
 
 ## The shape
 

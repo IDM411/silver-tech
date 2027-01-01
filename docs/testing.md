@@ -36,6 +36,10 @@ The browser test plays all eight chapters. It also opens a save from before the 
 
 The network is tested in the same way, with eight faults: each is found, proved and mended by a script, and every other cause is refused. Addresses follow the real rules for subnets, so any address that would work is accepted, not only the one on the card. The browser test plays all eight chapters, moves cables by dragging, by clicking and by touch, and opens a save from before the rebuild.
 
+## Case 004
+
+The nine faults of the calls are tested in the same way. The other systems are tested by trying every setting: every line to the shore in both places, every lock with every password, every setting of the router, and the plans for the access points that should work or fail. Exactly the ones that would hold in real life may pass. Signal strength comes from a usual formula with distance, walls and floors. The numbers are believable, and they are not measured in a real building.
+
 `tests/standards.test.ts` holds what every long case has to keep. See [standards](standards.md).
 
 ## Guessing in the shorter books

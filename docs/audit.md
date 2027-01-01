@@ -5,7 +5,7 @@
 ## How it was done
 
 - **Game:** every job, story, lesson and practice file was read by script and counted, and the source code was read. The technical content was checked by its author, not by an outside expert.
-- **Book:** *CompTIA A+ Complete Study Guide*, Sixth Edition (Docter and Buhagiar, 2025), both volumes, 1,924 pages. The whole text was searched by script for each line of the official objectives. The tables of contents, the closing summaries of all 23 chapters and the section on motherboard, memory, processor, power and drive faults (vol. 1, pp. 702-735) were read closely. **The other pages were searched, not read line by line.** Each case must have its own pages read before it is rebuilt. For Case 005 these are now read: vol. 1, pp. 348-381, 392-429 and 439-480, and most of vol. 2, pp. 236-260.
+- **Book:** *CompTIA A+ Complete Study Guide*, Sixth Edition (Docter and Buhagiar, 2025), both volumes, 1,924 pages. The whole text was searched by script for each line of the official objectives. The tables of contents, the closing summaries of all 23 chapters and the section on motherboard, memory, processor, power and drive faults (vol. 1, pp. 702-735) were read closely. **The other pages were searched, not read line by line.** Each case must have its own pages read before it is rebuilt. For Case 005 these are now read: vol. 1, pp. 348-381, 392-429 and 439-480, and most of vol. 2, pp. 236-260. For Case 004: vol. 1, pp. 326-333, 489-526 and 735-763, and vol. 2, pp. 505-520.
 - **Official objectives:** the two CompTIA documents, version 4.0, for 220-1201 and 220-1202 (V15). The book and the game are for the same version.
 
 ## What the game does well
@@ -21,7 +21,7 @@
 
 ## What is weak
 
-This is the state before the rebuild of Cases 005 and 007, except where a line says otherwise.
+This is the state before the rebuild of Cases 004, 005 and 007, except where a line says otherwise.
 
 1. **Most of the game is choosing, not doing.** Of the 63 jobs, 51 are choices with written results, 9 put steps in order and 3 ask for typed lines with fixed replies. No job in Cases 003 to 016 runs on a simulation.
 2. **The breadth is thin.** Every objective is introduced. At most 79 of the 1,240 lines in the official list are carried out in a system that reacts. No objective is assessed without help in a new setting, and none has been validated.
@@ -54,7 +54,14 @@ This is the state before the rebuild of Cases 005 and 007, except where a line s
 | Vol. 1, p. 427 | Most VPNs for people at home use IPsec transport mode | Tunnel mode is usual when a gateway leads to a whole network. Transport mode is known from L2TP | To confirm. Case 005 names no mode |
 | Vol. 1, p. 445 | For SPF the receiver asks the supposed sending server | It asks the [DNS of the sending domain](https://www.rfc-editor.org/rfc/rfc7208) and compares the list with the address that connected. The book says so itself in the next sentence | Case 005 follows the standard |
 | Vol. 1, p. 474 | Legacy and embedded systems are treated as the same | An embedded system is a computer built into a device, and can be brand new | Not used in Case 005 |
-| Vol. 1, p. 555 | WPA3 uses AES-GCM | Too simple. WPA3-Personal normally uses AES-CCMP with a new sign-in (SAE), and the 192-bit enterprise mode uses GCMP-256 | To confirm in the Wi-Fi Alliance documents |
+| Vol. 1, p. 555 | WPA3 uses AES-GCM | Too simple. WPA3-Personal normally uses AES-CCMP with a new sign-in (SAE), and the 192-bit enterprise mode uses GCMP-256. The second volume says CCMP too (p. 508) | To confirm in the Wi-Fi Alliance documents. Case 004 says only AES |
+| Vol. 1, p. 495 | Fourteen channels of 2.4 GHz are defined for the United States | Eleven are in normal use there. [Channel 14](https://en.wikipedia.org/wiki/List_of_WLAN_channels) was for Japan only | Case 004 offers 1, 3, 6, 9 and 11 |
+| Vol. 1, p. 497 | Channel bonding also lets 802.11n send on 2.4 and 5 GHz at once and join the two | It joins neighbouring channels of one band, as 20 MHz and 20 MHz make 40. Using two bands at once came with Wi-Fi 7 (multi-link) | Case 004 follows this |
+| Vol. 1, p. 502 | With Wi-Fi 6 nobody has to worry about interference any more | It copes better with neighbours. They still share the air | Not used in Case 004 |
+| Vol. 1, p. 504 | An access point is a type of switch | It joins radio to cable, and everybody on a channel shares it. A switch gives each port its own way | Case 004 follows this |
+| Vol. 1, pp. 514-526 | Satellite means a long delay | True for satellites at 36,000 km. Those at about 550 km [answer far sooner](https://www.lightreading.com/satellite/starlink-smokes-geo-satellite-operators-in-speed-latency-report) | Case 004 offers both kinds |
+| Vol. 2, pp. 505-506 | Hide the network name, filter by MAC address, switch off DHCP and change keys every few weeks | These stop guests and not attackers. The name and the addresses can be heard in the air, as the book says itself (vol. 1, p. 757; vol. 2, p. 508) | Case 004 lets the player try the hidden name, and shows the filter as a fault |
+| Vol. 2, p. 512 | WPS can help to secure a network, and a little further on, that it opens it to attack | Only the second part holds. WPS makes joining easy. Its PIN can be [guessed in two halves](https://www.kb.cert.org/vuls/id/723755) | Case 004 follows this |
 | Vol. 1, p. 764 | The pinwheel is the crash screen of macOS | The pinwheel means that an app is not answering. A system crash restarts the Mac [with a message](https://support.apple.com/guide/mac-help/if-your-mac-restarts-and-a-message-appears-mchlp2890/mac) | An exam question may still use the book's sense |
 | Vol. 2, p. 676 | RMM is a Microsoft protocol | RMM is a kind of product for looking after many machines. WinRM is the Microsoft protocol | A slip in the summary |
 | Vol. 2, p. 691 | A wrist strap works only while the computer is plugged in and switched off | The objectives ask to disconnect the power before a repair. Joined to the bare metal of the case, person and parts share one charge even when the plug is out | Case 007 pulls the plug first |

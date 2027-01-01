@@ -278,3 +278,6 @@ button.link:hover:not(:disabled):not([aria-pressed=true]){background:none;text-d
 @media(prefers-reduced-motion:reduce){.cabinet .blink{animation:none}}
 .pcname.below{position:static;display:block;border-radius:0;background:#14100d}.laptop{border:12px solid #24211d;border-bottom-width:26px;border-radius:14px 14px 6px 6px;background:#f6f1e4;box-shadow:0 10px 0 -2px #4a443b}
 @media(max-width:600px){.pcstage.net{overflow-x:auto}.pcstage.net .cabinet{width:640px}.pcname.below{position:sticky;left:0;width:fit-content}}
+/* Case 004: Wi-Fi in a lighthouse. */
+.pcname.below.airkey{display:flex;flex-wrap:wrap;gap:4px 18px}.airkey span{display:inline-flex;align-items:center;gap:7px}.airkey i{width:20px;height:14px;border:1px solid #f3e7c2}.mapband{margin:0 0 10px}.mapband button{min-height:38px;padding:6px 12px;font-size:16px}
+.wire8{display:inline-block;width:26px;height:10px;margin-right:8px;border:1px solid #0006;background:var(--wire);vertical-align:1px}.wire8.striped{background:repeating-linear-gradient(90deg,var(--wire) 0 5px,#fff 5px 10px)}.wirelist{flex-basis:100%;margin:4px 0 0;font-size:16px}.outcome+.outcome,.laptop+.outcome{margin-top:14px}
