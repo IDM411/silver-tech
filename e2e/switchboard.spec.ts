@@ -74,3 +74,12 @@ test('an old save opens at the same topic, and says that the case is new', async
   await p.addInitScript(([k]) => { if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify({ at: 4, stage: 2, seen: [0, 1], closed: false })); }, [KEY]); await p.goto('/'); await enter(p);
   await expect(p.getByText('This case has been rebuilt.')).toBeVisible(); await expect(p.getByText('Chapter 2 of 8')).toBeVisible(); await B(p, 'Begin at chapter one').click(); await expect(p.getByText('Chapter 1 of 8')).toBeVisible();
 });
+test('the same machine as a lab in the test room: no story at the end, and counted', async ({ page: p }) => {
+  await p.addInitScript(([x, n]) => { Math.random = () => (Number(n) + 0.5) / 9973; if (!localStorage['digital-detective:profile']) localStorage['digital-detective:profile'] = x as string; }, [JSON.stringify({ v: 1, proofs: {}, read: [], closed: [ID] }), seedFor('gateway')]);
+  await p.goto('/'); await B(p, 'Test room').click(); await B(p, "Begin: Case 005's bench").click();
+  await B(p, 'Open a page').click(); await B(p, /^What is its address/).click(); await B(p, /^the Ledger ping/).click(); await B(p, /^the city hall, by number/).click(); await B(p, 'The day desk').click(); await B(p, 'Open a page').click(); await B(p, 'The night desk').click();
+  await B(p, 'Open its settings').click(); await p.getByLabel('Default gateway').fill('192.168.7.254'); await B(p, 'Save these settings').click(); await B(p, 'Open a page').click();
+  await B(p, 'Write the report').click(); await p.getByRole('radio', { name: FAULTS.gateway.name }).check(); for (const x of await p.getByRole('checkbox').all()) await x.check(); await B(p, 'Hand in the report').click(); await B(p, 'Go on').click();
+  const end = p.getByRole('region', { name: 'Found' }); await expect(end).toContainText('The lab is done'); await expect(end).toContainText('Nobody helped you'); await shot(p, 'lab-end', true); await end.getByRole('button', { name: 'Back to the test room' }).click();
+  await expect(p.getByRole('region', { name: 'Labs' })).toContainText('1 done, 1 with the first report right'); expect(await p.evaluate((k) => localStorage.getItem(k), KEY)).toBeNull();
+});

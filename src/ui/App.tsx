@@ -4,6 +4,7 @@ import { caseOf, cases } from '../cases';
 import { apply, fromSave, hard, newGame, theoryStatus, toSave } from '../engine/engine';
 import type { Action, Difficulty, GameState, Outcome } from '../engine/types';
 import { creditCase, openProfile, prove, type Profile } from '../curriculum/curriculum';
+import { labDone } from '../curriculum/exam';
 import { firstJob, newPlace, remember, settle, slip } from '../curriculum/practice';
 import { keepRank, rankOf } from '../curriculum/ranks';
 import { newGuide, readGuide, type GuideState } from '../guide';
@@ -165,6 +166,11 @@ export function App() {
       onJob={(o, alone) => setProfile((p) => firstJob(p, o, Date.now(), alone))} onSlip={(x) => setProfile((p) => slip(p, x))}
       onClose={() => { turn(b.id, { ...readings[b.id], stage: 4, closed: true }); setProfile((p) => remember(p, [], b.id)); }}
       leave={() => { setPicked(b.id); setReading(null); scrollTo(0, 0); }} />;
+  }
+  if (!s && study?.startsWith('lab:')) {
+    const play = LONG[study.slice(4)], to = () => { setStudy('exam'); scrollTo(0, 0); };
+    return <Engine key={study} lab play={play} book={bookOf(play.id)!} r={{ ...opened(), at: play.LATER, stage: 1, more: play.begin(play.LATER) }} set={() => { /* A lab is not kept: each one is new. */ }} levels={levels} setLevels={setLevels}
+      onJob={(o, alone) => setProfile((p) => { const q = labDone(firstJob(p, o, Date.now(), alone), play.id, alone); return alone ? newPlace(q, o) : q; })} onSlip={(x) => setProfile((p) => slip(p, x))} onClose={() => {}} leave={to} />;
   }
   if (!s && study) {
     // Practice, the handbook and the path can be used without a case on the desk.

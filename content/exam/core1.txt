@@ -1,0 +1,358 @@
+# Situations for the test room, all written for this game. None of them comes from a real exam or from a book.
+# "## objective", then "? the situation". "+" is a right answer and "-" a wrong one, each with its reason after "|".
+# Two "+" lines make a question that asks for two answers. Nothing here asks for a definition.
+# Tests check that there are at least two for each objective, that every answer has a reason, and that length gives nothing away.
+
+## 1201-1.1
+? A laptop sees no Wi-Fi networks since its screen was replaced. Bluetooth is gone too. On the bench beside it, every other laptop has full signal. What do you check first?
+- The router's channel | The other laptops are fine on the same router, so the router is not the cause.
++ The antenna wires to the Wi-Fi card | They run through the hinge and around the screen. They are easily left off after a screen is changed, and Wi-Fi and Bluetooth often share them.
+- The Ethernet socket | It has nothing to do with radio. It would only be a way around the fault.
+- The battery, and its charge level | A low battery may slow a laptop down. It does not take both radios away.
+? A customer wants to sign in to an older laptop with a finger, and later pay at tills with a phone held close. Which two parts make these possible?
++ A fingerprint reader in the laptop | It checks a finger, which is a biometric sign-in.
+- A digitizer in the laptop | That senses touch and a pen on the screen. It does not know whose finger it is.
++ An NFC chip in the phone | Near-field communication works over a few centimetres, which is what tills use.
+- A GPS receiver in the phone | That finds a position. A till does not ask for it.
+
+## 1201-1.2
+? An office has laptops with USB-C that can send out video. Each desk needs two screens, wired network, a keyboard and charging, all from one plug. What do you order?
+- A USB-C hub with four USB-A sockets | It adds sockets for a keyboard and a mouse. It gives no screens and no network.
+- A longer USB-C charging cable | It charges the laptop and nothing more.
++ A USB-C docking station | One plug brings screens, network, keyboard and power together.
+- A Bluetooth adapter for each desk | The laptops have Bluetooth already, and it carries neither a screen nor a wired network.
+? A new Bluetooth headset is switched on and lies beside the phone, but it is not in the phone's list. The headset worked with a tablet yesterday. What do you do next?
+- Reset the phone's network settings | That wipes every saved Wi-Fi network, and nothing shows yet that the phone is at fault.
++ Put the headset into pairing mode | Most headsets show themselves only in pairing mode. Otherwise they look for the device they already know.
+- Update the phone's operating system | It takes long and answers a question nobody has asked yet.
+- Move the phone closer to the router | Bluetooth goes straight from one device to the other. The router plays no part.
+
+## 1201-1.3
+? A company phone is lost in a taxi. It is enrolled in the company's mobile device management. What should happen first?
+- Order a new SIM card with the same number | The number can wait. The data on the phone cannot.
+- Change the user's mail password | That is good, and it comes soon. What is stored on the phone is still open.
++ Lock the phone from the management console | It protects the data at once, and it can be undone if the phone turns up. Wiping it is the next step if it does not.
+- Remove the phone from the management console | Then the company loses the one tool that can still reach it.
+? A user's new phone must show the same company email, calendar and contacts as the old one. Nothing may be copied by hand. What do you set up?
++ The company account, with sync turned on | Mail, calendar and contacts live on the server, and the phone fetches them.
+- A hotspot between the two phones | It shares an internet connection, not contacts.
+- A Bluetooth link between the two phones | It can send single files. It does not keep a calendar up to date.
+- Location services on the new phone | They tell apps where the phone is, and nothing about mail.
+
+## 1201-2.1
+? After a firewall change, staff can open web pages by typing an IP address, but not by typing a name. Which port was most likely closed?
+- 443 | That is secure web traffic. Then the pages would not open by address either.
+- 3389 | That is Remote Desktop. Web pages do not use it.
++ 53 | Names are looked up over DNS, which uses port 53.
+- 67 | That is DHCP, which hands out addresses. These computers have theirs.
+? An administrator manages a switch over Telnet. An auditor wants the same typing access, but nobody on the network may be able to read it. What do you allow instead?
++ SSH on port 22 | It gives the same kind of command line, encrypted.
+- FTP on port 21 | It moves files, and it does not encrypt them.
+- HTTP on port 80 | A web page is another way in, and it is just as readable.
+- RDP on port 3389 | It shows a Windows desktop. A switch has none.
+
+## 1201-2.2
+? An open-plan office has 60 laptops close together. The access points are on 2.4 GHz, with channels 1, 4, 8 and 11, and everything is slow. What helps most?
+- Turning every access point up to full power | They would only shout over each other more loudly.
+- Using all channels from 1 to 13 | On 2.4 GHz the neighbouring channels overlap, so they disturb each other even more.
+- Giving every access point its own network name | The name does not change who is talking on which channel.
++ Moving the laptops to 5 GHz | It has many more channels that do not overlap, and the laptops are close enough for its shorter reach.
+? A warehouse wants to count tagged boxes as a cart rolls through a door two metres away. Nobody should have to touch or scan each box. Which technology fits?
+- NFC | It works over a few centimetres, so somebody would have to hold each box to the reader.
++ RFID | The tags answer a reader from a distance, many at a time.
+- Bluetooth | Every box would need a battery and a pairing.
+- Cellular | It would need a radio and a contract for every box.
+
+## 1201-2.3
+? Every morning a few computers at the end of the corridor get addresses that begin with 169.254. The others are fine. Which server do you look at?
+- The DNS server | It turns names into addresses. It does not hand out addresses to computers.
+- The mail server | A computer needs no mail to get an address.
++ The DHCP server | It hands out the addresses. A computer that gets no answer gives itself one from 169.254.
+- The print server | It queues print jobs. It hands out no addresses.
+? A company wants one place that collects the logs of all routers, switches and servers, so that an attack can be followed across them. What does it need?
+- A proxy server | It fetches web pages for others. It sees only web traffic.
++ A syslog server | Devices send their log messages there, and they can be searched together.
+- A file server | Somebody would have to copy every log there by hand.
+- A load balancer | It spreads visitors over several servers.
+
+## 1201-2.4
+? A printer keeps turning up at a different address, and the computers lose it. The router should stay in charge of all addresses. What do you set up?
+- A longer network cable for the printer | The cable works. The address is what changes.
+- A second DHCP server for the printer | Two of them on one network can hand out the same address twice.
++ A reservation for the printer | The router gives the printer's MAC address the same IP address each time.
+- A public address for the printer | That would put the printer on the open internet.
+? Mail to your company bounces, but the website opens. Somebody edited the DNS records yesterday. Which record do you check first?
+- A | It points a name to an address. The website opens, so the one for the site works.
++ MX | It says which server takes the mail for the domain.
+- CNAME | It makes one name stand for another. Mail is not delivered by it.
+- AAAA | It is like A, for IPv6.
+
+## 1201-2.5
+? A camera under a roof needs data and power. There is a network socket beside it, but no mains socket, and the switch gives no power over its ports. What is the simplest answer?
++ A PoE injector on the cable | It adds the power to the one network cable, and the switch can stay.
+- A media converter on the cable | It changes copper into fibre. It feeds nothing at the other end.
+- A second access point near the camera | It needs power too, and it gives none.
+- A patch panel in the cabinet | It ties cables together neatly. It has no power.
+? Two departments share one switch, and they must not be able to reach each other's computers. There is no money for new cables. What does the switch have to be?
+- Faster | Speed separates nobody.
+- Unmanaged | It joins every port to every other, and nothing can be set.
++ Managed | Then you can put the ports into two VLANs.
+- Full | Free ports have nothing to do with who can reach whom.
+
+## 1201-2.6
+? A PC has the address 192.168.1.40, the mask 255.255.255.0 and the gateway 192.168.0.1. It can reach the printer at 192.168.1.60, but no website. What is wrong?
+- The address | It is in the same network as the printer, and that works.
++ The gateway | It lies outside the PC's own network, so the PC has no way out. It should begin with 192.168.1.
+- The mask | It is the usual one for this kind of network, and the printer answers.
+- The printer | It answers, and it is not on the way to the internet.
+? You set up a small office. The server should always have the same address, and visitors' laptops should need no settings at all. Which two do you use?
++ A static address for the server | It stays as it is typed in, or as it is reserved.
+- A static address for each visitor | Somebody would have to type it into every laptop, and two might clash.
++ DHCP for the visitors | The laptops get address, mask, gateway and DNS by themselves.
+- APIPA for the visitors | Those addresses begin with 169.254 and lead nowhere. They mean that nobody answered.
+
+## 1201-2.7
+? A farmhouse is far from any cable and has no phone signal. A hill blocks the view to the next village, but the sky to the south is open. Which connection is possible?
+- DSL | It needs a phone line, and it gets weaker with distance.
+- Cellular | There is no signal at the house.
+- A wireless provider with a mast in the village | It needs a clear view to the mast, and the hill is in the way.
++ Satellite | It needs only an open view of the sky. Expect a delay, above all with satellites far out.
+? A hospital joins its three buildings in one town with its own fibre ring. How would you describe this network?
+- PAN | That is a network around one person, such as a phone and a headset.
+- SAN | That joins servers to storage.
++ MAN | It covers a town or a campus, more than one building and less than a country.
+- WLAN | That is a local network by radio.
+
+## 1201-2.8
+? Forty cables come into a cabinet and none has a label. You know the office where one of them ends. How do you find it in the cabinet?
+- With a crimper | It presses plugs onto cable ends.
++ With a toner probe | You put a tone on the cable in the office, and the probe sings at the right one in the cabinet.
+- With a loopback plug | It tests whether a port can hear itself.
+- With a Wi-Fi analyzer | It shows radio channels. These are cables.
+? You have pushed the eight wires of a wall cable into the back of a patch panel, but the computer gets no link. Which two tools help you fasten the wires and then check them?
++ A punchdown tool | It presses each wire into its slot and trims it.
+- A crimper | It is for plugs. A patch panel has slots.
++ A cable tester | It shows which wires arrive, and in which order.
+- A network tap | It copies traffic so that you can read it. It does not test wires.
+
+## 1201-3.1
+? A photographer complains that the colours on a monitor change when a client looks from the side. Which kind of panel do you suggest?
+- TN | That is the kind that changes most from the side.
++ IPS | It keeps its colours from wide angles.
+- One with a higher refresh rate | It makes movement smoother. The colours from the side stay as they are.
+- One with more pixels | The picture gets finer, and the angle does not change.
+? An old laptop screen looks black. With a torch held against it you can see the desktop, very faintly. What has failed?
+- The graphics chip or its driver | Then there would be no picture to find with a torch.
+- The digitizer | It senses touch. The picture does not need it.
++ The light behind the panel | The picture is there, but nothing lights it. In old screens the inverter feeds that light.
+- The hard drive | The desktop has loaded, so the drive works.
+
+## 1201-3.2
+? A network cable has to run through the space above a hung ceiling, where the building's air also flows. What must the cable be?
+- Shielded | It keeps out electrical noise. That is not what the rule is about.
++ Plenum-rated | Its jacket burns badly and gives off little smoke, which matters where air is carried around.
+- Direct burial | That jacket is made for wet earth.
+- Multimode | That is a kind of fibre, and it says nothing about fire.
+? A new switch link must carry 10 gigabits over 80 metres of copper. There is cable of four kinds in the store. Which do you take?
+- Cat 5 | It is made for 100 megabits.
+- Cat 5e | It is made for 1 gigabit at this length.
+- Cat 6 | It can carry 10 gigabits, but only to about 55 metres.
++ Cat 6a | It carries 10 gigabits over the full 100 metres.
+
+## 1201-3.3
+? A technician buys DDR5 modules for a desktop that now has DDR4. They will not go into the slots. What is the reason?
+- They need a BIOS update first | No setting changes the shape of a slot.
++ The notch is in another place | Each DDR generation has its own notch, so that the wrong one cannot go in.
+- They have to go in as a pair | Pairs are faster, but a single one would fit too.
+- The slots are locked by the case | The clips at the ends open by hand.
+? A desktop has four memory slots and two equal modules, in slots 1 and 2. Tests show only half the memory speed that was expected. What do you do?
+- Add a third module of another size | That does not help the two to work together.
+- Replace both with ECC modules | They correct errors. They are no faster, and many boards do not take them.
++ Move them to the slots the manual names | For two channels the pair often belongs in slots 2 and 4. The board's manual says which.
+- Set a boot password in the BIOS | It protects the start and has nothing to do with memory.
+
+## 1201-3.4
+? Four 2 TB discs are to hold as much as possible, and any one of them may fail without loss. Which set-up do you choose, and how much space does it give?
+- RAID 0, with 8 TB | One failed disc loses everything.
++ RAID 5, with 6 TB | The space of one disc is used for parity, so one disc may fail.
+- RAID 6, with 4 TB | It survives two failures, and it costs the space of two discs. That is more safety than asked for.
+- RAID 10, with 4 TB | It is quick and safe, but half the space goes into copies.
+? A laptop has one M.2 slot. The manual says that it takes SATA drives only. The customer brings an NVMe drive in the M.2 shape. What happens if you fit it?
+- It works at full speed | The slot has no PCIe lanes, which NVMe needs.
+- It works at SATA speed | The two speak different languages. It does not slow down to the other one.
++ The laptop does not see it | M.2 is only the shape. NVMe speaks over PCIe, and this slot offers SATA.
+- The laptop burns out | Nothing is harmed. It simply does not work.
+
+## 1201-3.5
+? A server's virtual machines refuse to start, with a message that hardware virtualization is missing. The processor supports it. Where do you look?
+- In the graphics driver | Virtual machines start without it.
++ In the UEFI settings | Support for virtualization is often switched off there.
+- In the power supply | The server is running, so it has power.
+- In the fan settings | They keep it cool, and nothing more.
+? You are about to put a processor into a board from another shop. Both are new and made by the same company. What has to match before anything else?
+- The colour of the slots | Colours differ from maker to maker and mean nothing by themselves.
+- The number of fans | It matters later, for cooling.
++ The socket type | The processor has to fit the socket, and then the board's list of processors has to name it.
+- The size of the hard drive | Any size works with any processor.
+
+## 1201-3.6
+? A PC from Europe is used in the United States and will not start. Its power supply has a small red switch at the back, set to 230. What do you do?
++ Unplug it, and set the switch to 115 | The mains there gives about 120 volts. The other way round it would be dangerous: 230 volts into 115 burns the supply out.
+- Leave the switch, and buy a stronger supply | The number of watts is not the trouble.
+- Plug it in, then move the switch | Never while it is connected.
+- Replace the 24-pin cable | It carries the voltage inside. The mains voltage is what is wrong.
+? A file server must not stop when one power supply fails, and a failed one should be changed while the server runs. What do you order?
+- A modular power supply | It lets you leave out cables that you do not need. One failure still stops it.
++ Redundant power supplies | Two or more share the work, and one can be changed while the other carries on.
+- A supply with twice the watts | It is stronger and still alone.
+- A supply with an 80 Plus Gold mark | It wastes less power. That says nothing about failing.
+
+## 1201-3.7
+? In an office, salary lists lie in the tray of a shared printer until somebody fetches them. Which setting solves this best?
+- Duplex printing | It uses both sides of the paper. The list still lies there.
+- A faster printer with a sorting tray | Then the list lies there sooner.
++ Secured printing with a badge or PIN | The job waits in the printer until its owner stands in front of it.
+- A bigger tray | It holds more paper that anybody can read.
+? After a change of driver, a printer puts out pages of odd signs instead of a letter. A test page from its own menu is perfect. What is the likely cause?
+- The fuser is worn | Then the toner would smear, and the test page would show it.
+- The paper is damp | Damp paper jams or curls. It does not change letters into signs.
++ The driver speaks the wrong language | The printer expects PCL and gets PostScript, or the other way round.
+- The printer is too far from the PC | The link would fail or drop out. It would not turn a whole page into signs.
+
+## 1201-3.8
+? A laser printer says that its maintenance kit is due. You have the kit in your hand, and the printer has been printing all morning. What do you do first?
+- Reset the page counter | That comes last, when the new parts are in.
+- Shake the toner cartridge | It is not part of the kit, and it does not help here.
++ Switch it off and let it cool | The fuser is very hot and can burn you.
+- Clean the glass with alcohol | It has nothing to do with the kit.
+? A parcel office prints labels on thermal paper. Now there are white lines along every label, always in the same place. What do you do first?
+- Replace the toner | A thermal printer has none.
++ Clean the heating element | Dirt on it keeps the heat from the paper in that place, so a line stays white.
+- Replace the ribbon | Paper that reacts to heat needs no ribbon.
+- Turn up the humidity | Damp paper makes it worse.
+
+## 1201-4.1
+? A company still needs one old program that runs only on Windows 7. All other work is on Windows 11. How do you keep it in use with the least risk?
+- Put Windows 7 back on the user's computer | Then all daily work happens on a system that gets no more updates.
++ Run it in a virtual machine with no network | The old system is shut in, and the computer itself stays up to date.
+- Run it in compatibility mode as administrator | It may help some programs. This one needs the old system, and now it has full rights too.
+- Put it in a container on Windows 11 | A container shares the system of its host, so it would not be Windows 7.
+? You have a new server with no operating system. It should run twelve virtual servers as fast as possible. What do you install first?
+- A desktop system, then a type 2 hypervisor | The extra system in between costs speed, and its faults are added.
++ A type 1 hypervisor | It runs straight on the hardware.
+- An emulator for another processor | It is slow, and nothing here needs another processor.
+- Twelve systems, side by side on the disc | Only one of them could run at a time.
+
+## 1201-4.2
+? A shop's website is quiet for eleven months and very busy in December. The owner wants to pay for big servers only in December, without lifting a hand. Which quality of the cloud is this?
+- Multitenancy | It means that several customers share the same equipment.
+- High availability | It means that the site stays up when something fails.
++ Elasticity | The resources grow and shrink with the need, and the bill with them.
+- File synchronization | It keeps copies of files alike.
+? Developers want to put their own program online. They do not want to care for servers, updates or the database system. Which model fits?
+- IaaS | They would rent empty machines and have to care for the systems on them.
++ PaaS | The provider runs the ground to build on, and they bring the program.
+- SaaS | That is a finished program to use, such as web mail. They want to run their own.
+- A private cloud | Somebody in the company would then care for everything.
+
+## 1201-5.1
+? A PC loses its date and its boot order whenever it is unplugged overnight. While it is plugged in, all is well. What do you replace?
+- The power supply in the case | It gives power as long as it is plugged in, and that works.
+- The hard drive | The boot order is not kept there.
+- The memory | It forgets everything at each switch-off anyway.
++ The coin battery on the board | It keeps the clock running, and on many boards the settings too, when there is no mains.
+? A computer switches itself off after ten minutes of a heavy game. On the desktop it runs for days. What do you check first?
+- The health of the hard drive | A bad one brings errors and slow files. It seldom switches a PC off.
++ The temperatures and the fans | Under load it gets hot, and it stops to protect itself. If that is fine, a weak power supply is next.
+- The network cable | A bad one ends the connection, not the computer.
+- The display cable | The picture would go, and the computer would hum on.
+? A user says that the computer is dead: no light, no fan. You have seen that the cable is in the socket. What do you do next?
+- Replace the motherboard | It is a costly guess, and nothing points to it yet.
+- Take out the memory | The fans would turn without memory.
++ Try another device in the same socket | First see whether power gets there at all. It costs nothing and takes ten seconds.
+- Start the recovery from a USB stick | There is not even a light.
+
+## 1201-5.2
+? A user's hard drive has begun to click, and files open very slowly. There is no backup. What do you do first?
+- Run a repair of the file system | It makes the drive work hard, and it may be its last work.
+- Defragment the drive | The same, and it moves every file about.
++ Copy the important data off | Clicking means that the drive is dying. The data first, and everything else later.
+- Install the system again | That writes over the data you want to save.
+? One disc in a RAID 5 has failed, and its light is amber. The users have noticed nothing. What is right?
+- Wait until the next disc fails | Then everything is gone.
+- Delete the array, and then create it again | That deletes the data.
+- Switch to RAID 0 in the meantime | It cannot be switched without loss, and it has no safety at all.
++ Replace the disc, and let the array rebuild | It runs on without protection until that is done. Check the backup before you begin.
+? After a new drive is fitted, a PC says “No bootable device found”. The old drive with Windows is still inside. What is the most likely cause?
+- The new drive is broken | Then the old one would still start.
++ The boot order has changed | The PC now tries the empty new drive first.
+- A file of Windows is damaged | Then Windows would begin to start, and stop with another message.
+- The new drive is too large | Its size does not stop the old one from starting.
+
+## 1201-5.3
+? A projector in a meeting room goes off after twenty minutes, every time. After a break it works again. What do you look at first?
+- The video cable | A bad cable spoils the picture. It does not switch a projector off.
+- The input source | With the wrong source there would be no picture from the start.
++ The air filter and the vents | It gets too hot and protects itself. Dust is the usual reason.
+- The screen's resolution | It changes the size of the picture, not the power.
+? A monitor shows “No signal”. The computer is running, and its lights are on. You have checked that the cable is firm at both ends. What is next?
++ The input selected on the monitor | It may be listening to HDMI while the computer is on DisplayPort.
+- A new graphics card | It is possible, but it is the dearest guess. First look at what costs nothing.
+- The colour settings of the monitor | They need a signal first.
+- The refresh rate in Windows | Nobody can see Windows now.
+? Everything on a user's external monitor has a yellow tint. On the laptop's own screen the colours are right. It is an old VGA cable. What do you try first?
+- A new graphics driver | The laptop's own screen is right, so the driver draws the right colours.
+- A lower resolution | It makes the picture coarser and leaves the colours alone.
+- The night light in Windows | It tints every screen, and the laptop's own one is right.
++ Another cable | One bad pin in a VGA plug takes one colour away. Without blue, white turns yellow.
+
+## 1201-5.4
+? A phone has grown thicker, and its screen is lifting at one side. It still works. What do you tell the user?
+- Charge it to 100 per cent and watch it | Charging a swollen battery can set it on fire.
+- Press the screen back into place | Pressure can pierce the battery.
++ Switch it off, and do not charge it | The battery is swollen. It has to be taken out with care, and it goes to a place that accepts such batteries.
+- Put it into the household rubbish | Batteries can burn there. They need their own disposal.
+? A tablet charges only when the plug is held at an angle. Another cable and another charger do the same. What is the likely cause?
+- A battery that is worn out | It would empty quickly, whatever the angle.
+- Malware | It cannot feel the angle of a plug.
+- The charger | You have tried another.
++ Dirt or damage in the socket | The contact depends on the position. Look inside, and clean it gently before you plan a repair.
+? On a tablet, touches land two centimetres to the left of the finger. The pen does the same. The glass is whole. What do you do first?
+- Replace the battery, and charge it fully | It has nothing to do with the position of a touch.
++ Restart it, and calibrate the touch screen | The tablet feels every touch, in the wrong place. If calibrating does not help, the digitizer is next.
+- Replace the screen | It may come to that. But first try what is free.
+- Turn off Bluetooth | The finger does the same as the pen.
+
+## 1201-5.5
+? Phone calls over the network crackle and lose words every afternoon. Web pages are fine. Measurements show that the delay jumps up and down. What helps most?
+- A new telephone | All calls suffer, and only at busy times.
++ Priority for voice traffic on the router | The delay that jumps is called jitter. With quality of service, calls go first.
+- A longer lease for the phones' addresses | The phones have their addresses already.
+- A second DNS server | Names are looked up before the call and not during it.
+? One PC is slow at copying files from the server. The others are quick. Its network card shows a link of 100 megabits, and the others show 1 gigabit. What do you try first?
+- A new server | The others are quick with the same one.
+- A new IP address | The address does not set the speed.
++ Another network cable | A gigabit needs all four pairs. With one bad wire the link often falls back to 100.
+- More memory in the PC | The link itself is the slow part, and the card says so.
+? The switch log shows that one port goes up and down every few seconds. What do you do first?
+- Restart the switch, and watch the log | It cuts off everybody and tells you nothing.
+- Update all computers | One port is the trouble.
+- Change the subnet mask | It does not make a link go up and down.
++ Swap the cable, then try another port | The port is flapping. Cable, port and network card are the three suspects, and the cable is the cheapest.
+
+## 1201-5.6
+? All pages from a laser printer have toner that comes off at a touch. What has failed?
+- The drum | It draws the picture. The picture is right, but it does not stick.
++ The fuser | It melts the toner into the paper. If it stays too cold, the toner lies loose.
+- The pickup roller | It takes the paper from the tray, and that works.
+- The print server | It passes on jobs. It cannot make toner stick.
+? Twelve jobs wait in the queue, and nothing prints. The printer is on, and its own test page comes out well. What do you do first?
+- Replace the toner | The test page came out well.
+- Send the jobs again | Then there are twenty-four.
+- Install a new printer | The printer works.
++ Restart the print spooler | The queue hangs on the computer or the server. Clear the stuck job and start the service again.
+? A printer keeps pulling three or four sheets at a time. The paper is fresh and lies well in the tray. Which part do you look at?
+- The fuser | It comes much later on the paper's way.
+- The toner cartridge | It never touches the stack of paper.
++ The separation pad | It holds the second sheet back. When it is worn, several come along.
+- The network card | It brings the data and not the paper.

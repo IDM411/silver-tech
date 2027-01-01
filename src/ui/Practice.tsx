@@ -98,7 +98,7 @@ export function Path() {
       </ol>
       <h2>The three certificates</h2>
       <p>Employers use these to check what a beginner knows. The game is planned around them, in this order.</p>
-      <dl className="how"><div><dt>A+</dt><dd>Repairing and supporting computers. Every one of its {rows.length} topics has a chapter with a job to do. That gives you a first go at each. It does not yet make you ready for the exam.</dd></div><div><dt>Network+</dt><dd>How computers are joined together. Case 002 gives a first taste. The rest is not built yet.</dd></div><div><dt>Security+</dt><dd>Protecting computers and people. Not built yet.</dd></div></dl>
+      <dl className="how"><div><dt>A+</dt><dd>Repairing and supporting computers. Every one of its {rows.length} topics has a chapter with a job to do. That gives you a first go at each. The test room shows how much of it you know without help. <button className="link" onClick={() => go('library', 'exam')}>Go to the test room</button></dd></div><div><dt>Network+</dt><dd>How computers are joined together. Case 002 gives a first taste. The rest is not built yet.</dd></div><div><dt>Security+</dt><dd>Protecting computers and people. Not built yet.</dd></div></dl>
       <h2>What a game cannot do for you</h2>
       <p>To work in this field you will also need practice exams, and time with real machines. An old computer that you are allowed to break is one of the best teachers there is.</p>
     </div></>);

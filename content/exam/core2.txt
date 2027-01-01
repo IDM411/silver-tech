@@ -1,0 +1,453 @@
+# Situations for the test room, Core 2. The form is explained at the top of core1.txt.
+
+## 1202-1.1
+? A drive of 2 TB is to be shared between a Windows PC and a Mac, both writing to it. Some files are larger than 4 GB. Which file system do you choose?
+- NTFS | Windows writes to it, but a Mac can only read it without extra software.
+- APFS | It is the Mac's own, and Windows cannot open it.
+- FAT32 | Both can use it, but no single file may reach 4 GB.
++ exFAT | Both can read and write it, and large files are no trouble.
+? A school wants simple laptops. Everything the pupils do is in a browser, and the school wants to manage all of them online. Which system fits best?
++ ChromeOS | It is built around the browser and is managed from the web.
+- Windows Server | It serves other computers. It is no system for pupils' laptops.
+- iPadOS | It runs on Apple's tablets and not on laptops.
+- Linux without a desktop | It offers only a command line, and there is no browser window in it.
+
+## 1202-1.2
+? Forty equal PCs need Windows with the same settings by Monday. All are on a fast network. You do not want to carry a USB stick from one to the next. What do you use?
+- An in-place upgrade on each | It keeps old files and has to be done one by one.
+- A recovery partition on each | It brings back what the maker put there, and not your settings.
++ An image, started over the network | The PCs start with PXE and load the same prepared system.
+- A repair installation on each | It mends a Windows that is there already.
+? A PC has an old BIOS set-up and a drive in MBR style. It is to start with UEFI and Secure Boot. What has to change on the drive?
+- The drive letter | Windows gives it out. UEFI does not look at it.
++ The partition style, to GPT | To start Windows, UEFI needs a GPT drive. Windows has a tool that changes it, but make a backup first.
+- The file system, to exFAT | Windows cannot be installed on exFAT.
+- The size of the clusters | It has no part in starting.
+
+## 1202-1.3
+? A small firm wants to join its new laptops to a domain and encrypt them with BitLocker. They came with Windows 11 Home. What is the cheapest way that works?
+- Keep Home, and turn on a hidden setting | Home cannot join a domain.
+- Buy new laptops with Enterprise | It works, at many times the price.
++ Upgrade the edition to Pro | Pro has both, and the upgrade needs only a licence. The files stay.
+- Add a second user account | The edition stays the same.
+? A user wants to reach the office PC from home with Remote Desktop. The laptop at home has Windows Home, and the office PC has Windows Pro. Will it work?
++ Yes, as it is | Home can connect to others. Only the PC that is reached has to be Pro or higher.
+- No, both must be Pro | Only the one that is reached must be.
+- No, both must be Enterprise | Pro is enough on the far side.
+- Yes, but only with a new graphics card | Remote Desktop does not need one.
+
+## 1202-1.4
+? A PC is slow for some minutes after every start. You want to see which programs start with Windows, and turn some off. Where do you go?
+- Disk Management | It shows drives and partitions.
+- Device Manager | It shows hardware and drivers.
++ Task Manager | Its start-up page lists them, with their effect, and can turn them off.
+- Event Viewer | It tells what has happened. It turns nothing off.
+? A program crashed last night while nobody was there. You want to know when, and which file was at fault. Where do you look?
+- Performance Monitor | It measures from now on, unless it was set to record before.
++ Event Viewer | The application log keeps the time and the name of the failing module.
+- Disk Cleanup | It deletes files, and perhaps even the traces.
+- System Information | It lists what the computer is made of.
+
+## 1202-1.5
+? You have changed a group policy on the server. One PC should follow it at once, without a restart. What do you type there?
+- gpresult /r | It shows which policies are in force. It fetches nothing.
++ gpupdate /force | It fetches all policies again and applies them.
+- sfc /scannow | It repairs system files.
+- ipconfig /renew | It asks for a new address.
+? Windows behaves strangely, and you suspect damaged system files. Which two commands repair Windows itself?
++ sfc /scannow | It checks the system files and puts back the good ones.
+- chkdsk /f | It repairs the file system on the drive. Damaged contents of a file stay damaged.
++ DISM /Online /Cleanup-Image /RestoreHealth | It repairs the store from which sfc takes its good copies.
+- diskpart | It changes partitions, and a wrong line there deletes everything.
+
+## 1202-1.6
+? A laptop should stay awake when its lid is closed, because it drives a big screen in a meeting room. Where do you set this?
+- Display settings | They set size and place of the picture.
+- Device Manager | It can stop a driver. It does not know the lid.
++ Power Options | There you choose what closing the lid does.
+- Ease of Access | It helps with seeing, hearing and typing.
+? A user cannot find files that end in “.log”, because Windows shows all names without their endings. Where do you change this?
++ File Explorer Options | On its View page you turn off the hiding of known file endings.
+- Indexing Options | It decides what the search covers. Names look the same afterwards.
+- Programs and Features | It removes programs.
+- Region | It sets dates and number formats.
+
+## 1202-1.7
+? A user can print on the office network but cannot be seen by colleagues who want a shared folder. The same laptop was set up in a café yesterday. What is the likely cause?
+- The mask is wrong | Then printing would fail too.
++ The network is marked as public | In the public profile Windows hides the computer and closes its shares. Mark the office as private.
+- The printer is offline | It prints.
+- The laptop has no DNS server | It would fail to open websites, and that is not the complaint.
+? Staff in the field need to use the company's file server over hotel Wi-Fi, as if they were in the office. Which connection do you set up?
+- A metered connection | It saves data and opens no way into the office.
+- A proxy server | It passes on web pages, not a file server.
+- A mapped drive, with nothing else | The letter leads to a server that cannot be reached from a hotel.
++ A VPN | It builds an encrypted tunnel into the company's network. Then a mapped drive works.
+
+## 1202-1.8
+? A program on a Mac does not answer any more, and its window cannot be closed. The rest works. What do you do?
+- Hold the power button | It stops everything, with the work in the other programs.
++ Use Force Quit | It ends only the program that hangs.
+- Start Disk Utility | It repairs drives.
+- Open Mission Control | It shows all windows, the frozen one among them.
+? A customer has lost a folder on a Mac since Tuesday. An external drive has always been connected, and a round clock with an arrow shows in the menu bar. What do you use?
+- FileVault | It encrypts the drive.
+- Spotlight | It finds files that are still there.
++ Time Machine | It goes back to Monday and brings the folder from the external drive.
+- Keychain | It keeps passwords.
+
+## 1202-1.9
+? On a Linux computer a script will not run: “Permission denied”. You own the file, and you can read it. What do you type?
+- sudo rm backup.sh | That deletes the script.
+- chown root backup.sh | It gives the file to another owner, and it still cannot run.
++ chmod u+x backup.sh | It gives the owner the right to run the file.
+- grep x backup.sh | It looks for the letter x in the file.
+? A Linux server says that its disc is full. You want to see first how full each file system is. Which command shows it?
+- du | It adds up folders. That is the next step, when you know which disc it is.
++ df | It lists the mounted file systems with their free space.
+- ps | It lists running programs.
+- fsck | It checks a file system for faults, and not while it is in use.
+
+## 1202-1.10
+? A customer's PC has 16 GB of memory and a 32-bit Windows 10. A video program says that it needs a 64-bit system. The processor can do 64-bit. What is needed?
+- More memory | A 32-bit Windows could not even use what is there.
+- A newer graphics driver | The program refuses the system, not the driver.
+- The 32-bit version in compatibility mode | Nothing says that there is one, and that mode changes no bits.
++ A fresh installation of 64-bit Windows | There is no upgrade from 32 to 64 bits. Save the data first.
+? A company wants to put a new program on 300 computers. What should happen before all of them get it?
+- Everybody installs it at the same time | One fault then stops everybody.
++ A few computers try it first | You see what it does to the network, the other programs and the work, while it is still small.
+- The old program is removed everywhere | Then there is no way back if the new one fails.
+- The installer is put into a shared folder | Everybody could fetch it there, and nobody knows yet whether it works.
+
+## 1202-1.11
+? A new employee can sign in to the company's online office, but cannot open the spreadsheet program there. A colleague can. What do you check first?
+- The pop-up blocker | It may hide a window. The program would still be offered.
++ The licence given to the account | In such services each program has to be assigned to the user.
+- The speed of the employee's line | A slow network would make it slow. It would not close one program.
+- The password | The sign-in works.
+? People have to change their password in the office and again in the cloud, and the two drift apart. How do you solve it?
+- With one password for the whole company | Then nobody can be held to account, and one leak opens everything.
+- With longer passwords | There would still be two of them.
++ With identity synchronization | The accounts of the office are copied to the cloud, so one change counts for both.
+- With a shared mailbox | It is for mail that several people read.
+
+## 1202-2.1
+? People keep slipping through the door of a server room behind somebody with a badge. What stops this best?
+- A camera above the door | It shows afterwards who it was.
+- A better badge reader | The one in front has a good badge. The one behind needs none.
++ An access control vestibule | Two doors with room for one person: the second opens only when the first is shut.
+- Brighter lights | They help people to see, and nothing more.
+? A temporary worker has to update one server on Friday evening. At other times the worker should have no special rights. What fits best?
+- Administrator rights for the whole contract | Most of the time they are only a danger.
+- The password of the head of IT | Shared passwords hide who did what.
+- A guest account on the server | It cannot update anything.
++ Just-in-time access | The rights are given for the task and end by themselves.
+
+## 1202-2.2
+? On a shared folder, a group has Full Control as the share permission and Read as the NTFS permission. What can its members do over the network?
+- Everything | The NTFS permission holds them back.
++ Only read | Over the network both count, and the stricter one wins.
+- Nothing | Both let them read.
+- Change files but not delete them | That would need Modify in NTFS.
+? Staff carry customer data on USB sticks, and sticks get lost. All computers run Windows Pro. What do you set up?
+- EFS on the server | The data on the stick is not touched by it.
++ BitLocker To Go | It encrypts the whole stick. Whoever finds it sees nothing without the password.
+- Hidden file names on the stick | One click shows them again.
+- A firewall rule for USB | A firewall watches the network.
+
+## 1202-2.3
+? In a café's network everybody has the same Wi-Fi password. A firm of 200 people wants each person to sign in to the Wi-Fi with their own account. What does it need?
+- WPA2 with a longer password for all | It is still one password for all.
+- TKIP in place of AES | It is older and weaker, and the password stays shared.
++ WPA3-Enterprise with a RADIUS server | The access point asks the server about each person's account.
+- A hidden network name | The name can still be found with simple tools.
+? An old scanner knows only WPA with TKIP. Everything else can use WPA3. What is the best long-term answer?
+- Set the whole network to TKIP | One scanner would make everybody weaker.
+- Turn off encryption for the scanner | Then anybody nearby can read its scans.
+- Use WEP as a middle way | It can be broken in minutes.
++ Replace it, and keep it apart until then | The network stays strong, and the old scanner can do little harm on a network of its own.
+
+## 1202-2.4
+? A PC behaves oddly, but the virus scanner finds no bad file. Another tool shows that a PowerShell process in memory is talking to a strange server. What is this most likely?
+- Adware | It shows advertisements, and it leaves files.
++ Fileless malware | It lives in memory and uses the system's own tools, so there is no file to find.
+- A boot sector virus | It sits at the start of the drive.
+- A keylogger dongle | It is a small thing in a USB socket, and it does not run in PowerShell.
+? A company's ten technicians cannot watch warnings at night. They want somebody outside to watch, judge and act for them. What do they buy?
+- EDR | It is a tool on the computers. Somebody still has to watch it.
+- An email gateway | It filters mail only.
++ MDR | It is a service: people watch the warnings day and night and act on them.
+- A bigger firewall | It gives more warnings and nobody to read them.
+
+## 1202-2.5
+? The head of accounts gets a mail from “the director”: pay this new supplier today, and tell nobody. The director's real mailbox was broken into last night. What is this?
+- A dictionary attack | That tries many passwords. Here the mailbox is already open.
+- Shoulder surfing | That is looking on while somebody types.
++ Business email compromise | A real company mailbox is used to order a payment. A call to the director would stop it.
+- An evil twin | That is a false Wi-Fi network.
+? A website's search box returns the whole customer list when somebody types a strange line with quotation marks in it. What kind of attack is this?
+- Cross-site scripting | It puts a script into a page, so that it runs in other visitors' browsers.
++ SQL injection | The typed line becomes part of the question to the database.
+- Denial of service | It stops a site from answering. This one answers too much.
+- Spear phishing | It is a letter to one chosen person.
+
+## 1202-2.6
+? You have confirmed that a Windows Home PC has malware. What is the very next thing you do?
+- Update the anti-malware software | It comes later, when the PC can do no more harm.
+- Turn System Restore on | It comes at the end, when the PC is clean.
++ Take it off the network | Quarantine comes second. It stops the malware from reaching others.
+- Explain to the user what happened | It is the last step, and an important one.
+? The PC is clean again. Updates are in, and a scan is planned for every night. Two steps are left. Which?
+- Turn System Restore off | That was done early, so that the malware could not hide in old restore points.
++ Turn System Restore on, and make a restore point | Now there is a clean state to go back to.
+- Put the PC into quarantine | That was the second step.
++ Teach the user what to watch for | Without it the same thing happens again.
+
+## 1202-2.7
+? In a reception hall, staff often leave their PC for a minute, and visitors stand close by. Which setting helps most?
+- A password that changes every week | The PC is open when they leave. No password is asked for.
+- A BIOS password | It is asked for at the start and not when somebody walks away.
++ A short time until the screen locks | It also covers the times when they forget to lock it.
+- A screen saver without a password | One touch of the mouse, and everything is open again.
+? Somebody tries thousands of passwords on an office PC, one after the other. Which setting stops this?
++ A lockout after failed tries | After a few wrong ones the account is closed for a while.
+- AutoRun turned off | It stops programs from starting off a stick.
+- An account expiry date | It ends accounts of people who have left.
+- Disc encryption | It protects a stolen PC. The sign-in page stays open to guesses.
+
+## 1202-2.8
+? Staff use their own phones for company mail. When somebody leaves, the company's data has to go, and the family photos must stay. What do you need?
+- A full remote wipe | The photos would be gone too.
+- A promise in writing | It deletes nothing.
+- A screen lock with six digits | It is good, but the data stays on the phone.
++ A separate work profile | It is managed by the company, and only that part is wiped.
+? A company tablet is often left in trains. Somebody who finds it could try one PIN after another. Which setting do you turn on?
+- Showing its place on a map | It helps to find the tablet. Whoever has it can go on guessing.
++ Wiping after ten wrong tries | The tablet clears itself before anybody can guess for long.
+- Automatic updates | They close holes, but guessing a PIN needs none.
+- A content filter | It limits which pages can be opened.
+
+## 1202-2.9
+? A hospital wants to sell old PCs with normal hard drives. Patients' data must not come back, and the drives should still work. What do you do?
+- A quick format of each drive | It clears the list of files. The data stays, and free tools find it.
+- Shredding | The data is gone, and so is the drive.
++ Wiping the whole drive | Every part is written over, and the drive can be used again.
+- Degaussing | The strong magnet ruins a hard drive for good.
+? A firm pays a company to destroy 50 drives. A year later an auditor asks for proof. What should the firm have asked for?
+- A receipt for the transport | It shows that the drives were fetched.
++ A certificate of destruction | It names the drives, the day and the way in which they were destroyed.
+- An inventory list of the drives | It shows which drives there were, and not what became of them.
+- The invoice | It shows that somebody was paid.
+
+## 1202-2.10
+? You set up a new router in a small practice. Which two things do you do before anything else?
++ Change its administrator password | The one from the factory can be looked up on the internet.
+- Turn on UPnP | It lets programs open doors in the firewall by themselves.
++ Update its firmware | It closes holes that are already known.
+- Open port 3389 to the inside | Remote Desktop open to the whole internet is tried by attackers all day long.
+? A café wants to offer Wi-Fi to its guests. The till and the office PC use the same router. What is the safest simple answer?
+- Give guests the office password | Then they are in the same network as the till.
+- Hide the network's name | Guests cannot find it, and attackers can.
+- Put the till into a screened subnet | That zone is for servers which the internet may reach. A till is none.
++ Turn on a separate guest network | Guests reach the internet and nothing inside.
+
+## 1202-2.11
+? You need a program from the internet. Its maker publishes a long row of digits, the hash, beside the download. What is it for?
+- It opens the program after paying | That would be a licence key.
+- It makes the download faster | It changes nothing about that.
++ It shows that the file was not changed | You work out the hash of your file. If the two are the same, you have what the maker put there.
+- It removes viruses from the file | It can only show a difference.
+? A user's browser shows an old version of a page, and colleagues see the new one. What do you do first?
+- Install another browser | It hides the trouble and solves nothing.
++ Clear the browser's cache | It holds a stored copy of the page.
+- Turn off the pop-up blocker | It stops extra windows and not new versions.
+- Delete the saved passwords | The user would lose them for nothing.
+
+## 1202-3.1
+? After last night's update of a graphics driver, a PC shows a blue screen at every start. Safe mode works. What do you do there?
+- Install Windows again | It works, and it costs a day. There is a smaller step.
++ Roll the driver back | The trouble began with it. Safe mode uses a plain driver, so you can get there.
+- Replace the memory | It was fine yesterday, and nothing points to it.
+- Delete the user's profile | It has nothing to do with a driver.
+? A user's sign-in takes ten minutes. The profile is kept on the server, and the desktop holds 40 GB of videos. What is the cause?
+- A processor that is too slow | It is slow only at signing in.
+- A wrong password | It would be refused at once.
+- A full event log | Old entries are written over. They do not slow a sign-in.
++ The size of the profile | All of it is copied from the server each time. Move the videos somewhere else.
+? A PC in a domain refuses all sign-ins, and its clock is 20 minutes slow. Yesterday all was well. What do you do first?
+- Reset everybody's password | The passwords are right.
++ Set the clock right | A domain's sign-in, Kerberos, allows a difference of only about five minutes. Then look for why it drifts.
+- Take the PC out of the domain | It is a big step, and the clock would still be wrong.
+- Reinstall the network card driver | The server answers. It refuses.
+
+## 1202-3.2
+? One app on a phone closes as soon as it is opened. The other apps work. What do you try first?
+- A factory reset | It deletes everything, for the sake of one app.
++ Close it fully, and look for an update | It is quick, loses nothing and often helps. Clearing its cache or installing it again comes next.
+- A new battery | Then the whole phone would show it.
+- Put in another SIM card, and restart | The app closes before it needs a network.
+? A phone cannot install the yearly system update. It says so after the download. The phone is charged and on Wi-Fi. What do you check?
++ The free storage | The update needs room to unpack, often several gigabytes.
+- The screen lock | It may ask for the PIN during the update. It does not make the update fail.
+- The installed apps | They can wait. Only the room that they take up counts.
+- The Bluetooth connection | The update comes over Wi-Fi.
+? A picture on a phone no longer turns when the phone is held sideways. This is so in every app. What do you look at first?
+- The phone's battery health | The phone works otherwise.
+- The touch calibration | Touches land where they should. It does not know how the phone is held.
+- The text size | It changes letters and not the direction of the screen.
++ The rotation lock | One touch in the quick settings turns it on by mistake. If it is off, restart, and then think of the sensor.
+
+## 1202-3.3
+? A phone gets hot in the pocket, and the data allowance is used up after five days. It began after a free torch app was installed from a link. What is most likely?
+- The phone has a weak mobile signal | It can make a phone warm, but it does not use up data.
+- An old battery | It empties fast, and it sends no data.
++ The app sends data in secret | It came from outside the store. Remove it, scan the phone, and look at what each app has used.
+- A system update | It comes once, and not for five days.
+? A bank's app refuses to start on a customer's phone: “This device is not secure”. The customer once gave themselves root access. What do you advise?
+- Turn off the screen lock | It makes the phone less safe still.
+- Install the bank's app from another site | A false banking app is the worst one to have.
+- Use developer mode | It opens more doors and closes none.
++ Put back the maker's original system | Root access breaks the protection that the bank relies on. Save the data first.
+? A phone shows: “7 viruses found! Call this number now.” It appears only on one website. What is it?
+- A warning from the phone's maker | Makers do not ask for a call from inside a web page.
++ A false warning made to scare | Close the page, call nobody, and clear the browser's data.
+- A message from the mobile provider | It would come as a text or a letter.
+- A notice from another app | It would show outside the browser too.
+
+## 1202-3.4
+? A browser warns that a shop's certificate is not valid. The same happens with every secure site, and only on this PC. What do you check first?
+- The shop's server | It is the same with all sites, so the shop is not the reason.
++ The PC's date and time | A certificate is valid between two dates. With a wrong clock all of them look expired.
+- The pop-up blocker | It stops extra windows and has no part in certificates.
+- The speed of the connection | A slow line gives slow pages, and not a warning about certificates.
+? Whatever a user types into the search field, another search page opens. A toolbar appeared last week along with a free program. What do you do?
+- Reset the network adapter | The network works. The browser is what was changed.
+- Clear the history of the browser, then restart the PC | The traces go, and the extension is still there.
++ Remove the program and the extension, then scan | The browser has been hijacked. Put back its start page and search at the end.
+- Turn on the pop-up blocker | It stops extra windows. The search still goes to the wrong page.
+? All documents on a PC suddenly end in “.locked”, and a note asks for money. The PC is on the office network. Which two steps come first?
+- Pay at once | Nobody promises that the files come back, and it pays for the next attack.
++ Take the PC off the network | Ransomware also locks the files on shared drives.
+- Rename the files back | The name is not the trouble. What is in them is encrypted.
++ Report it as an incident | Others may be hit too, and the plan for this case should begin now. The files come back from a backup, when all is clean.
+
+## 1202-4.1
+? You have solved a strange printer fault that took three hours. What helps the next colleague most?
+- A note in your own notebook | Nobody else will find it.
+- The ticket closed with “fixed” | It says nothing about how.
++ An article in the knowledge base | It names the signs, the cause and the steps, and it can be searched.
+- A mail to the whole company | It is forgotten tomorrow.
+? An employee leaves today. Which document makes sure that the accounts are closed and the laptop comes back?
+- The service-level agreement | It says how fast help has to come.
+- The warranty | It is about the laptop's repair.
+- An incident report | It tells what went wrong. Nothing did.
++ The off-boarding checklist | It lists every step for somebody who leaves, so that nothing is forgotten.
+
+## 1202-4.2
+? You plan to change the main switch on Saturday. What has to be ready in case it does not work?
+- The warranty papers of the switch | They help with a repair later, and not on that evening.
++ A rollback plan | It says how to get back to the old state, and when to decide it.
+- A second change for the same evening | Then nobody knows which one did the harm.
+- A peer review of the change | It comes before Saturday and finds mistakes. It does not bring back the old state.
+? A server is being attacked through a hole that became known today. The change board meets next Tuesday. What is right?
+- Wait for the board | The attack will not wait.
+- Put in the update, and tell nobody | Nobody will know why something else stops working.
++ Use the way for emergency changes | A few people approve it now, and the papers and the review follow.
+- Treat it as a standard change | Those are small, known and approved beforehand. This is none of them.
+
+## 1202-4.3
+? Every Sunday there is a full backup, and every night an incremental one. The disc fails on Thursday morning. What do you need to bring everything back?
+- Only the newest one, from Wednesday | It holds only what changed on Wednesday.
+- Sunday's and Wednesday's | That would be enough with differential backups.
++ Sunday's, and every night's since then | Each incremental one holds only what is new since the one before it.
+- Only Sunday's | Three days of work would be missing.
+? A firm keeps its files on a server, with one copy on a disc beside it. What is missing for the 3-2-1 rule?
+- A faster disc | Speed is not part of it.
++ Another copy, in another place | The rule: three copies, on two kinds of storage, one of them elsewhere. A fire would now take everything.
+- A second copy on the same disc | It dies together with the first.
+- A longer password | It is a good idea, and no backup.
+
+## 1202-4.4
+? You are about to add memory to a desktop on a carpet in dry winter air. Which two things do you do?
++ Pull out the mains plug | Never work inside with the power connected.
+- Leave it plugged in, for the earth wire | That is old advice. Some parts stay live as long as it is plugged in.
++ Wear a wrist strap on bare metal of the case | You and the computer are then at the same level, and no spark jumps.
+- Unpack the memory beforehand | It belongs in its antistatic bag until the last moment.
+? A power supply smells burnt. A colleague wants to open it and replace a part. What do you say?
+- Pull the plug first, and then open it | The plug is not enough. The parts inside keep a dangerous charge.
+- Open it with a wrist strap on | The strap ties you to it. That is the wrong thing with high voltage.
+- Replace only its fuse | For that it has to be opened, and a burnt smell means more than a fuse.
++ Leave it shut, and replace the whole unit | The capacitors inside can hold a deadly charge long after it is unplugged.
+
+## 1202-4.5
+? A toner cartridge has burst in the copy room. What tells you how to clean up, and what is dangerous about it?
+- The printer's warranty | It tells who pays for a repair.
+- The ticket | It tells who reported it.
++ The safety data sheet | The maker writes there how to handle, clean up and dispose of the material.
+- The acceptable use policy | It tells what staff may do with computers.
+? In an office the lights go dim for a second several times a day, and the PCs restart. What do you put between them and the mains?
+- A power strip | It only gives more sockets.
+- A surge suppressor | It catches too much voltage. Here there is too little.
++ A UPS | Its battery fills the gaps. That helps in a brownout and for a while in a blackout.
+- A modular power supply in each PC | It only has cables that come off. It cannot fill a gap in the mains.
+
+## 1202-4.6
+? While repairing a work PC you find pictures that are clearly against the law. What do you do?
+- Delete them | That destroys evidence, and you may make yourself guilty.
+- Copy them to your own stick as proof | You must not own them yourself, not even as proof.
+- Ask the user to explain | It warns them, and they may destroy evidence.
++ Stop, touch nothing more, and report it | Follow the company's way for incidents. From now on, note who has had the PC and when.
+? A firm wants to use a photo program on 20 PCs. An employee has bought it privately, with a licence “for personal use”. What is right?
+- Install it, since it has been paid for | It was paid for one person's private use.
++ Buy a licence for the firm | The firm needs corporate licences for as many as use it.
+- Install it on one PC after the other | The number is not the only limit. Work use is not allowed at all.
+- Hide the program's start window | It makes it worse.
+
+## 1202-4.7
+? An angry customer says: “This is the third time! You people are useless.” What do you answer?
+- “That was a colleague and not me.” | It blames others and helps nobody.
+- “Please calm down first.” | It seldom calms anybody.
+- “It is probably something you did.” | It is a guess, and it accuses them.
++ “I am sorry. Tell me what happens now.” | It takes the trouble seriously, and it gives you something to work with.
+? You are on the way to a customer and will be 20 minutes late. What do you do?
+- Tell your own office | That is useful, but the customer still knows nothing.
++ Call now, and say when you will arrive | They can plan, and they see that their time matters.
+- Say sorry and explain when you arrive | They will have waited without knowing why.
+- Write it in the ticket | The customer does not read it.
+
+## 1202-4.8
+? You find a file called “cleanup.ps1”. Where does it run, and what do you do before you start it?
+- On a Mac, and you start it as administrator | The ending belongs to PowerShell, and full rights come last.
++ In PowerShell, and you read it first | A script does exactly what it says, with your rights. Try it on a test computer.
+- In a browser, and you turn off pop-ups | That would be JavaScript, with the ending .js.
+- In Word, and you allow macros | It is no document.
+? Every morning, twenty PCs should connect the same three network drives. What is the best use of your time?
+- Do it by hand each morning | Sixty small jobs every day.
+- Write clear instructions for all the users | Somebody will get it wrong each day.
++ Write a short script that runs at sign-in | It is done once, and it does the same everywhere. Test it on one PC.
+- Make the files available offline | Each PC keeps copies, and the drives are still not connected.
+
+## 1202-4.9
+? You have to change settings on a Linux server in another city. It has no desktop, and the line must be encrypted. What do you use?
+- RDP | It shows a Windows desktop.
+- Telnet | It gives a command line, and sends the password readable.
+- VNC | It shows a screen, and there is no desktop to show.
++ SSH | It gives an encrypted command line.
+? A service firm looks after 400 PCs of its customers. It wants to see faults early, send updates and help from afar, all from one place. What does it need?
++ RMM software | It watches, updates and opens a connection to many computers from one console.
+- A videoconference | It shows people and not the health of a PC.
+- A file transfer program | It moves files, one connection at a time.
+- RDP opened to the internet for each PC | It invites attackers 400 times, and it warns of nothing.
+
+## 1202-4.10
+? A colleague pastes a list of patients into a public AI chat to have it sorted. What is the main danger?
+- The list may be sorted wrongly | That can happen, but it can be checked.
+- The chat may be slow | It is a small trouble.
++ The data leaves the company | A public service may keep it or learn from it. Private data belongs only in tools that the company has approved.
+- The list may be out of date | That is a fault of the list and not of the chat.
+? An AI assistant names a registry key that should mend your fault. You cannot find it in Microsoft's pages. What do you do?
+- Create the key at once | An invented key can do harm.
+- Ask the assistant whether it is sure | It may simply say yes.
+- Try it on a server that is in use | If it does harm, it harms everybody.
++ Do not use it until a source confirms it | Such tools can make up things that sound right. That is called a hallucination.

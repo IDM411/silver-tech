@@ -30,6 +30,7 @@ Set `CHROMIUM` to a browser's path to use one you already have. Set `SHOTS` to a
 - In the other shorter books every chapter has a story, three clues, a job at the workbench, a question and a proof. The jobs are done by trying: fit parts, open and shut ports, put steps in order or type commands from a note, and see what happens.
 - A handbook with every point of the A+ topics in plain words, to look things up in.
 - Four difficulty levels in the two long cases.
+- A test room with 136 situations of our own, short rehearsals against the clock, labs with strange faults, and a page that says how ready you are for each test.
 - Practice that brings back commands with less help each time, and workbench jobs in a new order.
 - Thirteen lessons with checks, and a competence record kept apart from story progress.
 - Automatic saving in the browser for each case, and a save code to move a case to another device.

@@ -40,6 +40,8 @@ The network is tested in the same way, with eight faults: each is found, proved 
 
 The nine faults of the calls are tested in the same way. The other systems are tested by trying every setting: every line to the shore in both places, every lock with every password, every setting of the router, and the plans for the access points that should work or fail. Exactly the ones that would hold in real life may pass. Signal strength comes from a usual formula with distance, walls and floors. The numbers are believable, and they are not measured in a real building.
 
+`tests/exam.test.ts` checks the situations of the test room: enough for each objective, a reason for every answer, no definitions, and nothing to gain from the length of the answers. It also checks when a topic counts as known, and that a rehearsal has the shares of the real test. `e2e/exam.spec.ts` plays six situations on a wide and a narrow screen, a whole rehearsal, one that runs out of time, and opens a lab. Nobody has checked the answers from outside.
+
 `tests/standards.test.ts` holds what every long case has to keep. See [standards](standards.md).
 
 ## Guessing in the shorter books

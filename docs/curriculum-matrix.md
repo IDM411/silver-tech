@@ -16,6 +16,8 @@ A dialogue, a tooltip or a multiple-choice answer never raises an objective abov
 
 The last chapter of Case 007 gives a fault that the player has not seen, on another computer and without hints. That tests a part of 1201-5.1 without help. It is one of six faults, so the objective is not counted as assessed. The last chapter of Case 005 does the same for a part of 1201-2.6, with one of seven faults, and the last chapter of Case 004 for a part of 1201-5.5, with one of eight.
 
+The test room asks 136 situations, at least two for each objective, without help. They show what a player knows, and not that an objective is assessed: two situations cannot stand for all its points.
+
 ## Core 1 (220-1201)
 
 | No. | Objective | What must be learnt | Reference book | Learn first | Cases | Exercise today | Points used in a simulation, at most | Recalled without help | State | Technical review | Planned mechanic (not built) |

@@ -5,6 +5,7 @@ import { Handbook } from './Casebook';
 import { useGame } from './ctx';
 import { sfx } from './sound';
 import { Pairs, Path, Practice } from './Practice';
+import { TestRoom } from './TestRoom';
 import { glossary, Words } from './Words';
 
 function Question({ q, lesson, title }: { q: Check; lesson: string; title: string }) {
@@ -24,11 +25,12 @@ function Figure({ l }: { l: Lesson }) {
       : l.figure.rows.map((r) => <div key={r.name} className="steps"><b>{r.name}</b><ol>{r.steps!.map((x, i) => <li key={i}>{x}</li>)}</ol></div>)}
   </figure>;
 }
+const opens = (f: string | null) => f === 'practice' || f === 'path' || f === 'handbook' || f === 'exam';
 export function Library() {
   const { met, focus, profile } = useGame();
   const [id, setId] = useState(focus && lessons.some((l) => l.id === focus) ? focus : lessons.find((l) => unlocked(l, met))?.id ?? '');
-  const [view, setView] = useState<'read' | 'practice' | 'path' | 'words' | 'handbook' | 'record' | 'matrix'>(focus === 'practice' || focus === 'path' || focus === 'handbook' ? focus : 'read');
-  useEffect(() => { if (focus === 'practice' || focus === 'path' || focus === 'handbook') setView(focus); }, [focus]);
+  const [view, setView] = useState<'read' | 'practice' | 'path' | 'words' | 'handbook' | 'record' | 'matrix' | 'exam'>(opens(focus) ? focus : 'read');
+  useEffect(() => { if (opens(focus)) setView(focus); }, [focus]);
   const l = lessons.find((x) => x.id === id);
   const now = Date.now();
   const rows = matrix();
@@ -37,7 +39,7 @@ export function Library() {
   return (
     <div className="library">
       <h1>Library</h1>
-      <div className="row" role="group" aria-label="Library sections"><button aria-pressed={view === 'practice'} onClick={() => setView('practice')}>Practice</button><button aria-pressed={view === 'path'} onClick={() => setView('path')}>Your path</button><button aria-pressed={view === 'read'} onClick={() => setView('read')}>Books</button><button aria-pressed={view === 'handbook'} onClick={() => setView('handbook')}>Handbook</button><button aria-pressed={view === 'words'} onClick={() => setView('words')}>Plain words</button><button aria-pressed={view === 'record'} onClick={() => setView('record')}>Your competence</button><button aria-pressed={view === 'matrix'} onClick={() => setView('matrix')}>A+ objectives</button></div>
+      <div className="row" role="group" aria-label="Library sections"><button aria-pressed={view === 'practice'} onClick={() => setView('practice')}>Practice</button><button aria-pressed={view === 'exam'} onClick={() => setView('exam')}>Test room</button><button aria-pressed={view === 'path'} onClick={() => setView('path')}>Your path</button><button aria-pressed={view === 'read'} onClick={() => setView('read')}>Books</button><button aria-pressed={view === 'handbook'} onClick={() => setView('handbook')}>Handbook</button><button aria-pressed={view === 'words'} onClick={() => setView('words')}>Plain words</button><button aria-pressed={view === 'record'} onClick={() => setView('record')}>Your competence</button><button aria-pressed={view === 'matrix'} onClick={() => setView('matrix')}>A+ objectives</button></div>
       {view === 'read' && <div className="split lib">
         <nav aria-label="Books" className="spines">{lessons.map((x, i) => { const u = unlocked(x, met); return <button key={x.id} className={`spine b${i % 4}`} disabled={!u} aria-pressed={id === x.id} onClick={() => setId(x.id)}><b>{x.title}</b>{!u && <small>You have not needed this yet</small>}{reviewState(profile, x.id, now) === 'due' && <small>Review is due</small>}</button>; })}</nav>
         {l && unlocked(l, met) ? <article className="paper lesson" key={l.id}><h2>{l.title}</h2>
@@ -53,6 +55,7 @@ export function Library() {
         <label className="topicpick">Topic<select value={topic} onChange={(e) => setTopic(e.target.value)}>{rows.map((r) => <option key={r.objective.id} value={r.objective.id}>{`${r.objective.exam} ${r.objective.number} ${r.objective.title}`}</option>)}</select></label>
         <p className="fine">You meet this in Case {chapterOf(topic)!.book.number}, {chapterOf(topic)!.book.title}: “{chapterOf(topic)!.scene.title}”.</p><Handbook key={topic} topic={topic} /></div>}
       {view === 'practice' && <Practice />}
+      {view === 'exam' && <TestRoom />}
       {view === 'path' && <Path />}
       {view === 'words' && <><Pairs /><br /><div className="paper"><h2>Plain words</h2><p>Short meanings for the words you will meet. Anywhere in the game, click a word with a dotted line to see its meaning on the spot.</p><dl className="how">{[...glossary].sort((a, b) => a.word.localeCompare(b.word)).map((g) => <div key={g.word}><dt>{g.word}</dt><dd>{g.plain}</dd></div>)}</dl></div></>}
       {view === 'record' && <div className="paper"><h2>What you have shown you can do</h2><p>Each mark is earned by doing the thing it names. This record is kept in this browser, apart from any one case.</p>

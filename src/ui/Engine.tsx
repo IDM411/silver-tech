@@ -82,7 +82,7 @@ const Notebook = ({ c, m, at, close }: { c: Play; m: More; at: number; close: ()
   {m.did.length > 0 && at !== c.DEED && !!c.faultOf(at, m) && <><h3>What you have seen in this chapter</h3><ul>{c.notes(at, m).map((x) => <li key={x.i}><b>{x.did}</b> {x.saw}</li>)}</ul></>}</aside>;
 
 /** A long case around a machine that reacts. */
-export function Engine({ play, book, r: first, set, onJob, onSlip, onClose, leave, levels, setLevels }: { play: Play; book: Book; r: Reading; set: (r: Reading) => void; onJob: (objective: string, alone: boolean, elsewhere?: boolean) => void; onSlip: (s: Slip) => void; onClose: (clean: boolean) => void; leave: () => void; levels: Levels; setLevels: (l: Levels) => void }) {
+export function Engine({ lab, play, book, r: first, set, onJob, onSlip, onClose, leave, levels, setLevels }: { /** Only the strange machine of the last chapter, without the story. */ lab?: boolean; play: Play; book: Book; r: Reading; set: (r: Reading) => void; onJob: (objective: string, alone: boolean, elsewhere?: boolean) => void; onSlip: (s: Slip) => void; onClose: (clean: boolean) => void; leave: () => void; levels: Levels; setLevels: (l: Levels) => void }) {
   const { chapters, findings, people, faultOf, finish, begin, step, wanted, DEED, LATER } = play, [start] = useState(() => play.openReading(first)), [{ r, m }, setNow] = useState<{ r: Reading; m: More }>(start), [rebuilt, setRebuilt] = useState(start.rebuilt);
   const [side, setSide] = useState<'' | 'notes' | 'book'>(''), [hinted, setHinted] = useState(false), page = useRef<HTMLElement>(null), moved = useRef(false);
   const { at, stage } = r, c = chapters[at], s = book.scenes[at], topic = topicOf(s.id), last = at === LATER, f = faultOf(at, m), bench = at !== DEED;
@@ -98,11 +98,11 @@ export function Engine({ play, book, r: first, set, onJob, onSlip, onClose, leav
   const need = bench ? wanted(at, m) : '', unread = findings.filter((e) => e.from === DEED && e.id !== 'words' && !m.ev.includes(e.id)).length, unheard = people.filter((p) => !m.said.some((k) => k.startsWith(`${p.id}:`)));
   const [asked, setAsked] = useState(0), asks = c.asks ?? [], hints = (c.hints ?? []).slice(0, m.hints);
   const shell = (body: ReactNode) => <div className="reading engine">
-    <header className="bar"><button className="home" onClick={leave}>Back to the shelf</button><span className="booktitle gilt">{`${book.number}. ${book.title}`}</span>
+    <header className="bar"><button className="home" onClick={leave}>{lab ? 'Back to the test room' : 'Back to the shelf'}</button><span className="booktitle gilt">{`${book.number}. ${book.title}`}</span>
       <div className="barend"><button aria-expanded={side === 'notes'} onClick={() => setSide(side === 'notes' ? '' : 'notes')}>Case notes</button>{topic && <button aria-expanded={side === 'book'} onClick={() => setSide(side === 'book' ? '' : 'book')}>Handbook</button>}<SoundControls levels={levels} setLevels={setLevels} /></div></header>
     {side === 'notes' && <Notebook c={play} m={m} at={at} close={() => setSide('')} />}
     {side === 'book' && topic && <aside className="lookup paper" aria-label="Handbook"><div className="row"><h2>Look it up</h2><button onClick={() => setSide('')}>Close the handbook</button></div><p className="fine">You do not have to learn this. Open a heading when you meet a word that you do not know.</p><Handbook topic={s.id} /></aside>}
-    <main ref={page} className={`sheet7 ${stage === 1 ? 'wide' : ''}`}><div className="page"><p className="qlabel">{last ? 'The last chapter' : `Chapter ${at + 1} of ${chapters.length}`}</p>{body}</div></main></div>;
+    <main ref={page} className={`sheet7 ${stage === 1 ? 'wide' : ''}`}><div className="page"><p className="qlabel">{lab ? 'A lab. Nobody helps you' : last ? 'The last chapter' : `Chapter ${at + 1} of ${chapters.length}`}</p>{body}</div></main></div>;
 
   if (stage === 0) return shell(<>
     {rebuilt && <div className="qnote" role="note"><p><b>This case has been rebuilt.</b> {r.closed ? `You closed the old one, and that still counts. ${play.rebuilt}` : 'You are still in the same chapter. But every chapter is different now, and the story begins earlier.'}</p>{at > 0 && <button onClick={() => chapter(0)}>Begin at chapter one</button>}</div>}
@@ -122,11 +122,11 @@ export function Engine({ play, book, r: first, set, onJob, onSlip, onClose, leav
   if (stage === 2 && at === DEED) return shell(<DeedReport c={play} m={m} sent={() => save(r, { ...m, sent: m.sent + 1 })} done={done} back={() => to(1)} />);
   if (stage === 2 && asks[asked]) return shell(<Ask key={asked} {...asks[asked]} k={`${m.seed}${s.id}${asked}`} wrong={(o) => { onSlip({ topic: s.id, said: o.text, why: o.note }); save(r, { ...m, asked: m.asked + 1 }); }} right={() => (asked + 1 < asks.length ? setAsked(asked + 1) : done())} />);
   const mark = m.marks[at];
-  return shell(<section aria-label="Found"><h1 tabIndex={-1} data-focus>{last ? 'The case is closed' : 'What you found'}</h1>{f && <p className="tale">{play.faults[f.truth].was}</p>}<p className="tale">{play.foundIn?.(at, m) ?? c.found}</p>
+  return shell(<section aria-label="Found"><h1 tabIndex={-1} data-focus>{lab ? 'The lab is done' : last ? 'The case is closed' : 'What you found'}</h1>{f && <p className="tale">{play.faults[f.truth].was}</p>}<p className="tale">{play.foundIn?.(at, m) ?? c.found}</p>
     {f && m.did.length > 0 && <details className="ruled"><summary>What it was not, and how you could tell</summary><dl className="how">{play.ruledOut(at, m).map((x) => <div key={x.name}><dt>{x.name}</dt><dd>{x.how}</dd></div>)}</dl></details>}
     {play.careful?.(m) && <p className="qnote">{play.careful(m)}</p>}
     <div className="qnote"><b>What a professional knows.</b> {c.pro}</div>
     {last && <p>{mark?.alone ? 'Nobody helped you with this one, and your first report was right.' : `You solved it, but the first report came back. ${play.again.offer}`}</p>}
-    {last && c.last?.map((x) => <p className="tale" key={x}>{x}</p>)}{last && <NewTrophy id={book.id} />}
-    <div className="row">{last ? <><button className="primary" onClick={leave}>Put the book back on the shelf</button><button onClick={() => { sfx('page'); save({ ...r, stage: 1 }, step(at, m, { act: 'again' }).m); }}>{play.again.button}</button></> : <button className="primary" onClick={() => chapter(at + 1, m)}>Next chapter</button>}</div></section>);
+    {last && !lab && c.last?.map((x) => <p className="tale" key={x}>{x}</p>)}{last && !lab && <NewTrophy id={book.id} />}
+    <div className="row">{last ? <><button className="primary" onClick={leave}>{lab ? 'Back to the test room' : 'Put the book back on the shelf'}</button><button onClick={() => { sfx('page'); save({ ...r, stage: 1 }, step(at, m, { act: 'again' }).m); }}>{play.again.button}</button></> : <button className="primary" onClick={() => chapter(at + 1, m)}>Next chapter</button>}</div></section>);
 }

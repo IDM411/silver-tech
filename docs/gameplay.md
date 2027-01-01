@@ -75,6 +75,18 @@ The guide is a panel beside every tool. It exists because the first player, a be
 - Longer steps show a list of what is done and what is left. The report is written one section at a time, and sections that come back are listed with what they need.
 - The guide only reads the state of the game, so a player can wander off, turn it off or come back at any time.
 
+## The test room
+
+It shows what has stayed, in the form of the real tests. It is opened from the shelf or the library, and nothing in it changes the rank or the skill tree, except that a lab counts like any other job.
+
+- **Six situations.** Somebody has a problem, and the player decides what to do. Handing in an answer and saying “I am sure” or “I am guessing” is one click. Then every answer shows its reason, and a mistake leads to the handbook and the case. What went wrong comes first the next time, with another situation on the same topic.
+- **Known** means right and sure in two different situations, at least 16 hours apart. It is checked again after two weeks, and one mistake or guess begins it anew.
+- **Rehearsal.** Three workbench jobs and 27 situations in 30 minutes, shared out like the real test. About the situations nothing is said before the end. What was not reached counts as wrong in the result, and not against the topic. It is lost if the player leaves.
+- **Labs.** The benches of Cases 004, 005 and 007 with a random fault, no hint and a report. Each opens when its case is closed, because the case teaches the bench.
+- **Are you ready?** The parts of each test with their weight. “Ready” asks for four fifths of the topics known in every part, and two rehearsals in a row with at least 85 per cent. This is our own bar. The page says so, and that it does not forecast a mark.
+
+The situations are in `content/exam/`, with the form explained at the top. They are our own, and none comes from a real test or from the reference book.
+
 ## Practice
 
 One case shows a command once, and nobody remembers a command from that. The library has a practice section with 13 jobs: nine commands and four choices. Each sets a skill from the case in a new situation.
